@@ -2,6 +2,7 @@
   "name": "luyenthitienganh",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": "22.x" },
   "scripts": {
     "dev": "concurrently -k -n db,web \"npm:dev:db\" \"npm:dev:web\"",
     "build": "next build",
