@@ -7,7 +7,9 @@ import { profiles } from "@/db/schema";
 import { recentAttempts } from "@/lib/attempts";
 import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
+import { recentSubmissions } from "@/lib/submissions";
 import { PARTS } from "@/lib/taxonomy";
+import { MAX_SCORE } from "@/lib/writing-rubric";
 import { GoalForm } from "./goal-form";
 
 export const metadata: Metadata = { title: "Của tôi" };
@@ -25,9 +27,10 @@ function countdown(examDate: string | null | undefined) {
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  const [[profile], history] = await Promise.all([
+  const [[profile], history, writings] = await Promise.all([
     db.select().from(profiles).where(eq(profiles.userId, user.id)),
     recentAttempts(user.id),
+    recentSubmissions(user.id),
   ]);
   return (
     <>
@@ -58,6 +61,24 @@ export default async function DashboardPage() {
         </ul>
       ) : (
         <p className="text-muted">Bạn chưa nộp bài nào. Kết quả sẽ hiện ở đây sau bài đầu tiên.</p>
+      )}
+      {writings.length > 0 && (
+        <>
+          <h2 className="mt-10 mb-4 text-xl font-bold">Bài viết gần đây</h2>
+          <ul className="divide-y divide-line border-y border-line">
+            {writings.map((w) => (
+              <li key={w.id}>
+                <Link href={`/bai-viet/${w.id}`} className="flex flex-wrap justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
+                  <span className="font-medium">{PARTS.writing_email.skill} {PARTS.writing_email.name}</span>
+                  <span className="text-muted">
+                    {w.status === "done" ? `Ước lượng ${w.score} / ${MAX_SCORE}` : w.status === "failed" ? "Chưa chấm được" : "Đang chấm"},{" "}
+                    {dateFormat.format(w.createdAt)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </>
   );

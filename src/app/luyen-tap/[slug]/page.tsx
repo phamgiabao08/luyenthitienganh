@@ -27,12 +27,17 @@ export default async function PartPage({ params }: Props) {
       {part.optionCount > 0 && total > 0 && <StartForm part={id} total={total} />}
       {items.length > 0 && (
         <>
-          <p className="mt-6 rounded-lg bg-wash px-4 py-3">
-            Hiện bạn có thể xem trước đề. Phần nộp bài và chấm điểm đang được xây dựng.
-          </p>
+          {id === "speaking_picture" && (
+            <p className="mt-6 rounded-lg bg-wash px-4 py-3">
+              Hiện bạn có thể xem trước đề. Phần ghi âm và chấm điểm đang được xây dựng.
+            </p>
+          )}
           <ol className="mt-4 divide-y divide-line">
             {items.map((q, i) => (
-              <li key={q.id} className="py-7"><QuestionView question={q} number={i + 1} /></li>
+              <li key={q.id} className="py-7">
+                <QuestionView question={q} number={i + 1} />
+                {id === "writing_email" && <Link href={`/viet-bai/${q.id}`} className="btn mt-5">Viết bài này</Link>}
+              </li>
             ))}
           </ol>
         </>

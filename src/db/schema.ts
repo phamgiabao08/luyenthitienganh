@@ -1,6 +1,7 @@
 import {
-  bigint, boolean, date, index, integer, pgEnum, pgTable, primaryKey, smallint, text, timestamp, uuid,
+  bigint, boolean, date, index, integer, jsonb, pgEnum, pgTable, primaryKey, smallint, text, timestamp, uuid,
 } from "drizzle-orm/pg-core";
+import type { WritingFeedback } from "../lib/writing-prompt";
 import { PART_IDS, STATUSES } from "../lib/taxonomy";
 
 const createdAt = timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -129,4 +130,31 @@ export const attemptItems = pgTable("attempt_items", {
   index("attempt_items_question_idx").on(t.questionId),
 ]).enableRLS();
 
+// ---------- Bài viết do AI chấm ----------
+
+export const submissionStatusEnum = pgEnum("submission_status", ["grading", "done", "failed"]);
+
+export const submissions = pgTable("submissions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  questionId: uuid("question_id").notNull().references(() => questions.id),
+  text: text("text").notNull(),
+  status: submissionStatusEnum("status").notNull().default("grading"),
+  createdAt,
+  /** Lúc bắt đầu lần chấm gần nhất. */
+  startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+  /** Số lần đã gọi AI, kể cả lần lỗi. Dùng để chặn chi phí. */
+  runs: smallint("runs").notNull().default(1),
+  feedback: jsonb("feedback").$type<WritingFeedback>(),
+  /** Mô hình và phiên bản tiêu chí đã chấm, để so sánh khi đổi cách chấm. */
+  model: text("model"),
+  rubricVersion: text("rubric_version"),
+  /** Người học đánh giá phản hồi có hữu ích không. */
+  helpful: boolean("helpful"),
+}, (t) => [
+  index("submissions_user_idx").on(t.userId, t.createdAt),
+  index("submissions_started_idx").on(t.startedAt),
+]).enableRLS();
+
+export type Submission = typeof submissions.$inferSelect;
 export type Question = typeof questions.$inferSelect;

@@ -19,6 +19,10 @@ const p2 = (
   sourceNote: `${sourceNote}. Audio: giọng máy Kokoro (Apache 2.0)`,
 });
 
+const email = (tag: string, prompt: string, sampleAnswer: string, explanation: string): NewQuestion => ({
+  part: "writing_email", status: "published", prompt, sampleAnswer, explanation, tags: [tag], difficulty: 2, sourceNote,
+});
+
 export const sampleQuestions: NewQuestion[] = [
   p5("The warehouse team must inspect every pallet ------- before it is loaded onto the truck.",
     ["care", "careful", "carefully", "carefulness"], 2, "word_form", 1,
@@ -151,4 +155,61 @@ Minh Tran`,
     explanation: "Bài đạt yêu cầu khi có đúng hai câu hỏi và một đề nghị rõ ràng, kèm lời chào và lời kết phù hợp.",
     tags: ["ask_information"], difficulty: 2, sourceNote,
   },
+  email("complaint",
+    `From: Victor Almeida, Customer Relations, Brightline Office Supplies
+To: Customers with recent orders
+Subject: How was your delivery?
+
+We noticed that your order was delivered last week. We would like to know whether everything arrived as expected. If anything went wrong, please tell us so that we can put it right.
+
+Directions: Respond to the e-mail as a customer. In your e-mail, describe TWO problems with your order and ask for ONE solution.`,
+    `Dear Mr. Almeida,
+
+Thank you for checking on my order. Unfortunately, there were two problems with the delivery. First, one of the three desk lamps was broken when I opened the box. Second, I ordered black notebooks, but I received blue ones.
+
+Could you please send me a new lamp and the correct notebooks before the end of this week? We need them for a client meeting on Monday.
+
+I look forward to your reply.
+
+Sincerely,
+Hoa Le`,
+    "Nêu rõ hai vấn đề khác nhau (hỏng hàng, sai màu) rồi đề nghị một cách giải quyết cụ thể có thời hạn."),
+  email("scheduling",
+    `From: Priya Raman, Human Resources
+To: All staff
+Subject: Annual health check
+
+The annual health check will take place in our office next month. Each employee needs a 30-minute appointment. Please let me know when you would be available, and tell me if there is anything we should know in advance.
+
+Directions: Respond to the e-mail as an employee. In your e-mail, give TWO times when you are available and ask ONE question.`,
+    `Dear Ms. Raman,
+
+Thank you for organizing the health check. I would be available on Tuesday the 8th between 9 and 11 A.M., or on Thursday the 10th any time after 2 P.M. Either time is fine for me, so please choose the one that suits your schedule.
+
+I also have a question. Should I avoid eating breakfast before the appointment?
+
+Thank you for your help.
+
+Best regards,
+Quang Vo`,
+    "Đưa ra hai thời điểm cụ thể (ngày và giờ), không chỉ nói chung chung, và đặt đúng một câu hỏi liên quan."),
+  email("suggestion",
+    `From: Grace Holloway, Office Manager
+To: All departments
+Subject: Making our break room better
+
+We have a small budget to improve the employee break room this spring. Before we decide how to spend it, we would like to hear from the people who use the room every day.
+
+Directions: Respond to the e-mail as an employee. In your e-mail, make TWO suggestions and give ONE reason for each.`,
+    `Dear Ms. Holloway,
+
+Thank you for asking for our ideas about the break room. I have two suggestions.
+
+First, I think we should buy a second microwave. There is often a long line at noon, so many people do not have enough time to eat. Second, it would be nice to add some comfortable chairs near the window, because the current ones are hard and people prefer to stay at their desks.
+
+I hope these ideas are useful. Please let me know if you need more details.
+
+Best regards,
+Linh Pham`,
+    "Mỗi đề xuất phải đi kèm lý do riêng. Dùng because, so, since để nối đề xuất với lý do."),
 ];
