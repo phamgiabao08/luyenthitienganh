@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IconTile } from "@/components/icon";
 import { PartList } from "@/components/part-list";
 import { Photo } from "@/components/photo";
 
@@ -21,6 +22,10 @@ export default function PracticePage() {
         <Link href="/thi-thu" className="btn-cta">Vào phòng thi thử</Link>
         </div>
       </section>
+      <Link href="/chep-chinh-ta" className="card mb-10 flex items-center gap-4 p-5 sm:p-6">
+        <IconTile name="headphones" className="bg-listening-wash text-listening" />
+        <span><span className="block text-xl font-bold">Chép chính tả</span><span className="text-muted">Nghe từng câu của Part 3 và Part 4 rồi gõ lại, để biết mình nghe sót chữ nào.</span></span>
+      </Link>
       <h2 className="mb-4 text-xl font-bold">Luyện từng phần</h2>
       <PartList />
     </>

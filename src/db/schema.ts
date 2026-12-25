@@ -5,6 +5,7 @@ import type { StoredCard } from "../lib/memory";
 import type { SpeakingFeedback } from "../lib/speaking-prompt";
 import type { SpeechResult } from "../lib/speech-score";
 import type { WritingFeedback } from "../lib/writing-prompt";
+import { LEVELS } from "../lib/dictation";
 import { EXAM_KINDS } from "../lib/exam";
 import { PART_IDS, STATUSES } from "../lib/taxonomy";
 import { MODES, SKILLS } from "../lib/vocab";
@@ -120,6 +121,16 @@ export const lessonProgress = pgTable("lesson_progress", {
   best: smallint("best").notNull(),
   updatedAt,
 }, (t) => [primaryKey({ columns: [t.userId, t.slug] })]).enableRLS();
+
+/** Kết quả cao nhất của mỗi bài chép chính tả, theo từng mức. `key` là mã bài nghe trong ngân hàng. */
+export const dictationResults = pgTable("dictation_results", {
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  key: text("key").notNull(),
+  level: text("level", { enum: LEVELS }).notNull(),
+  /** Phần trăm chữ nghe đúng. */
+  best: smallint("best").notNull(),
+  updatedAt,
+}, (t) => [primaryKey({ columns: [t.userId, t.key, t.level] })]).enableRLS();
 
 // ---------- Ngân hàng câu hỏi ----------
 

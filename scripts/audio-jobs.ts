@@ -1,5 +1,7 @@
 /** In ra danh sách audio cần tạo, dạng JSON, cho scripts/make-audio.py. */
 import { audioPath, sentencePath, WORDS } from "../src/content/vocabulary";
+import { dictationAudio } from "../src/content/dictation";
+import { splitSentences } from "../src/lib/dictation";
 import { groups, questions } from "./bank";
 
 /** `misread`: từ mà máy đọc sai, kèm phiên âm đúng để sửa. */
@@ -66,6 +68,14 @@ groups.filter((g) => g.audio).forEach((g, i) => {
       const { man, woman } = second ? PAIRS[(i + 1) % PAIRS.length] : pair;
       return chunks(text).map((chunk) => ({ text: chunk, voice: who === "Man" ? man : woman, pause: 0.4 }));
     }),
+  });
+});
+
+// Chép chính tả: mỗi câu một file, cùng giọng với bài nghe gốc.
+groups.filter((g) => g.audio).forEach((g, i) => {
+  splitSentences(g.passage).forEach(({ speaker, text }, index) => {
+    const { man, woman } = PAIRS[(speaker.endsWith("2") ? i + 1 : i) % PAIRS.length];
+    jobs.push({ file: dictationAudio(g.key, index), segments: [{ text, voice: speaker.startsWith("Man") ? man : woman, pause: 0.15 }] });
   });
 });
 

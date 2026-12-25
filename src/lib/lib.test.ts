@@ -3,11 +3,13 @@ import { describe, expect, it } from "vitest";
 import { groups, questions as bank } from "../../scripts/bank";
 import { LESSONS } from "../content/grammar";
 import { CONFUSED_PAIRS } from "../content/confused-words";
+import { DICTATION_SETS, lookUp } from "../content/dictation";
 import { audioPath, lessonsOf, sentencePath, TOPICS, WORDS } from "../content/vocabulary";
 import type { Question, QuestionGroup } from "../db/schema";
 import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-input";
 import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
+import { compareSentence } from "./dictation";
 import { trapsFor } from "../../scripts/bank/traps";
 import { countTraps, isTrap, trapHit } from "./traps";
 import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
@@ -31,6 +33,8 @@ const errorsOf = (over: object) => {
   const r = questionInput.safeParse({ ...base, ...over });
   return r.success ? {} : fieldErrors(r.error);
 };
+
+const publicFile = (path: string) => existsSync(`public${path}`);
 
 describe("questionInput", () => {
   it("nhận câu hỏi đầy đủ", () => expect(errorsOf({})).toEqual({}));
@@ -92,7 +96,6 @@ describe("toPublicQuestion", () => {
 });
 
 describe("nội dung", () => {
-  const publicFile = (path: string) => existsSync(`public${path}`);
   it("bài đọc, bài nghe theo nhóm hợp lệ", () => {
     for (const g of groups) {
       const part = PARTS[g.part];
@@ -521,6 +524,41 @@ describe("lời báo khi triển khai lỗi", () => {
     expect(connectionProblem({ message: "timeout expired" })).toContain("tạm dừng");
     expect(connectionProblem({ code: "SELF_SIGNED_CERT_IN_CHAIN", message: "self-signed certificate in certificate chain" })).toContain("lỗi trong mã nguồn");
     expect(connectionProblem({ code: "42P01", message: "lạ" })).toBe("lạ (42P01)");
+  });
+});
+
+describe("chép chính tả", () => {
+  const score = (typed: string, target: string) => compareSentence(typed, target).filter((h) => !h.ok).map((h) => h.show);
+  it("chấp nhận mọi cách viết đúng", () => {
+    const same: [string, string][] = [
+      ["it is a hundred and eighty dollars for eight weeks", "It's a hundred and eighty dollars for eight weeks."], ["its $180", "Its one hundred eighty dollars."],
+      ["we are closed at 9 pm", "We're closed at 9 P.M."], ["the website is hard to use", "The Web site was hard to use.".replace("was", "is")], ["my number is 4729", "My number is 4 7 2 9."],
+      ["reach me at 555-0176", "Reach me at 5 5 5, 0 1 7 6."], ["the fourteenth", "The 14th"], ["she doesn’t send an email", "She does not send an e-mail."], ["at 3:15", "At three fifteen."],
+      ["a factory until nineteen sixty eight", "A factory until 1968."], ["twenty four people", "Twenty-four people"], ["10,000 people", "Ten thousand people"], ["cafe", "Café"],
+    ];
+    for (const [typed, target] of same) expect(score(typed, target), `${typed} / ${target}`).toEqual([]);
+  });
+  it("chỉ ra đúng chữ sai, chữ thiếu", () => {
+    expect(compareSentence("the lease on this officer ends", "The lease on this office ends.").filter((h) => !h.ok)).toEqual([{ show: "office", ok: false, typed: "officer" }]);
+    expect(score("the lease on office ends in", "The lease on this office ends in September.")).toEqual(["this", "September."]);
+    expect(score("", "Go ahead, then.")).toEqual(["Go", "ahead,", "then."]);
+    expect(score("the lease is on this office", "The lease on this office")).toEqual([]);
+  });
+  it("mỗi câu có audio, chỗ trống hợp lệ và chữ gốc tự khớp với chính nó", () => {
+    expect(DICTATION_SETS).toHaveLength(groups.filter((g) => g.audio).length);
+    for (const set of DICTATION_SETS) {
+      expect(set.title, set.key).not.toBe("");
+      for (const s of set.sentences) {
+        expect(publicFile(s.audio), s.audio).toBe(true);
+        expect(s.blanks.length, s.text).toBeGreaterThan(0);
+        expect(s.blanks.some((b) => s.names.includes(b)), s.text).toBe(false);
+        expect(score(s.text, s.text), s.text).toEqual([]);
+        expect(score(s.text.toLowerCase().replace(/[.,?!]/g, ""), s.text), s.text).toEqual([]);
+      }
+    }
+  });
+  it("tìm được từ gốc trong kho từ vựng", () => {
+    expect([lookUp("deliveries")?.word, lookUp("meetings")?.word, lookUp("news")?.word === "new"]).toEqual(["delivery", "meeting", false]);
   });
 });
 

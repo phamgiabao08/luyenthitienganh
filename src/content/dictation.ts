@@ -1,0 +1,83 @@
+import { groups } from "../../scripts/bank";
+import { chooseBlanks, type DictationSentence, type DictationWord, splitSentences, tokenize } from "../lib/dictation";
+import { WORDS } from "./vocabulary";
+
+/** Bài chép chính tả lấy từ lời thoại Part 3 và Part 4 trong ngân hàng câu hỏi. Mỗi câu có file audio riêng, tạo bằng scripts/make-audio.py. */
+const TITLES: Record<string, string> = {
+  "p3-01": "Chiếc bàn giao trễ", "p3-02": "Xếp lịch đón khách hàng", "p3-03": "Lần đầu đến phòng khám", "p3-04": "Góp ý về lớp nấu ăn",
+  "p3-05": "Máy pha cà phê bị hỏng", "p3-06": "Có nên nhận công trình thư viện", "p3-07": "Đến khách sạn sớm", "p3-08": "Tiệc chia tay về hưu",
+  "p3-09": "Chọn tour tham quan", "p3-10": "Máy in lại kêu", "p3-11": "Đổi lịch khám răng", "p3-12": "Mua quà cưới", "p3-13": "Bài báo về mũ bảo hiểm",
+  "p3-14": "Sửa xe và thay lốp", "p3-15": "Máy bay hay tàu hỏa", "p3-16": "Bánh ghi sai chữ", "p3-17": "Tìm văn phòng mới", "p3-18": "Tham quan khu vườn",
+  "p3-19": "Đồng phục sai cỡ", "p3-20": "Kết quả khảo sát khách hàng", "p3-21": "Kết quả xét nghiệm", "p3-22": "Mất hợp đồng quảng cáo", "p3-23": "Đăng ký lớp chụp ảnh",
+  "p3-24": "Sơ đồ chỗ ngồi", "p3-25": "Phỏng vấn xin việc", "p3-26": "Xem căn hộ",
+  "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
+  "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
+  "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
+  "p4-16": "Chương trình về họp hành", "p4-17": "Hủy chuyến phà", "p4-18": "Bài nói chia tay công ty", "p4-19": "Văn phòng luật chuyển địa chỉ", "p4-20": "Ngày đầu đào tạo",
+};
+
+const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");
+const NOT_NAMES = new Set("I I'm I'll I'd I've ID A.M P.M Web Congratulations Happy Birthday January February March April May June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(" "));
+
+/** Tên riêng: viết hoa giữa câu. Tên chỉ đứng đầu câu thì không tự nhận ra được nên ghi tay. */
+const names = new Set(["Priya", "Raj", "Sam", "Pine", "Hillside"]);
+const common = new Set<string>();
+const scan = (text: string, visit: (word: string, index: number, first: boolean) => void) => {
+  let first = true;
+  text.split(/\s+/).forEach((raw, index) => {
+    visit(bare(raw), index, first);
+    first = /[.!?]["”]?$/.test(raw) && !/^(Mr|Mrs|Ms|Dr)\.$/.test(raw);
+  });
+};
+
+const heard = groups.filter((g) => g.audio).map((g) => ({ key: g.key, lines: splitSentences(g.passage) }));
+for (const { text } of heard.flatMap((g) => g.lines)) {
+  scan(text, (word, _, first) => {
+    if (/^[a-z]/.test(word)) common.add(word);
+    else if (!first && /^[A-Z]/.test(word) && !NOT_NAMES.has(word)) names.add(word);
+  });
+}
+function nameIndexes(text: string) {
+  const out: number[] = [];
+  scan(text, (word, index, first) => {
+    if (names.has(word) && !(first && common.has(word.toLowerCase()))) out.push(index);
+  });
+  return out;
+}
+
+const vocabulary = new Map<string, DictationWord>();
+for (const { id, word, ipa, meaning } of WORDS) {
+  const key = word.toLowerCase();
+  if (/^[a-z]{3,}$/.test(key) && !vocabulary.has(key)) vocabulary.set(key, { id, word, ipa, meaning });
+}
+
+/** Tìm từ gốc trong kho từ vựng: "deliveries" → "delivery", "stopped" → "stop". */
+export function lookUp(word: string): DictationWord | undefined {
+  const w = word.toLowerCase();
+  // "News" không phải số nhiều của "new".
+  if (w === "news") return vocabulary.get(w);
+  const stem = (suffix: RegExp) => (suffix.test(w) ? w.replace(suffix, "") : null);
+  const candidates = [w, stem(/s$/), stem(/es$/), w.replace(/ies$/, "y"), w.replace(/ied$/, "y")];
+  for (const cut of [stem(/ed$/), stem(/ing$/)]) if (cut) candidates.push(cut, `${cut}e`, /([a-z])\1$/.test(cut) ? cut.slice(0, -1) : null);
+  for (const c of candidates) if (c && vocabulary.has(c)) return vocabulary.get(c);
+}
+
+export const dictationAudio = (key: string, index: number) => `/audio/chinh-ta/${key}-${String(index + 1).padStart(2, "0")}.mp3`;
+
+export type DictationSet = { key: string; part: 3 | 4; number: number; title: string; audio: string; sentences: DictationSentence[] };
+
+export const DICTATION_SETS: DictationSet[] = heard.map(({ key, lines }) => ({
+  key, part: (key.startsWith("p3") ? 3 : 4) as 3 | 4, number: Number(key.slice(3)), title: TITLES[key] ?? "", audio: `/audio/${key}.mp3`,
+  sentences: lines.map(({ speaker, text }, index) => {
+    const tokens = tokenize(text);
+    const nameAt = nameIndexes(text);
+    const words: Record<number, DictationWord> = {};
+    tokens.forEach((t, i) => {
+      const found = t.parts.length === 1 && !nameAt.includes(i) && lookUp(t.parts[0]);
+      if (found) words[i] = found;
+    });
+    return { speaker, text, audio: dictationAudio(key, index), names: nameAt, blanks: chooseBlanks(tokens, nameAt, Object.keys(words).map(Number)), words };
+  }),
+})).sort((a, b) => a.part - b.part || a.number - b.number);
+
+export const dictationSet = (key: string) => DICTATION_SETS.find((s) => s.key === key);

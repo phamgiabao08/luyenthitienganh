@@ -17,7 +17,7 @@ export async function SiteHeader() {
           <MainNav items={[
             { href: "/tu-vung", label: "Từ vựng", also: ["/on-tu"] },
             { href: "/nen-tang", label: "Ngữ pháp", also: ["/ngu-phap"] },
-            { href: "/luyen-tap", label: "Luyện đề", also: ["/lam-bai", "/ket-qua", "/chien-thuat", "/viet-bai", "/noi"] },
+            { href: "/luyen-tap", label: "Luyện đề", also: ["/lam-bai", "/ket-qua", "/chien-thuat", "/viet-bai", "/noi", "/chep-chinh-ta"] },
             { href: "/thi-thu", label: "Thi thử" },
             ...(user ? [{ href: "/so-loi-sai", label: "Lỗi sai" }] : []),
             ...(user?.role === "admin" ? [{ href: "/quan-tri", label: "Quản trị" }] : []),

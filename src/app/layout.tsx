@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const FOOTER: { title: string; links: [href: string, label: string][] }[] = [
   { title: "Học", links: [["/tu-vung", "Từ vựng"], ["/nen-tang", "Ngữ pháp"], ["/chien-thuat", "Chiến thuật từng Part"], ["/tu-vung/de-nham", "Cặp từ dễ nhầm"]] },
-  { title: "Luyện thi", links: [["/luyen-tap", "Luyện từng phần"], ["/thi-thu", "Thi thử"], ["/cau-truc-de-thi", "Cấu trúc đề thi"], ["/quyen-rieng-tu", "Quyền riêng tư"]] },
+  { title: "Luyện thi", links: [["/luyen-tap", "Luyện từng phần"], ["/thi-thu", "Thi thử"], ["/chep-chinh-ta", "Chép chính tả"], ["/cau-truc-de-thi", "Cấu trúc đề thi"], ["/quyen-rieng-tu", "Quyền riêng tư"]] },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

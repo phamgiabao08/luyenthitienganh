@@ -22,7 +22,7 @@ export const metadata: Metadata = { title: "Của tôi" };
 
 const SHORTCUTS: { href: string; label: string; icon: IconName }[] = [
   { href: "/so-loi-sai", label: "Sổ lỗi sai", icon: "repeat" }, { href: "/tu-vung/tu-sai", label: "Sổ từ sai", icon: "cards" },
-  { href: "/lich-su", label: "Lịch sử làm bài", icon: "clock" }, { href: "/tai-khoan", label: "Quản lý tài khoản", icon: "check" },
+  { href: "/chep-chinh-ta", label: "Chép chính tả", icon: "headphones" }, { href: "/lich-su", label: "Lịch sử làm bài", icon: "clock" }, { href: "/tai-khoan", label: "Quản lý tài khoản", icon: "check" },
 ];
 
 const dateFormat = new Intl.DateTimeFormat("vi-VN", {
