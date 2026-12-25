@@ -3,6 +3,7 @@ import { Graphic, Passage } from "@/components/passage";
 import { PromptText } from "@/components/prompt-text";
 import type { Question, QuestionGroup } from "@/db/schema";
 import { tagLabel } from "@/lib/taxonomy";
+import { TRAPS, trapHit } from "@/lib/traps";
 
 /** Bài đọc, hoặc audio kèm lời thoại, đứng trước các câu hỏi của nhóm. */
 export function GroupReview({ group, collapsed }: { group: QuestionGroup; collapsed?: boolean }) {
@@ -24,6 +25,7 @@ export function AnswerReview({ question: q, chosenIndex, title }: {
   question: Question; chosenIndex: number | null; title: string;
 }) {
   const correct = chosenIndex !== null && chosenIndex === q.correctIndex;
+  const trap = trapHit(q, chosenIndex);
   const verdict = correct ? "Đúng" : chosenIndex === null ? "Bỏ qua" : "Sai";
   return (
     <article>
@@ -54,6 +56,7 @@ export function AnswerReview({ question: q, chosenIndex, title }: {
           );
         })}
       </ul>
+      {trap && <p className="mt-3 max-w-prose"><strong>Bẫy: {TRAPS[trap].label}.</strong> {TRAPS[trap].tip}</p>}
       {q.explanation && <p className="mt-3 max-w-prose whitespace-pre-line text-muted">{q.explanation}</p>}
     </article>
   );

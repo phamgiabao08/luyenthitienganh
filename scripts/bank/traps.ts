@@ -1,0 +1,95 @@
+import type { Trap } from "../../src/lib/traps";
+
+/**
+ * Nhãn bẫy của từng lựa chọn, mỗi ký tự ứng với một lựa chọn, "-" là đáp án đúng.
+ * Part 1 đến 4 gắn bằng tay. Part 7 so lựa chọn với bài đọc. Part 5 và 6 đã phân loại theo kiến thức nên không có nhãn bẫy.
+ */
+const CODE: Record<string, Trap | ""> = {
+  "-": "", a: "wrong_action", o: "absent_object", d: "wrong_state", s: "similar_sound", r: "repeated_word", t: "wrong_kind", y: "yes_no",
+  l: "related_idea", m: "mentioned", w: "wrong_person", n: "not_stated", v: "common_meaning",
+};
+
+/** Mã câu lẻ, hoặc mã bài kèm ba câu cách nhau bằng dấu cách. */
+const LABELS = `
+p1-01 oa-o
+p1-02 -aod
+p1-03 aoa-
+p1-04 a-da
+p1-05 -oaa
+p1-06 dd-o
+p1-07 o-oa
+p1-08 ado-
+p1-09 -aoo
+p1-10 oo-o
+p2-01 t-y
+p2-02 -ll
+p2-03 tl-
+p2-04 t-r
+p2-05 -tl
+p2-06 ss-
+p2-07 -rl
+p2-08 tt-
+p2-09 l-s
+p2-10 -rl
+p2-11 -rs
+p2-12 r-l
+p2-13 ts-
+p2-14 -sl
+p2-15 t-s
+p2-16 ty-
+p2-17 -ts
+p2-18 t-s
+p2-19 -lr
+p2-20 r-s
+p2-21 lr-
+p2-22 -yr
+p2-23 t-s
+p2-24 sr-
+p2-25 -sl
+p3-01 n-nn nnm- -nnm
+p3-02 nm-n -mmn mmn-
+p3-03 -mnn n-nn nn-n
+p3-04 n-mn -mnn mnm-
+p3-05 mnn- -mnn mm-n
+p3-06 m-mn -mnn mmm-
+p3-07 mn-n -nmn mnn-
+p3-08 n-nn -nmn mn-m
+p3-09 mmm- m-mn -mnm
+p3-10 -nmm mn-n w-nn
+p3-11 nnn- n-nm -nnn
+p3-12 nn-n m-nn -mnm
+p3-13 mnn- n-nn -mmm
+p4-01 nm-n n-nn -nnn
+p4-02 mnm- m-nm -nnn
+p4-03 mn-n n-mn -mnm
+p4-04 n-nn mn-m -mmn
+p4-05 mnn- -mnn nn-m
+p4-06 -nnn nn-n m-mn
+p4-07 nnm- m-nm -nnn
+p4-08 mn-m -mnm m-mm
+p4-09 m-nm -nnm nnn-
+p4-10 nnm- mm-n -mnm
+`;
+
+const manual = new Map(LABELS.trim().split("\n").flatMap((line) => {
+  const [key, ...codes] = line.split(" ");
+  return codes.map((code, i): [string, string] => [/^p[12]-/.test(key) ? key : `${key}-${i + 1}`, code]);
+}));
+
+const COMMON = new Set("this that with from they their will have been were what when where which about would could should there than then them more some your into only also other because after before under over company people".split(" "));
+const stems = (text: string) => (text.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !COMMON.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, "").slice(0, 6));
+
+type Labelled = { key: string; part: string; prompt: string; options: string[]; correctIndex: number | null; tag?: string; passage?: string };
+
+export function trapsFor(q: Labelled): (Trap | "")[] {
+  const code = manual.get(q.key);
+  if (code) return [...code].map((c) => CODE[c]);
+  if (q.part !== "reading_7" || !q.passage || q.tag === "sentence_insertion") return [];
+  if (/closest in meaning/i.test(q.prompt)) return q.options.map((_, i) => (i === q.correctIndex ? "" : "common_meaning"));
+  const passage = new Set(stems(q.passage));
+  const asked = new Set(stems(q.prompt));
+  return q.options.map((option, i) => {
+    if (i === q.correctIndex) return "";
+    return stems(option).some((w) => passage.has(w) && !asked.has(w)) ? "mentioned" : "not_stated";
+  });
+}

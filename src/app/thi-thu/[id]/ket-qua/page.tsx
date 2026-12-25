@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AnswerReview, GroupReview } from "@/components/answer-review";
+import { TrapList } from "@/components/trap-list";
+import { countTraps, trapHit } from "@/lib/traps";
 import { attemptResults } from "@/lib/attempts";
 import { formatDuration, scoreByTag } from "@/lib/attempt-input";
 import { addRanges, EXAM_INFO, isListening, scoreRange, type Section } from "@/lib/exam";
@@ -93,6 +95,7 @@ export default async function ExamResultPage({ params, searchParams }: PageProps
           </ul>
         </section>
       )}
+      <TrapList title="Bẫy đã mắc trong bài này" traps={countTraps(items.map((i) => trapHit(i.question, i.chosenIndex)))} />
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/so-loi-sai" className="btn">Mở sổ lỗi sai</Link>
         <Link href="/thi-thu" className="btn-quiet">Về phòng thi thử</Link>

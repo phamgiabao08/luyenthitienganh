@@ -4,7 +4,8 @@ import { startAttempt } from "@/app/lam-bai/actions";
 import { AnswerReview, GroupReview } from "@/components/answer-review";
 import { StartButton } from "@/components/start-button";
 import { REVIEW_SIZE } from "@/lib/attempt-input";
-import { listMistakes } from "@/lib/attempts";
+import { TrapList } from "@/components/trap-list";
+import { listMistakes, trapHistory } from "@/lib/attempts";
 import { requireUser } from "@/lib/session";
 import { PART_IDS, PARTS, tagLabel } from "@/lib/taxonomy";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = { title: "Sổ lỗi sai" };
 export default async function MistakesPage({ searchParams }: PageProps<"/so-loi-sai">) {
   const user = await requireUser();
   const params = await searchParams;
-  const all = await listMistakes(user.id);
+  const [all, traps] = await Promise.all([listMistakes(user.id), trapHistory(user.id)]);
   const parts = PART_IDS.filter((id) => all.some((m) => m.question.part === id));
   const part = parts.find((id) => id === params.part) ?? parts[0];
 
@@ -40,6 +41,7 @@ export default async function MistakesPage({ searchParams }: PageProps<"/so-loi-
     <div className="mx-auto max-w-2xl">
       <h1 className="text-3xl font-bold">Sổ lỗi sai</h1>
       <p className="mt-2 text-muted">Làm đúng lại câu nào, câu đó tự ra khỏi sổ.</p>
+      <TrapList title="Bẫy bạn hay mắc" traps={traps} />
       {parts.length > 1 && (
         <nav aria-label="Dạng bài" className="mt-6 flex flex-wrap gap-2">
           {parts.map((id) => (

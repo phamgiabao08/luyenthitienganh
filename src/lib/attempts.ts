@@ -7,6 +7,7 @@ import { db } from "@/db";
 import { attemptItems, attempts, questionGroups, questions } from "@/db/schema";
 import { toPublicQuestion } from "./public-question";
 import { type PartId, PARTS } from "./taxonomy";
+import { countTraps, trapHit } from "./traps";
 
 const isCorrect = sql<boolean>`coalesce(${attemptItems.chosenIndex} = ${questions.correctIndex}, false)`;
 const GUEST_ATTEMPT_DAYS = 7;
@@ -162,7 +163,17 @@ export async function submitChoices(attemptId: string, choices: (number | null)[
   });
 }
 
-export async function recentAttempts(userId: string, limit = 10) {
+/** Bẫy người này đã mắc trong mọi bài đã nộp, nhiều nhất lên đầu. */
+export async function trapHistory(userId: string) {
+  const rows = await db.select({ traps: questions.traps, correctIndex: questions.correctIndex, chosenIndex: attemptItems.chosenIndex })
+    .from(attemptItems)
+    .innerJoin(attempts, eq(attempts.id, attemptItems.attemptId))
+    .innerJoin(questions, eq(questions.id, attemptItems.questionId))
+    .where(and(eq(attempts.userId, userId), isNotNull(attempts.submittedAt), isNotNull(attemptItems.chosenIndex), sql`not ${isCorrect}`));
+  return countTraps(rows.map((r) => trapHit(r, r.chosenIndex)));
+}
+
+export async function recentAttempts(userId: string, limit = 10, offset = 0) {
   return db.select({
     id: attempts.id, part: attempts.part, mode: attempts.mode, examKind: attempts.examKind, submittedAt: attempts.submittedAt,
     total: count(), right: sql<number>`(count(*) filter (where ${isCorrect}))::int`,
@@ -171,5 +182,5 @@ export async function recentAttempts(userId: string, limit = 10) {
     .innerJoin(attemptItems, eq(attemptItems.attemptId, attempts.id))
     .innerJoin(questions, eq(questions.id, attemptItems.questionId))
     .where(and(eq(attempts.userId, userId), isNotNull(attempts.submittedAt)))
-    .groupBy(attempts.id).orderBy(desc(attempts.submittedAt)).limit(limit);
+    .groupBy(attempts.id).orderBy(desc(attempts.submittedAt), desc(attempts.id)).limit(limit).offset(offset);
 }

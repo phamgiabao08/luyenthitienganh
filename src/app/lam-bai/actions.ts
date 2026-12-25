@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { choicesInput, GUEST_SIZE, REVIEW_SIZE, startInput } from "@/lib/attempt-input";
 import { createAttempt, getAttempt, submitChoices } from "@/lib/attempts";
+import { rememberGuestAttempt } from "@/lib/guest";
 import { getUser } from "@/lib/session";
 import { PARTS } from "@/lib/taxonomy";
 
@@ -16,6 +17,7 @@ export async function startAttempt(form: FormData) {
     userId: user?.id ?? null, part, mode, tag,
     size: mode === "review" ? REVIEW_SIZE : user ? size : GUEST_SIZE,
   });
+  if (id && !user) await rememberGuestAttempt(id);
   redirect(id ? `/lam-bai/${id}` : mode === "review" ? "/so-loi-sai" : `/luyen-tap/${PARTS[part].slug}`);
 }
 

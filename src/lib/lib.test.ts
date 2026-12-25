@@ -8,6 +8,8 @@ import type { Question, QuestionGroup } from "../db/schema";
 import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-input";
 import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
+import { trapsFor } from "../../scripts/bank/traps";
+import { countTraps, isTrap, trapHit } from "./traps";
 import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
 import { configuredUrl, connectionConfig } from "../db/url";
 import { addRanges, answerSeconds, BLUEPRINT, buildUnits, pickExact, scoreRange } from "./exam";
@@ -519,5 +521,24 @@ describe("lời báo khi triển khai lỗi", () => {
     expect(connectionProblem({ message: "timeout expired" })).toContain("tạm dừng");
     expect(connectionProblem({ code: "SELF_SIGNED_CERT_IN_CHAIN", message: "self-signed certificate in certificate chain" })).toContain("lỗi trong mã nguồn");
     expect(connectionProblem({ code: "42P01", message: "lạ" })).toBe("lạ (42P01)");
+  });
+});
+
+describe("nhãn bẫy", () => {
+  const labelled = [
+    ...bank.filter((q) => q.options?.length).map((q) => ({ key: q.key, part: q.part, prompt: q.prompt, options: q.options!, correctIndex: q.correctIndex ?? null, tag: q.tags?.[0], passage: undefined as string | undefined })),
+    ...groups.flatMap((g) => g.questions.map((q, i) => ({ key: `${g.key}-${i + 1}`, part: g.part as string, prompt: q.prompt, options: q.options, correctIndex: q.answer as number | null, tag: q.tag, passage: g.passage as string | undefined }))),
+  ];
+  it("mọi câu nghe đều có nhãn, khớp số lựa chọn và chừa đáp án đúng", () => {
+    for (const q of labelled) {
+      const traps = trapsFor(q);
+      if (q.part.startsWith("listening")) expect(traps, q.key).toHaveLength(q.options.length);
+      traps.forEach((t, i) => expect(i === q.correctIndex ? t === "" : isTrap(t), `${q.key} ${i}`).toBe(true));
+    }
+  });
+  it("chỉ tính bẫy khi chọn sai", () => {
+    const q = { traps: ["", "similar_sound", "yes_no"], correctIndex: 0 };
+    expect([trapHit(q, 0), trapHit(q, null), trapHit(q, 1), trapHit({ ...q, traps: [] }, 1)]).toEqual([null, null, "similar_sound", null]);
+    expect(countTraps(["yes_no", null, "similar_sound", "yes_no"])).toEqual([{ trap: "yes_no", n: 2 }, { trap: "similar_sound", n: 1 }]);
   });
 });

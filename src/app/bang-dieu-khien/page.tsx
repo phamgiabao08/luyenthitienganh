@@ -4,13 +4,13 @@ import Link from "next/link";
 import { after } from "next/server";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
+import { HistoryList } from "@/components/history-list";
+import { claimGuestAttempts } from "@/lib/guest";
 import { recentAttempts } from "@/lib/attempts";
-import { EXAM_INFO } from "@/lib/exam";
 import { todayPlan } from "@/lib/learning";
 import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
 import { purgeRecordings, recentSubmissions } from "@/lib/submissions";
-import { PARTS } from "@/lib/taxonomy";
 import { MAX_SPEAKING_SCORE } from "@/lib/speaking-rubric";
 import { MAX_SCORE } from "@/lib/writing-rubric";
 import { GoalForm } from "./goal-form";
@@ -31,6 +31,7 @@ function countdown(examDate: string | null | undefined) {
 export default async function DashboardPage() {
   const user = await requireUser();
   after(purgeRecordings);
+  await claimGuestAttempts(user.id);
   const [[profile], history, writings, plan] = await Promise.all([
     db.select().from(profiles).where(eq(profiles.userId, user.id)),
     recentAttempts(user.id),
@@ -60,21 +61,10 @@ export default async function DashboardPage() {
       </section>
       <h2 className="mb-4 text-xl font-bold">Bài đã làm gần đây</h2>
       {history.length ? (
-        <ul className="divide-y divide-line border-y border-line">
-          {history.map((a) => (
-            <li key={a.id}>
-              <Link href={a.part ? `/ket-qua/${a.id}` : `/thi-thu/${a.id}/ket-qua`} className="flex flex-wrap justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
-                <span>
-                  <span className="font-medium">{a.part ? `${PARTS[a.part].skill} ${PARTS[a.part].name}` : `Thi thử: ${EXAM_INFO[a.examKind ?? "full"].label}`}</span>
-                  {a.mode === "review" && <span className="text-muted">, ôn câu sai</span>}
-                </span>
-                <span className="text-muted">
-                  Đúng {a.right} / {a.total}, {a.submittedAt && dateFormat.format(a.submittedAt)}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <>
+          <HistoryList history={history} />
+          <Link href="/lich-su" className="mt-2 inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4">Xem toàn bộ lịch sử</Link>
+        </>
       ) : (
         <p className="text-muted">Bạn chưa nộp bài nào. Kết quả sẽ hiện ở đây sau bài đầu tiên.</p>
       )}

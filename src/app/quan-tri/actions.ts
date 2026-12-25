@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -36,7 +36,11 @@ export async function saveQuestion(id: string | null, _: SaveState, form: FormDa
 
   if (id) {
     if (!z.uuid().safeParse(id).success) return { errors: {}, message: "Không tìm thấy câu hỏi này." };
-    const updated = await db.update(questions).set(parsed.data)
+    const updated = await db.update(questions).set({
+      ...parsed.data,
+      // Đổi lựa chọn hay đáp án thì nhãn bẫy cũ không còn khớp.
+      traps: sql`case when to_jsonb(${questions.options}) = ${JSON.stringify(parsed.data.options)}::jsonb and ${questions.correctIndex} is not distinct from ${parsed.data.correctIndex ?? null}::smallint then ${questions.traps} else '{}'::text[] end`,
+    })
       .where(and(eq(questions.id, id), eq(questions.part, parsed.data.part))).returning({ id: questions.id });
     if (!updated.length) return { errors: {}, message: "Không tìm thấy câu hỏi này." };
   } else {

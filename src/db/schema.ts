@@ -163,6 +163,8 @@ export const questions = pgTable("questions", {
   imageUrl: text("image_url"),
   difficulty: smallint("difficulty").notNull().default(2),
   tags: text("tags").array().notNull().default([]),
+  /** Loại bẫy của từng lựa chọn, cùng thứ tự với `options`; chuỗi rỗng ở đáp án đúng. Xem src/lib/traps.ts. */
+  traps: text("traps").array().notNull().default([]),
   /** Ai soạn, giấy phép ảnh hoặc audio. Dùng để kiểm tra bản quyền. */
   sourceNote: text("source_note").notNull(),
   createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),

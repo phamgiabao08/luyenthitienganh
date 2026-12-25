@@ -38,7 +38,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Lưu trên thiết bị của bạn</h2>
-        <p>Một cookie để giữ đăng nhập, cùng các lựa chọn của bạn (màu nền, giọng đọc), câu trả lời đang làm dở và bản nháp bài viết.</p>
+        <p>Một cookie để giữ đăng nhập, một cookie nhớ bài làm khi chưa đăng nhập (7 ngày) để chuyển vào tài khoản của bạn, cùng các lựa chọn của bạn (màu nền, giọng đọc), câu trả lời đang làm dở và bản nháp bài viết.</p>
       </section>
       <section>
         <h2>Xóa dữ liệu</h2>

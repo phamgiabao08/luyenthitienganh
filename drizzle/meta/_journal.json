@@ -71,6 +71,13 @@
       "when": 1798178542770,
       "tag": "0009_grading_usage",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798210098346,
+      "tag": "0010_traps",
+      "breakpoints": true
     }
   ]
 }
