@@ -9,6 +9,7 @@ import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
 import { recentSubmissions } from "@/lib/submissions";
 import { PARTS } from "@/lib/taxonomy";
+import { MAX_SPEAKING_SCORE } from "@/lib/speaking-rubric";
 import { MAX_SCORE } from "@/lib/writing-rubric";
 import { GoalForm } from "./goal-form";
 
@@ -76,14 +77,14 @@ export default async function DashboardPage() {
       )}
       {writings.length > 0 && (
         <>
-          <h2 className="mt-10 mb-4 text-xl font-bold">Bài viết gần đây</h2>
+          <h2 className="mt-10 mb-4 text-xl font-bold">Bài nói và viết gần đây</h2>
           <ul className="divide-y divide-line border-y border-line">
             {writings.map((w) => (
               <li key={w.id}>
-                <Link href={`/bai-viet/${w.id}`} className="flex flex-wrap justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
-                  <span className="font-medium">{PARTS.writing_email.skill} {PARTS.writing_email.name}</span>
+                <Link href={`/${w.skill === "speaking" ? "bai-noi" : "bai-viet"}/${w.id}`} className="flex flex-wrap justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
+                  <span className="font-medium">{w.skill === "speaking" ? "Speaking Mô tả tranh" : "Writing Trả lời email"}</span>
                   <span className="text-muted">
-                    {w.status === "done" ? `Ước lượng ${w.score} / ${MAX_SCORE}` : w.status === "failed" ? "Chưa chấm được" : "Đang chấm"},{" "}
+                    {w.status === "done" ? `Ước lượng ${w.score} / ${w.skill === "speaking" ? MAX_SPEAKING_SCORE : MAX_SCORE}` : w.status === "failed" ? "Chưa chấm được" : "Đang chấm"},{" "}
                     {dateFormat.format(w.createdAt)}
                   </span>
                 </Link>

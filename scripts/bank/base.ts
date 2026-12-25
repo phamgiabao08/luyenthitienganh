@@ -128,12 +128,6 @@ export const firstQuestions: NewQuestion[] = [
     ["No, we need ten more.", "He chairs the committee.", "The food was delicious."], 0, ["negative_question"],
     "Với câu hỏi phủ định, \"No\" nghĩa là không đủ, và phần sau bổ sung là cần thêm mười chiếc."),
   {
-    key: "sp-01", part: "speaking_picture", status: "draft",
-    prompt: "Describe the picture in as much detail as you can.",
-    tags: ["office"], difficulty: 2, sourceNote,
-    explanation: "Trình tự gợi ý: nơi chốn, người chính và hành động, chi tiết xung quanh, nhận xét chung.",
-  },
-  {
     key: "we-01", part: "writing_email", status: "published",
     prompt: `From: Dana Whitfield, Events Coordinator
 To: Workshop participants

@@ -46,7 +46,7 @@ export function Rating({ id, value }: { id: string; value: boolean | null }) {
       <span className="font-medium">Phản hồi này có hữu ích không?</span>
       {[true, false].map((helpful) => (
         <button key={String(helpful)} type="button" aria-pressed={value === helpful} disabled={pending}
-          className="btn-quiet aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white"
+          className="btn-quiet aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
           onClick={() => startTransition(() => sendRating(id, helpful))}>
           {helpful ? "Có" : "Không"}
         </button>

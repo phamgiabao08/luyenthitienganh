@@ -4,11 +4,23 @@
  * giấy phép CC BY-SA 4.0, https://www.newgeneralservicelist.com. Chủ đề dựa trên sổ tay thí sinh TOEIC của ETS.
  * Nghĩa, phiên âm và câu ví dụ do dự án tự soạn; riêng file này được chia sẻ lại theo CC BY-SA 4.0.
  *
+ * Định nghĩa tiếng Anh, câu ví dụ thứ hai, cụm từ và họ từ nằm ở vocabulary-details.ts.
  * Mỗi dòng: từ | từ loại | phiên âm Mỹ | nghĩa | câu ví dụ | dịch câu ví dụ
  * Không đổi `slug` hoặc từ đã phát hành: tiến độ ôn tập của người học được lưu theo "slug/từ".
  */
+import { details } from "./vocabulary-details";
+
 export type Word = {
-  id: string; word: string; pos: string; ipa: string; meaning: string; example: string; translation: string;
+  id: string; word: string; pos: string; ipa: string; meaning: string;
+  /** Định nghĩa ngắn bằng tiếng Anh. */
+  definition: string;
+  /** Hai câu ví dụ trở lên. */
+  examples: { en: string; vi: string }[];
+  /** Cụm từ hay đi cùng. */
+  collocations: string[];
+  /** Họ từ, phục vụ câu hỏi từ loại ở Part 5. */
+  family: string[];
+  confusedWith: string[];
 };
 export type Topic = { slug: string; title: string; summary: string; level: "basic" | "toeic"; words: Word[] };
 
@@ -21,7 +33,14 @@ function topic(level: Topic["level"], slug: string, title: string, summary: stri
     const cells = line.split("|").map((c) => c.trim());
     if (cells.length !== 6 || cells.some((c) => !c) || !POS[cells[1]]) throw new Error(`Dòng từ vựng sai: ${line}`);
     const [word, pos, ipa, meaning, example, translation] = cells;
-    return { id: `${slug}/${word}`, word, pos: POS[pos], ipa: `/${ipa}/`, meaning, example, translation };
+    const extra = details.get(word);
+    if (!extra) throw new Error(`Thiếu chi tiết cho từ: ${word}`);
+    return {
+      id: `${slug}/${word}`, word, pos: POS[pos], ipa: `/${ipa}/`, meaning,
+      definition: extra.definition,
+      examples: [{ en: example, vi: translation }, extra.example],
+      collocations: extra.collocations, family: extra.family, confusedWith: extra.confusedWith,
+    };
   });
   return { slug, title, summary, level, words };
 }
@@ -96,6 +115,24 @@ upcoming | adj | ˈʌpkʌmɪŋ | sắp tới | Let's discuss the upcoming confer
 postpone | v | poʊˈspoʊn | hoãn lại | They postponed the meeting until Monday. | Họ hoãn cuộc họp đến thứ Hai.
 notify | v | ˈnoʊtɪfaɪ | thông báo cho | Please notify us of any changes. | Vui lòng báo cho chúng tôi nếu có thay đổi.
 paperwork | n | ˈpeɪpərwɜːrk | giấy tờ, thủ tục | The paperwork takes about an hour. | Thủ tục giấy tờ mất khoảng một tiếng.
+agenda | n | əˈdʒendə | chương trình họp | The first item on the agenda is the budget. | Mục đầu tiên trong chương trình họp là ngân sách.
+conference | n | ˈkɑːnfərəns | hội nghị | About 200 people attended the conference. | Khoảng 200 người đã dự hội nghị.
+headquarters | n | ˈhedkwɔːrtərz | trụ sở chính | The headquarters is in Chicago. | Trụ sở chính ở Chicago.
+department | n | dɪˈpɑːrtmənt | phòng ban | She works in the sales department. | Cô ấy làm ở phòng kinh doanh.
+confirm | v | kənˈfɜːrm | xác nhận | Please confirm the time of the meeting. | Vui lòng xác nhận giờ họp.
+submit | v | səbˈmɪt | nộp, gửi | Submit your report by Friday. | Hãy nộp báo cáo trước thứ Sáu.
+schedule | n | ˈskedʒuːl | lịch làm việc | My schedule is full this week. | Tuần này lịch của tôi kín.
+reception | n | rɪˈsepʃn | quầy lễ tân; tiệc chiêu đãi | Leave the package at reception. | Hãy để gói hàng ở quầy lễ tân.
+calendar | n | ˈkælɪndər | lịch | I added the event to my calendar. | Tôi đã thêm sự kiện vào lịch.
+correspondence | n | ˌkɔːrəˈspɑːndəns | thư từ qua lại | All correspondence is kept for five years. | Mọi thư từ được lưu trong năm năm.
+urgent | adj | ˈɜːrdʒənt | khẩn cấp | I have an urgent message for Mr. Park. | Tôi có tin nhắn khẩn cho ông Park.
+procedure | n | prəˈsiːdʒər | quy trình | Follow the safety procedure carefully. | Hãy làm đúng quy trình an toàn.
+cabinet | n | ˈkæbɪnət | tủ đựng hồ sơ | The files are in the metal cabinet. | Hồ sơ ở trong tủ kim loại.
+approve | v | əˈpruːv | phê duyệt | The director must approve the plan. | Giám đốc phải phê duyệt kế hoạch.
+attach | v | əˈtætʃ | đính kèm | I will attach the file to this e-mail. | Tôi sẽ đính kèm tệp vào email này.
+delegate | v | ˈdelɪɡeɪt | giao việc cho người khác | Good managers delegate simple tasks. | Quản lý giỏi biết giao những việc đơn giản.
+workplace | n | ˈwɜːrkpleɪs | nơi làm việc | We want a safe workplace for everyone. | Chúng tôi muốn một nơi làm việc an toàn cho mọi người.
+reschedule | v | ˌriːˈskedʒuːl | đổi lịch | Can we reschedule our call? | Chúng ta đổi lịch cuộc gọi được không?
 `),
   topic("toeic", "nhan-su", "Nhân sự", "Tuyển dụng, lương thưởng, đào tạo và thăng tiến.", `
 applicant | n | ˈæplɪkənt | ứng viên | Each applicant must bring two references. | Mỗi ứng viên phải mang theo hai thư giới thiệu.
@@ -166,6 +203,24 @@ aisle | n | aɪl | lối đi giữa hai hàng ghế | I'd prefer an aisle seat. 
 shuttle | n | ˈʃʌtl | xe đưa đón | A free shuttle runs every twenty minutes. | Xe đưa đón miễn phí chạy mỗi hai mươi phút.
 accommodate | v | əˈkɑːmədeɪt | có đủ chỗ cho; đáp ứng | The hall can accommodate 300 people. | Hội trường đủ chỗ cho 300 người.
 cancel | v | ˈkænsl | hủy | The flight was canceled because of snow. | Chuyến bay bị hủy vì tuyết.
+depart | v | dɪˈpɑːrt | khởi hành | Trains depart every hour. | Tàu khởi hành mỗi giờ.
+arrival | n | əˈraɪvl | sự đến nơi | Please call us on arrival. | Vui lòng gọi cho chúng tôi khi đến nơi.
+terminal | n | ˈtɜːrmɪnl | nhà ga (sân bay, bến xe) | Our flight leaves from Terminal 2. | Chuyến bay của chúng tôi đi từ nhà ga số 2.
+platform | n | ˈplætfɔːrm | sân ga | The train is waiting at platform 5. | Tàu đang đợi ở sân ga số 5.
+vacation | n | veɪˈkeɪʃn | kỳ nghỉ | He is on vacation until Monday. | Anh ấy đi nghỉ đến thứ Hai.
+commute | v | kəˈmjuːt | đi làm hằng ngày | Many employees commute by train. | Nhiều nhân viên đi làm bằng tàu.
+rental | n | ˈrentl | việc thuê, đồ thuê | The price includes car rental. | Giá đã gồm tiền thuê xe.
+passport | n | ˈpæspɔːrt | hộ chiếu | Your passport must be valid for six months. | Hộ chiếu của bạn phải còn hạn sáu tháng.
+suitcase | n | ˈsuːtkeɪs | va li | My suitcase is too heavy. | Va li của tôi nặng quá.
+route | n | ruːt | tuyến đường | This is the fastest route to the airport. | Đây là đường nhanh nhất ra sân bay.
+overnight | adv | ˌoʊvərˈnaɪt | qua đêm | We stayed overnight in Denver. | Chúng tôi ở lại Denver qua đêm.
+ferry | n | ˈferi | phà | The ferry crosses the river twice a day. | Phà qua sông hai lần mỗi ngày.
+transit | n | ˈtrænzɪt | sự vận chuyển, quá cảnh | The city has good public transit. | Thành phố có giao thông công cộng tốt.
+baggage | n | ˈbæɡɪdʒ | hành lý | Baggage may be checked at the counter. | Hành lý có thể ký gửi tại quầy.
+traffic | n | ˈtræfɪk | giao thông, xe cộ | Traffic is heavy in the morning. | Buổi sáng xe cộ đông đúc.
+lobby | n | ˈlɑːbi | sảnh | Let's meet in the hotel lobby. | Gặp nhau ở sảnh khách sạn nhé.
+cruise | n | kruːz | chuyến du ngoạn bằng tàu | They booked a cruise for their holiday. | Họ đặt chuyến du ngoạn bằng tàu cho kỳ nghỉ.
+convenient | adj | kənˈviːniənt | thuận tiện | The hotel is convenient for the station. | Khách sạn thuận tiện đi ra nhà ga.
 `),
   topic("toeic", "an-uong", "Ăn uống", "Nhà hàng, tiệc chiêu đãi và bữa trưa công việc.", `
 banquet | n | ˈbæŋkwɪt | tiệc lớn | The awards banquet is on Saturday. | Tiệc trao giải diễn ra vào thứ Bảy.
@@ -241,7 +296,20 @@ award | n | əˈwɔːrd | giải thưởng | The film won three awards. | Bộ p
 
 export const WORDS = TOPICS.flatMap((t) => t.words);
 
-/** Đường dẫn file phát âm trong public/audio/words. */
-export function audioPath(word: Word) {
-  return `/audio/words/${word.id.replace("/", "-").normalize("NFD").replace(/[\u0300-\u036f]/g, "")}.mp3`;
+export type Accent = "us" | "uk";
+
+/** Đường dẫn file phát âm trong public/audio. */
+export function audioPath(word: Word, accent: Accent = "us") {
+  const name = word.id.replace("/", "-").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return `/audio/${accent === "uk" ? "words-uk" : "words"}/${name}.mp3`;
+}
+
+/** Số từ trong một bài học nhỏ. */
+const LESSON_SIZE = 10;
+
+/** Chia chủ đề thành các bài 10 đến 15 từ. */
+export function lessonsOf(topic: Topic): Word[][] {
+  const count = Math.max(1, Math.floor(topic.words.length / LESSON_SIZE));
+  const size = Math.ceil(topic.words.length / count);
+  return Array.from({ length: count }, (_, i) => topic.words.slice(i * size, (i + 1) * size));
 }

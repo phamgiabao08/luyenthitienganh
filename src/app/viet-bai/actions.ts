@@ -11,7 +11,7 @@ import {
 import { responseText } from "@/lib/writing-rubric";
 
 const MESSAGE: Record<Refusal, string> = {
-  limit: `Bạn đã dùng hết ${DAILY_LIMIT} lượt chấm hôm nay. Bài viết vẫn được giữ trên thiết bị này, hãy nộp lại vào ngày mai.`,
+  limit: `Bạn đã dùng hết ${DAILY_LIMIT.writing} lượt chấm hôm nay. Bài viết vẫn được giữ trên thiết bị này, hãy nộp lại vào ngày mai.`,
   busy: "Hôm nay website đã hết lượt chấm. Bài viết vẫn được giữ trên thiết bị này, hãy nộp lại vào ngày mai.",
   missing: "Không tìm thấy bài này. Hãy quay lại danh sách và chọn đề khác.",
 };
@@ -35,12 +35,12 @@ export async function retryGrading(id: string): Promise<{ error: string } | void
     return { error: result.refused === "missing" ? MESSAGE.missing : "Hôm nay đã hết lượt chấm. Hãy thử lại vào ngày mai." };
   }
   after(() => gradeSubmission(result.id));
-  revalidatePath(`/bai-viet/${result.id}`);
+  revalidatePath("/", "layout");
 }
 
 export async function sendRating(id: string, helpful: boolean) {
   const user = await requireUser();
   if (!z.uuid().safeParse(id).success || typeof helpful !== "boolean") return;
   await rateFeedback(user.id, id, helpful);
-  revalidatePath(`/bai-viet/${id}`);
+  revalidatePath("/", "layout");
 }

@@ -1,23 +1,75 @@
 @import "tailwindcss";
 
+/* Bảng màu. Mỗi biến có giá trị cho nền sáng và nền tối; giao diện chỉ dùng tên biến. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #14213d;
+  --muted: #55617a;
+  --line: #d9dfe9;
+  --field: #8b96aa;
+  --wash: #f2f5fa;
+  --select: #e8eefb;
+  --brand: #1746a2;
+  --brand-dark: #10357d;
+  --on-brand: #ffffff;
+  --danger: #b3261e;
+  --danger-wash: #fcecea;
+  --success: #17683a;
+  --success-wash: #e4f4ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @apply dark-colors;
+  }
+}
+:root[data-theme="dark"] {
+  @apply dark-colors;
+}
+
+@utility dark-colors {
+  color-scheme: dark;
+  --paper: #0e1626;
+  --ink: #e8edf7;
+  --muted: #a9b4c9;
+  --line: #2b3850;
+  --field: #66748f;
+  --wash: #172238;
+  --select: #22335a;
+  --brand: #9dbdff;
+  --brand-dark: #c0d5ff;
+  --on-brand: #0e1626;
+  --danger: #ffb0a8;
+  --danger-wash: #46211f;
+  --success: #86dba6;
+  --success-wash: #17392a;
+}
+
 @theme {
   --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
-  --color-ink: #14213d;
-  --color-muted: #55617a;
-  --color-line: #d9dfe9;
-  --color-wash: #f2f5fa;
-  --color-brand: #1746a2;
-  --color-brand-dark: #10357d;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-wash: var(--wash);
+  --color-select: var(--select);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-on-brand: var(--on-brand);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-success: var(--success);
+  --color-success-wash: var(--success-wash);
+  /* Không đổi theo chủ đề. */
+  --color-navy: #14213d;
   --color-mark: #ffd447;
-  --color-danger: #b3261e;
-  --color-danger-wash: #fcecea;
-  --color-success: #17683a;
-  --color-success-wash: #e4f4ea;
 }
 
 @layer base {
   body {
-    background: #fff;
+    background: var(--color-paper);
     color: var(--color-ink);
   }
   :focus-visible {
@@ -31,14 +83,17 @@
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 font-semibold text-on-brand transition-colors hover:bg-brand-dark disabled:opacity-60;
   }
   .btn-quiet {
-    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-white px-4 font-medium text-ink transition-colors hover:bg-wash disabled:opacity-60;
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-paper px-4 font-medium text-ink transition-colors hover:bg-wash disabled:opacity-60;
   }
   /* 16px để iPhone không tự phóng to khi chạm vào ô nhập */
   .field {
-    @apply block min-h-11 w-full rounded-lg border border-[#8b96aa] bg-white px-3 py-2 text-base text-ink;
+    @apply block min-h-11 w-full rounded-lg border border-field bg-paper px-3 py-2 text-base text-ink;
+  }
+  .chip {
+    @apply inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium hover:bg-wash aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand aria-[current=true]:border-brand aria-[current=true]:bg-brand aria-[current=true]:text-on-brand;
   }
   .label {
     @apply mb-1.5 block text-sm font-semibold;

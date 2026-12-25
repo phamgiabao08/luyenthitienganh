@@ -25,7 +25,7 @@ export default async function WritingPage({ params }: PageProps<"/viet-bai/[id]"
       <h1 className="mt-4 text-3xl font-bold">{part.skill} {part.name}</h1>
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <section aria-label="Đề bài" className="rounded-xl bg-wash p-5 sm:p-6"><PromptText text={question.prompt} /></section>
-        <Editor questionId={question.id} remaining={await remainingToday(user.id)} dailyLimit={DAILY_LIMIT} />
+        <Editor questionId={question.id} remaining={await remainingToday(user.id, "writing")} dailyLimit={DAILY_LIMIT.writing} />
       </div>
     </>
   );

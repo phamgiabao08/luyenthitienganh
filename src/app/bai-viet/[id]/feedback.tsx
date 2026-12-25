@@ -1,6 +1,7 @@
+import { MarkedText } from "@/components/marked-text";
 import { PromptText } from "@/components/prompt-text";
 import type { WritingFeedback } from "@/lib/writing-prompt";
-import { CRITERIA_LABEL, ERROR_LABEL, markErrors, MAX_SCORE } from "@/lib/writing-rubric";
+import { CRITERIA_LABEL, MAX_SCORE } from "@/lib/writing-rubric";
 
 export function Feedback({ text, feedback: f }: { text: string; feedback: WritingFeedback }) {
   return (
@@ -36,32 +37,7 @@ export function Feedback({ text, feedback: f }: { text: string; feedback: Writin
         </dl>
       </section>
 
-      <section className="mt-10">
-        <h2 className="mb-3 text-xl font-bold">Bài viết của bạn</h2>
-        <p lang="en" className="max-w-prose text-lg leading-loose whitespace-pre-line wrap-anywhere">
-          {markErrors(text, f.errors).map((s, i) => s.error === undefined ? s.text : (
-            <a key={i} href={`#loi-${s.error + 1}`} className="rounded-sm bg-danger-wash underline decoration-danger decoration-2 underline-offset-4">
-              {s.text}<sup className="ml-0.5 font-semibold text-danger"><span lang="vi" className="sr-only"> lỗi </span>{s.error + 1}</sup>
-            </a>
-          ))}
-        </p>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="mb-3 text-xl font-bold">{f.errors.length ? `${f.errors.length} lỗi cần sửa` : "Không tìm thấy lỗi nào"}</h2>
-        <ol className="divide-y divide-line">
-          {f.errors.map((e, i) => (
-            <li key={i} id={`loi-${i + 1}`} className="scroll-mt-4 rounded-md py-4 target:bg-wash">
-              <p className="text-sm text-muted">{i + 1}. {ERROR_LABEL[e.type]}</p>
-              <p lang="en" className="mt-1 text-lg wrap-anywhere">
-                <del className="text-danger">{e.original}</del>{" "}
-                <ins className="font-semibold text-success no-underline">{e.corrected}</ins>
-              </p>
-              <p className="mt-1 text-muted">{e.explanation}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <MarkedText title="Bài viết của bạn" text={text} errors={f.errors} />
 
       <section className="mt-8">
         <h2 className="mb-3 text-xl font-bold">Nên luyện tiếp</h2>

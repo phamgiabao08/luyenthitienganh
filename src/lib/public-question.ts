@@ -28,7 +28,8 @@ export function toPublicQuestion(q: Question, group: QuestionGroup | null = null
     passage: listening ? null : group?.passage ?? null,
     prompt: audioOnly ? null : q.prompt,
     options: audioOnly ? [] : q.options,
-    audioUrl: q.audioUrl ?? group?.audioUrl ?? null,
+    // Audio của bài nói là bài mẫu, chỉ được nghe sau khi nộp.
+    audioUrl: listening ? q.audioUrl ?? group?.audioUrl ?? null : null,
     imageUrl: q.imageUrl,
     difficulty: q.difficulty,
   };

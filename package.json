@@ -15,17 +15,20 @@
     "db:migrate": "drizzle-kit migrate",
     "make-admin": "tsx scripts/make-admin.ts",
     "check-grading": "tsx scripts/check-grading.ts",
-    "content:import": "tsx scripts/import-to-server.ts"
+    "content:import": "tsx scripts/import-to-server.ts",
+    "check-speaking": "tsx scripts/check-speaking.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
     "better-auth": "^1.7.32",
     "drizzle-orm": "^0.45.4",
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
     "next": "16.5.3",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
+    "ts-fsrs": "^5.4.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -94,7 +94,7 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
           <button key={q.id} type="button" onClick={() => goTo(i)} aria-current={i === index ? "step" : undefined}
             aria-label={`Câu ${i + 1}, ${choices[i] === null ? "chưa trả lời" : "đã trả lời"}`}
             className={`size-11 rounded-lg border text-sm font-semibold ${
-              choices[i] === null ? "border-line bg-white" : "border-ink bg-ink text-white"
+              choices[i] === null ? "border-line bg-paper" : "border-ink bg-ink text-paper"
             } aria-[current=step]:ring-3 aria-[current=step]:ring-mark`}>
             {i + 1}
           </button>
@@ -119,7 +119,7 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
       <fieldset key={question.id} className="mt-5 space-y-2.5">
         <legend className="sr-only">Chọn đáp án cho câu {index + 1}</legend>
         {Array.from({ length: optionCount }, (_, i) => (
-          <label key={i} className="flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border border-[#8b96aa] px-4 py-2.5 text-lg has-checked:border-brand has-checked:bg-[#e8eefb] has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
+          <label key={i} className="flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border border-field px-4 py-2.5 text-lg has-checked:border-brand has-checked:bg-select has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
             <input type="radio" name="dap-an" className="size-5 shrink-0 accent-brand outline-none"
               checked={choices[index] === i} onChange={() => choose(i)} />
             <span className="font-semibold">{"ABCD"[i]}</span>

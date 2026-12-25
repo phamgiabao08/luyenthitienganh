@@ -15,7 +15,7 @@ export const maxDuration = 300;
 export default async function SubmissionPage({ params }: PageProps<"/bai-viet/[id]">) {
   const user = await requireUser();
   const submission = await getSubmission((await params).id, user.id);
-  if (!submission) notFound();
+  if (submission?.skill !== "writing") notFound();
   const { question, feedback, status } = submission;
   return (
     <div className="mx-auto max-w-2xl">

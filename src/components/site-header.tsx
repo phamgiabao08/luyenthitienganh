@@ -13,16 +13,17 @@ export async function SiteHeader() {
         <Link href="/" className="mr-auto inline-flex min-h-11 items-center text-lg font-bold">{SITE_NAME}</Link>
         {/* Trên điện thoại, menu nằm riêng một hàng dưới tên website. */}
         <nav aria-label="Chính" className="order-last -mx-2 flex w-full flex-wrap items-center sm:order-none sm:mx-0 sm:w-auto">
-          <Link href="/nen-tang" className={link}>Nền tảng</Link>
+          <Link href="/tu-vung" className={link}>Từ vựng</Link>
+          <Link href="/nen-tang" className={link}>Ngữ pháp</Link>
           <Link href="/luyen-tap" className={link}>Luyện đề</Link>
           {user && (
             <>
               <Link href="/so-loi-sai" className={link}>Lỗi sai</Link>
-              <Link href="/bang-dieu-khien" className={link}>Của tôi</Link>
               {user.role === "admin" && <Link href="/quan-tri" className={link}>Quản trị</Link>}
             </>
           )}
         </nav>
+        {user && <Link href="/bang-dieu-khien" className={link}>Của tôi</Link>}
         {user
           ? <form action={signOut}><button className={link}>Đăng xuất</button></form>
           : <Link href="/dang-nhap" className={link}>Đăng nhập</Link>}

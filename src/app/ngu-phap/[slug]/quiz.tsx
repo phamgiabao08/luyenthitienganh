@@ -40,7 +40,7 @@ export function LessonQuiz({ slug, quiz, signedIn }: { slug: string; quiz: Quiz[
                   return (
                     <button key={k} type="button" lang="en" disabled={chosen !== null} aria-pressed={chosen === k}
                       onClick={() => answer(i, k)}
-                      className={`min-h-11 rounded-lg border px-4 py-2 text-left font-medium ${state || "border-[#8b96aa] hover:bg-wash"}`}>
+                      className={`min-h-11 rounded-lg border px-4 py-2 text-left font-medium ${state || "border-field hover:bg-wash"}`}>
                       {option}
                     </button>
                   );

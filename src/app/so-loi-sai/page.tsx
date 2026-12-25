@@ -10,8 +10,6 @@ import { PART_IDS, PARTS, tagLabel } from "@/lib/taxonomy";
 
 export const metadata: Metadata = { title: "Sổ lỗi sai" };
 
-const chip = "inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium hover:bg-wash aria-[current=true]:border-brand aria-[current=true]:bg-brand aria-[current=true]:text-white";
-
 export default async function MistakesPage({ searchParams }: PageProps<"/so-loi-sai">) {
   const user = await requireUser();
   const params = await searchParams;
@@ -45,16 +43,16 @@ export default async function MistakesPage({ searchParams }: PageProps<"/so-loi-
       {parts.length > 1 && (
         <nav aria-label="Dạng bài" className="mt-6 flex flex-wrap gap-2">
           {parts.map((id) => (
-            <Link key={id} href={`/so-loi-sai?part=${id}`} aria-current={id === part} className={chip}>
+            <Link key={id} href={`/so-loi-sai?part=${id}`} aria-current={id === part} className="chip">
               {PARTS[id].skill} {PARTS[id].name.split(":")[0]}
             </Link>
           ))}
         </nav>
       )}
       <nav aria-label="Nhãn" className="mt-3 flex flex-wrap gap-2">
-        <Link href={`/so-loi-sai?part=${part}`} aria-current={!tag} className={chip}>Tất cả ({inPart.length})</Link>
+        <Link href={`/so-loi-sai?part=${part}`} aria-current={!tag} className="chip">Tất cả ({inPart.length})</Link>
         {tagCounts.map((t) => (
-          <Link key={t.tag} href={`/so-loi-sai?part=${part}&nhan=${t.tag}`} aria-current={t.tag === tag} className={chip}>
+          <Link key={t.tag} href={`/so-loi-sai?part=${part}&nhan=${t.tag}`} aria-current={t.tag === tag} className="chip">
             {tagLabel(part, t.tag)} ({t.n})
           </Link>
         ))}

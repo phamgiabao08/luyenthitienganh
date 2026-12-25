@@ -33,7 +33,8 @@ export const questionInput = z
       options: optionCount ? Array.from({ length: optionCount }, (_, i) => q.options[i] ?? "") : [],
       correctIndex: q.correctIndex !== null && q.correctIndex < optionCount ? q.correctIndex : null,
       sampleAnswer: optionCount ? null : q.sampleAnswer,
-      audioUrl: q.part === "listening_2" ? q.audioUrl : null,
+      // Với bài nói, đây là audio đọc bài mẫu (không bắt buộc).
+      audioUrl: q.part === "listening_2" || q.part === "speaking_picture" ? q.audioUrl : null,
       imageUrl: q.part === "speaking_picture" ? q.imageUrl : null,
       tags: q.tags.filter((t) => t in tags),
     };

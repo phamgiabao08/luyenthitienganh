@@ -57,9 +57,9 @@ export function QuestionForm({ question: q }: { question?: Question }) {
         <FieldError id="prompt-error" message={errors.prompt} />
       </div>
 
-      {partId === "listening_2" && (
+      {(partId === "listening_2" || partId === "speaking_picture") && (
         <div>
-          <label className="label" htmlFor="audioUrl">Địa chỉ file audio</label>
+          <label className="label" htmlFor="audioUrl">{partId === "listening_2" ? "Địa chỉ file audio" : "Địa chỉ audio đọc bài mẫu (không bắt buộc)"}</label>
           <input className="field" id="audioUrl" name="audioUrl" inputMode="url" placeholder="https://…"
             defaultValue={q?.audioUrl ?? ""} {...invalid("audioUrl")} />
           <FieldError id="audioUrl-error" message={errors.audioUrl} />

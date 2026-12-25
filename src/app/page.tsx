@@ -3,7 +3,7 @@ import { PartList } from "@/components/part-list";
 import { getUser } from "@/lib/session";
 
 const STEPS = [
-  { title: "Nắm nền tảng", text: "16 bài ngữ pháp và 180 từ, giải thích bằng tiếng Việt, có bài tập ngắn sau mỗi bài.", href: "/nen-tang", action: "Vào phần Nền tảng" },
+  { title: "Nắm nền tảng", text: "Học 216 từ hay gặp qua sáu dạng bài, từ nhận mặt đến nghe và tự gõ. Kèm 16 bài ngữ pháp bằng tiếng Việt.", href: "/tu-vung", action: "Bắt đầu với từ vựng" },
   { title: "Luyện từng phần", text: "Làm câu dạng đề thi. Xem lời giải và biết mình yếu dạng nào ngay sau khi nộp.", href: "/luyen-tap", action: "Chọn phần để luyện" },
   { title: "Sửa lỗi sai", text: "Câu sai được gom lại để làm lại đến khi đúng, từ vựng được nhắc ôn đúng lúc sắp quên.", href: "/so-loi-sai", action: "Mở sổ lỗi sai" },
 ];
@@ -22,16 +22,16 @@ export default async function Home() {
             những chỗ bạn còn sai.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/nen-tang" className="btn">Bắt đầu từ nền tảng</Link>
+            <Link href="/on-tu" className="btn">Học 10 từ đầu tiên</Link>
             <Link href="/luyen-tap" className="btn-quiet">Luyện đề ngay</Link>
             
           </div>
         </div>
-        <figure className="rounded-xl bg-ink p-6 text-white sm:p-8">
+        <figure className="rounded-xl bg-navy p-6 text-white sm:p-8">
           <figcaption className="text-sm text-white/75">Ví dụ Reading Part 5</figcaption>
           <p lang="en" className="mt-3 text-lg leading-relaxed">
             The warehouse team must inspect every pallet{" "}
-            <mark className="rounded bg-mark px-1.5 font-semibold text-ink">carefully</mark> before it is loaded onto
+            <mark className="rounded bg-mark px-1.5 font-semibold text-navy">carefully</mark> before it is loaded onto
             the truck.
           </p>
           <p className="mt-4 border-t border-white/25 pt-4 text-white/90">

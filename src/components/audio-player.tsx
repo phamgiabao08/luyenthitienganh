@@ -17,7 +17,7 @@ export function AudioPlayer({ src }: { src: string }) {
         <span className="text-muted">Tốc độ</span>
         {SPEEDS.map((value) => (
           <button key={value} type="button" aria-pressed={speed === value}
-            className="min-h-11 rounded-lg border border-line px-3 font-medium hover:bg-wash aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white"
+            className="min-h-11 rounded-lg border border-line px-3 font-medium hover:bg-wash aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
             onClick={() => {
               setSpeed(value);
               if (ref.current) ref.current.playbackRate = value;

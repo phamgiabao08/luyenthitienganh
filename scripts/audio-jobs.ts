@@ -25,6 +25,10 @@ questions.filter((q) => q.part === "listening_2").forEach((q, i) => {
   });
 });
 
+questions.filter((q) => q.part === "speaking_picture").forEach((q, i) => {
+  jobs.push({ file: q.audioUrl!, segments: [{ text: q.sampleAnswer!, voice: i % 2 ? PAIRS[0].woman : PAIRS[0].man, pause: 0.3 }] });
+});
+
 groups.filter((g) => g.audio).forEach((g, i) => {
   const pair = PAIRS[i % PAIRS.length];
   jobs.push({
@@ -37,7 +41,8 @@ groups.filter((g) => g.audio).forEach((g, i) => {
 });
 
 for (const word of WORDS) {
-  jobs.push({ file: audioPath(word), segments: [{ text: word.word, voice: "af_heart", pause: 0.1 }] });
+  jobs.push({ file: audioPath(word, "us"), segments: [{ text: word.word, voice: "af_heart", pause: 0.1 }] });
+  jobs.push({ file: audioPath(word, "uk"), segments: [{ text: word.word, voice: "bf_emma", pause: 0.1 }] });
 }
 
 console.log(JSON.stringify(jobs));

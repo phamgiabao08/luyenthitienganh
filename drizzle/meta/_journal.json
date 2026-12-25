@@ -29,6 +29,27 @@
       "when": 1798163249977,
       "tag": "0003_foundation_and_groups",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798164635044,
+      "tag": "0004_speaking",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798165405372,
+      "tag": "0005_vocab_skills",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798165406081,
+      "tag": "0006_drop_vocab_cards",
+      "breakpoints": true
     }
   ]
 }

@@ -1,8 +1,12 @@
 import {
-  bigint, boolean, date, index, integer, jsonb, pgEnum, pgTable, primaryKey, smallint, text, timestamp, uuid,
+  bigint, boolean, customType, date, index, integer, jsonb, pgEnum, pgTable, primaryKey, real, smallint, text, timestamp, uuid,
 } from "drizzle-orm/pg-core";
+import type { StoredCard } from "../lib/memory";
+import type { SpeakingFeedback } from "../lib/speaking-prompt";
+import type { SpeechResult } from "../lib/speech-score";
 import type { WritingFeedback } from "../lib/writing-prompt";
 import { PART_IDS, STATUSES } from "../lib/taxonomy";
+import { MODES, SKILLS } from "../lib/vocab";
 
 const createdAt = timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updatedAt = timestamp("updated_at", { withTimezone: true })
@@ -75,14 +79,38 @@ export const profiles = pgTable("profiles", {
   updatedAt,
 }).enableRLS();
 
-/** Thẻ từ vựng ôn ngắt quãng. `wordId` là mã trong src/content/vocabulary.ts. */
-export const vocabCards = pgTable("vocab_cards", {
+/** Lịch ôn của từng kỹ năng của từng từ. `wordId` là mã trong src/content/vocabulary.ts. */
+export const vocabSkills = pgTable("vocab_skills", {
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
   wordId: text("word_id").notNull(),
-  box: smallint("box").notNull(),
+  skill: text("skill", { enum: SKILLS }).notNull(),
+  /** Thẻ của thuật toán FSRS. `stability` và `dueAt` được tách ra để lọc và thống kê. */
+  card: jsonb("card").$type<StoredCard>().notNull(),
+  stability: real("stability").notNull(),
   dueAt: timestamp("due_at", { withTimezone: true }).notNull(),
-  updatedAt,
-}, (t) => [primaryKey({ columns: [t.userId, t.wordId] }), index("vocab_due_idx").on(t.userId, t.dueAt)]).enableRLS();
+}, (t) => [
+  primaryKey({ columns: [t.userId, t.wordId, t.skill] }),
+  index("vocab_skills_due_idx").on(t.userId, t.dueAt),
+]).enableRLS();
+
+/** Mọi câu trả lời về từ vựng, để lập sổ từ sai và thống kê. */
+export const vocabAttempts = pgTable("vocab_attempts", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  wordId: text("word_id").notNull(),
+  skill: text("skill", { enum: SKILLS }).notNull(),
+  mode: text("mode", { enum: MODES }).notNull(),
+  correct: boolean("correct").notNull(),
+  typed: text("typed"),
+  ms: integer("ms").notNull(),
+  createdAt,
+}, (t) => [index("vocab_attempts_user_idx").on(t.userId, t.wordId, t.skill, t.createdAt)]).enableRLS();
+
+/** Từ người học đã biết sẵn, không đưa vào phiên học. */
+export const vocabSkipped = pgTable("vocab_skipped", {
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  wordId: text("word_id").notNull(),
+}, (t) => [primaryKey({ columns: [t.userId, t.wordId] })]).enableRLS();
 
 /** Điểm cao nhất của bài tập cuối mỗi bài ngữ pháp. */
 export const lessonProgress = pgTable("lesson_progress", {
@@ -170,7 +198,12 @@ export const attemptItems = pgTable("attempt_items", {
   index("attempt_items_question_idx").on(t.questionId),
 ]).enableRLS();
 
-// ---------- Bài viết do AI chấm ----------
+// ---------- Bài viết và bài nói do AI chấm ----------
+
+const bytea = customType<{ data: Uint8Array; driverData: Buffer }>({
+  dataType: () => "bytea",
+  toDriver: (value) => Buffer.from(value),
+});
 
 export const submissionStatusEnum = pgEnum("submission_status", ["grading", "done", "failed"]);
 
@@ -178,6 +211,8 @@ export const submissions = pgTable("submissions", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
   questionId: uuid("question_id").notNull().references(() => questions.id),
+  skill: text("skill", { enum: ["writing", "speaking"] }).notNull().default("writing"),
+  /** Bài viết, hoặc bản ghi lời nói (trống cho đến khi nhận dạng xong). */
   text: text("text").notNull(),
   status: submissionStatusEnum("status").notNull().default("grading"),
   createdAt,
@@ -185,7 +220,12 @@ export const submissions = pgTable("submissions", {
   startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
   /** Số lần đã gọi AI, kể cả lần lỗi. Dùng để chặn chi phí. */
   runs: smallint("runs").notNull().default(1),
-  feedback: jsonb("feedback").$type<WritingFeedback>(),
+  /** Loại nhận xét đi theo `skill`. */
+  feedback: jsonb("feedback").$type<WritingFeedback | SpeakingFeedback>(),
+  /** Kết quả đo phát âm. Lưu riêng để chấm lại không phải trả tiền nhận dạng lần nữa. */
+  speech: jsonb("speech").$type<SpeechResult>(),
+  /** Lý do lỗi mà người học tự khắc phục được. */
+  problem: text("problem", { enum: ["no_speech"] }),
   /** Mô hình và phiên bản tiêu chí đã chấm, để so sánh khi đổi cách chấm. */
   model: text("model"),
   rubricVersion: text("rubric_version"),
@@ -195,6 +235,13 @@ export const submissions = pgTable("submissions", {
   index("submissions_user_idx").on(t.userId, t.createdAt),
   index("submissions_started_idx").on(t.startedAt),
 ]).enableRLS();
+
+/** File ghi âm, tách riêng vì lớn và bị xóa sau vài ngày. */
+export const recordings = pgTable("recordings", {
+  submissionId: uuid("submission_id").primaryKey().references(() => submissions.id, { onDelete: "cascade" }),
+  audio: bytea("audio").notNull(),
+  createdAt,
+}, (t) => [index("recordings_created_idx").on(t.createdAt)]).enableRLS();
 
 export type Submission = typeof submissions.$inferSelect;
 export type Question = typeof questions.$inferSelect;

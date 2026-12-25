@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { SiteHeader } from "@/components/site-header";
 import { SITE_NAME } from "@/lib/site";
 import "./globals.css";
@@ -17,12 +18,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`${font.variable} h-full antialiased`}>
+    <html lang="vi" suppressHydrationWarning className={`${font.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        {/* Chạy trước khi vẽ trang, để người chọn nền tối không bị lóe trắng. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("giao-dien");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}` }} />
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-12">{children}</main>
         <footer className="border-t border-line">
-          <p className="mx-auto max-w-5xl px-4 py-6 text-sm text-muted">
+          <div className="mx-auto max-w-5xl px-4 pt-6"><ThemeSwitch /></div>
+          <p className="mx-auto max-w-5xl px-4 pt-4 pb-6 text-sm text-muted">
             TOEIC là nhãn hiệu đã đăng ký của ETS. {SITE_NAME} là website độc lập, không liên kết với ETS và
             không được ETS bảo trợ.
           </p>
