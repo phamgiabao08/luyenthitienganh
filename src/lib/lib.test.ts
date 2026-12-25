@@ -8,6 +8,7 @@ import type { Question, QuestionGroup } from "../db/schema";
 import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-input";
 import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
+import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
 import { connectionConfig } from "../db/url";
 import { addRanges, answerSeconds, BLUEPRINT, buildUnits, pickExact, scoreRange } from "./exam";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
@@ -450,5 +451,36 @@ describe("kết nối database", () => {
     const url = "postgres://a:b@127.0.0.1:54329/postgres?sslmode=disable";
     expect(connectionConfig(url)).toEqual({ connectionString: url });
     expect(connectionConfig("postgres://a:b@supabase.com.evil.test/x").ssl).toBeUndefined();
+  });
+});
+
+describe("lời báo khi triển khai lỗi", () => {
+  const good = "postgresql://postgres.abc:matkhau123@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres";
+  const check = (DATABASE_URL: string | undefined, BETTER_AUTH_SECRET: string | undefined = "x".repeat(44)) => settingsProblem({ DATABASE_URL, BETTER_AUTH_SECRET });
+  it("nhận ra từng kiểu đặt biến sai", () => {
+    expect(check(good)).toBeNull();
+    expect(check("postgres://u:p@may-chu-khac.example/db")).toBeNull();
+    expect(settingsProblem({ DATABASE_URL: good })).toContain("BETTER_AUTH_SECRET chưa được đặt");
+    expect(check(good, "ngan")).toContain("quá ngắn");
+    expect(check(undefined)).toContain("DATABASE_URL chưa được đặt");
+    expect(check(good.replace("matkhau123", "[YOUR-PASSWORD]"))).toContain("[YOUR-PASSWORD]");
+    expect(check(`"${good}"`)).toContain("dấu nháy");
+    expect(check(`DATABASE_URL=${good}`)).toContain("tên biến");
+    expect(check(good.replace("matkhau123", "a#b/c"))).toContain("ký tự đặc biệt");
+    expect(check(good.replace("matkhau123", "a%b"))).toContain("ký tự đặc biệt");
+    expect(check("postgresql://postgres:matkhau123@db.abc.supabase.co:5432/postgres")).toContain("kết nối trực tiếp");
+    expect(check(good.replace("postgres.abc", "postgres"))).toContain("mã project");
+  });
+  it("không để lộ mật khẩu", () => {
+    for (const url of [`"${good}"`, "postgresql://postgres:matkhau123@db.abc.supabase.co/postgres", good.replace("matkhau123", "matkhau123#/")]) {
+      expect(check(url)).not.toContain("matkhau123");
+    }
+  });
+  it("giải thích lỗi kết nối", () => {
+    expect(connectionProblem({ code: "28P01", message: "x" })).toContain("Sai mật khẩu");
+    expect(connectionProblem({ code: "XX000", message: "Tenant or user not found" })).toContain("mã project");
+    expect(connectionProblem({ message: "timeout expired" })).toContain("tạm dừng");
+    expect(connectionProblem({ code: "SELF_SIGNED_CERT_IN_CHAIN", message: "self-signed certificate in certificate chain" })).toContain("lỗi trong mã nguồn");
+    expect(connectionProblem({ code: "42P01", message: "lạ" })).toBe("lạ (42P01)");
   });
 });

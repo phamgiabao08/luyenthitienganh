@@ -6,6 +6,7 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Client } from "pg";
 import { connectionConfig } from "../src/db/url";
+import { connectionProblem, settingsProblem } from "./deploy-problems";
 import { importContent } from "./import-content";
 
 async function main() {
@@ -14,7 +15,8 @@ async function main() {
     console.log("Bản xem thử: không đụng vào database.");
     return;
   }
-  if (!DATABASE_URL) throw new Error("Thiếu biến môi trường DATABASE_URL. Xem mục Đưa lên mạng trong README.md.");
+  const problem = settingsProblem(process.env);
+  if (problem || !DATABASE_URL) return fail(problem ?? "DATABASE_URL chưa được đặt.");
   const client = new Client({ ...connectionConfig(DATABASE_URL), connectionTimeoutMillis: 15_000 });
   await client.connect();
   try {
@@ -28,7 +30,9 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(`Chưa chuẩn bị được database: ${error.message}`);
-  process.exit(1);
-});
+function fail(reason: string) {
+  console.error(`\nCHƯA TRIỂN KHAI ĐƯỢC: ${reason}\n`);
+  process.exitCode = 1;
+}
+
+main().catch((error) => fail(connectionProblem(error.cause ?? error)));

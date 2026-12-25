@@ -39,6 +39,7 @@ Tải lại trang, mục **Quản trị** sẽ xuất hiện.
 | `CONTACT_EMAIL` | email liên hệ, hiện công khai ở trang Quyền riêng tư |
 
 3. **Bấm Deploy.** Mỗi lần triển khai, `scripts/deploy-db.ts` tự tạo hoặc cập nhật bảng và nạp câu hỏi mới. Bản xem thử (preview) không đụng tới việc này.
+   Nếu lỗi, mở nhật ký Build và tìm dòng `CHƯA TRIỂN KHAI ĐƯỢC`: dòng đó nói sai gì và sửa ở đâu.
 4. **Tạo quản trị viên.** Đăng ký tài khoản trên website, rồi mở **SQL Editor** của Supabase và chạy lệnh sau với email của bạn:
 
 ```sql
