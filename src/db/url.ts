@@ -3,8 +3,14 @@ import { SUPABASE_CA } from "./supabase-ca";
 
 export const LOCAL_DB_PORT = 54329;
 
+/** Chuỗi tự đặt, hoặc chuỗi mà Vercel tự điền khi tạo Supabase từ mục Storage. */
+export function configuredUrl(env: Record<string, string | undefined> = process.env) {
+  return env.DATABASE_URL?.trim() || env.POSTGRES_URL?.trim();
+}
+
 export function databaseUrl() {
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
+  const url = configuredUrl();
+  if (url) return url;
   if (process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
     throw new Error("Thiếu biến môi trường DATABASE_URL. Xem .env.example.");
   }

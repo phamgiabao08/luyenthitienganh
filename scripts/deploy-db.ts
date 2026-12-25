@@ -5,19 +5,20 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Client } from "pg";
-import { connectionConfig } from "../src/db/url";
+import { configuredUrl, connectionConfig } from "../src/db/url";
 import { connectionProblem, settingsProblem } from "./deploy-problems";
 import { importContent } from "./import-content";
 
 async function main() {
-  const { DATABASE_URL, VERCEL_ENV, PUBLISH_CONTENT } = process.env;
+  const { VERCEL_ENV, PUBLISH_CONTENT } = process.env;
   if (VERCEL_ENV && VERCEL_ENV !== "production") {
     console.log("Bản xem thử: không đụng vào database.");
     return;
   }
   const problem = settingsProblem(process.env);
-  if (problem || !DATABASE_URL) return fail(problem ?? "DATABASE_URL chưa được đặt.");
-  const client = new Client({ ...connectionConfig(DATABASE_URL), connectionTimeoutMillis: 15_000 });
+  const url = configuredUrl();
+  if (problem || !url) return fail(problem ?? "Chưa có database.");
+  const client = new Client({ ...connectionConfig(url), connectionTimeoutMillis: 15_000 });
   await client.connect();
   try {
     const db = drizzle(client);

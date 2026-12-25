@@ -1,3 +1,5 @@
+import { configuredUrl } from "../src/db/url";
+
 /** Dịch các lỗi triển khai hay gặp thành lời chỉ dẫn. Không bao giờ đưa giá trị của biến vào lời báo, vì nhật ký có thể bị chép đi nơi khác. */
 const WHERE = "Sửa ở Vercel: Settings > Environment Variables, rồi vào Deployments bấm Redeploy.";
 const COPY_AGAIN = "Vào Supabase, bấm Connect, chép lại chuỗi ở mục Transaction pooler rồi thay [YOUR-PASSWORD] bằng mật khẩu database.";
@@ -6,8 +8,8 @@ const COPY_AGAIN = "Vào Supabase, bấm Connect, chép lại chuỗi ở mục 
 export function settingsProblem(env: Record<string, string | undefined>): string | null {
   const secret = env.BETTER_AUTH_SECRET?.trim() ?? "";
   if (secret.length < 32) return `BETTER_AUTH_SECRET ${secret ? "quá ngắn, cần ít nhất 32 ký tự" : "chưa được đặt"}. ${WHERE}`;
-  const raw = env.DATABASE_URL?.trim();
-  if (!raw) return `DATABASE_URL chưa được đặt. ${COPY_AGAIN} ${WHERE}`;
+  const raw = configuredUrl(env);
+  if (!raw) return "Chưa có database. Trong project trên Vercel, mở Storage, tạo Supabase và nối với project này (hoặc tự đặt DATABASE_URL), rồi vào Deployments bấm Redeploy.";
   if (/YOUR[-_]PASSWORD/i.test(raw)) return `DATABASE_URL vẫn còn chữ [YOUR-PASSWORD]. Hãy thay cả dấu ngoặc vuông bằng mật khẩu database. ${WHERE}`;
   if (!/^postgres(ql)?:\/\//.test(raw)) return `DATABASE_URL phải bắt đầu bằng postgresql:// (không có dấu nháy, không có tên biến phía trước). ${COPY_AGAIN} ${WHERE}`;
   let url: URL;

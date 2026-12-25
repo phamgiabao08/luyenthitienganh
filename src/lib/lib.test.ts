@@ -9,7 +9,7 @@ import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-
 import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
 import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
-import { connectionConfig } from "../db/url";
+import { configuredUrl, connectionConfig } from "../db/url";
 import { addRanges, answerSeconds, BLUEPRINT, buildUnits, pickExact, scoreRange } from "./exam";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
 import { toPublicQuestion } from "./public-question";
@@ -462,7 +462,10 @@ describe("lời báo khi triển khai lỗi", () => {
     expect(check("postgres://u:p@may-chu-khac.example/db")).toBeNull();
     expect(settingsProblem({ DATABASE_URL: good })).toContain("BETTER_AUTH_SECRET chưa được đặt");
     expect(check(good, "ngan")).toContain("quá ngắn");
-    expect(check(undefined)).toContain("DATABASE_URL chưa được đặt");
+    expect(check(undefined)).toContain("Chưa có database");
+    expect(settingsProblem({ POSTGRES_URL: `${good}?sslmode=require&supa=base-pooler.x`, BETTER_AUTH_SECRET: "x".repeat(44) })).toBeNull();
+    expect(configuredUrl({ DATABASE_URL: " ", POSTGRES_URL: good })).toBe(good);
+    expect(configuredUrl({ DATABASE_URL: "a", POSTGRES_URL: good })).toBe("a");
     expect(check(good.replace("matkhau123", "[YOUR-PASSWORD]"))).toContain("[YOUR-PASSWORD]");
     expect(check(`"${good}"`)).toContain("dấu nháy");
     expect(check(`DATABASE_URL=${good}`)).toContain("tên biến");

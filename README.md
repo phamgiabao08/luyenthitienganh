@@ -28,18 +28,18 @@ Tải lại trang, mục **Quản trị** sẽ xuất hiện.
 
 ## Đưa lên mạng (Vercel và Supabase)
 
-1. **Tạo database.** Vào https://supabase.com, tạo project, chọn vùng Singapore và lưu lại mật khẩu database. Trong project, bấm **Connect**, chép chuỗi ở mục **Transaction pooler** (cổng 6543) và thay `[YOUR-PASSWORD]` bằng mật khẩu đó. Mật khẩu có ký tự như `@ # / ?` thì phải mã hóa URL, nên đơn giản nhất là đặt mật khẩu chỉ gồm chữ và số.
-2. **Tạo website.** Vào https://vercel.com, đăng nhập bằng GitHub, chọn **Add New > Project** rồi chọn repo này. Trước khi bấm Deploy, thêm các biến môi trường:
+1. **Tạo project.** Vào https://vercel.com, đăng nhập và liên kết GitHub, chọn **Add New > Project** rồi chọn repo này. Thêm các biến môi trường rồi bấm **Deploy**:
 
 | Biến | Giá trị |
 |---|---|
-| `DATABASE_URL` | chuỗi kết nối ở bước 1 |
 | `BETTER_AUTH_SECRET` | một chuỗi ngẫu nhiên từ 32 ký tự, ví dụ kết quả của `openssl rand -base64 32` |
 | `PUBLISH_CONTENT` | `1` để câu hỏi hiển thị ngay; bỏ trống nếu muốn duyệt trước |
 | `CONTACT_EMAIL` | email liên hệ, hiện công khai ở trang Quyền riêng tư |
 
-3. **Bấm Deploy.** Mỗi lần triển khai, `scripts/deploy-db.ts` tự tạo hoặc cập nhật bảng và nạp câu hỏi mới. Bản xem thử (preview) không đụng tới việc này.
-   Nếu lỗi, mở nhật ký Build và tìm dòng `CHƯA TRIỂN KHAI ĐƯỢC`: dòng đó nói sai gì và sửa ở đâu.
+   Lần đầu sẽ báo `CHƯA TRIỂN KHAI ĐƯỢC: Chưa có database`. Đó là bình thường.
+
+2. **Tạo database.** Trong project vừa tạo, mở **Storage**, tạo **Supabase** ở vùng Singapore và nối với project. Vercel tự đặt biến `POSTGRES_URL`. Nếu đã có sẵn database khác thì đặt chuỗi kết nối của nó vào `DATABASE_URL` (với Supabase: chuỗi **Transaction pooler**, cổng 6543); biến này được ưu tiên.
+3. **Triển khai lại.** Vào **Deployments**, bấm **Redeploy**. Mỗi lần triển khai, `scripts/deploy-db.ts` tự tạo hoặc cập nhật bảng và nạp câu hỏi mới. Bản xem thử (preview) không đụng tới việc này. Nếu lỗi, mở nhật ký Build và tìm dòng `CHƯA TRIỂN KHAI ĐƯỢC`: dòng đó nói sai gì và sửa ở đâu.
 4. **Tạo quản trị viên.** Đăng ký tài khoản trên website, rồi mở **SQL Editor** của Supabase và chạy lệnh sau với email của bạn:
 
 ```sql
@@ -51,7 +51,7 @@ Từ đó, mỗi lần đẩy mã lên `main` là website tự cập nhật. Cá
 - **Quên mật khẩu:** cần tên miền riêng đã xác minh ở https://resend.com, rồi đặt `RESEND_API_KEY` và `EMAIL_FROM`. Chưa đặt thì liên kết "Quên mật khẩu" ẩn đi.
 - **Tên miền riêng:** thêm ở Vercel, rồi đặt `BETTER_AUTH_URL` bằng địa chỉ mới.
 - **Hiển thị các câu đang là bản nháp** sau khi đã duyệt: `update questions set status = 'published' where status = 'draft';`
-- **Đừng đặt `DATABASE_URL` của website thật vào `.env.local`**, vì khi đó `npm run dev` sẽ sửa thẳng vào dữ liệu thật.
+- **Đừng đặt `DATABASE_URL` hay `POSTGRES_URL` của website thật vào `.env.local`**, vì khi đó `npm run dev` sẽ sửa thẳng vào dữ liệu thật.
 - Gói Hobby của Vercel chỉ dành cho mục đích cá nhân, phi thương mại. Nếu thu phí hoặc đặt quảng cáo thì cần gói trả tiền.
 
 Email chưa được xác minh khi đăng ký. Trang `/quyen-rieng-tu` mô tả những gì mã nguồn đang làm, chưa qua người có chuyên môn pháp lý xem xét.
