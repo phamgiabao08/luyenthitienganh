@@ -65,10 +65,10 @@ export function ReadingRoom({ units, leftMs, choices, choose, onFinish, pending 
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="sticky top-0 z-10 -mx-4 border-b border-line bg-paper px-4 py-2">
+      <div className="sticky top-0 z-10 -mx-4 border-b border-line bg-page px-4 py-2">
         <div className="flex items-center justify-between gap-3">
           <span role="timer" className={`text-xl font-bold tabular-nums ${left < WARN_MS ? "text-danger" : ""}`}><span className="sr-only">Còn lại </span>{formatDuration(left)}</span>
-          <button type="button" className={asking ? "btn" : "btn-quiet"} disabled={pending} onClick={() => (missing.length && !asking ? setAsking(true) : onFinish())}>
+          <button type="button" className="btn-cta" disabled={pending} onClick={() => (missing.length && !asking ? setAsking(true) : onFinish())}>
             {pending ? "Đang nộp…" : asking ? "Vẫn nộp bài" : "Nộp bài"}
           </button>
         </div>
@@ -94,7 +94,7 @@ export function ReadingRoom({ units, leftMs, choices, choose, onFinish, pending 
 
       <p className="mt-5 text-sm text-muted">{PARTS[unit.part].skill} {PARTS[unit.part].name}</p>
       <h1 ref={top} tabIndex={-1} className="mt-1 text-lg font-bold outline-none">{DIRECTIONS[unit.part]}</h1>
-      {unit.questions[0].passage && <section aria-label="Bài đọc" className="mt-4 rounded-xl bg-wash p-5 sm:p-6"><Passage text={unit.questions[0].passage} /></section>}
+      {unit.questions[0].passage && <section aria-label="Bài đọc" className="mt-4 rounded-xl border border-line bg-paper p-5 shadow-sm sm:p-6"><Passage text={unit.questions[0].passage} /></section>}
       <div className="mt-6 space-y-10">
         {unit.questions.map((q, i) => {
           const position = unit.start + i;

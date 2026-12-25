@@ -2,9 +2,9 @@
 
 import { useFormStatus } from "react-dom";
 
-export function StartButton({ children, quiet }: { children: React.ReactNode; quiet?: boolean }) {
+export function StartButton({ children, quiet, cta }: { children: React.ReactNode; quiet?: boolean; cta?: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <button className={quiet ? "btn-quiet" : "btn"} disabled={pending}>{pending ? "Đang mở bài…" : children}</button>
+    <button className={cta ? "btn-cta" : quiet ? "btn-quiet" : "btn"} disabled={pending}>{pending ? "Đang mở bài…" : children}</button>
   );
 }

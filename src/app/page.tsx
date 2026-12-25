@@ -10,16 +10,17 @@ import { StatsBar } from "@/components/stats-bar";
 export default function Home() {
   return (
     <>
-      <section className="relative mb-5 overflow-hidden rounded-3xl bg-navy text-white">
+      <section className="relative mb-5 overflow-hidden rounded-3xl bg-hero text-white">
         <Photo eager src="/images/giao-dien/trang-chu.webp" className="h-52 w-full sm:h-64 md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[46%]" />
         <div className="relative px-6 py-9 sm:px-10 sm:py-14 md:w-[56%]">
-          <h1 className="text-3xl leading-tight font-bold text-balance sm:text-5xl sm:leading-tight">Luyện TOEIC đủ Nghe, Nói, Đọc, Viết</h1>
-          <p className="mt-4 max-w-prose text-lg text-white/85">
+          <p className="mb-3 inline-block rounded-md bg-accent px-2.5 py-1 text-sm font-bold text-navy">Miễn phí</p>
+          <h1 className="text-white text-3xl leading-tight font-bold text-balance sm:text-5xl sm:leading-tight">Luyện TOEIC đủ Nghe, Nói, Đọc, Viết</h1>
+          <p className="mt-4 max-w-prose text-lg text-white">
             Bắt đầu từ con số không cũng được: học từ vựng và ngữ pháp cốt lõi, luyện từng phần của đề, rồi sửa đúng những chỗ bạn còn sai.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/on-tu" className="inline-flex min-h-12 items-center rounded-lg bg-mark px-5 font-semibold text-navy hover:bg-white">Học 10 từ đầu tiên</Link>
-            <Link href="/thi-thu" className="inline-flex min-h-12 items-center rounded-lg border border-white/50 px-5 font-semibold hover:bg-white/10">Thi thử 200 câu</Link>
+            <Link href="/thi-thu" className="btn-cta">Thi thử ngay</Link>
+            <Link href="/on-tu" className="inline-flex min-h-12 items-center rounded-lg border border-white/50 px-5 font-semibold hover:bg-white/10">Học 10 từ đầu tiên</Link>
           </div>
         </div>
       </section>

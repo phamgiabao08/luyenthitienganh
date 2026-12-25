@@ -107,7 +107,7 @@ export function ListeningRoom({ units, startAt, choices, choose, onMove, onDone,
           <p className="mt-3 max-w-prose text-lg text-muted">
             {last ? "Bạn đã nghe hết các bài. Nộp bài để xem kết quả." : `Nghỉ một chút nếu cần. Khi bấm bắt đầu, đồng hồ ${readingMinutes} phút của phần Reading sẽ chạy và bạn không quay lại Listening được nữa.`}
           </p>
-          <button type="button" className="btn mt-6" disabled={pending} onClick={onDone}>
+          <button type="button" className="btn-cta mt-6" disabled={pending} onClick={onDone}>
             {pending ? "Đang mở…" : last ? "Nộp bài" : "Bắt đầu phần Reading"}
           </button>
         </>
@@ -124,11 +124,11 @@ export function ListeningRoom({ units, startAt, choices, choose, onMove, onDone,
           {phase === "ready" ? (
             <div className="mt-6 rounded-xl bg-wash p-5 sm:p-6">
               <p className="max-w-prose">{index === 0 ? "Hãy đeo tai nghe và chỉnh âm lượng vừa phải. Bài nghe sẽ phát ngay khi bạn bấm nút, mỗi bài một lần." : "Bài thi tiếp tục từ bài nghe này."}</p>
-              <button type="button" className="btn mt-4" onClick={() => play(index)}>{index === 0 ? "Bắt đầu nghe" : "Nghe tiếp"}</button>
+              <button type="button" className="btn-cta mt-4" onClick={() => play(index)}>{index === 0 ? "Bắt đầu nghe" : "Nghe tiếp"}</button>
             </div>
           ) : (
             <>
-              <div className="sticky top-0 z-10 -mx-4 mt-3 border-b border-line bg-paper px-4 py-3">
+              <div className="sticky top-0 z-10 -mx-4 mt-3 border-b border-line bg-page px-4 py-3">
                 {phase === "failed" ? (
                   <p role="alert" className="flex flex-wrap items-center gap-3 text-danger">Không phát được bài nghe. Hãy kiểm tra mạng.
                     <button type="button" className="btn" onClick={() => play(index)}>Phát lại bài này</button></p>

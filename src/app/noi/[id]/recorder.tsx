@@ -197,7 +197,7 @@ export function Recorder({ questionId, remaining, dailyLimit }: { questionId: st
           <h2 className="text-lg font-bold">Nghe lại bài nói</h2>
           <audio controls src={take.url} className="mt-3 w-full max-w-md" />
           <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" className="btn" disabled={step === "sending" || remaining === 0} onClick={send}>
+            <button type="button" className="btn-cta" disabled={step === "sending" || remaining === 0} onClick={send}>
               {step === "sending" ? "Đang nộp…" : "Nộp bài để AI chấm"}
             </button>
             <button type="button" className="btn-quiet" disabled={step === "sending"} onClick={begin}>Thu lại từ đầu</button>

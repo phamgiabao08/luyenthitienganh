@@ -15,7 +15,7 @@ export function RoadmapTabs({ tabs, children }: { tabs: { label: string; range: 
     buttons.current[next]?.focus();
   }
   return (
-    <div className="overflow-hidden rounded-2xl border border-line">
+    <div className="overflow-hidden rounded-2xl border border-line bg-paper">
       <div role="tablist" aria-label="Chặng điểm" className="grid grid-cols-3 border-b border-line bg-wash" onKeyDown={onKeyDown}>
         {tabs.map((t, i) => (
           <button key={t.label} ref={(el) => { buttons.current[i] = el; }} type="button" role="tab" id={`chang-${i}`} aria-controls={`noi-dung-chang-${i}`} aria-selected={open === i} tabIndex={open === i ? 0 : -1} onClick={() => setOpen(i)}

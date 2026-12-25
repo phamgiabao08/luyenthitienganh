@@ -9,7 +9,7 @@ import { type PartId, PARTS, tagLabel } from "@/lib/taxonomy";
 export async function StartForm({ part, total }: { part: PartId; total: number }) {
   const [user, tags] = await Promise.all([getUser(), PARTS[part].grouped ? [] : availableTags(part)]);
   return (
-    <form action={startAttempt} className="mt-8 max-w-md space-y-5 rounded-xl bg-wash p-5 sm:p-6">
+    <form action={startAttempt} className="mt-8 max-w-md space-y-5 rounded-xl border border-line bg-paper p-5 sm:p-6">
       <input type="hidden" name="part" value={part} />
       <input type="hidden" name="mode" value="practice" />
       {tags.length > 0 && <div>
@@ -29,7 +29,7 @@ export async function StartForm({ part, total }: { part: PartId; total: number }
           </select>
         </div>
       )}
-      <StartButton>Bắt đầu làm bài</StartButton>
+      <StartButton cta>Bắt đầu làm bài</StartButton>
       {!user && (
         <p className="text-sm text-muted">
           Làm thử {GUEST_SIZE} câu, không cần tài khoản.{" "}

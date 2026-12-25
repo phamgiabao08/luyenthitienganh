@@ -11,7 +11,7 @@ export async function PartList() {
       {SKILL_NAMES.map((name) => {
         const skill = SKILL[name];
         return (
-          <section key={name} id={name.toLowerCase()} aria-labelledby={`ky-nang-${name}`} className="scroll-mt-4 overflow-hidden rounded-2xl border border-line">
+          <section key={name} id={name.toLowerCase()} aria-labelledby={`ky-nang-${name}`} className="scroll-mt-4 overflow-hidden rounded-2xl border border-line bg-paper">
             <div className={`flex items-center gap-3 px-5 py-4 ${skill.wash} ${skill.text}`}>
               <SkillIcon skill={name} className="size-8 shrink-0" />
               <h3 id={`ky-nang-${name}`} className="text-xl font-bold">{skill.vi}<span lang="en" className="ml-2 text-base font-medium">{name}</span></h3>

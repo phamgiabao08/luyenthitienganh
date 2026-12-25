@@ -74,7 +74,7 @@ export function Editor({ questionId, remaining, dailyLimit }: { questionId: stri
         spellCheck={false} autoCorrect="off" autoCapitalize="off" aria-describedby="ghi-chu loi-nop" />
       <p className="mt-1.5 text-sm text-muted tabular-nums">{countWords(text)} từ</p>
       <p id="loi-nop" role="alert" className="mt-2 text-danger">{error}</p>
-      <button className="btn mt-3 w-full sm:w-auto" disabled={pending || remaining === 0}>
+      <button className="btn-cta mt-3 w-full sm:w-auto" disabled={pending || remaining === 0}>
         {pending ? "Đang nộp…" : "Nộp bài để AI chấm"}
       </button>
       <p id="ghi-chu" className="mt-3 text-sm text-muted">

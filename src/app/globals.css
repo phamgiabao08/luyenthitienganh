@@ -3,15 +3,17 @@
 /* Bảng màu. Mỗi biến có giá trị cho nền sáng và nền tối; giao diện chỉ dùng tên biến. */
 :root {
   color-scheme: light;
+  /* Nền cả trang; --paper là nền thẻ và khung đọc nổi lên trên. */
+  --page: #f8fafc;
   --paper: #ffffff;
-  --ink: #14213d;
-  --muted: #55617a;
-  --line: #d9dfe9;
-  --field: #8b96aa;
-  --wash: #f2f5fa;
-  --select: #e8eefb;
-  --brand: #1746a2;
-  --brand-dark: #10357d;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #dde4ed;
+  --field: #8593a8;
+  --wash: #eef2f7;
+  --select: #e6eefe;
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
   --on-brand: #ffffff;
   --danger: #b3261e;
   --danger-wash: #fcecea;
@@ -39,16 +41,17 @@
 
 @utility dark-colors {
   color-scheme: dark;
-  --paper: #0e1626;
-  --ink: #e8edf7;
-  --muted: #a9b4c9;
-  --line: #2b3850;
-  --field: #66748f;
-  --wash: #172238;
-  --select: #22335a;
-  --brand: #9dbdff;
-  --brand-dark: #c0d5ff;
-  --on-brand: #0e1626;
+  --page: #0f172a;
+  --paper: #1e293b;
+  --ink: #e8edf5;
+  --muted: #a6b3c6;
+  --line: #3a4a62;
+  --field: #7788a1;
+  --wash: #28364b;
+  --select: #2a3f68;
+  --brand: #8fb4ff;
+  --brand-dark: #b8d0ff;
+  --on-brand: #0f172a;
   --danger: #ffb0a8;
   --danger-wash: #46211f;
   --success: #86dba6;
@@ -65,6 +68,7 @@
 
 @theme {
   --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --color-page: var(--page);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -88,14 +92,21 @@
   --color-writing: var(--writing);
   --color-writing-wash: var(--writing-wash);
   /* Không đổi theo chủ đề. */
-  --color-navy: #14213d;
+  --color-navy: #1e293b;
+  --color-hero: #2563eb;
+  /* Màu nhấn: nút hành động chính, tiến độ. Chữ trên màu này phải là navy, vì chữ trắng quá mờ. */
+  --color-accent: #10b981;
+  --color-accent-light: #34d399;
   --color-mark: #ffd447;
 }
 
 @layer base {
   body {
-    background: var(--color-paper);
+    background: var(--color-page);
     color: var(--color-ink);
+  }
+  h1 {
+    color: var(--color-brand);
   }
   :focus-visible {
     outline: 3px solid var(--color-brand);
@@ -106,9 +117,22 @@
   }
 }
 
+/* Trên khối nền nhạt, chữ phụ và chữ màu cần đậm hơn một chút để đủ rõ. */
+@layer components {
+  .bg-wash,
+  .bg-select {
+    --color-muted: color-mix(in oklab, var(--muted), var(--ink) 25%);
+    --color-brand: color-mix(in oklab, var(--brand), var(--brand-dark) 60%);
+  }
+}
+
 @layer components {
   .btn {
     @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 font-semibold text-on-brand transition-colors hover:bg-brand-dark disabled:opacity-60;
+  }
+  /* Hành động chính của trang: vào thi, nộp bài. */
+  .btn-cta {
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 font-semibold text-navy transition-colors hover:bg-accent-light disabled:opacity-60;
   }
   .btn-quiet {
     @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-paper px-4 font-medium text-ink transition-colors hover:bg-wash disabled:opacity-60;
@@ -118,7 +142,7 @@
     @apply block min-h-11 w-full rounded-lg border border-field bg-paper px-3 py-2 text-base text-ink;
   }
   .chip {
-    @apply inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium hover:bg-wash aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand aria-[current=true]:border-brand aria-[current=true]:bg-brand aria-[current=true]:text-on-brand;
+    @apply inline-flex min-h-11 items-center rounded-lg border border-line bg-paper px-3 text-sm font-medium hover:bg-wash aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand aria-[current=true]:border-brand aria-[current=true]:bg-brand aria-[current=true]:text-on-brand;
   }
   /* Thẻ bấm được cả khối. */
   .card {

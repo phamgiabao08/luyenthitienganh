@@ -18,7 +18,7 @@ export default function StrategyPage() {
         const part = PARTS[s.part];
         const skill = SKILL[part.skill];
         return (
-          <section key={s.part} id={`part-${i + 1}`} className="mt-10 scroll-mt-4 overflow-hidden rounded-2xl border border-line">
+          <section key={s.part} id={`part-${i + 1}`} className="mt-10 scroll-mt-4 overflow-hidden rounded-2xl border border-line bg-paper">
             <h2 className={`flex items-center gap-3 px-5 py-4 text-xl font-bold ${skill.wash} ${skill.text}`}><SkillIcon skill={part.skill} className="size-7 shrink-0" />{part.name}</h2>
             <div className="space-y-5 p-5">
               <div><h3 className="mb-1.5 font-bold">Cách làm</h3><ol className="list-decimal space-y-1.5 pl-5">{s.steps.map((x) => <li key={x}>{x}</li>)}</ol></div>

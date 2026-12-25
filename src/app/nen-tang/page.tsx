@@ -29,7 +29,7 @@ export default async function FoundationPage() {
       </p>
       <div className="grid gap-6 md:grid-cols-2">
         {GROUPS.map((group) => (
-          <section key={group.title} className="overflow-hidden rounded-2xl border border-line">
+          <section key={group.title} className="overflow-hidden rounded-2xl border border-line bg-paper">
             <div className="bg-wash px-5 py-4">
               <h2 className="text-lg font-bold">{group.title}</h2>
               <p className="text-sm text-muted">{group.about}</p>

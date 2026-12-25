@@ -102,7 +102,7 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
       </nav>
 
       {question.passage && (
-        <section aria-label="Bài đọc" className="mt-6 rounded-xl bg-wash p-5 sm:p-6"><Passage text={question.passage} /></section>
+        <section aria-label="Bài đọc" className="mt-6 rounded-xl border border-line bg-paper p-5 shadow-sm sm:p-6"><Passage text={question.passage} /></section>
       )}
       {question.groupId && question.audioUrl && (
         <div className="mt-6"><AudioPlayer key={question.audioUrl} src={question.audioUrl} /></div>
@@ -124,7 +124,7 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
       <fieldset key={question.id} className="mt-5 space-y-2.5">
         <legend className="sr-only">Chọn đáp án cho câu {index + 1}</legend>
         {Array.from({ length: optionCount }, (_, i) => (
-          <label key={i} className="flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border border-field px-4 py-2.5 text-lg has-checked:border-brand has-checked:bg-select has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
+          <label key={i} className="flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border border-field bg-paper px-4 py-2.5 text-lg has-checked:border-brand has-checked:bg-select has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand">
             <input type="radio" name="dap-an" className="size-5 shrink-0 accent-brand outline-none"
               checked={choices[index] === i} onChange={() => choose(i)} />
             <span className="font-semibold">{"ABCD"[i]}</span>
@@ -136,7 +136,7 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
       <div className="mt-7 flex flex-wrap items-center gap-3">
         <button type="button" className="btn-quiet" disabled={index === 0} onClick={() => goTo(index - 1)}>Câu trước</button>
         {!last && <button type="button" className="btn" onClick={() => goTo(index + 1)}>Câu tiếp</button>}
-        <button type="button" className={`${last ? "btn" : "btn-quiet"} ml-auto`} disabled={pending} onClick={submit}>
+        <button type="button" className="btn-cta ml-auto" disabled={pending} onClick={submit}>
           {pending ? "Đang nộp…" : asking ? "Vẫn nộp bài" : "Nộp bài"}
         </button>
       </div>

@@ -15,7 +15,7 @@ type Shared = {
   onNext: (right: boolean) => void;
 };
 
-const panel = "rounded-xl bg-wash p-5 sm:p-6";
+const panel = "rounded-xl border border-line bg-paper shadow-sm p-5 sm:p-6";
 
 /** Phím tắt bằng chữ số. Từ tiếng Anh không chứa chữ số nên dùng được cả khi đang gõ. */
 function useDigitKeys(onDigit: (digit: number) => boolean) {

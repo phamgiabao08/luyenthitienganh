@@ -33,7 +33,7 @@
 | `chu-de/cong-nghe.webp` | Tirza van Dijk tirzavandijk | https://commons.wikimedia.org/wiki/File:Laptop_coding_programs_(Unsplash).jpg |
 | `giao-dien/nghe.webp` | Andre Hunter dre0316 | https://commons.wikimedia.org/wiki/File:Man_with_red_headphones_(Unsplash).jpg |
 | `giao-dien/doc.webp` | Josh Felise <a rel="nofollow" class="external text" href="https://unsplash.com/@jfelise">jfelise</a> | https://commons.wikimedia.org/wiki/File:Smiling_in_the_library_(Unsplash).jpg |
-| `giao-dien/noi.webp` | Yingchou Han hyingchou | https://commons.wikimedia.org/wiki/File:Stockholm_man_with_headphones_(Unsplash).jpg |
-| `giao-dien/viet.webp` | AnonymousUnknown author | https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg |
+| `giao-dien/noi.webp` | Tim Napier timn2005 | https://commons.wikimedia.org/wiki/File:Microphone_in_hall.jpg |
+| `giao-dien/viet.webp` | Freddy Castro readysetfreddy | https://commons.wikimedia.org/wiki/File:Coffee,_notebooks_and_pen_(Unsplash).jpg |
 | `giao-dien/trang-chu.webp` | Yingchou Han hyingchou | https://commons.wikimedia.org/wiki/File:Stockholm_man_with_headphones_(Unsplash).jpg |
-| `giao-dien/thi-thu.webp` | Crew crew | https://commons.wikimedia.org/wiki/File:Desks_and_cubicles_(Unsplash).jpg |
+| `giao-dien/thi-thu.webp` | Tu Tram Pham <a rel="nofollow" class="external text" href="https://unsplash.com/@tutrampham">tutrampham</a> | https://commons.wikimedia.org/wiki/File:White_library_tall_windows_(Unsplash).jpg |

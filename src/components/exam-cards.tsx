@@ -7,7 +7,7 @@ const NAME: Record<ExamKind, string> = {
   full: "Thi thử trọn bộ", mini: "Thi thử rút gọn", listening: "Thi riêng phần Nghe", reading: "Thi riêng phần Đọc",
 };
 const COLOR: Record<ExamKind, string> = {
-  full: "bg-navy text-white", mini: "bg-mark text-navy", listening: "bg-listening-wash text-listening", reading: "bg-reading-wash text-reading",
+  full: "bg-hero text-white", mini: "bg-accent text-navy", listening: "bg-listening-wash text-listening", reading: "bg-reading-wash text-reading",
 };
 
 /** Lưới thẻ đề thi. Mỗi lần bấm, website ghép một đề, ưu tiên câu người học chưa làm. */
@@ -26,7 +26,7 @@ export async function ExamCards({ lobby = false }: { lobby?: boolean }) {
             <form action={beginExam} className="[&_button]:w-full">
               <input type="hidden" name="kind" value={kind} />
               {lobby && <input type="hidden" name="from" value="lobby" />}
-              <StartButton quiet={kind !== "full"}>Vào thi ngay <span aria-hidden className="ml-1.5">→</span></StartButton>
+              <StartButton cta>Vào thi ngay <span aria-hidden className="ml-1.5">→</span></StartButton>
             </form>
           </li>
         );
