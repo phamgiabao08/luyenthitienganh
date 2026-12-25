@@ -17,6 +17,15 @@
   --danger-wash: #fcecea;
   --success: #17683a;
   --success-wash: #e4f4ea;
+  /* Mỗi kỹ năng một màu: chữ và nền nhạt. */
+  --listening: #0b5fa8;
+  --listening-wash: #e3f0fb;
+  --reading: #1b6b45;
+  --reading-wash: #e2f3ea;
+  --speaking: #a8420f;
+  --speaking-wash: #fdeadf;
+  --writing: #6a3aa5;
+  --writing-wash: #f0e8fa;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -44,6 +53,14 @@
   --danger-wash: #46211f;
   --success: #86dba6;
   --success-wash: #17392a;
+  --listening: #8cc6fb;
+  --listening-wash: #13304b;
+  --reading: #86dba6;
+  --reading-wash: #15382a;
+  --speaking: #ffb48a;
+  --speaking-wash: #452715;
+  --writing: #cfb0f7;
+  --writing-wash: #33234b;
 }
 
 @theme {
@@ -62,6 +79,14 @@
   --color-danger-wash: var(--danger-wash);
   --color-success: var(--success);
   --color-success-wash: var(--success-wash);
+  --color-listening: var(--listening);
+  --color-listening-wash: var(--listening-wash);
+  --color-reading: var(--reading);
+  --color-reading-wash: var(--reading-wash);
+  --color-speaking: var(--speaking);
+  --color-speaking-wash: var(--speaking-wash);
+  --color-writing: var(--writing);
+  --color-writing-wash: var(--writing-wash);
   /* Không đổi theo chủ đề. */
   --color-navy: #14213d;
   --color-mark: #ffd447;
@@ -94,6 +119,10 @@
   }
   .chip {
     @apply inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-medium hover:bg-wash aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand aria-[current=true]:border-brand aria-[current=true]:bg-brand aria-[current=true]:text-on-brand;
+  }
+  /* Thẻ bấm được cả khối. */
+  .card {
+    @apply overflow-hidden rounded-2xl border border-line bg-paper transition-[border-color,box-shadow] hover:border-brand hover:shadow-md;
   }
   .label {
     @apply mb-1.5 block text-sm font-semibold;

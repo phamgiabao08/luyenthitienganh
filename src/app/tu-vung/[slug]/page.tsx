@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Photo } from "@/components/photo";
 import { AccentSwitch } from "@/components/vocab/accent-switch";
 import { ReadAloud } from "@/components/vocab/read-aloud";
 import { SkipButton } from "@/components/vocab/skip-button";
 import { SpeakButton } from "@/components/vocab/speak-button";
 import { WordDetails } from "@/components/vocab/word-details";
+import { topicPhoto } from "@/content/topic-photos";
 import { lessonsOf, TOPICS } from "@/content/vocabulary";
 import { getUser } from "@/lib/session";
 import { MODE_INFO, MODES, STATUS_LABEL, supports, type WordStatus } from "@/lib/vocab";
@@ -40,7 +42,8 @@ export default async function TopicPage({ params, searchParams }: Props) {
   return (
     <div className="mx-auto max-w-3xl">
       <Link href="/tu-vung" className="text-brand underline underline-offset-4">Tất cả chủ đề</Link>
-      <h1 className="mt-4 text-3xl font-bold">{topic.title}</h1>
+      <Photo eager src={topicPhoto(topic.slug)} className="mt-3 h-40 w-full rounded-2xl sm:h-56" />
+      <h1 className="mt-5 text-3xl font-bold">{topic.title}</h1>
       <p className="mt-2 text-lg text-muted">{topic.summary}</p>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link href={`/on-tu?chu-de=${topic.slug}`} className="btn">Học chủ đề này</Link>

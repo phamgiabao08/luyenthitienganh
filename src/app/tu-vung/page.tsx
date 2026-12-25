@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Photo } from "@/components/photo";
+import { topicPhoto } from "@/content/topic-photos";
 import { EXTENDED_SUFFIX, type Topic, TOPICS, WORDS } from "@/content/vocabulary";
 import { getUser } from "@/lib/session";
 import { STATUS_LABEL, type WordStatus } from "@/lib/vocab";
@@ -19,16 +21,21 @@ export default async function VocabularyPage() {
   ]);
   const total = countStatuses(WORDS, progress);
   const topicList = (topics: Topic[]) => (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
       {topics.map((t) => {
         const n = countStatuses(t.words, progress);
         const known = n.remembered + n.fading + n.skipped;
         const started = t.words.length - n.new > 0;
         return (
           <li key={t.slug}>
-            <Link href={`/tu-vung/${t.slug}`} className="flex items-baseline justify-between gap-4 px-2 py-3.5 hover:bg-wash">
-              <span><span className="font-semibold">{t.title.replace(EXTENDED_SUFFIX, "")}</span><span className="block text-sm text-muted">{t.summary}</span></span>
-              <span className="shrink-0 text-sm text-muted tabular-nums">{started ? `Nhớ ${known} / ${t.words.length}` : `${t.words.length} từ`}</span>
+            <Link href={`/tu-vung/${t.slug}`} className="card flex h-full flex-col">
+              <Photo src={topicPhoto(t.slug)} className="aspect-3/2 w-full" />
+              <span className="flex flex-1 flex-col p-3 sm:p-4">
+                <span className="font-bold text-balance">{t.title.replace(EXTENDED_SUFFIX, "")}</span>
+                <span className="mt-0.5 hidden text-sm text-muted sm:block">{t.summary}</span>
+                <span className="mt-auto pt-2 text-sm text-muted tabular-nums">{started ? `Nhớ ${known} / ${t.words.length} từ` : `${t.words.length} từ`}</span>
+                {started && <span aria-hidden className="mt-1.5 block h-1.5 rounded-full bg-line"><span className="block h-full rounded-full bg-success" style={{ width: `${(known / t.words.length) * 100}%` }} /></span>}
+              </span>
             </Link>
           </li>
         );
@@ -58,25 +65,31 @@ export default async function VocabularyPage() {
           ))}
         </dl>
       )}
-      <div className="mt-10 grid gap-10 lg:grid-cols-2">
-        <section><h2 className="mb-3 text-xl font-bold">Chủ đề TOEIC</h2>{topicList(TOPICS.filter((t) => t.level === "toeic"))}</section>
-        <section>
-          <h2 className="mb-3 text-xl font-bold">Cơ bản, cho người mới</h2>
-          {topicList(TOPICS.filter((t) => t.level === "basic"))}
-          <p className="mt-6 text-sm text-muted">
+      <nav aria-label="Nhóm từ" className="mt-8 flex flex-wrap gap-2">
+        <a href="#co-ban" className="chip">Cơ bản</a><a href="#trong-tam" className="chip">Trọng tâm TOEIC</a><a href="#mo-rong" className="chip">Mở rộng</a>
+      </nav>
+      <section id="co-ban" className="mt-10 scroll-mt-4">
+        <h2 className="text-2xl font-bold">Cơ bản</h2>
+        <p className="mt-1 mb-4 text-muted">Cho người mới bắt đầu, nên học trước.</p>
+        {topicList(TOPICS.filter((t) => t.level === "basic"))}
+      </section>
+      <section id="trong-tam" className="mt-12 scroll-mt-4">
+        <h2 className="text-2xl font-bold">Trọng tâm TOEIC</h2>
+        <p className="mt-1 mb-4 text-muted">Những chủ đề hay gặp nhất trong đề, có đủ tám dạng bài.</p>
+        {topicList(TOPICS.filter((t) => t.level === "toeic"))}
+      </section>
+      <section id="mo-rong" className="mt-12 scroll-mt-4">
+        <h2 className="text-2xl font-bold">Mở rộng</h2>
+        <p className="mt-1 mb-4 max-w-prose text-muted">Thêm {extended.reduce((n, t) => n + t.words.length, 0).toLocaleString("vi-VN")} từ để học sau khi xong các chủ đề trên. Phần này chưa có câu kiểu Part 5.</p>
+        {topicList(extended)}
+      </section>
+          <p className="mt-10 max-w-prose text-sm text-muted">
             Từ được chọn dựa trên{" "}
             <a href="https://www.newgeneralservicelist.com" className="underline underline-offset-2">New General Service List và TOEIC Service List</a>{" "}
             của Browne, Culligan và Phillips, giấy phép{" "}
             <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" className="underline underline-offset-2">CC BY-SA 4.0</a>.
             Nghĩa và ví dụ do chúng tôi tự soạn; hai nhóm từ này cũng được chia sẻ theo giấy phép đó. Mọi bộ từ trên trang chưa qua giáo viên duyệt.
           </p>
-        </section>
-      </div>
-      <section className="mt-12">
-        <h2 className="text-xl font-bold">Mở rộng</h2>
-        <p className="mt-1 mb-3 max-w-prose text-muted">Thêm {extended.reduce((n, t) => n + t.words.length, 0).toLocaleString("vi-VN")} từ để học sau khi xong các chủ đề trên. Phần này chưa có câu kiểu Part 5.</p>
-        <div className="grid gap-x-10 lg:grid-cols-2 max-lg:[&_ul+ul]:border-t-0">{topicList(extended.slice(0, 6))}{topicList(extended.slice(6))}</div>
-      </section>
     </>
   );
 }

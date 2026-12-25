@@ -2,6 +2,8 @@ import Link from "next/link";
 import { LESSONS } from "@/content/grammar";
 import { WORDS } from "@/content/vocabulary";
 import { PartList } from "@/components/part-list";
+import { Photo } from "@/components/photo";
+import { SKILL, SKILL_NAMES, SkillIcon } from "@/components/skill";
 import { getUser } from "@/lib/session";
 
 const STEPS = [
@@ -14,33 +16,34 @@ export default async function Home() {
   const user = await getUser();
   return (
     <>
-      <section className="grid gap-10 pb-14 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div>
-          <h1 className="text-3xl font-bold leading-tight text-balance sm:text-5xl sm:leading-tight">
-            Luyện TOEIC đủ Nghe, Nói, Đọc, Viết
-          </h1>
-          <p className="mt-4 max-w-prose text-lg text-muted">
-            Bắt đầu từ con số không cũng được: học ngữ pháp và từ vựng cốt lõi, luyện từng phần của đề, rồi sửa đúng
-            những chỗ bạn còn sai.
+      <section className="relative mb-14 overflow-hidden rounded-3xl bg-navy text-white">
+        <Photo eager src="/images/giao-dien/trang-chu.webp" className="h-52 w-full sm:h-64 md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[46%]" />
+        <div className="relative px-6 py-9 sm:px-10 sm:py-14 md:w-[56%]">
+          <h1 className="text-3xl leading-tight font-bold text-balance sm:text-5xl sm:leading-tight">Luyện TOEIC đủ Nghe, Nói, Đọc, Viết</h1>
+          <p className="mt-4 max-w-prose text-lg text-white/85">
+            Bắt đầu từ con số không cũng được: học từ vựng và ngữ pháp cốt lõi, luyện từng phần của đề, rồi sửa đúng những chỗ bạn còn sai.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/on-tu" className="btn">Học 10 từ đầu tiên</Link>
-            <Link href="/luyen-tap" className="btn-quiet">Luyện đề ngay</Link>
-            
+            <Link href="/on-tu" className="inline-flex min-h-12 items-center rounded-lg bg-mark px-5 font-semibold text-navy hover:bg-white">Học 10 từ đầu tiên</Link>
+            <Link href="/thi-thu" className="inline-flex min-h-12 items-center rounded-lg border border-white/50 px-5 font-semibold hover:bg-white/10">Thi thử 200 câu</Link>
           </div>
         </div>
-        <figure className="rounded-xl bg-navy p-6 text-white sm:p-8">
-          <figcaption className="text-sm text-white/75">Ví dụ Reading Part 5</figcaption>
-          <p lang="en" className="mt-3 text-lg leading-relaxed">
-            The warehouse team must inspect every pallet{" "}
-            <mark className="rounded bg-mark px-1.5 font-semibold text-navy">carefully</mark> before it is loaded onto
-            the truck.
-          </p>
-          <p className="mt-4 border-t border-white/25 pt-4 text-white/90">
-            Cần một trạng từ bổ nghĩa cho động từ <span lang="en">“inspect”</span>, nên chọn{" "}
-            <span lang="en">“carefully”</span> thay vì <span lang="en">“careful”</span>.
-          </p>
-        </figure>
+      </section>
+      <section className="pb-14">
+        <h2 className="mb-5 text-2xl font-bold">Bạn muốn luyện kỹ năng nào?</h2>
+        <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {SKILL_NAMES.map((name) => (
+            <li key={name}>
+              <Link href={`/luyen-tap#${name.toLowerCase()}`} className="card flex h-full flex-col">
+                <Photo src={SKILL[name].photo} className="aspect-4/3 w-full" />
+                <span className="p-4">
+                  <span className={`flex items-center gap-2 text-lg font-bold ${SKILL[name].text}`}><SkillIcon skill={name} />{SKILL[name].vi}</span>
+                  <span className="mt-1 block text-sm text-muted">{SKILL[name].about}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="pb-14">
         <h2 className="mb-5 text-2xl font-bold">Học theo ba bước</h2>
