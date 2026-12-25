@@ -1,5 +1,7 @@
 type Q = {
   prompt: string; options: [string, string, string, string]; answer: number; tag: string; why: string; difficulty?: 1 | 2 | 3;
+  /** Nhãn bẫy viết tắt, xem traps.ts. */
+  trap?: string;
 };
 export type Group = {
   key: string;

@@ -19,6 +19,17 @@ const MISREAD = new Set([
   "frustrated", "gratuity", "culinary", "duplicate", "capsule", "coordinate", "live", "niche", "tear down", "drowsy", "outgoing",
 ]);
 
+/** Gần giới hạn độ dài, mô hình đọc dồn và nuốt chữ, nên bài nói dài được chia thành từng cụm câu. */
+function chunks(text: string, limit = 200): string[] {
+  const out: string[] = [];
+  for (const sentence of text.split(/(?<=[.!?])(?<!\b(?:Dr|Mr|Ms|Mrs|[AP]\.M)\.) /)) {
+    const last = out.at(-1);
+    if (last && last.length + sentence.length < limit) out[out.length - 1] = `${last} ${sentence}`;
+    else out.push(sentence);
+  }
+  return out;
+}
+
 const jobs: Job[] = [];
 
 questions.filter((q) => q.part === "listening_1").forEach((q, i) => {
@@ -49,11 +60,11 @@ groups.filter((g) => g.audio).forEach((g, i) => {
   const pair = PAIRS[i % PAIRS.length];
   jobs.push({
     file: `/audio/${g.audio}.mp3`,
-    segments: g.passage.split("\n").map((line) => {
+    segments: g.passage.split("\n").flatMap((line) => {
       const [, who, second, text] = line.match(/^(Man|Woman)( 2)?: (.+)$/)!;
       // Người thứ hai cùng giới dùng giọng của cặp kế tiếp.
       const { man, woman } = second ? PAIRS[(i + 1) % PAIRS.length] : pair;
-      return { text, voice: who === "Man" ? man : woman, pause: 0.4 };
+      return chunks(text).map((chunk) => ({ text: chunk, voice: who === "Man" ? man : woman, pause: 0.4 }));
     }),
   });
 });

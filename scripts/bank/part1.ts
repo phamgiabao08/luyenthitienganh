@@ -1,7 +1,7 @@
 import { type NewQuestion, sourceNote } from "./base";
 
 /** Bốn câu tả tranh chỉ được đọc lên. Đáp án và lời đọc hiện sau khi nộp bài. */
-const photo = (
+export const photo = (
   n: string, image: string, by: string, file: string, options: string[], correctIndex: number, tag: string, difficulty: number, explanation: string,
 ): NewQuestion => ({
   key: `p1-${n}`, part: "listening_1", status: "published",

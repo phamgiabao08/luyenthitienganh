@@ -19,6 +19,7 @@ from kokoro_onnx import Kokoro
 # Những từ bộ phiên âm tự động đọc sai trọng âm hoặc khác phiên âm trên website: (cách đọc sai, cách đọc đúng).
 FIXES = {
     "en-us": [
+        ("ˌɛmˈɛs.", "mˈɪz"),  # Ms.
         ("tɹˈeɪniː", "tɹeɪnˈiː"),  # trainee
         ("ɪntˈɜːnʃɪp", "ˈɪntɜːnʃˌɪp"),  # internship
         ("ɹᵻfˈʌnd", "ɹˈiːfʌnd"),  # refund (danh từ)
@@ -32,6 +33,7 @@ FIXES = {
         ("hɛdkwˈɔːɹɾɚz", "hˈɛdkwɔːɹɾɚz"),  # headquarters
     ],
     "en-gb": [
+        ("ˌɛmˈɛs.", "mˈɪz"),  # Ms.
         ("tɹˈeɪniː", "tɹeɪnˈiː"),
         ("ɪntˈɜːnʃɪp", "ˈɪntɜːnʃˌɪp"),
         ("ɹɪfˈʌnd", "ɹˈiːfʌnd"),

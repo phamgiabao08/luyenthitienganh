@@ -1,4 +1,6 @@
 import type { Trap } from "../../src/lib/traps";
+import { exam2Listening } from "./exam2-listening";
+import { exam2ShortTraps } from "./exam2-short";
 
 /**
  * Nhãn bẫy của từng lựa chọn, mỗi ký tự ứng với một lựa chọn, "-" là đáp án đúng.
@@ -71,10 +73,11 @@ p4-09 m-nm -nnm nnn-
 p4-10 nnm- mm-n -mnm
 `;
 
-const manual = new Map(LABELS.trim().split("\n").flatMap((line) => {
+const manual = new Map((LABELS.trim() + exam2ShortTraps).trim().split("\n").flatMap((line) => {
   const [key, ...codes] = line.split(" ");
   return codes.map((code, i): [string, string] => [/^p[12]-/.test(key) ? key : `${key}-${i + 1}`, code]);
 }));
+for (const g of exam2Listening) g.questions.forEach((q, i) => manual.set(`${g.key}-${i + 1}`, q.trap!));
 
 const COMMON = new Set("this that with from they their will have been were what when where which about would could should there than then them more some your into only also other because after before under over company people".split(" "));
 const stems = (text: string) => (text.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !COMMON.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, "").slice(0, 6));
