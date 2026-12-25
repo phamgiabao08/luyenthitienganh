@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { LESSONS } from "@/content/grammar";
+import { WORDS } from "@/content/vocabulary";
 import { PartList } from "@/components/part-list";
 import { getUser } from "@/lib/session";
 
 const STEPS = [
-  { title: "Nắm nền tảng", text: "Học 288 từ hay gặp qua tám dạng bài, từ nhận mặt đến nghe và tự gõ. Kèm 16 bài ngữ pháp bằng tiếng Việt.", href: "/tu-vung", action: "Bắt đầu với từ vựng" },
+  { title: "Nắm nền tảng", text: `Học ${WORDS.length} từ hay gặp qua tám dạng bài, từ nhận mặt đến nghe và tự gõ. Kèm ${LESSONS.length} bài ngữ pháp bằng tiếng Việt.`, href: "/tu-vung", action: "Bắt đầu với từ vựng" },
   { title: "Luyện từng phần", text: "Làm câu dạng đề thi. Xem lời giải và biết mình yếu dạng nào ngay sau khi nộp.", href: "/luyen-tap", action: "Chọn phần để luyện" },
   { title: "Sửa lỗi sai", text: "Câu sai được gom lại để làm lại đến khi đúng, từ vựng được nhắc ôn đúng lúc sắp quên.", href: "/so-loi-sai", action: "Mở sổ lỗi sai" },
 ];

@@ -63,6 +63,14 @@ open | v | ˈoʊpən | mở, mở cửa | The store opens at nine. | Cửa hàng
 wait | v | weɪt | chờ | Please wait here for a moment. | Vui lòng chờ ở đây một lát.
 learn | v | lɜːrn | học | I am learning English. | Tôi đang học tiếng Anh.
 start | v | stɑːrt | bắt đầu | The meeting starts at ten. | Cuộc họp bắt đầu lúc mười giờ.
+read | v | riːd | đọc | I read the news every morning. | Tôi đọc tin tức mỗi sáng.
+write | v | raɪt | viết | Please write your name here. | Vui lòng viết tên bạn vào đây.
+ask | v | æsk | hỏi; yêu cầu | You can ask me anything. | Bạn có thể hỏi tôi bất cứ điều gì.
+answer | v | ˈænsər | trả lời | Please answer the phone. | Vui lòng nghe điện thoại.
+carry | v | ˈkæri | mang, xách | He is helping her carry the boxes. | Anh ấy đang giúp cô ấy xách các thùng.
+sit | v | sɪt | ngồi | You can sit by the window. | Bạn có thể ngồi cạnh cửa sổ.
+stand | v | stænd | đứng | Please stand behind the line. | Vui lòng đứng sau vạch kẻ.
+look | v | lʊk | nhìn | Look at the sign on the wall. | Hãy nhìn tấm biển trên tường.
 `),
   topic("basic", "thoi-gian", "Thời gian và tần suất", "Nói khi nào và bao lâu một lần, chìa khóa để chọn đúng thì.", `
 today | adv | təˈdeɪ | hôm nay | I am busy today. | Hôm nay tôi bận.
@@ -77,6 +85,14 @@ late | adj | leɪt | muộn, trễ | Sorry, I am late. | Xin lỗi, tôi đến 
 week | n | wiːk | tuần | The store is closed this week. | Tuần này cửa hàng đóng cửa.
 month | n | mʌnθ | tháng | We pay rent every month. | Chúng tôi trả tiền thuê nhà mỗi tháng.
 already | adv | ɔːlˈredi | đã rồi | I have already eaten. | Tôi đã ăn rồi.
+often | adv | ˈɔːfn | thường xuyên | We often eat out on Fridays. | Chúng tôi thường ăn ngoài vào thứ Sáu.
+now | adv | naʊ | bây giờ | The store is open now. | Bây giờ cửa hàng đang mở.
+soon | adv | suːn | sớm, chẳng bao lâu nữa | The show will start soon. | Buổi diễn sắp bắt đầu.
+again | adv | əˈɡen | lại, lần nữa | Please try again later. | Vui lòng thử lại sau.
+weekend | n | ˈwiːkend | cuối tuần | What are you doing this weekend? | Cuối tuần này bạn làm gì?
+morning | n | ˈmɔːrnɪŋ | buổi sáng | I exercise in the morning. | Tôi tập thể dục vào buổi sáng.
+hour | n | ˈaʊər | giờ, tiếng đồng hồ | The trip takes one hour. | Chuyến đi mất một tiếng.
+recently | adv | ˈriːsntli | mới đây | They recently moved to Da Nang. | Mới đây họ chuyển đến Đà Nẵng.
 `),
   topic("basic", "noi-chon", "Nơi chốn và đường đi", "Vị trí của người và vật, rất hay gặp trong tranh và câu hỏi Where.", `
 here | adv | hɪr | ở đây | Please sign here. | Vui lòng ký ở đây.
@@ -91,6 +107,14 @@ street | n | striːt | con đường | Our office is on Main Street. | Văn phò
 floor | n | flɔːr | tầng, sàn nhà | The office is on the third floor. | Văn phòng ở tầng ba.
 door | n | dɔːr | cửa ra vào | Please close the door. | Vui lòng đóng cửa.
 map | n | mæp | bản đồ | Look at the map. | Hãy nhìn vào bản đồ.
+above | prep | əˈbʌv | phía trên | There is a clock above the door. | Có một cái đồng hồ phía trên cửa.
+below | prep | bɪˈloʊ | phía dưới | See the map below this text. | Xem bản đồ phía dưới đoạn chữ này.
+inside | prep | ɪnˈsaɪd | bên trong | It is cool inside the building. | Bên trong tòa nhà mát mẻ.
+outside | prep | ˌaʊtˈsaɪd | bên ngoài | People are waiting outside the store. | Mọi người đang đợi bên ngoài cửa hàng.
+front | n | frʌnt | phía trước | A truck is parked in front of the house. | Một chiếc xe tải đỗ phía trước ngôi nhà.
+building | n | ˈbɪldɪŋ | tòa nhà | That tall building is a hotel. | Tòa nhà cao kia là khách sạn.
+window | n | ˈwɪndoʊ | cửa sổ | A woman is looking out the window. | Một phụ nữ đang nhìn ra ngoài cửa sổ.
+bridge | n | brɪdʒ | cây cầu | Cars are crossing the bridge. | Xe cộ đang qua cầu.
 `),
   topic("basic", "tinh-tu-co-ban", "Tính từ cơ bản", "Mô tả người, vật và tình huống.", `
 new | adj | nuː | mới | We have a new manager. | Chúng tôi có một quản lý mới.
@@ -105,6 +129,14 @@ ready | adj | ˈredi | sẵn sàng | Your order is ready. | Đơn hàng của b�
 important | adj | ɪmˈpɔːrtnt | quan trọng | This is an important letter. | Đây là một lá thư quan trọng.
 clean | adj | kliːn | sạch sẽ | The rooms are clean. | Các phòng sạch sẽ.
 free | adj | friː | miễn phí, rảnh | Parking is free for guests. | Khách được đỗ xe miễn phí.
+empty | adj | ˈempti | trống, rỗng | Some of the seats are empty. | Một vài ghế còn trống.
+full | adj | fʊl | đầy, kín chỗ | The parking lot is full. | Bãi đỗ xe đã kín chỗ.
+heavy | adj | ˈhevi | nặng | This box is very heavy. | Cái thùng này rất nặng.
+quiet | adj | ˈkwaɪət | yên tĩnh | The library is always quiet. | Thư viện lúc nào cũng yên tĩnh.
+tall | adj | tɔːl | cao (người, cây, nhà) | There are tall trees along the road. | Có hàng cây cao dọc con đường.
+bright | adj | braɪt | sáng | The kitchen is bright and clean. | Nhà bếp sáng và sạch.
+warm | adj | wɔːrm | ấm | It is warm and sunny today. | Hôm nay trời ấm và nắng.
+correct | adj | kəˈrekt | đúng, chính xác | Is this address correct? | Địa chỉ này có đúng không?
 `),
   topic("toeic", "van-phong", "Văn phòng", "Họp hành, thư từ, thiết bị và quy trình trong công sở.", `
 deadline | n | ˈdedlaɪn | hạn chót | The deadline for the report is Friday. | Hạn chót nộp báo cáo là thứ Sáu.
@@ -159,6 +191,16 @@ retire | v | rɪˈtaɪər | nghỉ hưu | Ms. Ford will retire next year. | Bà 
 pension | n | ˈpenʃn | lương hưu | He receives a pension from the company. | Ông ấy nhận lương hưu từ công ty.
 qualification | n | ˌkwɑːlɪfɪˈkeɪʃn | trình độ, bằng cấp | List your qualifications on the form. | Hãy ghi bằng cấp của bạn vào đơn.
 internship | n | ˈɪntɜːrnʃɪp | kỳ thực tập | The internship lasts three months. | Kỳ thực tập kéo dài ba tháng.
+recruit | v | rɪˈkruːt | tuyển mộ | The hospital plans to recruit fifty nurses. | Bệnh viện dự định tuyển năm mươi y tá.
+seminar | n | ˈsemɪnɑːr | hội thảo chuyên đề | The seminar on leadership is free. | Hội thảo về kỹ năng lãnh đạo miễn phí.
+instructor | n | ɪnˈstrʌktər | người hướng dẫn | The instructor speaks slowly and clearly. | Người hướng dẫn nói chậm và rõ.
+shift | n | ʃɪft | ca làm việc | My shift ends at midnight. | Ca của tôi kết thúc lúc nửa đêm.
+benefit | n | ˈbenɪfɪt | phúc lợi, lợi ích | Health insurance is one benefit of the job. | Bảo hiểm y tế là một phúc lợi của công việc.
+colleague | n | ˈkɑːliːɡ | đồng nghiệp | I had lunch with a colleague. | Tôi ăn trưa với một đồng nghiệp.
+absence | n | ˈæbsəns | sự vắng mặt | Please report any absence to your manager. | Vui lòng báo quản lý khi vắng mặt.
+evaluate | v | ɪˈvæljueɪt | đánh giá | Managers evaluate their staff twice a year. | Quản lý đánh giá nhân viên hai lần một năm.
+expertise | n | ˌekspɜːrˈtiːz | chuyên môn | She has expertise in tax law. | Cô ấy có chuyên môn về luật thuế.
+reference | n | ˈrefrəns | thư giới thiệu; sự tham khảo | My former boss wrote me a reference. | Sếp cũ viết cho tôi một thư giới thiệu.
 `),
   topic("toeic", "mua-hang", "Mua hàng và vận chuyển", "Đặt hàng, hóa đơn, giao hàng, đổi trả.", `
 invoice | n | ˈɪnvɔɪs | hóa đơn | The invoice shows the total amount. | Hóa đơn ghi tổng số tiền.
@@ -181,6 +223,16 @@ item | n | ˈaɪtəm | món hàng, mục | This item is no longer available. | M
 delivery | n | dɪˈlɪvəri | việc giao hàng | Delivery takes two to three days. | Giao hàng mất hai đến ba ngày.
 coupon | n | ˈkuːpɑːn | phiếu giảm giá | Show this coupon at the checkout. | Hãy đưa phiếu giảm giá này ở quầy thu ngân.
 stock | n | stɑːk | hàng có sẵn; cổ phiếu | That size is not in stock. | Cỡ đó hiện không có hàng.
+label | n | ˈleɪbl | nhãn | The price is on the label. | Giá ghi trên nhãn.
+cart | n | kɑːrt | xe đẩy hàng | She is pushing a shopping cart. | Cô ấy đang đẩy xe mua hàng.
+cashier | n | kæˈʃɪr | thu ngân | Pay the cashier at the front. | Hãy trả tiền cho thu ngân ở phía trước.
+bargain | n | ˈbɑːrɡən | món hời | These shoes were a real bargain. | Đôi giày này đúng là món hời.
+voucher | n | ˈvaʊtʃər | phiếu mua hàng | I received a voucher for a free meal. | Tôi nhận được phiếu ăn miễn phí.
+grocery | n | ˈɡroʊsəri | thực phẩm, tạp hóa | There is a grocery store on the corner. | Có một cửa hàng tạp hóa ở góc đường.
+replace | v | rɪˈpleɪs | thay thế | We will replace the broken cup. | Chúng tôi sẽ thay chiếc cốc vỡ.
+quantity | n | ˈkwɑːntəti | số lượng | Please check the quantity on the order. | Vui lòng kiểm tra số lượng trên đơn hàng.
+ship | v | ʃɪp | gửi hàng | We ship orders on weekdays only. | Chúng tôi chỉ gửi hàng vào ngày thường.
+affordable | adj | əˈfɔːrdəbl | giá phải chăng | They sell stylish but affordable clothes. | Họ bán quần áo hợp mốt mà giá phải chăng.
 `),
   topic("toeic", "tai-chinh", "Tài chính và ngân sách", "Ngân hàng, kế toán, chi phí, thuế.", `
 budget | n | ˈbʌdʒɪt | ngân sách | The project is within budget. | Dự án nằm trong ngân sách.
@@ -203,6 +255,16 @@ investment | n | ɪnˈvestmənt | khoản đầu tư | The building was a good i
 currency | n | ˈkɜːrənsi | tiền tệ | You can exchange currency at the airport. | Bạn có thể đổi tiền ở sân bay.
 fee | n | fiː | phí | There is a small fee for parking. | Có thu một khoản phí nhỏ để đỗ xe.
 withdraw | v | wɪðˈdrɔː | rút (tiền); rút lui | She wants to withdraw two hundred dollars. | Cô ấy muốn rút hai trăm đô la.
+balance | n | ˈbæləns | số dư | You can check your balance by phone. | Bạn có thể kiểm tra số dư qua điện thoại.
+debt | n | det | khoản nợ | The company paid off its debt. | Công ty đã trả hết nợ.
+income | n | ˈɪnkʌm | thu nhập | Her income is higher this year. | Năm nay thu nhập của cô ấy cao hơn.
+financial | adj | faɪˈnænʃl | thuộc tài chính | He works for a financial company. | Anh ấy làm cho một công ty tài chính.
+statement | n | ˈsteɪtmənt | bản sao kê; lời tuyên bố | My bank statement arrives every month. | Bản sao kê ngân hàng của tôi đến mỗi tháng.
+wage | n | weɪdʒ | tiền công | The hourly wage is fifteen dollars. | Tiền công theo giờ là mười lăm đô la.
+bill | n | bɪl | hóa đơn phải trả | The electric bill was high last month. | Hóa đơn điện tháng trước cao.
+credit | n | ˈkredɪt | tín dụng | Do you accept credit cards? | Ở đây có nhận thẻ tín dụng không?
+interest | n | ˈɪntrəst | tiền lãi; sự quan tâm | The bank pays three percent interest. | Ngân hàng trả lãi ba phần trăm.
+afford | v | əˈfɔːrd | đủ tiền để | We cannot afford a new car this year. | Năm nay chúng tôi không đủ tiền mua xe mới.
 `),
   topic("toeic", "kinh-doanh", "Hợp đồng và tiếp thị", "Đàm phán, sáp nhập, quảng cáo và khách hàng.", `
 client | n | ˈklaɪənt | khách hàng (dịch vụ) | We have a lunch with a client today. | Hôm nay chúng tôi ăn trưa với khách hàng.
@@ -225,6 +287,16 @@ strategy | n | ˈstrætədʒi | chiến lược | We need a new sales strategy. 
 brand | n | brænd | nhãn hiệu | This brand is popular with young people. | Nhãn hiệu này được giới trẻ ưa chuộng.
 franchise | n | ˈfræntʃaɪz | nhượng quyền, cửa hàng nhượng quyền | He owns a coffee shop franchise. | Anh ấy sở hữu một quán cà phê nhượng quyền.
 partnership | n | ˈpɑːrtnərʃɪp | quan hệ hợp tác | Our partnership began ten years ago. | Chúng tôi bắt đầu hợp tác mười năm trước.
+market | n | ˈmɑːrkɪt | thị trường; chợ | The market for electric cars is growing. | Thị trường xe điện đang lớn lên.
+consumer | n | kənˈsuːmər | người tiêu dùng | Consumers want safer products. | Người tiêu dùng muốn sản phẩm an toàn hơn.
+trend | n | trend | xu hướng | The report describes a new trend in fashion. | Báo cáo mô tả một xu hướng mới trong thời trang.
+release | v | rɪˈliːs | phát hành, công bố | They will release the results on Monday. | Họ sẽ công bố kết quả vào thứ Hai.
+annual | adj | ˈænjuəl | hằng năm | The annual report is ready. | Báo cáo hằng năm đã xong.
+deal | n | diːl | thỏa thuận mua bán | The two companies closed the deal yesterday. | Hôm qua hai công ty đã chốt thỏa thuận.
+branch | n | bræntʃ | chi nhánh | Our Tokyo branch opened in April. | Chi nhánh Tokyo của chúng tôi mở cửa vào tháng Tư.
+distribute | v | dɪˈstrɪbjuːt | phân phối, phát | Volunteers will distribute the maps. | Tình nguyện viên sẽ phát bản đồ.
+sponsor | v | ˈspɑːnsər | tài trợ | A local bank will sponsor the race. | Một ngân hàng địa phương sẽ tài trợ cuộc đua.
+innovative | adj | ˈɪnəveɪtɪv | sáng tạo, đổi mới | The firm is known for its innovative designs. | Công ty nổi tiếng với các thiết kế sáng tạo.
 `),
   topic("toeic", "du-lich", "Du lịch và đi lại", "Sân bay, nhà ga, khách sạn, đặt chỗ và trễ chuyến.", `
 reservation | n | ˌrezərˈveɪʃn | việc đặt chỗ | I have a reservation for two nights. | Tôi đã đặt phòng hai đêm.
@@ -279,6 +351,16 @@ portion | n | ˈpɔːrʃn | khẩu phần, phần | The portions here are very l
 waiter | n | ˈweɪtər | nam phục vụ bàn | The waiter is taking their order. | Người phục vụ đang ghi món cho họ.
 snack | n | snæk | đồ ăn vặt | Snacks are sold in the lobby. | Đồ ăn vặt được bán ở sảnh.
 delicious | adj | dɪˈlɪʃəs | ngon | The fish was delicious. | Món cá rất ngon.
+flavor | n | ˈfleɪvər | hương vị | Which flavor of ice cream would you like? | Bạn muốn kem vị gì?
+kitchen | n | ˈkɪtʃɪn | nhà bếp | The kitchen closes at ten. | Nhà bếp đóng cửa lúc mười giờ.
+serve | v | sɜːrv | phục vụ | We serve breakfast until eleven. | Chúng tôi phục vụ bữa sáng đến mười một giờ.
+tip | n | tɪp | tiền boa; mẹo | We left a tip on the table. | Chúng tôi để tiền boa trên bàn.
+recommend | v | ˌrekəˈmend | giới thiệu, khuyên | What do you recommend for lunch? | Bạn gợi ý món gì cho bữa trưa?
+order | v | ˈɔːrdər | gọi món; đặt hàng | Are you ready to order? | Quý khách đã sẵn sàng gọi món chưa?
+salad | n | ˈsæləd | món rau trộn | The salad comes with fresh bread. | Món rau trộn có kèm bánh mì tươi.
+meal | n | miːl | bữa ăn | Dinner is the main meal of the day. | Bữa tối là bữa chính trong ngày.
+bake | v | beɪk | nướng (bánh) | They bake bread every morning. | Họ nướng bánh mì mỗi sáng.
+taste | v | teɪst | có vị; nếm | This soup tastes wonderful. | Món súp này có vị tuyệt vời.
 `),
   topic("toeic", "suc-khoe", "Sức khỏe", "Phòng khám, bảo hiểm y tế, đơn thuốc.", `
 appointment | n | əˈpɔɪntmənt | cuộc hẹn | I have an appointment with the dentist. | Tôi có hẹn với nha sĩ.
@@ -301,6 +383,16 @@ vaccine | n | vækˈsiːn | vắc xin | The vaccine is free for staff. | Vắc x
 allergy | n | ˈælərdʒi | dị ứng | Tell the waiter about any food allergy. | Hãy báo người phục vụ nếu bạn dị ứng thức ăn.
 emergency | n | ɪˈmɜːrdʒənsi | trường hợp khẩn cấp | In an emergency, use the stairs. | Khi khẩn cấp, hãy dùng cầu thang bộ.
 diagnose | v | ˌdaɪəɡˈnoʊs | chẩn đoán | The test helps doctors diagnose the problem. | Xét nghiệm giúp bác sĩ chẩn đoán vấn đề.
+exercise | v | ˈeksərsaɪz | tập thể dục | You should exercise three times a week. | Bạn nên tập thể dục ba lần một tuần.
+medicine | n | ˈmedɪsn | thuốc; y học | Take this medicine before bed. | Hãy uống thuốc này trước khi ngủ.
+dentist | n | ˈdentɪst | nha sĩ | I see my dentist twice a year. | Tôi đi khám nha sĩ hai lần một năm.
+disease | n | dɪˈziːz | bệnh | Doctors are studying the disease. | Các bác sĩ đang nghiên cứu căn bệnh.
+nurse | n | nɜːrs | y tá | The nurse took my temperature. | Y tá đã đo nhiệt độ cho tôi.
+pain | n | peɪn | cơn đau | Do you have any pain in your back? | Bạn có đau ở lưng không?
+diet | n | ˈdaɪət | chế độ ăn | A healthy diet includes vegetables. | Chế độ ăn lành mạnh có rau.
+examine | v | ɪɡˈzæmɪn | khám, xem xét kỹ | The doctor will examine you shortly. | Bác sĩ sẽ khám cho bạn ngay.
+prevent | v | prɪˈvent | ngăn ngừa | Washing your hands helps prevent illness. | Rửa tay giúp ngăn ngừa bệnh tật.
+healthy | adj | ˈhelθi | khỏe mạnh, tốt cho sức khỏe | The café sells healthy snacks. | Quán bán đồ ăn nhẹ tốt cho sức khỏe.
 `),
   topic("toeic", "nha-o", "Nhà ở và tòa nhà", "Thuê nhà, sửa chữa, xây dựng, tiện ích.", `
 tenant | n | ˈtenənt | người thuê nhà | The tenants pay for electricity. | Người thuê nhà trả tiền điện.
@@ -323,6 +415,16 @@ hallway | n | ˈhɔːlweɪ | hành lang | The restroom is down the hallway. | Nh
 furniture | n | ˈfɜːrnɪtʃər | đồ nội thất | The furniture will be delivered tomorrow. | Đồ nội thất sẽ được giao ngày mai.
 construction | n | kənˈstrʌkʃn | việc xây dựng | Construction will finish in the spring. | Việc xây dựng sẽ xong vào mùa xuân.
 repair | v | rɪˈper | sửa chữa | It will cost a lot to repair the roof. | Sửa mái nhà sẽ tốn nhiều tiền.
+electrician | n | ɪˌlekˈtrɪʃn | thợ điện | An electrician is checking the lights. | Một thợ điện đang kiểm tra đèn.
+neighborhood | n | ˈneɪbərhʊd | khu dân cư | It is a quiet neighborhood with good schools. | Đó là khu dân cư yên tĩnh, có trường tốt.
+property | n | ˈprɑːpərti | bất động sản, tài sản | The property includes a large garden. | Bất động sản này có khu vườn rộng.
+closet | n | ˈklɑːzət | tủ âm tường | Hang your coat in the closet. | Hãy treo áo khoác vào tủ.
+drawer | n | drɔːr | ngăn kéo | The keys are in the top drawer. | Chìa khóa ở ngăn kéo trên cùng.
+architect | n | ˈɑːrkɪtekt | kiến trúc sư | The architect showed us the plans. | Kiến trúc sư cho chúng tôi xem bản vẽ.
+garden | n | ˈɡɑːrdn | khu vườn | They are planting flowers in the garden. | Họ đang trồng hoa trong vườn.
+entrance | n | ˈentrəns | lối vào | The main entrance is on Oak Street. | Lối vào chính ở đường Oak.
+roof | n | ruːf | mái nhà | Workers are repairing the roof. | Công nhân đang sửa mái nhà.
+relocate | v | ˌriːˈloʊkeɪt | chuyển địa điểm | The office will relocate to a bigger building. | Văn phòng sẽ chuyển đến tòa nhà lớn hơn.
 `),
   topic("toeic", "san-xuat", "Sản xuất và công nghệ", "Nhà máy, kiểm tra chất lượng, máy tính và phòng thí nghiệm.", `
 equipment | n | ɪˈkwɪpmənt | thiết bị | The new equipment saves time. | Thiết bị mới giúp tiết kiệm thời gian.
@@ -345,6 +447,16 @@ electronic | adj | ɪˌlekˈtrɑːnɪk | điện tử | We sell electronic goods
 quality | n | ˈkwɑːləti | chất lượng | The quality of the cloth is excellent. | Chất lượng vải rất tốt.
 laboratory | n | ˈlæbrətɔːri | phòng thí nghiệm | Samples are tested in the laboratory. | Các mẫu được kiểm tra trong phòng thí nghiệm.
 operate | v | ˈɑːpəreɪt | vận hành | Do you know how to operate this machine? | Bạn có biết vận hành máy này không?
+component | n | kəmˈpoʊnənt | linh kiện, bộ phận | Each component is tested twice. | Mỗi linh kiện được kiểm tra hai lần.
+material | n | məˈtɪriəl | vật liệu | The bag is made of strong material. | Cái túi làm bằng vật liệu bền.
+tool | n | tuːl | dụng cụ | Put each tool back in its place. | Hãy để từng dụng cụ về chỗ cũ.
+manufacture | v | ˌmænjuˈfæktʃər | sản xuất | They manufacture furniture in Vietnam. | Họ sản xuất đồ nội thất tại Việt Nam.
+battery | n | ˈbætəri | pin | The battery lasts about ten hours. | Pin dùng được khoảng mười tiếng.
+engineer | n | ˌendʒɪˈnɪr | kỹ sư | The engineer designed a safer engine. | Kỹ sư đã thiết kế một động cơ an toàn hơn.
+production | n | prəˈdʌkʃn | việc sản xuất, sản lượng | Production stopped for two days. | Việc sản xuất ngừng hai ngày.
+maintain | v | meɪnˈteɪn | bảo trì, duy trì | It is expensive to maintain old machines. | Bảo trì máy cũ rất tốn kém.
+sample | n | ˈsæmpl | mẫu thử | We sent a sample to the customer. | Chúng tôi đã gửi mẫu thử cho khách.
+protective | adj | prəˈtektɪv | bảo hộ | Visitors must wear protective glasses. | Khách phải đeo kính bảo hộ.
 `),
   topic("toeic", "su-kien", "Giải trí và sự kiện", "Triển lãm, hội thảo, vé và khách tham dự.", `
 exhibition | n | ˌeksɪˈbɪʃn | triển lãm | The exhibition runs through June. | Triển lãm kéo dài hết tháng Sáu.
@@ -367,6 +479,16 @@ celebrate | v | ˈselɪbreɪt | ăn mừng, kỷ niệm | We will celebrate our 
 invitation | n | ˌɪnvɪˈteɪʃn | lời mời, thiệp mời | Thank you for the invitation to dinner. | Cảm ơn lời mời dùng bữa tối.
 host | v | hoʊst | đăng cai, tổ chức | Our city will host the games. | Thành phố chúng ta sẽ đăng cai đại hội.
 speech | n | spiːtʃ | bài phát biểu | The president gave a short speech. | Chủ tịch đọc một bài phát biểu ngắn.
+concert | n | ˈkɑːnsərt | buổi hòa nhạc | The concert starts at eight. | Buổi hòa nhạc bắt đầu lúc tám giờ.
+theater | n | ˈθiːətər | nhà hát, rạp | The theater has five hundred seats. | Nhà hát có năm trăm ghế.
+sculpture | n | ˈskʌlptʃər | tác phẩm điêu khắc | A large sculpture stands in the lobby. | Một tác phẩm điêu khắc lớn đặt ở sảnh.
+photographer | n | fəˈtɑːɡrəfər | nhiếp ảnh gia | The photographer took pictures of the team. | Nhiếp ảnh gia đã chụp hình cả đội.
+anniversary | n | ˌænɪˈvɜːrsəri | lễ kỷ niệm | It is the company's twentieth anniversary. | Đây là lễ kỷ niệm hai mươi năm của công ty.
+organize | v | ˈɔːrɡənaɪz | tổ chức, sắp xếp | She helped organize the event. | Cô ấy đã giúp tổ chức sự kiện.
+participate | v | pɑːrˈtɪsɪpeɪt | tham gia | About forty people will participate. | Khoảng bốn mươi người sẽ tham gia.
+guide | n | ɡaɪd | hướng dẫn viên; sách hướng dẫn | Our guide spoke three languages. | Hướng dẫn viên của chúng tôi nói ba thứ tiếng.
+crowd | n | kraʊd | đám đông | A crowd is gathering near the stage. | Một đám đông đang tụ lại gần sân khấu.
+festival | n | ˈfestɪvl | lễ hội | The food festival lasts all weekend. | Lễ hội ẩm thực kéo dài suốt cuối tuần.
 `),
 ];
 

@@ -244,6 +244,96 @@ celebrate | The company will ___ its fiftieth anniversary in May. | celebrate; c
 invitation | We have sent an ___ to every client. | invitation; invite; invited; inviting | Sau "an" cần danh từ: lời mời.
 host | Our school will ___ the regional science fair this year. | host; haste; hostile; hosting | "Host the fair": đăng cai hội chợ.
 speech | The mayor gave a short ___ at the opening ceremony. | speech; speak; speaker; spoken | "Give a speech": đọc bài phát biểu.
+recruit | The company is trying to ___ more engineers this year. | recruit; recruitment; recruiter; recruited | Sau "trying to" cần động từ gốc.
+seminar | More than sixty managers attended the ___ on time management. | seminar; summary; similar; semester | Người ta "attend a seminar": dự hội thảo.
+instructor | The yoga ___ asked everyone to bring a mat. | instructor; instruction; instruct; instructive | Người yêu cầu mọi người là người hướng dẫn.
+shift | Mr. Bell prefers to work the morning ___. | shift; shelf; ship; sheet | "Morning shift": ca sáng.
+benefit | Paid vacation is one of the ___ of working here. | benefits; beneficial; benefited; beneficially | "One of the" đi với danh từ số nhiều.
+colleague | Ms. Aoki and her ___ will present the report together. | colleagues; colleges; collections; collectors | Người cùng trình bày báo cáo là đồng nghiệp; "colleges" là trường cao đẳng.
+absence | During Mr. Diaz's ___, Ms. Park will answer his e-mails. | absence; absent; absently; absentee | Sau sở hữu cách cần danh từ.
+evaluate | The committee will ___ each proposal carefully. | evaluate; evaluation; evaluator; evaluating | Sau "will" cần động từ gốc.
+expertise | We hired Ms. Tan because of her ___ in digital marketing. | expertise; expert; expertly; experts | Sau "her" cần danh từ chỉ chuyên môn; "expert" là người.
+reference | Applicants should include a ___ from a former employer. | reference; refer; referred; referring | Sau "a" cần danh từ: thư giới thiệu.
+label | The washing instructions are printed on the ___. | label; level; ladder; lobby | Hướng dẫn giặt in trên nhãn.
+cart | A customer is putting vegetables in her shopping ___. | cart; card; care; court | "Shopping cart": xe đẩy mua hàng.
+cashier | Please pay the ___ on your way out. | cashier; cash; cashed; catcher | Người nhận tiền là thu ngân.
+bargain | At only ten dollars, this jacket is a real ___. | bargain; bakery; baggage; barrier | Áo rẻ như vậy là món hời.
+voucher | Guests who waited were given a ___ for a free drink. | voucher; vehicle; visitor; volume | Phiếu đổi đồ uống miễn phí.
+grocery | She stopped at the ___ store to buy milk and eggs. | grocery; gallery; geology; geography | Mua sữa và trứng ở cửa hàng tạp hóa.
+replace | The technician will ___ the broken screen with a new one. | replace; replacement; replaceable; replacing | Sau "will" cần động từ gốc: "replace A with B".
+quantity | The price depends on the ___ of items you order. | quantity; qualify; quantify; quietly | "The quantity of items": số lượng mặt hàng.
+ship | All orders are ___ within twenty-four hours. | shipped; ship; shipping; shipment | Bị động: đơn hàng "được gửi".
+affordable | The new apartments are both modern and ___. | affordable; afford; affordably; affordability | "Both ... and ..." nối hai tính từ.
+balance | You can check your account ___ on our Web site. | balance; ballot; bonus; branch | "Account balance": số dư tài khoản.
+debt | It took the company five years to pay off its ___. | debt; doubt; date; depth | "Pay off a debt": trả hết nợ.
+income | The family's ___ increased when Ms. Hall found a second job. | income; outcome; incoming; welcome | Có thêm việc nên thu nhập tăng.
+financial | The bank offers ___ advice to small businesses. | financial; finance; financially; finances | Trước danh từ "advice" cần tính từ.
+statement | Your monthly bank ___ lists all of your payments. | statement; station; state; status | "Bank statement": bản sao kê ngân hàng.
+wage | The workers receive an hourly ___ of $18. | wage; wave; page; weight | "Hourly wage": tiền công theo giờ.
+bill | Please pay your electricity ___ before the end of the month. | bill; ball; bell; belt | "Electricity bill": hóa đơn tiền điện.
+credit | Customers can pay in cash or by ___ card. | credit; edit; create; crowded | "Credit card": thẻ tín dụng.
+interest | The bank raised its ___ rate to four percent. | interest; interesting; interested; interview | "Interest rate": lãi suất.
+afford | Small companies often cannot ___ to hire a lawyer. | afford; effort; affect; afraid | "Cannot afford to": không đủ tiền để.
+market | Sales in the European ___ rose by six percent. | market; marker; marked; mark | "The European market": thị trường châu Âu.
+consumer | The new law gives ___ more information about food products. | consumers; consume; consumption; consumed | Người nhận thông tin là người tiêu dùng.
+trend | The latest ___ in office design is to use more plants. | trend; trade; train; tread | "The latest trend": xu hướng mới nhất.
+release | The company will ___ a new version of the software next week. | release; relax; relate; reply | Phát hành phiên bản mới.
+annual | The company's ___ meeting is held every March. | annual; annually; manual; anniversary | Mỗi năm một lần: "annual meeting".
+deal | After months of talks, the two airlines finally signed a ___. | deal; dial; dish; detail | "Sign a deal": ký thỏa thuận.
+branch | The bank is opening a new ___ in the city center. | branch; brunch; bridge; bench | Ngân hàng mở chi nhánh mới.
+distribute | Please ___ copies of the agenda to everyone in the room. | distribute; attribute; contribution; distribution | "Distribute A to B": phát A cho B.
+sponsor | Several local businesses agreed to ___ the charity run. | sponsor; sponsorship; sponsored; sponsoring | Sau "agreed to" cần động từ gốc.
+innovative | The award is given to companies with the most ___ products. | innovative; innovation; innovate; innovatively | Sau "most" và trước danh từ cần tính từ.
+flavor | The chef adds herbs to give the soup more ___. | flavor; favor; flower; labor | Thảo mộc làm súp thêm hương vị.
+kitchen | The restaurant's ___ is cleaned every night after closing. | kitchen; chicken; kitten; ticket | Nơi được lau dọn là nhà bếp.
+serve | Breakfast is ___ from 6:30 to 10:00 in the main dining room. | served; serve; serving; server | Bị động: bữa sáng "được phục vụ".
+tip | It is polite to leave a ___ for the waiter. | tip; tap; top; type | "Leave a tip": để lại tiền boa.
+recommend | Several guests ___ the seafood restaurant near the beach. | recommended; recommendation; recommending; recommendable | Câu cần động từ chính đã chia.
+order | Would you like to ___ something to drink? | order; offer; odor; older | "Order something to drink": gọi đồ uống.
+salad | The lunch special comes with soup or a ___. | salad; salary; sale; solid | Món ăn kèm là rau trộn.
+meal | The ticket price includes a hot ___ on the train. | meal; mail; metal; mile | "A hot meal": một bữa ăn nóng.
+bake | The shop ___ fresh bread every morning. | bakes; bakery; baker; baking | Câu cần động từ chính, chủ ngữ số ít.
+taste | This coffee ___ better than the one we had yesterday. | tastes; tasty; tasteful; tasting | Câu cần động từ chính, chủ ngữ số ít.
+exercise | Doctors advise patients to ___ at least three times a week. | exercise; expect; exchange; excuse | Tập thể dục ba lần một tuần.
+medicine | This ___ should be taken twice a day after meals. | medicine; medical; medically; medicinal | Sau "This", làm chủ ngữ, cần danh từ.
+dentist | Mr. Khan has an appointment with his ___ to have his teeth cleaned. | dentist; dental; density; tourist | Người làm sạch răng là nha sĩ.
+disease | Regular exercise lowers the risk of heart ___. | disease; decrease; desire; design | "Heart disease": bệnh tim.
+nurse | A ___ will take your temperature before you see the doctor. | nurse; nurses; nursing; nursery | Sau "A" cần danh từ số ít chỉ người.
+pain | Take this tablet if the ___ in your knee gets worse. | pain; paint; painful; pan | Sau "the" cần danh từ: cơn đau.
+diet | A balanced ___ includes plenty of fruit and vegetables. | diet; date; duty; debt | "Balanced diet": chế độ ăn cân bằng.
+examine | The doctor will ___ the patient this afternoon. | examine; examination; examiner; examined | Sau "will" cần động từ gốc.
+prevent | Wearing gloves helps ___ injuries to your hands. | prevent; prevention; preventive; preventing | "Help" + động từ gốc.
+healthy | The cafeteria now offers more ___ choices, such as salads. | healthy; health; healthily; healthiness | Trước danh từ "choices" cần tính từ.
+electrician | We need an ___ to repair the lights in the lobby. | electrician; electricity; electric; electrical | Người sửa đèn là thợ điện.
+neighborhood | They moved to a quiet ___ outside the city. | neighborhood; neighbor; neighboring; neighborly | Chuyển đến một khu dân cư, không phải một người hàng xóm.
+property | The ___ includes a house and two acres of land. | property; properly; proper; poverty | Nhà và đất là bất động sản.
+closet | Extra towels are kept in the hall ___. | closet; closed; closely; closer | Khăn được cất trong tủ.
+drawer | The scissors are in the top ___ of my desk. | drawer; drawing; drawn; draw | "Top drawer": ngăn kéo trên cùng.
+architect | The ___ presented three designs for the new library. | architect; architecture; architectural; architecturally | Người trình bày thiết kế là kiến trúc sư.
+garden | Volunteers planted flowers in the community ___. | garden; garage; guard; garment | Trồng hoa trong vườn.
+entrance | Please use the side ___ while the front door is being repaired. | entrance; enter; entered; entertain | Sau "side" cần danh từ: lối vào.
+roof | Rain was coming in through a hole in the ___. | roof; proof; room; root | Mưa dột qua lỗ trên mái nhà.
+relocate | The firm will ___ its main office to Singapore in May. | relocate; relocation; related; relocating | Sau "will" cần động từ gốc.
+component | The factory makes electronic ___ for cars. | components; opponents; compliments; complaints | "Electronic components": linh kiện điện tử.
+material | The jacket is made of a light, waterproof ___. | material; materially; maternal; machine | Áo làm bằng vật liệu nhẹ, chống nước.
+tool | A set of basic ___ is included with the bookcase. | tools; tolls; towels; tours | Bộ dụng cụ kèm theo kệ sách.
+manufacture | The company ___ kitchen appliances in three countries. | manufactures; manufacturer; manufacturing; manufacture | Chủ ngữ số ít, câu cần động từ chính có -s.
+battery | The laptop's ___ lasts about eight hours. | battery; bakery; butter; pottery | Pin dùng được tám tiếng.
+engineer | An experienced ___ will inspect the bridge next week. | engineer; engine; engineering; engineered | Người kiểm tra cầu là kỹ sư.
+production | The factory increased ___ to meet the higher demand. | production; productive; producer; productively | Sau động từ "increased" cần danh từ.
+maintain | Regular cleaning helps ___ the machine in good condition. | maintain; maintenance; maintained; maintains | "Help" + động từ gốc.
+sample | Visitors to the bakery can try a free ___ of the new bread. | sample; simple; symbol; temple | "A free sample": mẫu dùng thử miễn phí.
+protective | All workers must wear ___ clothing in this area. | protective; protect; protection; protectively | Trước danh từ "clothing" cần tính từ.
+concert | Tickets for the jazz ___ sold out in one hour. | concert; concern; contact; concept | Vé xem hòa nhạc.
+theater | The play will be performed at the ___ on Main Street. | theater; theory; thermal; theme | Vở kịch diễn ở nhà hát.
+sculpture | The artist's latest ___ is made of recycled metal. | sculpture; sculptor; scholar; scripture | Tác phẩm làm bằng kim loại là tác phẩm điêu khắc; "sculptor" là người.
+photographer | A professional ___ will take pictures at the ceremony. | photographer; photograph; photography; photographic | Người chụp ảnh là nhiếp ảnh gia.
+anniversary | The hotel celebrated its fiftieth ___ with a large party. | anniversary; annually; university; annual | "Fiftieth anniversary": kỷ niệm năm mươi năm.
+organize | Ms. Webb was asked to ___ the company picnic. | organize; organization; organizer; organized | Sau "asked to" cần động từ gốc.
+participate | More than twenty schools will ___ in the competition. | participate; participant; participation; participating | Sau "will" cần động từ gốc: "participate in".
+guide | The tour ___ explained the history of the castle. | guide; guidance; guided; guideline | Người giải thích là hướng dẫn viên.
+crowd | A large ___ gathered to watch the parade. | crowd; crowded; crown; cloud | "A large crowd": đám đông lớn.
+festival | The annual film ___ attracts visitors from many countries. | festival; festive; factory; festively | "Film festival": liên hoan phim.
 `;
 
 export type WordQuestion = { sentence: string; options: string[]; why: string };

@@ -294,6 +294,128 @@ celebrate | to do something special for a happy event | They will celebrate with
 invitation | a request to come to an event | The invitation says seven o'clock. | Thiệp mời ghi bảy giờ. | send an invitation; accept an invitation | invite; inviting | -
 host | to provide the place and services for an event | The company will host a dinner for its clients. | Công ty sẽ tổ chức bữa tối cho khách hàng. | host an event; host a party | hostess | -
 speech | a talk given to a group of people | His speech lasted ten minutes. | Bài phát biểu của ông ấy kéo dài mười phút. | give a speech; opening speech | speak; speaker | -
+read | to look at words and understand them | Please read the notice before you sign. | Vui lòng đọc thông báo trước khi ký. | read a book; read aloud | reader; reading | -
+write | to put words on paper or a screen | Did you write the address down? | Bạn đã viết địa chỉ xuống chưa? | write a letter; write down | writer; writing; written | -
+ask | to say something because you want information | May I ask a question? | Tôi hỏi một câu được không? | ask a question; ask for help | - | -
+answer | to reply to a question or a call | Nobody could answer the question. | Không ai trả lời được câu hỏi. | answer the phone; answer a question | - | -
+carry | to hold something and take it somewhere | I can carry that bag for you. | Tôi có thể xách túi đó giúp bạn. | carry a bag; carry out | carrier | -
+sit | to rest on a chair or seat | Please sit down and wait. | Mời ngồi và chờ một lát. | sit down; sit at a table | - | seat
+stand | to be on your feet | Some passengers had to stand on the bus. | Vài hành khách phải đứng trên xe buýt. | stand up; stand in line | standing | -
+look | to turn your eyes toward something | They look at the menu together. | Họ cùng nhau nhìn thực đơn. | look at; look for | - | see
+often | many times | How often do you travel for work? | Bạn đi công tác thường xuyên thế nào? | how often; very often | - | -
+now | at this moment | I am leaving now. | Bây giờ tôi đi đây. | right now; from now on | - | -
+soon | in a short time from the present | I hope to see you soon. | Tôi mong sớm gặp bạn. | as soon as; very soon | sooner | early
+again | one more time | Can you say that again? | Bạn nói lại lần nữa được không? | once again; try again | - | against
+weekend | Saturday and Sunday | The museum is free every weekend. | Bảo tàng miễn phí mỗi cuối tuần. | on the weekend; last weekend | week; weekly | weekday
+morning | the early part of the day, before noon | The meeting is on Monday morning. | Cuộc họp vào sáng thứ Hai. | in the morning; good morning | - | -
+hour | a period of sixty minutes | We waited for an hour. | Chúng tôi đã đợi một tiếng. | half an hour; business hours | hourly | our
+recently | not long ago | The road was recently repaired. | Con đường mới được sửa gần đây. | until recently; more recently | recent | -
+above | in a higher place than | The shelf above the desk is full. | Cái kệ phía trên bàn đã đầy. | above the door; above average | - | over
+below | in a lower place than | The temperature fell below zero. | Nhiệt độ xuống dưới không độ. | below zero; the floor below | - | -
+inside | in or into a place or container | Please wait inside the office. | Vui lòng đợi bên trong văn phòng. | inside the box; look inside | - | -
+outside | not in a building or room | There is a bench outside the shop. | Có một cái ghế dài bên ngoài cửa hàng. | outside the building; go outside | outsider | -
+front | the part that faces forward | Please sign on the front of the card. | Vui lòng ký ở mặt trước của thẻ. | in front of; front desk | - | -
+building | a structure with walls and a roof | The building has twelve floors. | Tòa nhà có mười hai tầng. | office building; apartment building | build; builder | -
+window | an opening in a wall with glass in it | Please close the window. | Vui lòng đóng cửa sổ. | open the window; window seat | - | -
+bridge | something built so that people can cross a river or road | The new bridge opens in June. | Cây cầu mới thông xe vào tháng Sáu. | cross a bridge; under the bridge | - | -
+empty | with nothing or no one in it | The room was empty when we arrived. | Căn phòng trống khi chúng tôi đến. | empty seat; empty box | emptiness | -
+full | holding as much or as many as possible | The glass is full of water. | Cái ly đầy nước. | full of; full name | fully; fill | -
+heavy | weighing a lot | Be careful, the door is heavy. | Cẩn thận, cánh cửa nặng đấy. | heavy box; heavy traffic | heavily | -
+quiet | making little or no noise | Please be quiet during the test. | Vui lòng giữ yên lặng trong lúc kiểm tra. | quiet room; keep quiet | quietly | quite
+tall | having great height | He is tall and has short hair. | Anh ấy cao và tóc ngắn. | tall building; how tall | - | high
+bright | full of light | The bright lights hurt my eyes. | Đèn sáng quá làm tôi chói mắt. | bright color; bright light | brightly; brightness | -
+warm | a little hot, in a pleasant way | Bring a warm coat. | Hãy mang theo áo khoác ấm. | warm weather; keep warm | warmly; warmth | -
+correct | with no mistakes | All of her answers were correct. | Mọi câu trả lời của cô ấy đều đúng. | correct answer; correct address | correctly; correction; incorrect | collect
+recruit | to find new people to join a company | It is hard to recruit good drivers. | Khó tuyển được tài xế giỏi. | recruit staff; recruit volunteers | recruitment; recruiter | -
+seminar | a class or meeting where a small group studies a subject | About thirty people attended the seminar. | Khoảng ba mươi người dự hội thảo. | attend a seminar; training seminar | - | -
+instructor | a person who teaches a skill | Our instructor has taught here for ten years. | Người hướng dẫn của chúng tôi đã dạy ở đây mười năm. | driving instructor; fitness instructor | instruct; instruction; instructive | -
+shift | a period of work in a factory, hospital or store | She works the night shift. | Cô ấy làm ca đêm. | night shift; work a shift | - | -
+benefit | something good that you get, such as insurance from a job | Every full-time worker receives this benefit. | Mọi nhân viên toàn thời gian đều được hưởng phúc lợi này. | employee benefits; benefit from | beneficial; beneficiary | profit
+colleague | a person you work with | A colleague will take my place this week. | Một đồng nghiệp sẽ thay tôi tuần này. | former colleague; senior colleague | - | college
+absence | the state of not being present | Mr. Hill led the meeting in her absence. | Ông Hill chủ trì cuộc họp khi cô ấy vắng mặt. | in the absence of; leave of absence | absent; absentee | -
+evaluate | to decide how good something is | We need to evaluate the new system. | Chúng ta cần đánh giá hệ thống mới. | evaluate performance; evaluate a plan | evaluation; evaluator | -
+expertise | special knowledge or skill | We need someone with expertise in design. | Chúng tôi cần người có chuyên môn về thiết kế. | area of expertise; technical expertise | expert; expertly | -
+reference | a letter about your skills written by someone who knows you | Each applicant must provide a reference. | Mỗi ứng viên phải nộp một thư giới thiệu. | letter of reference; reference number | refer; referral | preference
+label | a small piece of paper on a product that gives information | Read the label before you wash the shirt. | Hãy đọc nhãn trước khi giặt áo. | price label; warning label | labeled | -
+cart | a basket on wheels that you push in a store | Return the cart when you are done. | Hãy trả xe đẩy khi dùng xong. | shopping cart; push a cart | - | card
+cashier | a person who takes money from customers | The cashier gave me the wrong change. | Thu ngân thối nhầm tiền cho tôi. | pay the cashier; store cashier | cash | -
+bargain | something sold for less than its usual price | You can find a bargain at the street market. | Bạn có thể tìm được món hời ở chợ đường phố. | bargain price; find a bargain | bargaining | -
+voucher | a ticket that can be used in place of money | This voucher is worth twenty dollars. | Phiếu này trị giá hai mươi đô la. | gift voucher; travel voucher | - | -
+grocery | food and other things for the home | He carried two grocery bags. | Anh ấy xách hai túi thực phẩm. | grocery store; grocery list | groceries; grocer | -
+replace | to put a new thing where an old one was | It is time to replace the carpet. | Đã đến lúc thay thảm. | replace a part; replace with | replacement; replaceable | -
+quantity | how much or how many there is | We bought a large quantity of paper. | Chúng tôi mua một số lượng lớn giấy. | large quantity; in quantity | - | quality
+ship | to send goods to a customer | Can you ship this package today? | Hôm nay bạn gửi gói hàng này được không? | ship an order; ship overseas | shipment; shipping | -
+affordable | not costing too much for most people | It is hard to find affordable housing here. | Khó tìm nhà ở giá phải chăng ở đây. | affordable price; affordable housing | afford; affordability | -
+balance | the amount of money left in a bank account | The balance is shown at the bottom of the page. | Số dư được ghi ở cuối trang. | account balance; check your balance | balanced | -
+debt | money that you owe | He wants to pay his debt by June. | Anh ấy muốn trả nợ trước tháng Sáu. | in debt; pay off a debt | debtor | -
+income | money that a person earns | Most of their income comes from the farm. | Phần lớn thu nhập của họ đến từ nông trại. | annual income; income tax | - | outcome
+financial | about money | We need financial advice. | Chúng tôi cần tư vấn tài chính. | financial report; financial problem | finance; financially | -
+statement | a printed list of the money going in and out of an account | The statement shows every payment. | Bản sao kê ghi mọi khoản thanh toán. | bank statement; make a statement | state | -
+wage | money paid for each hour or day of work | Workers asked for a higher wage. | Công nhân yêu cầu tiền công cao hơn. | hourly wage; minimum wage | - | salary
+bill | a piece of paper that says how much you must pay | Could we have the bill, please? | Cho chúng tôi xin hóa đơn. | pay a bill; phone bill | billing | -
+credit | a way of buying now and paying later | They bought the car on credit. | Họ mua xe trả góp. | credit card; on credit | creditor; creditable | -
+interest | extra money paid on money that is borrowed or saved | The interest on the loan is high. | Tiền lãi của khoản vay cao. | interest rate; pay interest | interested; interesting | -
+afford | to have enough money to buy something | Many families cannot afford this school. | Nhiều gia đình không đủ tiền cho con học trường này. | can afford; afford to buy | affordable; affordability | effort
+market | the people who want to buy a certain product | They hope to enter the Asian market. | Họ hy vọng thâm nhập thị trường châu Á. | stock market; on the market | marketing; marketable | -
+consumer | a person who buys and uses goods | The law protects the consumer. | Luật này bảo vệ người tiêu dùng. | consumer goods; consumer demand | consume; consumption | customer
+trend | the general direction in which things are changing | Working from home is a growing trend. | Làm việc tại nhà là xu hướng đang tăng. | current trend; market trend | trendy | -
+release | to make something available to the public | The studio plans to release the film in May. | Hãng phim dự định phát hành phim vào tháng Năm. | release a product; press release | - | relieve
+annual | happening once every year | The annual picnic is on Saturday. | Buổi dã ngoại hằng năm vào thứ Bảy. | annual meeting; annual report | annually | manual
+deal | a business arrangement | It was a good deal for both sides. | Đó là thỏa thuận có lợi cho cả hai bên. | make a deal; close a deal | dealer | -
+branch | one of the local offices of a company | Visit the branch nearest to you. | Hãy đến chi nhánh gần bạn nhất. | branch manager; local branch | - | brunch
+distribute | to give things out to many people or places | We distribute our products in ten countries. | Chúng tôi phân phối sản phẩm ở mười nước. | distribute to; distribute copies | distribution; distributor | contribute
+sponsor | to pay for an event in return for advertising | We are looking for a company to sponsor the event. | Chúng tôi đang tìm công ty tài trợ sự kiện. | sponsor an event; sponsor a team | sponsorship | -
+innovative | new, original and clever | It is an innovative way to save water. | Đó là cách tiết kiệm nước sáng tạo. | innovative product; innovative idea | innovate; innovation; innovator | -
+flavor | the taste of a food or drink | Lemon adds flavor to the fish. | Chanh làm tăng hương vị cho món cá. | rich flavor; add flavor | flavorful; flavored | favor
+kitchen | a room where food is prepared | The kitchen is next to the dining room. | Nhà bếp ở cạnh phòng ăn. | kitchen staff; in the kitchen | - | chicken
+serve | to give food or drink to someone | They serve coffee after dinner. | Họ phục vụ cà phê sau bữa tối. | serve food; serve customers | server; service; serving | -
+tip | extra money given to a waiter or driver | A tip is not included in the price. | Giá chưa gồm tiền boa. | leave a tip; give a tip | - | -
+recommend | to say that something is good and worth trying | I recommend the fish. | Tôi gợi ý món cá. | highly recommend; recommend doing | recommendation | -
+order | to ask for food or goods | I would like to order a sandwich. | Tôi muốn gọi một bánh kẹp. | order online; order food | - | -
+salad | a cold dish of raw vegetables | I will have a salad and some water. | Cho tôi một món rau trộn và nước. | fruit salad; green salad | - | -
+meal | food eaten at one time, such as lunch | The price includes one meal a day. | Giá đã gồm một bữa ăn mỗi ngày. | hot meal; skip a meal | - | -
+bake | to cook in an oven | Bake the cake for thirty minutes. | Nướng bánh trong ba mươi phút. | bake bread; bake a cake | baker; bakery; baked | -
+taste | to have a certain flavor | Does it taste too sweet? | Nó có ngọt quá không? | taste good; taste like | tasty; tasteful | test
+exercise | to move your body to stay strong and well | Many employees exercise during lunch. | Nhiều nhân viên tập thể dục vào giờ trưa. | exercise regularly; exercise outdoors | - | -
+medicine | something you take when you are ill to get better | Keep all medicine away from children. | Để mọi loại thuốc xa tầm tay trẻ em. | take medicine; cough medicine | medical; medication; medicinal | -
+dentist | a doctor who takes care of teeth | The dentist said my teeth were fine. | Nha sĩ nói răng tôi tốt. | see a dentist; go to the dentist | dental; dentistry | -
+disease | an illness that affects people, animals or plants | The disease spreads quickly. | Căn bệnh lây lan nhanh. | heart disease; prevent disease | - | -
+nurse | a person trained to care for people who are ill | Ask the nurse for some water. | Hãy xin y tá ít nước. | head nurse; school nurse | nursing; nursery | -
+pain | the feeling you have when part of your body hurts | The pain went away after an hour. | Cơn đau hết sau một tiếng. | back pain; in pain | painful; painless; painfully | -
+diet | the food that a person usually eats | You need more fruit in your diet. | Bạn cần thêm trái cây trong chế độ ăn. | balanced diet; on a diet | dietary; dietitian | -
+examine | to look at someone or something carefully | Experts will examine the painting. | Các chuyên gia sẽ xem xét kỹ bức tranh. | examine a patient; examine closely | examination; examiner; exam | -
+prevent | to stop something from happening | This lid will prevent accidents. | Cái nắp này giúp ngăn ngừa tai nạn. | prevent from; prevent disease | prevention; preventive | -
+healthy | good for your body, or not ill | She eats well and stays healthy. | Cô ấy ăn uống tốt và luôn khỏe mạnh. | healthy food; stay healthy | health; healthily; unhealthy | -
+electrician | a person who puts in and repairs wires and lights | Call an electrician to fix the switch. | Hãy gọi thợ điện sửa công tắc. | call an electrician; licensed electrician | electric; electrical; electricity | -
+neighborhood | an area of a town where people live | There are many cafés in this neighborhood. | Khu này có nhiều quán cà phê. | quiet neighborhood; in the neighborhood | neighbor; neighboring | -
+property | land or buildings that someone owns | He sold the property last spring. | Ông ấy đã bán bất động sản đó mùa xuân năm ngoái. | private property; property manager | - | properly
+closet | a small room or space for keeping clothes | The bedroom has a large closet. | Phòng ngủ có tủ âm tường lớn. | walk-in closet; storage closet | - | closed
+drawer | a box in a desk that slides in and out | Please close the drawer. | Vui lòng đóng ngăn kéo. | desk drawer; bottom drawer | draw | -
+architect | a person who designs houses and other structures | A famous architect designed the library. | Một kiến trúc sư nổi tiếng đã thiết kế thư viện. | hire an architect; landscape architect | architecture; architectural | -
+garden | a piece of land where flowers or vegetables are grown | The hotel has a beautiful garden. | Khách sạn có khu vườn đẹp. | flower garden; in the garden | gardener; gardening | -
+entrance | the door or gate where you go in | Meet me at the entrance at noon. | Gặp tôi ở lối vào lúc trưa nhé. | main entrance; entrance fee | enter; entry | exit
+roof | the top covering of a house | The house has a red roof. | Ngôi nhà có mái đỏ. | on the roof; roof repair | roofing | room
+relocate | to move to a new place | Our company plans to relocate next year. | Công ty chúng tôi dự định chuyển địa điểm năm sau. | relocate to; relocate an office | relocation; location | -
+component | one of the parts of a machine | A small component was missing. | Thiếu một linh kiện nhỏ. | key component; electronic component | - | -
+material | what something is made of | This material is easy to clean. | Vật liệu này dễ lau chùi. | raw material; building material | - | -
+tool | something held in the hand to do a job | A hammer is a useful tool. | Búa là một dụng cụ hữu ích. | power tool; tool box | - | -
+manufacture | to make goods in large amounts, using machines | The two companies manufacture car parts. | Hai công ty sản xuất phụ tùng ô tô. | manufacture goods; manufacture cars | manufacturer; manufacturing | -
+battery | a thing that gives electricity to a phone or toy | The battery in my phone is dead. | Điện thoại của tôi hết pin. | battery life; charge a battery | - | -
+engineer | a person who designs machines, roads or bridges | She is a software engineer. | Cô ấy là kỹ sư phần mềm. | chief engineer; civil engineer | engineering; engine | -
+production | the process of making goods | Car production rose last year. | Sản lượng ô tô tăng năm ngoái. | production line; mass production | produce; product; productive; producer | -
+maintain | to keep something in good condition | Two workers maintain the elevators. | Hai công nhân bảo trì thang máy. | maintain equipment; maintain a building | maintenance | contain
+sample | a small amount that shows what the rest is like | You may take a free sample. | Bạn có thể lấy một mẫu dùng thử miễn phí. | free sample; test a sample | sampling | simple
+protective | used to keep someone or something safe | The phone comes with a protective case. | Điện thoại có kèm ốp bảo vệ. | protective clothing; protective gear | protect; protection; protector | -
+concert | a show where music is played | We have two tickets for the concert. | Chúng tôi có hai vé xem hòa nhạc. | outdoor concert; concert hall | - | -
+theater | a place where plays or films are shown | The old theater will be rebuilt. | Nhà hát cũ sẽ được xây lại. | movie theater; go to the theater | theatrical | -
+sculpture | a work of art made from stone, wood or metal | The sculpture is made of glass. | Tác phẩm điêu khắc làm bằng thủy tinh. | stone sculpture; modern sculpture | sculptor | -
+photographer | a person whose job is to take pictures | We hired a photographer for the wedding. | Chúng tôi thuê nhiếp ảnh gia cho đám cưới. | professional photographer | photograph; photography; photographic | -
+anniversary | a day when people remember something that happened in an earlier year | They had dinner on their anniversary. | Họ ăn tối vào ngày kỷ niệm. | wedding anniversary; celebrate an anniversary | - | -
+organize | to plan and prepare an event | Who will organize the party? | Ai sẽ tổ chức bữa tiệc? | organize a meeting; organize files | organizer; organization; organized | -
+participate | to take part in something | All staff are invited to participate in the survey. | Toàn bộ nhân viên được mời tham gia khảo sát. | participate in; actively participate | participant; participation | -
+guide | a person who shows visitors around | Follow the guide with the blue flag. | Hãy đi theo hướng dẫn viên cầm cờ xanh. | tour guide; travel guide | guidance; guided | -
+crowd | a large number of people in one place | The crowd cheered loudly. | Đám đông reo hò ầm ĩ. | large crowd; draw a crowd | crowded | -
+festival | a time with special events, music or food | The town holds a music festival each summer. | Thị trấn tổ chức lễ hội âm nhạc mỗi mùa hè. | film festival; music festival | festive | -
 `;
 
 type Details = {

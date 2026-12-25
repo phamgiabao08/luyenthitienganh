@@ -72,7 +72,7 @@ Trình duyệt chỉ cho dùng micro ở `localhost` hoặc địa chỉ `https:
 
 ## Nội dung
 
-- `src/content/grammar.ts`: 16 bài ngữ pháp. `src/content/vocabulary.ts`: 288 từ theo 15 chủ đề (chi tiết từng từ ở `vocabulary-details.ts`, câu kiểu Part 5 ở `vocabulary-questions.ts`, cặp dễ nhầm ở `confused-words.ts`).
+- `src/content/grammar.ts`: 16 bài ngữ pháp. `src/content/vocabulary.ts`: 410 từ theo 15 chủ đề (chi tiết từng từ ở `vocabulary-details.ts`, câu kiểu Part 5 ở `vocabulary-questions.ts`, cặp dễ nhầm ở `confused-words.ts`).
 - `scripts/bank/`: câu hỏi luyện tập. Mỗi câu có mã `key` riêng; thêm câu mới với mã mới, lần chạy `npm run dev` sau sẽ tự nạp. Sửa câu đã nạp thì sửa ở trang quản trị.
 - Audio là giọng máy. Tạo audio còn thiếu: xem đầu file `scripts/make-audio.py`.
 

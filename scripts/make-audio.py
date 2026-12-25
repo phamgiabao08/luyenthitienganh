@@ -15,6 +15,41 @@ import sys
 import numpy as np
 from kokoro_onnx import Kokoro
 
+# Những từ bộ phiên âm tự động đọc sai trọng âm hoặc khác phiên âm trên website: (cách đọc sai, cách đọc đúng).
+FIXES = {
+    "en-us": [
+        ("tɹˈeɪniː", "tɹeɪnˈiː"),  # trainee
+        ("ɪntˈɜːnʃɪp", "ˈɪntɜːnʃˌɪp"),  # internship
+        ("ɹᵻfˈʌnd", "ɹˈiːfʌnd"),  # refund (danh từ)
+        ("dˈɪstɹɪbjˌuːt", "dɪstɹˈɪbjuːt"),  # distribute
+        ("ɹˈaʊt", "ɹˈuːt"),  # route
+        ("bˈʌfɪt", "bəfˈeɪ"),  # buffet
+        ("ɐtˈɛndiː", "ətɛndˈiː"),  # attendee
+        ("kəntɹˈæktɚ", "kˈɑːntɹæktɚ"),  # contractor
+        ("ɹᵻloʊkˈeɪt", "ɹiːlˈoʊkeɪt"),  # relocate
+        ("ʌpkˈʌmɪŋ", "ˈʌpkʌmɪŋ"),  # upcoming
+        ("hɛdkwˈɔːɹɾɚz", "hˈɛdkwɔːɹɾɚz"),  # headquarters
+    ],
+    "en-gb": [
+        ("tɹˈeɪniː", "tɹeɪnˈiː"),
+        ("ɪntˈɜːnʃɪp", "ˈɪntɜːnʃˌɪp"),
+        ("ɹɪfˈʌnd", "ɹˈiːfʌnd"),
+        ("dˈɪstɹɪbjˌuːt", "dɪstɹˈɪbjuːt"),
+        ("bˈʌfɪt", "bˈʊfeɪ"),
+        ("ɐtˈɛndiː", "ətɛndˈiː"),
+        ("ɹɪləʊkˈeɪt", "ɹiːləʊkˈeɪt"),
+        ("ʌpkˈʌmɪŋ", "ˈʌpkʌmɪŋ"),
+    ],
+}
+
+
+def phonemes(text, lang):
+    out = kokoro.tokenizer.phonemize(text, lang)
+    for wrong, right in FIXES[lang]:
+        out = out.replace(wrong, right)
+    return out
+
+
 model, voices, public = sys.argv[1:4]
 kokoro = Kokoro(model, voices)
 made = 0
@@ -27,7 +62,7 @@ for job in json.load(sys.stdin):
     pieces, rate = [], 24000
     for part in job["segments"]:
         lang = "en-gb" if part["voice"][0] == "b" else "en-us"
-        samples, rate = kokoro.create(part["text"], voice=part["voice"], speed=0.95, lang=lang)
+        samples, rate = kokoro.create(phonemes(part["text"], lang), voice=part["voice"], speed=0.95, lang=lang, is_phonemes=True)
         pieces += [samples, np.zeros(int(rate * part["pause"]), dtype=np.float32)]
     pcm = (np.clip(np.concatenate(pieces), -1, 1) * 32767).astype("<i2").tobytes()
     subprocess.run(

@@ -265,12 +265,12 @@ describe("ôn từ vựng", () => {
       for (const q of p.practice) expect(q.sentence, p.slug).toContain("___");
     }
   });
-  it("bài học có 10 đến 15 từ, hai chủ đề đủ 30 từ", () => {
+  it("bài học có 10 đến 15 từ, chủ đề TOEIC đủ 30 từ, nhóm cơ bản đủ 20 từ", () => {
     for (const t of TOPICS) {
       expect(lessonsOf(t).flat()).toEqual(t.words);
       for (const lesson of lessonsOf(t)) expect(lesson.length >= 10 && lesson.length <= 15, t.slug).toBe(true);
     }
-    expect(TOPICS.filter((t) => t.words.length >= 30).length).toBeGreaterThanOrEqual(2);
+    for (const t of TOPICS) expect(t.words.length, t.slug).toBeGreaterThanOrEqual(t.level === "toeic" ? 30 : 20);
   });
 });
 
