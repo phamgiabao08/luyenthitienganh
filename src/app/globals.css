@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --color-ink: #14213d;
+  --color-muted: #55617a;
+  --color-line: #d9dfe9;
+  --color-wash: #f2f5fa;
+  --color-brand: #1746a2;
+  --color-brand-dark: #10357d;
+  --color-mark: #ffd447;
+  --color-danger: #b3261e;
+  --color-danger-wash: #fcecea;
+  --color-success: #17683a;
+  --color-success-wash: #e4f4ea;
+}
+
+@layer base {
+  body {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-white px-4 font-medium text-ink transition-colors hover:bg-wash disabled:opacity-60;
+  }
+  /* 16px để iPhone không tự phóng to khi chạm vào ô nhập */
+  .field {
+    @apply block min-h-11 w-full rounded-lg border border-[#8b96aa] bg-white px-3 py-2 text-base text-ink;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold;
+  }
+}

@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { eq } from "drizzle-orm";
+import Link from "next/link";
+import { PartList } from "@/components/part-list";
+import { db } from "@/db";
+import { profiles } from "@/db/schema";
+import { recentAttempts } from "@/lib/attempts";
+import { daysUntil } from "@/lib/goal";
+import { requireUser } from "@/lib/session";
+import { PARTS } from "@/lib/taxonomy";
+import { GoalForm } from "./goal-form";
+
+export const metadata: Metadata = { title: "Của tôi" };
+
+const dateFormat = new Intl.DateTimeFormat("vi-VN", {
+  timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric",
+});
+
+function countdown(examDate: string | null | undefined) {
+  if (!examDate) return "Đặt ngày thi để biết bạn còn bao nhiêu thời gian.";
+  const days = daysUntil(examDate);
+  if (days < 0) return "Ngày thi đã qua. Hãy đặt ngày thi mới.";
+  return days === 0 ? "Hôm nay là ngày thi. Chúc bạn làm bài tốt!" : `Còn ${days} ngày đến kỳ thi.`;
+}
+
+export default async function DashboardPage() {
+  const user = await requireUser();
+  const [[profile], history] = await Promise.all([
+    db.select().from(profiles).where(eq(profiles.userId, user.id)),
+    recentAttempts(user.id),
+  ]);
+  return (
+    <>
+      <h1 className="text-3xl font-bold wrap-anywhere">Chào {user.name}</h1>
+      <p className="mt-2 text-lg text-muted">{countdown(profile?.examDate)}</p>
+      <section className="my-10 rounded-xl bg-wash p-5 sm:p-6">
+        <h2 className="mb-4 text-xl font-bold">Mục tiêu</h2>
+        <GoalForm targetScore={profile?.targetScore ?? null} examDate={profile?.examDate ?? null} />
+      </section>
+      <h2 className="mb-4 text-xl font-bold">Chọn dạng bài</h2>
+      <PartList />
+      <h2 className="mt-10 mb-4 text-xl font-bold">Bài đã làm gần đây</h2>
+      {history.length ? (
+        <ul className="divide-y divide-line border-y border-line">
+          {history.map((a) => (
+            <li key={a.id}>
+              <Link href={`/ket-qua/${a.id}`} className="flex flex-wrap justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
+                <span>
+                  <span className="font-medium">{PARTS[a.part].skill} {PARTS[a.part].name}</span>
+                  {a.mode === "review" && <span className="text-muted">, ôn câu sai</span>}
+                </span>
+                <span className="text-muted">
+                  Đúng {a.right} / {a.total}, {a.submittedAt && dateFormat.format(a.submittedAt)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-muted">Bạn chưa nộp bài nào. Kết quả sẽ hiện ở đây sau bài đầu tiên.</p>
+      )}
+    </>
+  );
+}
