@@ -4,6 +4,7 @@ import { WORDS } from "@/content/vocabulary";
 import { PartList } from "@/components/part-list";
 import { Photo } from "@/components/photo";
 import { SKILL, SKILL_NAMES, SkillIcon } from "@/components/skill";
+import { StatsBar } from "@/components/stats-bar";
 import { getUser } from "@/lib/session";
 
 const STEPS = [
@@ -16,7 +17,7 @@ export default async function Home() {
   const user = await getUser();
   return (
     <>
-      <section className="relative mb-14 overflow-hidden rounded-3xl bg-navy text-white">
+      <section className="relative mb-5 overflow-hidden rounded-3xl bg-navy text-white">
         <Photo eager src="/images/giao-dien/trang-chu.webp" className="h-52 w-full sm:h-64 md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[46%]" />
         <div className="relative px-6 py-9 sm:px-10 sm:py-14 md:w-[56%]">
           <h1 className="text-3xl leading-tight font-bold text-balance sm:text-5xl sm:leading-tight">Luyện TOEIC đủ Nghe, Nói, Đọc, Viết</h1>
@@ -29,6 +30,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <StatsBar />
       <section className="pb-14">
         <h2 className="mb-5 text-2xl font-bold">Bạn muốn luyện kỹ năng nào?</h2>
         <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
