@@ -4,10 +4,9 @@ import { cache } from "react";
 import { db } from "@/db";
 import { attemptItems, attempts, questions } from "@/db/schema";
 import { getAttempt, groupSets, singleQuestions } from "./attempts";
-import { BLUEPRINT, type ExamKind, isListening, PART_7, pickExact, READING_MINUTES, type Section } from "./exam";
+import { BLUEPRINT, type ExamKind, hasBothSections, isListening, PART_7, pickExact, READING_MINUTES, type Section } from "./exam";
 import { type PartId, PARTS } from "./taxonomy";
 
-const READING_MS = READING_MINUTES * 60_000;
 /** Bù cho lúc mạng chậm khi hết giờ. */
 const GRACE_MS = 30_000;
 
@@ -20,10 +19,12 @@ async function composePart(part: PartId, size: number, userId: string): Promise<
     return ids.length === size ? ids : null;
   }
   const sets = await groupSets(part, userId);
+  // Đề đủ 54 câu mới có bài đôi và bài ba; đề ngắn chỉ dùng bài đơn.
   if (part !== "reading_7") return pickExact(sets, size)?.flatMap((s) => s.ids) ?? null;
   // Bài nhiều văn bản được đánh dấu bằng dòng "[Text 1: ...]".
   const texts = (passage: string) => passage.match(/^\[Text \d/gm)?.length ?? 1;
   const byTexts = (n: number) => sets.filter((s) => texts(s.passage) === n);
+  if (size < 54) return pickExact(byTexts(1), size)?.flatMap((s) => s.ids) ?? null;
   const singles = pickExact(byTexts(1), PART_7.singleQuestions);
   const doubles = byTexts(2).slice(0, PART_7.doubles);
   const triples = byTexts(3).slice(0, PART_7.triples);
@@ -49,8 +50,9 @@ export async function createExam(userId: string, kind: ExamKind): Promise<{ id: 
   });
 }
 
-export function readingDeadline(exam: { readingStartedAt: Date | null }) {
-  return exam.readingStartedAt ? new Date(exam.readingStartedAt.getTime() + READING_MS) : null;
+export function readingDeadline(exam: { readingStartedAt: Date | null; examKind: ExamKind | null }) {
+  if (!exam.readingStartedAt) return null;
+  return new Date(exam.readingStartedAt.getTime() + READING_MINUTES[exam.examKind ?? "full"] * 60_000);
 }
 
 /** Bài thi của chính người này. Quá giờ Reading mà chưa nộp thì tự nộp với những câu đã lưu. */
@@ -103,7 +105,7 @@ export async function saveExam(id: string, userId: string, choices: (number | nu
 
 export async function startReading(id: string, userId: string, choices: (number | null)[]) {
   const exam = await getExam(id, userId);
-  if (!exam || exam.submittedAt || exam.examKind !== "full" || exam.readingStartedAt) return;
+  if (!exam || exam.submittedAt || !hasBothSections(exam.examKind) || exam.readingStartedAt) return;
   await saveChoices(exam, choices);
   await db.update(attempts).set({ readingStartedAt: new Date() }).where(and(eq(attempts.id, id), isNull(attempts.readingStartedAt)));
 }
@@ -116,6 +118,13 @@ export async function submitExam(id: string, userId: string, choices: (number | 
     await db.update(attempts).set({ submittedAt: new Date() }).where(and(eq(attempts.id, id), isNull(attempts.submittedAt)));
   }
   return true;
+}
+
+/** Số bài đã nộp của từng loại, trên toàn website. */
+export async function examTotals() {
+  const rows = await db.select({ kind: attempts.examKind, n: count() }).from(attempts)
+    .where(and(eq(attempts.mode, "exam"), isNotNull(attempts.submittedAt))).groupBy(attempts.examKind);
+  return new Map(rows.map((r) => [r.kind, r.n]));
 }
 
 export type SectionScore = { section: Section; right: number; total: number };

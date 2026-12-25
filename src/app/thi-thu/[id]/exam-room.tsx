@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { buildUnits, type ExamKind, isListening } from "@/lib/exam";
+import { buildUnits, type ExamKind, hasBothSections, isListening, READING_MINUTES } from "@/lib/exam";
 import type { PublicQuestion } from "@/lib/public-question";
 import { beginReading, finishExam, saveProgress } from "../actions";
 import { ListeningRoom } from "./listening-room";
@@ -109,7 +109,7 @@ export function ExamRoom({ id, kind, questions, saved, cursor, readingLeftMs }: 
     <>
       {reading
         ? <ReadingRoom {...common} units={units.filter((u) => !isListening(u.part))} leftMs={readingLeftMs} onFinish={finish} />
-        : <ListeningRoom {...common} units={listeningUnits} startAt={cursor} onMove={move} onDone={kind === "full" ? toReading : finish} last={kind !== "full"} />}
+        : <ListeningRoom {...common} units={listeningUnits} startAt={cursor} onMove={move} onDone={hasBothSections(kind) ? toReading : finish} last={!hasBothSections(kind)} readingMinutes={READING_MINUTES[kind]} />}
       <div role="status" className="mx-auto mt-4 max-w-2xl">
         {offline && <p className="text-danger">Đang mất kết nối. Câu trả lời được giữ trên thiết bị này và sẽ được lưu khi có mạng lại.</p>}
         {error && <p className="text-danger">{error}</p>}

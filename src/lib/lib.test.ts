@@ -421,6 +421,8 @@ describe("thi thử", () => {
   it("đề có đúng 200 câu", () => {
     const total = (kind: keyof typeof BLUEPRINT) => BLUEPRINT[kind].reduce((n, b) => n + b.count, 0);
     expect([total("full"), total("listening"), total("reading")]).toEqual([200, 100, 100]);
+    expect(total("mini")).toBe(48);
+    expect(new Set(BLUEPRINT.mini.map((b) => b.part)).size).toBe(7);
   });
   it("ghép bộ câu vừa đúng số lượng, ưu tiên bộ đứng trước", () => {
     expect(pickExact([set("a", 4), set("b", 3), set("c", 2), set("d", 2)], 7)?.map((s) => s.id)).toEqual(["a", "b"]);
@@ -434,6 +436,14 @@ describe("thi thử", () => {
     expect(pickExact(sets.filter((s) => s.texts === 1), 29)).not.toBeNull();
     expect(sets.filter((s) => s.texts === 2).length).toBeGreaterThanOrEqual(2);
     expect(sets.filter((s) => s.texts === 3).length).toBeGreaterThanOrEqual(3);
+  });
+  it("ghép được Mini Test từ ngân hàng hiện có", () => {
+    for (const { part, count } of BLUEPRINT.mini) {
+      const sets = groups.filter((g) => g.part === part && !/^\[Text 2/m.test(g.passage)).map((g) => ({ ids: g.questions.map((q) => q.prompt) }));
+      if (sets.length) expect(pickExact(sets, count), part).not.toBeNull();
+    }
+    const [mini, full] = [scoreRange("reading", 14, 28), scoreRange("reading", 50, 100)];
+    expect(mini.high - mini.low).toBeGreaterThan(full.high - full.low);
   });
   it("chia màn hình: từng bài nghe, trang 10 câu Part 5, trọn bài đọc", () => {
     const q = (part: string, groupId: string | null) => ({ part, groupId }) as ReturnType<typeof toPublicQuestion>;

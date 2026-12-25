@@ -11,12 +11,13 @@ type Props = {
   units: ExamUnit[]; startAt: number; choices: Choices; pending: boolean;
   /** Bài thi chỉ có Listening: hết phần này là nộp. */
   last: boolean;
+  readingMinutes: number;
   choose: (position: number, value: number) => void; onMove: (cursor: number) => void; onDone: () => void;
 };
 type Phase = "ready" | "playing" | "answering" | "failed" | "done";
 
 /** Phát lần lượt từng bài nghe, mỗi bài một lần, chừa thời gian trả lời rồi tự sang bài kế. */
-export function ListeningRoom({ units, startAt, choices, choose, onMove, onDone, pending, last }: Props) {
+export function ListeningRoom({ units, startAt, choices, choose, onMove, onDone, pending, last, readingMinutes }: Props) {
   const [index, setIndex] = useState(Math.min(startAt, units.length));
   const [phase, setPhase] = useState<Phase>(startAt >= units.length ? "done" : "ready");
   const [progress, setProgress] = useState(0);
@@ -104,7 +105,7 @@ export function ListeningRoom({ units, startAt, choices, choose, onMove, onDone,
         <>
           <h1 className="text-3xl font-bold">Hết phần Listening</h1>
           <p className="mt-3 max-w-prose text-lg text-muted">
-            {last ? "Bạn đã nghe hết các bài. Nộp bài để xem kết quả." : "Nghỉ một chút nếu cần. Khi bấm bắt đầu, đồng hồ 75 phút của phần Reading sẽ chạy và bạn không quay lại Listening được nữa."}
+            {last ? "Bạn đã nghe hết các bài. Nộp bài để xem kết quả." : `Nghỉ một chút nếu cần. Khi bấm bắt đầu, đồng hồ ${readingMinutes} phút của phần Reading sẽ chạy và bạn không quay lại Listening được nữa.`}
           </p>
           <button type="button" className="btn mt-6" disabled={pending} onClick={onDone}>
             {pending ? "Đang mở…" : last ? "Nộp bài" : "Bắt đầu phần Reading"}

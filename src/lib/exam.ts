@@ -3,7 +3,7 @@ import type { PartId } from "./taxonomy";
 
 // Quy tắc của bài thi thử. Không đụng database và mạng: dùng cả ở máy chủ, trình duyệt và trong test.
 
-export const EXAM_KINDS = ["full", "listening", "reading"] as const;
+export const EXAM_KINDS = ["full", "mini", "listening", "reading"] as const;
 export type ExamKind = (typeof EXAM_KINDS)[number];
 
 type Block = { part: PartId; count: number };
@@ -11,16 +11,27 @@ const LISTENING: Block[] = [
   { part: "listening_1", count: 6 }, { part: "listening_2", count: 25 }, { part: "listening_3", count: 39 }, { part: "listening_4", count: 30 },
 ];
 const READING: Block[] = [{ part: "reading_5", count: 30 }, { part: "reading_6", count: 16 }, { part: "reading_7", count: 54 }];
-export const BLUEPRINT: Record<ExamKind, Block[]> = { full: [...LISTENING, ...READING], listening: LISTENING, reading: READING };
+/** Khoảng một phần tư đề, giữ đủ bảy phần. */
+const MINI: Block[] = [
+  { part: "listening_1", count: 2 }, { part: "listening_2", count: 6 }, { part: "listening_3", count: 6 }, { part: "listening_4", count: 6 },
+  { part: "reading_5", count: 12 }, { part: "reading_6", count: 4 }, { part: "reading_7", count: 12 },
+];
+export const BLUEPRINT: Record<ExamKind, Block[]> = { full: [...LISTENING, ...READING], mini: MINI, listening: LISTENING, reading: READING };
 
-export const READING_MINUTES = 75;
+/** Thời gian Reading. Mini Test giữ nhịp như đề thật: 45 giây mỗi câu. */
+export const READING_MINUTES: Record<ExamKind, number> = { full: 75, mini: 21, listening: 0, reading: 75 };
+/** Bài có cả hai phần, làm Listening trước rồi mới sang Reading. */
+export const hasBothSections = (kind: ExamKind) => kind === "full" || kind === "mini";
+/** Số câu của một bài thi. */
+export const examSize = (kind: ExamKind) => BLUEPRINT[kind].reduce((n, b) => n + b.count, 0);
 /** Đề thật: 5 bài đôi và bài ba, còn lại là bài đơn. */
 export const PART_7 = { doubles: 2, triples: 3, singleQuestions: 29 };
 
-export const EXAM_INFO: Record<ExamKind, { label: string; detail: string }> = {
-  full: { label: "Trọn bộ", detail: `200 câu: Listening khoảng 30 phút, rồi Reading ${READING_MINUTES} phút.` },
-  listening: { label: "Chỉ Listening", detail: "100 câu, khoảng 30 phút. Mỗi bài chỉ được nghe một lần." },
-  reading: { label: "Chỉ Reading", detail: `100 câu trong ${READING_MINUTES} phút.` },
+export const EXAM_INFO: Record<ExamKind, { label: string; badge: string; minutes: number; detail: string }> = {
+  full: { label: "Trọn bộ", badge: "Full Test", minutes: 105, detail: "Đủ bảy phần như đề thật: Listening khoảng 30 phút, rồi Reading 75 phút." },
+  mini: { label: "Mini Test", badge: "Mini Test", minutes: 30, detail: "Đủ bảy phần nhưng ngắn, hợp khi bạn chỉ có nửa tiếng." },
+  listening: { label: "Chỉ Listening", badge: "Listening", minutes: 30, detail: "Part 1 đến Part 4. Mỗi bài chỉ được nghe một lần." },
+  reading: { label: "Chỉ Reading", badge: "Reading", minutes: 75, detail: "Part 5 đến Part 7, tự nộp khi hết giờ." },
 };
 
 export const DIRECTIONS: Partial<Record<PartId, string>> = {
@@ -87,8 +98,10 @@ export function scoreRange(section: Section, right: number, total: number): Rang
   const base = Math.min(Math.floor(step), 9);
   const curve = CURVE[section];
   const middle = curve[base] + (curve[base + 1] - curve[base]) * (step - base);
+  // Ít câu thì ước lượng kém chắc hơn, nên khoảng điểm phải rộng hơn.
+  const margin = MARGIN * Math.sqrt(100 / (total || 100));
   const round = (n: number) => Math.min(495, Math.max(5, Math.round(n / 5) * 5));
-  return { low: round(middle - MARGIN), high: round(middle + MARGIN) };
+  return { low: round(middle - margin), high: round(middle + margin) };
 }
 export const addRanges = (ranges: Range[]): Range => ({
   low: ranges.reduce((n, r) => n + r.low, 0), high: ranges.reduce((n, r) => n + r.high, 0),

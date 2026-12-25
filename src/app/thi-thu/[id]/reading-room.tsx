@@ -14,7 +14,7 @@ type Props = {
 };
 const WARN_MS = 5 * 60_000;
 
-/** Phần Reading: tự do chuyển giữa các bài, đánh dấu câu cần xem lại, tự nộp khi hết 75 phút. */
+/** Phần Reading: tự do chuyển giữa các bài, đánh dấu câu cần xem lại, tự nộp khi hết giờ. */
 export function ReadingRoom({ units, leftMs, choices, choose, onFinish, pending }: Props) {
   const [index, setIndex] = useState(0);
   const [left, setLeft] = useState(leftMs);

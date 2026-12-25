@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { StartButton } from "@/components/start-button";
-import { addRanges, EXAM_INFO, EXAM_KINDS, scoreRange } from "@/lib/exam";
+import { ExamCards } from "@/components/exam-cards";
+import { addRanges, EXAM_INFO, scoreRange } from "@/lib/exam";
 import { examHistory, unfinishedExam } from "@/lib/exams";
 import { getUser } from "@/lib/session";
 import { PART_IDS, PARTS } from "@/lib/taxonomy";
-import { beginExam } from "./actions";
 
 export const metadata: Metadata = {
   title: "Thi thử TOEIC", description: "Thi thử TOEIC Listening và Reading 200 câu, bấm giờ như thi thật, có ước lượng điểm.",
@@ -19,9 +18,9 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
   const missing = PART_IDS.find((p) => p === thieu);
   const [current, history] = user ? await Promise.all([unfinishedExam(user.id), examHistory(user.id)]) : [null, []];
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-5xl">
       <h1 className="text-3xl font-bold">Thi thử TOEIC</h1>
-      <p className="mt-2 max-w-prose text-lg text-muted">Đúng số câu và thứ tự các phần của đề thật. Làm xong bạn biết điểm ước lượng và phần nào đang kéo điểm xuống.</p>
+      <p className="mt-2 max-w-prose text-lg text-muted">Bài trọn bộ có đúng số câu và thứ tự các phần của đề thật. Làm xong bạn biết điểm ước lượng và phần nào đang kéo điểm xuống.</p>
       {missing && (
         <p role="alert" className="mt-5 rounded-lg bg-danger-wash px-4 py-3">Ngân hàng câu hỏi chưa đủ câu {PARTS[missing].skill} {PARTS[missing].name} để ghép thành một đề. Hãy thử lựa chọn khác.</p>
       )}
@@ -45,14 +44,7 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
         </ul>
       </section>
       {user ? (
-        <ul className="mt-6 divide-y divide-line border-y border-line">
-          {EXAM_KINDS.map((kind) => (
-            <li key={kind} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5">
-              <div><h3 className="text-lg font-bold">{EXAM_INFO[kind].label}</h3><p className="text-muted">{EXAM_INFO[kind].detail}</p></div>
-              <form action={beginExam}><input type="hidden" name="kind" value={kind} /><StartButton quiet={kind !== "full"}>Bắt đầu thi</StartButton></form>
-            </li>
-          ))}
-        </ul>
+        <section className="mt-8"><h2 className="mb-4 text-xl font-bold">Chọn bài thi</h2><ExamCards lobby /></section>
       ) : (
         <p className="mt-6 rounded-xl bg-wash p-5">Bài thi dài nên cần tài khoản để lưu bài giữa chừng.<br /><Link href="/dang-nhap" className="btn mt-3">Đăng nhập để thi</Link></p>
       )}

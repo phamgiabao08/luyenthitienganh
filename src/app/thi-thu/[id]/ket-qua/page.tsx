@@ -6,6 +6,7 @@ import { attemptResults } from "@/lib/attempts";
 import { formatDuration, scoreByTag } from "@/lib/attempt-input";
 import { addRanges, EXAM_INFO, isListening, scoreRange, type Section } from "@/lib/exam";
 import { getExam } from "@/lib/exams";
+import { partLevel } from "@/lib/part-level";
 import { requireUser } from "@/lib/session";
 import { PART_IDS, PARTS, tagLabel } from "@/lib/taxonomy";
 
@@ -49,7 +50,7 @@ export default async function ExamResultPage({ params, searchParams }: PageProps
       <p className="font-medium text-muted">Thi thử: {EXAM_INFO[exam.examKind].label}</p>
       <h1 className="mt-1 text-3xl font-bold">Điểm ước lượng: <span className="whitespace-nowrap tabular-nums">{total.low} – {total.high}</span></h1>
       <p className="mt-2 max-w-prose text-muted">
-        Thang điểm tối đa {sections.length * 495}. Đây là khoảng ước lượng để theo dõi tiến bộ: ETS dùng bảng quy đổi riêng cho từng đề và không công bố, nên điểm thật có thể khác.
+        Thang điểm tối đa {sections.length * 495}.{exam.examKind === "mini" && " Mini Test ít câu nên khoảng điểm rộng, kém chắc hơn bài trọn bộ."} Đây là khoảng ước lượng để theo dõi tiến bộ: ETS dùng bảng quy đổi riêng cho từng đề và không công bố, nên điểm thật có thể khác.
       </p>
 
       <ul className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
@@ -66,11 +67,11 @@ export default async function ExamResultPage({ params, searchParams }: PageProps
         <h2 className="mb-3 text-xl font-bold">Theo từng phần</h2>
         <ul className="space-y-4">
           {parts.map((p) => {
-            const percent = Math.round(p.right / p.total * 100);
+            const level = partLevel(p.right, p.total);
             return (
               <li key={p.id}>
-                <p className="flex justify-between gap-4"><span className="font-medium">{PARTS[p.id].name}</span><span className="shrink-0 tabular-nums">{p.right} / {p.total}</span></p>
-                <div aria-hidden className="mt-1.5 h-2 rounded-full bg-line"><div className="h-full rounded-full bg-brand" style={{ width: `${percent}%` }} /></div>
+                <p className="flex justify-between gap-4"><span className="font-medium">{PARTS[p.id].name}</span><span className="shrink-0 text-right tabular-nums">{p.right} / {p.total}<span className={`ml-2 font-semibold ${level.text}`}>{level.percent}%, {level.label}</span></span></p>
+                <div aria-hidden className="mt-1.5 h-2 rounded-full bg-line"><div className={`h-full rounded-full ${level.bar}`} style={{ width: `${level.percent}%` }} /></div>
               </li>
             );
           })}

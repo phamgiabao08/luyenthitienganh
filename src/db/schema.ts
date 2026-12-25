@@ -186,7 +186,7 @@ export const attempts = pgTable("attempts", {
   examKind: text("exam_kind", { enum: EXAM_KINDS }),
   /** Bài nghe kế tiếp cần phát, để tải lại trang không phải nghe lại từ đầu. */
   listeningCursor: smallint("listening_cursor").notNull().default(0),
-  /** Mốc tính 75 phút của phần Reading. */
+  /** Mốc bắt đầu tính giờ phần Reading. */
   readingStartedAt: timestamp("reading_started_at", { withTimezone: true }),
   createdAt,
   submittedAt: timestamp("submitted_at", { withTimezone: true }),

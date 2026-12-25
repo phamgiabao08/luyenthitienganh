@@ -1,20 +1,13 @@
 import Link from "next/link";
-import { LESSONS } from "@/content/grammar";
-import { WORDS } from "@/content/vocabulary";
+import { ExamCards } from "@/components/exam-cards";
+import { FeatureHighlights } from "@/components/feature-highlights";
 import { PartList } from "@/components/part-list";
 import { Photo } from "@/components/photo";
+import { Roadmap } from "@/components/roadmap";
 import { SKILL, SKILL_NAMES, SkillIcon } from "@/components/skill";
 import { StatsBar } from "@/components/stats-bar";
-import { getUser } from "@/lib/session";
 
-const STEPS = [
-  { title: "Nắm nền tảng", text: `Học ${WORDS.length.toLocaleString("vi-VN")} từ hay gặp qua tám dạng bài, từ nhận mặt đến nghe và tự gõ. Kèm ${LESSONS.length} bài ngữ pháp bằng tiếng Việt.`, href: "/tu-vung", action: "Bắt đầu với từ vựng" },
-  { title: "Luyện từng phần", text: "Làm câu dạng đề thi. Xem lời giải và biết mình yếu dạng nào ngay sau khi nộp.", href: "/luyen-tap", action: "Chọn phần để luyện" },
-  { title: "Sửa lỗi sai", text: "Câu sai được gom lại để làm lại đến khi đúng. Khi đã quen, hãy thi thử trọn bộ 200 câu để biết mình đang ở mức nào.", href: "/so-loi-sai", action: "Mở sổ lỗi sai" },
-];
-
-export default async function Home() {
-  const user = await getUser();
+export default function Home() {
   return (
     <>
       <section className="relative mb-5 overflow-hidden rounded-3xl bg-navy text-white">
@@ -32,6 +25,11 @@ export default async function Home() {
       </section>
       <StatsBar />
       <section className="pb-14">
+        <h2 className="text-2xl font-bold">Vào thi thử</h2>
+        <p className="mt-1 mb-5 max-w-prose text-muted">Bấm giờ như phòng thi, có ước lượng điểm và chỉ ra phần cần luyện thêm. Cần tài khoản để lưu bài.</p>
+        <ExamCards />
+      </section>
+      <section className="pb-14">
         <h2 className="mb-5 text-2xl font-bold">Bạn muốn luyện kỹ năng nào?</h2>
         <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {SKILL_NAMES.map((name) => (
@@ -48,20 +46,11 @@ export default async function Home() {
         </ul>
       </section>
       <section className="pb-14">
-        <h2 className="mb-5 text-2xl font-bold">Học theo ba bước</h2>
-        <ol className="grid gap-x-10 gap-y-8 md:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <li key={step.href} className="border-t-2 border-ink pt-4">
-              <h3 className="text-lg font-bold">{i + 1}. {step.title}</h3>
-              <p className="mt-1 text-muted">{step.text}</p>
-              <Link href={!user && step.href === "/so-loi-sai" ? "/dang-nhap?che-do=dang-ky" : step.href}
-                className="inline-block py-2 font-medium text-brand underline underline-offset-4">
-                {!user && step.href === "/so-loi-sai" ? "Tạo tài khoản để lưu lỗi sai" : step.action}
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <h2 className="text-2xl font-bold">Lộ trình theo chặng điểm</h2>
+        <p className="mt-1 mb-5 max-w-prose text-muted">Chọn chặng gần với điểm hiện tại của bạn. Mốc điểm chỉ để gợi ý nơi bắt đầu.</p>
+        <Roadmap />
       </section>
+      <FeatureHighlights />
       <section>
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6">
           <h2 className="text-2xl font-bold">Các phần của đề</h2>

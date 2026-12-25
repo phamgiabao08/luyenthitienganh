@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { EXAM_KINDS } from "@/lib/exam";
-import { createExam, saveExam, startReading, submitExam } from "@/lib/exams";
+import { createExam, saveExam, startReading, submitExam, unfinishedExam } from "@/lib/exams";
 import { requireUser } from "@/lib/session";
 
 const choicesInput = z.array(z.number().int().min(0).max(3).nullable()).max(200);
@@ -14,6 +14,8 @@ export async function beginExam(form: FormData) {
   const user = await requireUser();
   const kind = z.enum(EXAM_KINDS).safeParse(form.get("kind"));
   if (!kind.success) redirect("/thi-thu");
+  // Bấm từ trang khác khi còn bài dở: về phòng chờ để chọn thi tiếp hay bỏ, thay vì xóa mất bài đó.
+  if (form.get("from") !== "lobby" && await unfinishedExam(user.id)) redirect("/thi-thu");
   const result = await createExam(user.id, kind.data);
   redirect("id" in result ? `/thi-thu/${result.id}` : `/thi-thu?thieu=${result.missing}`);
 }
