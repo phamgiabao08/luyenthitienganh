@@ -5,6 +5,7 @@ import type { StoredCard } from "../lib/memory";
 import type { SpeakingFeedback } from "../lib/speaking-prompt";
 import type { SpeechResult } from "../lib/speech-score";
 import type { WritingFeedback } from "../lib/writing-prompt";
+import { EXAM_KINDS } from "../lib/exam";
 import { PART_IDS, STATUSES } from "../lib/taxonomy";
 import { MODES, SKILLS } from "../lib/vocab";
 
@@ -179,8 +180,14 @@ export const attempts = pgTable("attempts", {
   id: uuid("id").primaryKey().defaultRandom(),
   /** Trống khi khách làm thử. */
   userId: text("user_id").references(() => user.id, { onDelete: "cascade" }),
-  part: partEnum("part").notNull(),
-  mode: text("mode", { enum: ["practice", "review"] }).notNull().default("practice"),
+  /** Trống với bài thi thử, vì gồm nhiều phần. */
+  part: partEnum("part"),
+  mode: text("mode", { enum: ["practice", "review", "exam"] }).notNull().default("practice"),
+  examKind: text("exam_kind", { enum: EXAM_KINDS }),
+  /** Bài nghe kế tiếp cần phát, để tải lại trang không phải nghe lại từ đầu. */
+  listeningCursor: smallint("listening_cursor").notNull().default(0),
+  /** Mốc tính 75 phút của phần Reading. */
+  readingStartedAt: timestamp("reading_started_at", { withTimezone: true }),
   createdAt,
   submittedAt: timestamp("submitted_at", { withTimezone: true }),
 }, (t) => [index("attempts_user_idx").on(t.userId, t.submittedAt)]).enableRLS();

@@ -15,11 +15,13 @@ export default async function ResultPage({ params }: PageProps<"/ket-qua/[id]">)
   const user = await getUser();
   const attempt = await getAttempt((await params).id, user?.id ?? null);
   if (!attempt) notFound();
+  if (attempt.mode === "exam" || !attempt.part) redirect(`/thi-thu/${attempt.id}/ket-qua`);
   if (!attempt.submittedAt) redirect(`/lam-bai/${attempt.id}`);
   const items = await attemptResults(attempt.id);
   const right = items.filter((i) => i.correct).length;
   const byTag = scoreByTag(items.map((i) => ({ tags: i.question.tags, correct: i.correct })));
-  const part = PARTS[attempt.part];
+  const partId = attempt.part;
+  const part = PARTS[partId];
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -30,7 +32,7 @@ export default async function ResultPage({ params }: PageProps<"/ket-qua/[id]">)
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <form action={startAttempt}>
-          <input type="hidden" name="part" value={attempt.part} />
+          <input type="hidden" name="part" value={partId} />
           <input type="hidden" name="mode" value="practice" />
           <input type="hidden" name="size" value={items.length} />
           <StartButton>Làm bài khác</StartButton>
@@ -49,7 +51,7 @@ export default async function ResultPage({ params }: PageProps<"/ket-qua/[id]">)
         <ul className="divide-y divide-line border-y border-line">
           {byTag.map((t) => (
             <li key={t.tag} className="flex justify-between gap-4 py-2.5">
-              <span>{tagLabel(attempt.part, t.tag)}</span>
+              <span>{tagLabel(partId, t.tag)}</span>
               <span className={`font-medium tabular-nums ${t.right === t.total ? "text-success" : "text-ink"}`}>{t.right} / {t.total}</span>
             </li>
           ))}

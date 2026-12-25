@@ -23,7 +23,7 @@ export async function submitAttempt(id: string, choices: (number | null)[]) {
   const user = await getUser();
   const parsed = choicesInput.safeParse(choices);
   const attempt = await getAttempt(String(id), user?.id ?? null);
-  if (!attempt || !parsed.success) {
+  if (!attempt || attempt.mode === "exam" || !parsed.success) {
     return { error: "Không tìm thấy bài làm này. Nếu bạn vừa đăng xuất, hãy đăng nhập lại rồi nộp." };
   }
   await submitChoices(attempt.id, parsed.data);

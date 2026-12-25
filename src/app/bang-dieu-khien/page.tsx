@@ -4,6 +4,7 @@ import Link from "next/link";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
 import { recentAttempts } from "@/lib/attempts";
+import { EXAM_INFO } from "@/lib/exam";
 import { todayPlan } from "@/lib/learning";
 import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
@@ -60,9 +61,9 @@ export default async function DashboardPage() {
         <ul className="divide-y divide-line border-y border-line">
           {history.map((a) => (
             <li key={a.id}>
-              <Link href={`/ket-qua/${a.id}`} className="flex flex-wrap justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
+              <Link href={a.part ? `/ket-qua/${a.id}` : `/thi-thu/${a.id}/ket-qua`} className="flex flex-wrap justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
                 <span>
-                  <span className="font-medium">{PARTS[a.part].skill} {PARTS[a.part].name}</span>
+                  <span className="font-medium">{a.part ? `${PARTS[a.part].skill} ${PARTS[a.part].name}` : `Thi thử: ${EXAM_INFO[a.examKind ?? "full"].label}`}</span>
                   {a.mode === "review" && <span className="text-muted">, ôn câu sai</span>}
                 </span>
                 <span className="text-muted">

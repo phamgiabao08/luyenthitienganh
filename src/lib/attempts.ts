@@ -58,35 +58,47 @@ async function pickQuestions(o: {
       .slice(0, o.size)
       .map((q) => q.id);
   }
-  // Ưu tiên câu người học chưa làm, sau đó mới lấy ngẫu nhiên câu cũ.
-  const seen = o.userId
-    ? sql`exists (select 1 from ${attemptItems} join ${attempts} on ${attempts.id} = ${attemptItems.attemptId}
-        where ${attemptItems.questionId} = ${questions.id} and ${attempts.userId} = ${o.userId}
-        and ${attempts.submittedAt} is not null)`
-    : sql`false`;
   if (PARTS[o.part].grouped) {
-    // Lấy trọn từng bài, chỉ những bài mà mọi câu đều đang hiển thị, đến khi đủ số câu.
-    const sets = await db
-      .select({ ids: sql<string[]>`array_agg(${questions.id} order by ${questions.position})` })
-      .from(questions)
-      .where(and(eq(questions.part, o.part), isNotNull(questions.groupId)))
-      .groupBy(questions.groupId)
-      .having(sql`bool_and(${questions.status} = 'published')`)
-      .orderBy(sql`bool_or(${seen})::int`, sql`random()`);
     const ids: string[] = [];
-    for (const set of sets) {
+    for (const set of await groupSets(o.part, o.userId)) {
       if (ids.length && ids.length + set.ids.length > o.size) continue;
       ids.push(...set.ids);
     }
     return ids;
   }
+  return singleQuestions(o);
+}
+
+/** Người này đã nộp bài có câu này chưa. Dùng để ưu tiên câu chưa làm. */
+function seenBy(userId: string | null) {
+  return userId
+    ? sql`exists (select 1 from ${attemptItems} join ${attempts} on ${attempts.id} = ${attemptItems.attemptId}
+        where ${attemptItems.questionId} = ${questions.id} and ${attempts.userId} = ${userId}
+        and ${attempts.submittedAt} is not null)`
+    : sql`false`;
+}
+
+/** Các bài đọc, bài nghe trọn vẹn (mọi câu đều đang hiển thị); bài chưa làm đứng trước, cùng nhóm thì ngẫu nhiên. */
+export async function groupSets(part: PartId, userId: string | null) {
+  return db
+    .select({ ids: sql<string[]>`array_agg(${questions.id} order by ${questions.position})`, passage: questionGroups.passage })
+    .from(questions)
+    .innerJoin(questionGroups, eq(questionGroups.id, questions.groupId))
+    .where(eq(questions.part, part))
+    .groupBy(questionGroups.id)
+    .having(sql`bool_and(${questions.status} = 'published')`)
+    .orderBy(sql`bool_or(${seenBy(userId)})::int`, sql`random()`);
+}
+
+/** Câu lẻ, câu chưa làm đứng trước. */
+export async function singleQuestions(o: { part: PartId; userId: string | null; size: number; tag?: string | null }) {
   const rows = await db.select({ id: questions.id }).from(questions)
     .where(and(
       eq(questions.part, o.part),
       eq(questions.status, "published"),
       o.tag ? arrayContains(questions.tags, [o.tag]) : undefined,
     ))
-    .orderBy(sql`(${seen})::int`, sql`random()`)
+    .orderBy(sql`(${seenBy(o.userId)})::int`, sql`random()`)
     .limit(o.size);
   return rows.map((r) => r.id);
 }
@@ -152,7 +164,7 @@ export async function submitChoices(attemptId: string, choices: (number | null)[
 
 export async function recentAttempts(userId: string, limit = 10) {
   return db.select({
-    id: attempts.id, part: attempts.part, mode: attempts.mode, submittedAt: attempts.submittedAt,
+    id: attempts.id, part: attempts.part, mode: attempts.mode, examKind: attempts.examKind, submittedAt: attempts.submittedAt,
     total: count(), right: sql<number>`(count(*) filter (where ${isCorrect}))::int`,
   })
     .from(attempts)

@@ -11,6 +11,7 @@ export default async function AttemptPage({ params }: PageProps<"/lam-bai/[id]">
   const user = await getUser();
   const attempt = await getAttempt((await params).id, user?.id ?? null);
   if (!attempt) notFound();
+  if (attempt.mode === "exam" || !attempt.part) redirect(`/thi-thu/${attempt.id}`);
   if (attempt.submittedAt) redirect(`/ket-qua/${attempt.id}`);
   const part = PARTS[attempt.part];
   return (

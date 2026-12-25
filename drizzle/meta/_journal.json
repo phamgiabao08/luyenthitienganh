@@ -57,6 +57,13 @@
       "when": 1798169253271,
       "tag": "0007_part1_and_graphic",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798170222316,
+      "tag": "0008_exams",
+      "breakpoints": true
     }
   ]
 }

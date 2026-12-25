@@ -90,6 +90,7 @@ Danh sách từ chọn dựa trên New General Service List và TOEIC Service Li
 - `src/lib/vocab.ts`: tám dạng bài từ vựng, chọn đáp án nhiễu, tạo phiên học. `src/lib/memory.ts`: lịch ôn FSRS (thư viện ts-fsrs, MIT). `src/lib/vocab-progress.ts`: tiến độ, sổ từ sai.
 - `src/lib/learning.ts`: tiến độ ngữ pháp và gợi ý học mỗi ngày.
 - `src/lib/assess-speech.ts`, `src/lib/speaking-prompt.ts`: đo phát âm và chấm bài nói.
+- `src/lib/exam.ts`, `src/lib/exams.ts`: thi thử (cấu trúc đề, ghép đề, đồng hồ, điểm ước lượng). Bảng điểm ước lượng là gần đúng, vì ETS không công bố bảng quy đổi.
 - `src/lib/writing-prompt.ts`: tiêu chí và lời nhắc chấm bài viết. Sửa thì tăng `RUBRIC_VERSION`.
 - `src/lib/submissions.ts`: nộp bài viết, giới hạn lượt, chấm nền.
 - `src/db/schema.ts`: cấu trúc database. Sửa xong chạy `npm run db:generate`.

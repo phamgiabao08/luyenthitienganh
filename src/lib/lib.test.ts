@@ -8,6 +8,7 @@ import type { Question, QuestionGroup } from "../db/schema";
 import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-input";
 import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
+import { addRanges, answerSeconds, BLUEPRINT, buildUnits, pickExact, scoreRange } from "./exam";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
 import { toPublicQuestion } from "./public-question";
 import { gradingRequest } from "./writing-prompt";
@@ -386,5 +387,50 @@ describe("bài nói", () => {
   it("không có từ nào thì trả về null", () => {
     expect(combineSpeech([], 30)).toBeNull();
     expect(combineSpeech([{ text: "", seconds: 0, fluency: 0, prosody: null, words: [] }], 30)).toBeNull();
+  });
+});
+
+describe("thi thử", () => {
+  const set = (id: string, size: number) => ({ id, ids: Array.from({ length: size }, (_, i) => `${id}${i}`) });
+  it("đề có đúng 200 câu", () => {
+    const total = (kind: keyof typeof BLUEPRINT) => BLUEPRINT[kind].reduce((n, b) => n + b.count, 0);
+    expect([total("full"), total("listening"), total("reading")]).toEqual([200, 100, 100]);
+  });
+  it("ghép bộ câu vừa đúng số lượng, ưu tiên bộ đứng trước", () => {
+    expect(pickExact([set("a", 4), set("b", 3), set("c", 2), set("d", 2)], 7)?.map((s) => s.id)).toEqual(["a", "b"]);
+    expect(pickExact([set("a", 4), set("b", 4), set("c", 3), set("d", 2)], 5)?.map((s) => s.id)).toEqual(["c", "d"]);
+    expect(pickExact([set("a", 4), set("b", 4)], 5)).toBeNull();
+    expect(pickExact(Array.from({ length: 60 }, (_, i) => set(`x${i}`, 2)), 29)).toBeNull();
+  });
+  it("ngân hàng hiện có ghép được Part 7 đúng tỷ lệ", () => {
+    const texts = (p: string) => p.match(/^\[Text \d/gm)?.length ?? 1;
+    const sets = groups.filter((g) => g.part === "reading_7").map((g) => ({ texts: texts(g.passage), ids: g.questions.map((q) => q.prompt) }));
+    expect(pickExact(sets.filter((s) => s.texts === 1), 29)).not.toBeNull();
+    expect(sets.filter((s) => s.texts === 2).length).toBeGreaterThanOrEqual(2);
+    expect(sets.filter((s) => s.texts === 3).length).toBeGreaterThanOrEqual(3);
+  });
+  it("chia màn hình: từng bài nghe, trang 10 câu Part 5, trọn bài đọc", () => {
+    const q = (part: string, groupId: string | null) => ({ part, groupId }) as ReturnType<typeof toPublicQuestion>;
+    const units = buildUnits([
+      q("listening_1", null), q("listening_1", null), q("listening_3", "a"), q("listening_3", "a"), q("listening_3", "a"), q("listening_3", "b"),
+      ...Array.from({ length: 12 }, () => q("reading_5", null)), q("reading_6", "c"), q("reading_6", "c"),
+    ]);
+    expect(units.map((u) => [u.start, u.questions.length])).toEqual([[0, 1], [1, 1], [2, 3], [5, 1], [6, 10], [16, 2], [18, 2]]);
+    expect([answerSeconds(units[0]), answerSeconds(units[2])]).toEqual([5, 24]);
+  });
+  it("điểm ước lượng tăng dần, nằm trong 5 đến 495, chia hết cho 5", () => {
+    for (const section of ["listening", "reading"] as const) {
+      let last = 0;
+      for (let right = 0; right <= 100; right++) {
+        const { low, high } = scoreRange(section, right, 100);
+        expect(low).toBeGreaterThanOrEqual(5);
+        expect(high).toBeLessThanOrEqual(495);
+        expect([low % 5, high % 5]).toEqual([0, 0]);
+        expect(low + high).toBeGreaterThanOrEqual(last);
+        last = low + high;
+      }
+    }
+    expect(addRanges([{ low: 300, high: 350 }, { low: 200, high: 250 }])).toEqual({ low: 500, high: 600 });
+    expect(scoreRange("reading", 0, 0)).toEqual({ low: 5, high: 30 });
   });
 });
