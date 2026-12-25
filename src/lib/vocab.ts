@@ -1,4 +1,4 @@
-import type { Word } from "@/content/vocabulary";
+import type { Word } from "@/content/word";
 
 // Logic học từ, không đụng database và mạng: dùng cả ở máy chủ, trình duyệt và trong test.
 
@@ -59,16 +59,21 @@ export function shuffle<T>(items: readonly T[], random: Random): T[] {
 const topicOf = (word: Word) => word.id.split("/")[0];
 const senses = (word: Word) => word.meaning.replace(/\([^)]*\)/g, "").toLowerCase().split(/[,;]/).map((s) => s.trim()).filter(Boolean);
 
-/** Nghĩa sai để làm nhiễu: ưu tiên cùng chủ đề và cùng loại từ, không bao giờ trùng nghĩa với đáp án. */
+/** Nghĩa sai để làm nhiễu: ưu tiên cùng chủ đề và cùng loại từ, không bao giờ trùng nghĩa hoặc định nghĩa với đáp án. */
 export function pickDistractors(word: Word, pool: readonly Word[], count: number, random: Random): Word[] {
   const taken = new Set(senses(word));
   const rank = (w: Word) => (w.pos === word.pos ? 0 : 2) + (topicOf(w) === topicOf(word) ? 0 : 1);
+  const defined = new Set([word.definition]);
   const picked: Word[] = [];
-  for (const candidate of shuffle(pool, random).sort((a, b) => rank(a) - rank(b))) {
+  // Chia rổ theo độ ưu tiên thay vì sắp xếp, vì bộ từ có hàng nghìn từ.
+  const baskets: Word[][] = [[], [], [], []];
+  for (const w of shuffle(pool, random)) baskets[rank(w)].push(w);
+  for (const candidate of baskets.flat()) {
     if (picked.length === count) break;
     const own = senses(candidate);
-    if (candidate.id === word.id || own.some((s) => taken.has(s))) continue;
+    if (candidate.id === word.id || defined.has(candidate.definition) || own.some((s) => taken.has(s))) continue;
     own.forEach((s) => taken.add(s));
+    defined.add(candidate.definition);
     picked.push(candidate);
   }
   return picked;
@@ -181,12 +186,19 @@ function singleExercise(mode: Exclude<Mode, "match">, word: Word, pool: readonly
 }
 
 const MATCH_MAX = 6;
-/** Chia đều để không lượt nào chỉ có một, hai cặp. */
+const sameSense = (a: Word, b: Word) => senses(a).some((s) => senses(b).includes(s));
+
+/** Chia đều để không lượt nào chỉ có một, hai cặp. Hai từ cùng nghĩa (submit, hand in) không nằm chung một lượt. */
 function matchRounds(words: readonly Word[], random: Random): Exercise[] {
-  const rounds = Math.ceil(words.length / MATCH_MAX);
-  const size = Math.ceil(words.length / Math.max(rounds, 1));
-  return Array.from({ length: rounds }, (_, i) => {
-    const round = words.slice(i * size, (i + 1) * size);
+  const count = Math.ceil(words.length / MATCH_MAX);
+  const rounds: Word[][] = Array.from({ length: count }, () => []);
+  for (const word of words) {
+    const bySize = [...rounds].sort((a, b) => a.length - b.length);
+    const free = bySize.find((round) => round.length < MATCH_MAX && !round.some((w) => sameSense(w, word)));
+    if (free) free.push(word);
+    else rounds.push([word]);
+  }
+  return rounds.map((round) => {
     return { mode: "match", words: round, meanings: shuffle(round, random).map((w) => w.id) };
   });
 }

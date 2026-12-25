@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { sentencePath, type Word } from "@/content/vocabulary";
+import { sentencePath, type Word } from "@/content/word";
 import { playFile } from "./sound";
 
 const MAX_SECONDS = 10;

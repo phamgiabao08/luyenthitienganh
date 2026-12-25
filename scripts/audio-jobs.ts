@@ -2,7 +2,8 @@
 import { audioPath, sentencePath, WORDS } from "../src/content/vocabulary";
 import { groups, questions } from "./bank";
 
-type Segment = { text: string; voice: string; pause: number };
+/** `misread`: từ mà máy đọc sai, kèm phiên âm đúng để sửa. */
+type Segment = { text: string; voice: string; pause: number; misread?: { word: string; ipa: string } };
 type Job = { file: string; segments: Segment[] };
 
 /** Hai người nói khác nhau, luân phiên giọng Mỹ và Anh. */
@@ -10,6 +11,13 @@ const PAIRS = [
   { man: "am_michael", woman: "af_heart" }, { man: "bm_george", woman: "af_bella" },
   { man: "am_puck", woman: "bf_emma" }, { man: "bm_fable", woman: "af_nicole" },
 ];
+
+/** Từ mở rộng mà bộ phiên âm tự động đọc sai trọng âm hoặc sai nghĩa (ví dụ "resume" là hồ sơ xin việc). */
+const MISREAD = new Set([
+  "record", "detail", "conduct", "interrupt", "resume", "nominee", "seniority", "increase", "export", "compact", "recall",
+  "transfer", "decrease", "escort", "update", "download", "upload", "complex", "insert", "rehabilitation", "refill",
+  "frustrated", "gratuity", "culinary", "duplicate", "capsule", "coordinate", "live", "niche", "tear down", "drowsy", "outgoing",
+]);
 
 const jobs: Job[] = [];
 
@@ -51,11 +59,12 @@ groups.filter((g) => g.audio).forEach((g, i) => {
 });
 
 WORDS.forEach((word, i) => {
-  jobs.push({ file: audioPath(word, "us"), segments: [{ text: word.word, voice: "af_heart", pause: 0.1 }] });
-  jobs.push({ file: audioPath(word, "uk"), segments: [{ text: word.word, voice: "bf_emma", pause: 0.1 }] });
+  const misread = word.id.startsWith("mo-rong") && MISREAD.has(word.word) ? { word: word.word, ipa: word.ipa } : undefined;
+  jobs.push({ file: audioPath(word, "us"), segments: [{ text: word.word, voice: "af_heart", pause: 0.1, misread }] });
+  jobs.push({ file: audioPath(word, "uk"), segments: [{ text: word.word, voice: "bf_emma", pause: 0.1, misread }] });
   // Câu ví dụ luân phiên tám giọng, để quen với nhiều người nói như trong đề thi.
   const pair = PAIRS[i % PAIRS.length];
-  jobs.push({ file: sentencePath(word), segments: [{ text: word.examples[0].en, voice: i % 8 < 4 ? pair.woman : pair.man, pause: 0.2 }] });
+  jobs.push({ file: sentencePath(word), segments: [{ text: word.examples[0].en, voice: i % 8 < 4 ? pair.woman : pair.man, pause: 0.2, misread }] });
 });
 
 console.log(JSON.stringify(jobs));

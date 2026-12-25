@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { TOPICS, type Word } from "@/content/vocabulary";
+import type { TopicInfo, Word } from "@/content/word";
 import { savePlacement } from "../actions";
 
 type Item = { word: Word; choices: string[]; answer: number };
 
-const topicOf = (word: Word) => TOPICS.find((t) => t.slug === word.id.split("/")[0])!;
 /** Biết từ mức này trở lên trong nhóm cơ bản thì bắt đầu thẳng với chủ đề TOEIC. */
 const BASIC_OK = 0.7;
 
-export function PlacementTest({ items, signedIn }: { items: Item[]; signedIn: boolean }) {
+export function PlacementTest({ items, topics, signedIn }: { items: Item[]; topics: TopicInfo[]; signedIn: boolean }) {
   const router = useRouter();
+  const topicOf = (word: Word) => topics.find((t) => t.slug === word.id.split("/")[0])!;
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [saving, setSaving] = useState<"no" | "saving" | "saved" | "failed">("no");
   const heading = useRef<HTMLParagraphElement>(null);
@@ -51,7 +51,7 @@ export function PlacementTest({ items, signedIn }: { items: Item[]; signedIn: bo
     const basics = items.flatMap((i, k) => (topicOf(i.word).level === "basic" ? [answers[k]] : []));
     const basicsOk = basics.length === 0 || basics.filter(Boolean).length / basics.length >= BASIC_OK;
     const missed = items.filter((_, i) => !answers[i]).map((i) => i.word);
-    const start = missed.map(topicOf).find((t) => t.level === (basicsOk ? "toeic" : "basic")) ?? TOPICS.find((t) => t.level === "toeic")!;
+    const start = missed.map(topicOf).find((t) => t.level === (basicsOk ? "toeic" : "basic")) ?? topics.find((t) => t.level === "toeic")!;
     return (
       <div className="mt-5 rounded-xl bg-wash p-6">
         <h2 className="text-xl font-bold">Bạn biết {known} / {items.length} từ</h2>

@@ -7,28 +7,17 @@
  * Định nghĩa tiếng Anh, câu ví dụ thứ hai, cụm từ và họ từ nằm ở vocabulary-details.ts.
  * Mỗi dòng: từ | từ loại | phiên âm Mỹ | nghĩa | câu ví dụ | dịch câu ví dụ
  * Không đổi `slug` hoặc từ đã phát hành: tiến độ ôn tập của người học được lưu theo "slug/từ".
+ * Bộ từ mở rộng nằm ở vocabulary-extra.ts, có nguồn và giấy phép riêng.
  */
 import { details } from "./vocabulary-details";
-import { type WordQuestion, wordQuestions } from "./vocabulary-questions";
+import { EXTRA_TOPICS } from "./vocabulary-extra";
+import { wordQuestions } from "./vocabulary-questions";
+import type { Topic, Word } from "./word";
 
-export type Word = {
-  id: string; word: string; pos: string; ipa: string; meaning: string;
-  /** Định nghĩa ngắn bằng tiếng Anh. */
-  definition: string;
-  /** Hai câu ví dụ trở lên. */
-  examples: { en: string; vi: string }[];
-  /** Cụm từ hay đi cùng. */
-  collocations: string[];
-  /** Họ từ, phục vụ câu hỏi từ loại ở Part 5. */
-  family: string[];
-  confusedWith: string[];
-  /** Câu kiểu Part 5; đáp án đúng đứng đầu. Chỉ có ở chủ đề TOEIC. */
-  question?: WordQuestion;
-};
-export type Topic = { slug: string; title: string; summary: string; level: "basic" | "toeic"; words: Word[] };
+export * from "./word";
 
 const POS: Record<string, string> = {
-  n: "danh từ", v: "động từ", adj: "tính từ", adv: "trạng từ", prep: "giới từ", conj: "liên từ",
+  n: "danh từ", v: "động từ", adj: "tính từ", adv: "trạng từ", prep: "giới từ", conj: "liên từ", phr: "cụm từ",
 };
 
 function topic(level: Topic["level"], slug: string, title: string, summary: string, lines: string): Topic {
@@ -47,6 +36,27 @@ function topic(level: Topic["level"], slug: string, title: string, summary: stri
     };
   });
   return { slug, title, summary, level, words };
+}
+
+/** Phân biệt với chủ đề trọng tâm cùng tên. */
+export const EXTENDED_SUFFIX = " (mở rộng)";
+
+/** Chủ đề mở rộng. Mã chủ đề có tiền tố riêng để không trùng với chủ đề trọng tâm. */
+function extraTopic([slug, title, summary, lines]: (typeof EXTRA_TOPICS)[number]): Topic {
+  const words = lines.trim().split("\n").map((line): Word => {
+    const cells = line.split(" | ");
+    if (cells.length !== 8 || cells.some((c) => !c) || !POS[cells[2]]) throw new Error(`Dòng từ vựng sai: ${line}`);
+    const [id, word, pos, ipa, meaning, definition, examples, collocations] = cells;
+    return {
+      id: `mo-rong-${slug}/${id}`, word, pos: POS[pos], ipa: `/${ipa}/`, meaning, definition,
+      examples: examples.split(" ; ").map((e) => {
+        const [en, vi] = e.split(" = ");
+        return { en, vi };
+      }),
+      collocations: collocations.split("; "), family: [], confusedWith: [],
+    };
+  });
+  return { slug: `mo-rong-${slug}`, title: `${title}${EXTENDED_SUFFIX}`, summary, level: "extended", words };
 }
 
 export const TOPICS: Topic[] = [
@@ -490,22 +500,10 @@ guide | n | ɡaɪd | hướng dẫn viên; sách hướng dẫn | Our guide spok
 crowd | n | kraʊd | đám đông | A crowd is gathering near the stage. | Một đám đông đang tụ lại gần sân khấu.
 festival | n | ˈfestɪvl | lễ hội | The food festival lasts all weekend. | Lễ hội ẩm thực kéo dài suốt cuối tuần.
 `),
+  ...EXTRA_TOPICS.map(extraTopic),
 ];
 
 export const WORDS = TOPICS.flatMap((t) => t.words);
-
-export type Accent = "us" | "uk";
-
-/** Đường dẫn file phát âm trong public/audio. */
-export function audioPath(word: Word, accent: Accent = "us") {
-  const name = word.id.replace("/", "-").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  return `/audio/${accent === "uk" ? "words-uk" : "words"}/${name}.mp3`;
-}
-
-/** Audio đọc câu ví dụ đầu tiên của từ. */
-export function sentencePath(word: Word) {
-  return audioPath(word).replace("/words/", "/sentences/");
-}
 
 /** Số từ trong một bài học nhỏ. */
 const LESSON_SIZE = 10;
@@ -513,6 +511,7 @@ const LESSON_SIZE = 10;
 /** Chia chủ đề thành các bài 10 đến 15 từ. */
 export function lessonsOf(topic: Topic): Word[][] {
   const count = Math.max(1, Math.floor(topic.words.length / LESSON_SIZE));
-  const size = Math.ceil(topic.words.length / count);
-  return Array.from({ length: count }, (_, i) => topic.words.slice(i * size, (i + 1) * size));
+  // Các bài chênh nhau nhiều nhất một từ.
+  const start = (i: number) => Math.ceil((i * topic.words.length) / count);
+  return Array.from({ length: count }, (_, i) => topic.words.slice(start(i), start(i + 1)));
 }

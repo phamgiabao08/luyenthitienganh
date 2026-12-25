@@ -9,6 +9,7 @@ File đã có thì bỏ qua. Sửa lời thoại thì xóa file mp3 cũ rồi ch
 """
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -43,10 +44,32 @@ FIXES = {
 }
 
 
-def phonemes(text, lang):
+VOWEL = "aeiouæɑɒɔəɛɪʊʌɜɚ"
+
+
+def from_ipa(ipa, lang):
+    """Đổi phiên âm in trên website sang ký hiệu của mô hình: dấu trọng âm đứng ngay trước nguyên âm."""
+    out = ipa.strip("/").replace("r", "ɹ")
+    out = re.sub(r"(ʃ|ʒ)n", r"\1ən", out)
+    out = re.sub(r"([ps])l\b", r"\1əl", out)
+    if not re.search("[ˈˌ]", out):
+        out = "ˈ" + out
+    if lang == "en-gb":
+        out = re.sub(rf"eɹ(?![{VOWEL}ˈˌ])", "eə", out)
+        out = re.sub(rf"(ɜː|ɑː|ɔː|ə|e|ɪ|ʊ)ɹ(?![{VOWEL}ˈˌ])", r"\1", out)
+        out = re.sub(r"ɑː(?=[^ɹ])", "ɒ", out).replace("oʊ", "əʊ")
+    else:
+        out = out.replace("əɹ", "ɚ")
+    out = re.sub(r"e(?![ɪə])", "ɛ", out)
+    return re.sub(rf"([ˈˌ])([^{VOWEL}ˈˌ ]*)", r"\2\1", out)
+
+
+def phonemes(text, lang, misread=None):
     out = kokoro.tokenizer.phonemize(text, lang)
     for wrong, right in FIXES[lang]:
         out = out.replace(wrong, right)
+    if misread:
+        out = out.replace(kokoro.tokenizer.phonemize(misread["word"], lang), from_ipa(misread["ipa"], lang))
     return out
 
 
@@ -62,7 +85,7 @@ for job in json.load(sys.stdin):
     pieces, rate = [], 24000
     for part in job["segments"]:
         lang = "en-gb" if part["voice"][0] == "b" else "en-us"
-        samples, rate = kokoro.create(phonemes(part["text"], lang), voice=part["voice"], speed=0.95, lang=lang, is_phonemes=True)
+        samples, rate = kokoro.create(phonemes(part["text"], lang, part.get("misread")), voice=part["voice"], speed=0.95, lang=lang, is_phonemes=True)
         pieces += [samples, np.zeros(int(rate * part["pause"]), dtype=np.float32)]
     pcm = (np.clip(np.concatenate(pieces), -1, 1) * 32767).astype("<i2").tobytes()
     subprocess.run(

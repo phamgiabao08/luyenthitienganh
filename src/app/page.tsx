@@ -5,7 +5,7 @@ import { PartList } from "@/components/part-list";
 import { getUser } from "@/lib/session";
 
 const STEPS = [
-  { title: "Nắm nền tảng", text: `Học ${WORDS.length} từ hay gặp qua tám dạng bài, từ nhận mặt đến nghe và tự gõ. Kèm ${LESSONS.length} bài ngữ pháp bằng tiếng Việt.`, href: "/tu-vung", action: "Bắt đầu với từ vựng" },
+  { title: "Nắm nền tảng", text: `Học ${WORDS.length.toLocaleString("vi-VN")} từ hay gặp qua tám dạng bài, từ nhận mặt đến nghe và tự gõ. Kèm ${LESSONS.length} bài ngữ pháp bằng tiếng Việt.`, href: "/tu-vung", action: "Bắt đầu với từ vựng" },
   { title: "Luyện từng phần", text: "Làm câu dạng đề thi. Xem lời giải và biết mình yếu dạng nào ngay sau khi nộp.", href: "/luyen-tap", action: "Chọn phần để luyện" },
   { title: "Sửa lỗi sai", text: "Câu sai được gom lại để làm lại đến khi đúng. Khi đã quen, hãy thi thử trọn bộ 200 câu để biết mình đang ở mức nào.", href: "/so-loi-sai", action: "Mở sổ lỗi sai" },
 ];

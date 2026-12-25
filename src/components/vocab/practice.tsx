@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { saveAnswer, skipWord } from "@/app/tu-vung/actions";
-import type { Word } from "@/content/vocabulary";
+import type { Word } from "@/content/word";
 import { type Exercise, type Mode, MODE_INFO } from "@/lib/vocab";
 import { AccentSwitch } from "./accent-switch";
 import { ChoiceCard, ClozeCard, DictationCard, FlashCard, MatchCard } from "./cards";

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { type Topic, TOPICS, WORDS } from "@/content/vocabulary";
+import { EXTENDED_SUFFIX, type Topic, TOPICS, WORDS } from "@/content/vocabulary";
 import { getUser } from "@/lib/session";
 import { STATUS_LABEL, type WordStatus } from "@/lib/vocab";
 import { countStatuses, dueWordCount, vocabProgress, wrongWords } from "@/lib/vocab-progress";
 
 export const metadata: Metadata = {
   title: "Từ vựng TOEIC",
-  description: `${WORDS.length} từ theo chủ đề TOEIC, học qua tám dạng bài và ôn đúng lúc sắp quên.`,
+  description: `${WORDS.length.toLocaleString("vi-VN")} từ theo chủ đề TOEIC, học qua tám dạng bài và ôn đúng lúc sắp quên.`,
 };
 
 const SHOWN: WordStatus[] = ["new", "learning", "remembered", "fading"];
@@ -27,7 +27,7 @@ export default async function VocabularyPage() {
         return (
           <li key={t.slug}>
             <Link href={`/tu-vung/${t.slug}`} className="flex items-baseline justify-between gap-4 px-2 py-3.5 hover:bg-wash">
-              <span><span className="font-semibold">{t.title}</span><span className="block text-sm text-muted">{t.summary}</span></span>
+              <span><span className="font-semibold">{t.title.replace(EXTENDED_SUFFIX, "")}</span><span className="block text-sm text-muted">{t.summary}</span></span>
               <span className="shrink-0 text-sm text-muted tabular-nums">{started ? `Nhớ ${known} / ${t.words.length}` : `${t.words.length} từ`}</span>
             </Link>
           </li>
@@ -36,6 +36,7 @@ export default async function VocabularyPage() {
     </ul>
   );
 
+  const extended = TOPICS.filter((t) => t.level === "extended");
   return (
     <>
       <h1 className="text-3xl font-bold">Từ vựng TOEIC</h1>
@@ -67,10 +68,15 @@ export default async function VocabularyPage() {
             <a href="https://www.newgeneralservicelist.com" className="underline underline-offset-2">New General Service List và TOEIC Service List</a>{" "}
             của Browne, Culligan và Phillips, giấy phép{" "}
             <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" className="underline underline-offset-2">CC BY-SA 4.0</a>.
-            Nghĩa và ví dụ do chúng tôi tự soạn; bộ từ này cũng được chia sẻ theo giấy phép đó.
+            Nghĩa và ví dụ do chúng tôi tự soạn; hai nhóm từ này cũng được chia sẻ theo giấy phép đó. Mọi bộ từ trên trang chưa qua giáo viên duyệt.
           </p>
         </section>
       </div>
+      <section className="mt-12">
+        <h2 className="text-xl font-bold">Mở rộng</h2>
+        <p className="mt-1 mb-3 max-w-prose text-muted">Thêm {extended.reduce((n, t) => n + t.words.length, 0).toLocaleString("vi-VN")} từ để học sau khi xong các chủ đề trên. Phần này chưa có câu kiểu Part 5.</p>
+        <div className="grid gap-x-10 lg:grid-cols-2 max-lg:[&_ul+ul]:border-t-0">{topicList(extended.slice(0, 6))}{topicList(extended.slice(6))}</div>
+      </section>
     </>
   );
 }

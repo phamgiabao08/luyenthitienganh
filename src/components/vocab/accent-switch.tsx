@@ -1,6 +1,6 @@
 "use client";
 
-import type { Accent } from "@/content/vocabulary";
+import type { Accent } from "@/content/word";
 import { setAccent, useAccent } from "./sound";
 
 const ACCENTS: { id: Accent; label: string }[] = [{ id: "us", label: "Giọng Mỹ" }, { id: "uk", label: "Giọng Anh" }];

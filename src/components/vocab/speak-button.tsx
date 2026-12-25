@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Word } from "@/content/vocabulary";
+import type { Word } from "@/content/word";
 import { play } from "./sound";
 
 export function SpeakButton({ word, rate, children = "Nghe" }: { word: Word; rate?: number; children?: React.ReactNode }) {

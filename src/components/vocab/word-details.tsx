@@ -1,4 +1,4 @@
-import type { Word } from "@/content/vocabulary";
+import type { Word } from "@/content/word";
 
 /** Nghĩa, định nghĩa, ví dụ, cụm từ và họ từ. */
 export function WordDetails({ word: w, showMeaning = true }: { word: Word; showMeaning?: boolean }) {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PromptText } from "@/components/prompt-text";
-import { sentencePath, type Word } from "@/content/vocabulary";
+import { sentencePath, type Word } from "@/content/word";
 import { clozeHint, diffLetters, type Exercise, MAX_HINT, type Mode, sameWord } from "@/lib/vocab";
 import type { Result } from "./practice";
 import { play, playFile, SLOW } from "./sound";

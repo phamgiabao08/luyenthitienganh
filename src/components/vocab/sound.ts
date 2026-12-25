@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { type Accent, audioPath, type Word } from "@/content/vocabulary";
+import { type Accent, audioPath, type Word } from "@/content/word";
 
 const KEY = "giong-doc";
 const listeners = new Set<() => void>();

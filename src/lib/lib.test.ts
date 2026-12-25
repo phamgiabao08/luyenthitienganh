@@ -148,7 +148,8 @@ describe("nội dung", () => {
   });
 });
 
-describe("ôn từ vựng", () => {
+// Vài phép thử quét cả bộ từ với mọi từ khác, nên cho thêm thời gian.
+describe("ôn từ vựng", { timeout: 60_000 }, () => {
   const now = new Date("2026-01-01T14:00:00Z"); // 21 giờ ở Việt Nam
   const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   let seed = 42;
@@ -259,8 +260,30 @@ describe("ôn từ vựng", () => {
       .filter((e) => e.mode === "cloze" || e.mode === "part5")).toHaveLength(15);
     expect(buildDailySession({ due: [], fresh: [], pool: WORDS, random })).toEqual([]);
   });
+  it("một lượt tìm cặp không có hai từ cùng nghĩa", () => {
+    const parts = (w: { meaning: string }) => w.meaning.replace(/\([^)]*\)/g, "").toLowerCase().split(/[,;]/).map((x) => x.trim());
+    for (const t of TOPICS) for (const lesson of lessonsOf(t)) {
+      const rounds = buildPractice("match", lesson, WORDS, random).map((e) => (e.mode === "match" ? e.words : []));
+      expect(rounds.flat()).toHaveLength(lesson.length);
+      for (const round of rounds) {
+        const all = round.flatMap((w) => [...new Set(parts(w))]);
+        expect(new Set(all).size, round.map((w) => w.word).join()).toBe(all.length);
+        expect(round.length).toBeLessThanOrEqual(6);
+      }
+    }
+  });
+  it("bộ mở rộng không lặp từ đã có, câu đầu chứa đúng từ, dịch đủ", () => {
+    const names = WORDS.map((w) => w.word.toLowerCase());
+    expect(new Set(names).size).toBe(names.length);
+    for (const w of WORDS.filter((w) => w.id.startsWith("mo-rong"))) {
+      expect(` ${w.examples[0].en.toLowerCase().replace(/[^a-z' -]/g, " ")} `, w.id).toContain(` ${w.word.toLowerCase()} `);
+      for (const e of w.examples) expect(e.vi, w.id).toBeTruthy();
+      expect(w.ipa, w.id).toMatch(/^\/[a-zæɑɔəɛɪʊʌɜʃʒɡŋθðː ˈˌ]+\/$/);
+    }
+  });
   it("chủ đề cơ bản không có dạng Part 5, chủ đề TOEIC có đủ", () => {
     for (const t of TOPICS) for (const w of t.words) expect(supports("part5", w), w.id).toBe(t.level === "toeic");
+    expect(TOPICS.filter((t) => t.level === "extended").flatMap((t) => t.words)).toHaveLength(1672);
     expect(buildPractice("part5", TOPICS[0].words, WORDS, random)).toEqual([]);
   });
   it("từ gần giống không trùng và không có mặt trong câu", () => {
@@ -271,10 +294,11 @@ describe("ôn từ vựng", () => {
     }
   });
   it("kiểm tra đầu vào phủ đều các chủ đề và không lặp từ", () => {
-    const items = buildPlacement(TOPICS.map((t) => t.words), 20, WORDS, random);
+    const core = TOPICS.filter((t) => t.level !== "extended");
+    const items = buildPlacement(core.map((t) => t.words), 20, WORDS, random);
     expect(items).toHaveLength(20);
     expect(new Set(items.map((i) => i.word.id)).size).toBe(20);
-    expect(new Set(items.map((i) => i.word.id.split("/")[0])).size).toBe(TOPICS.length);
+    expect(new Set(items.map((i) => i.word.id.split("/")[0])).size).toBe(core.length);
     for (const i of items) expect(i.choices[i.answer]).toBe(i.word.meaning);
     expect(buildPlacement([[], [WORDS[0]]], 20, WORDS, random)).toHaveLength(1);
     expect(gradeCard(null, "known", now).stability).toBeGreaterThanOrEqual(7);

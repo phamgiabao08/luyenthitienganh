@@ -23,13 +23,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return topic ? { title: `Từ vựng: ${topic.title}`, description: topic.summary } : {};
 }
 
-export default async function TopicPage({ params }: Props) {
-  const { slug } = await params;
+/** Chủ đề nhiều bài hơn chừng này thì chỉ hiện từng bài một, để trang không quá dài. */
+const MAX_LESSONS_SHOWN = 6;
+
+export default async function TopicPage({ params, searchParams }: Props) {
+  const [{ slug }, { bai }] = await Promise.all([params, searchParams]);
   const topic = TOPICS.find((t) => t.slug === slug);
   if (!topic) notFound();
   const user = await getUser();
   const progress = await vocabProgress(user?.id ?? null);
   const lessons = lessonsOf(topic);
+  const paged = lessons.length > MAX_LESSONS_SHOWN;
+  // Chưa chọn bài thì mở bài đầu tiên còn từ chưa học.
+  const unfinished = lessons.findIndex((words) => words.some((w) => statusOf(progress, w.id) === "new"));
+  const open = lessons[Number(bai) - 1] ? Number(bai) - 1 : Math.max(0, unfinished);
   return (
     <div className="mx-auto max-w-3xl">
       <Link href="/tu-vung" className="text-brand underline underline-offset-4">Tất cả chủ đề</Link>
@@ -39,7 +46,16 @@ export default async function TopicPage({ params }: Props) {
         <Link href={`/on-tu?chu-de=${topic.slug}`} className="btn">Học chủ đề này</Link>
         <AccentSwitch />
       </div>
-      {lessons.map((words, i) => (
+      {paged && (
+        <nav aria-label="Bài học" className="mt-8 flex flex-wrap gap-2">
+          {lessons.map((words, i) => (
+            <Link key={i} href={`/tu-vung/${topic.slug}?bai=${i + 1}`} scroll={false} aria-current={i === open} className="chip">
+              Bài {i + 1}{words.every((w) => statusOf(progress, w.id) !== "new") && <span className="ml-1 text-success"> ✓<span className="sr-only"> đã học</span></span>}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {lessons.map((words, i) => (!paged || i === open) && (
         <section key={i} className="mt-10">
           <h2 className="text-xl font-bold">{lessons.length > 1 ? `Bài ${i + 1}` : "Luyện tập"}<span className="ml-2 text-base font-normal text-muted">{words.length} từ</span></h2>
           <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
