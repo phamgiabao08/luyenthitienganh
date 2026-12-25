@@ -1,9 +1,9 @@
 /** Chấm 4 bài có trình độ khác nhau bằng AI thật để xem điểm có hợp lý không: npm run check-grading */
 import { gradeWriting } from "../src/lib/grade-writing";
 import { markErrors } from "../src/lib/writing-rubric";
-import { sampleQuestions } from "./sample-questions";
+import { questions } from "./bank";
 
-const question = sampleQuestions.find((q) => q.part === "writing_email" && q.prompt.includes("customer service workshop"))!;
+const question = questions.find((q) => q.part === "writing_email" && q.prompt.includes("customer service workshop"))!;
 
 const cases: { name: string; expect: number[]; response: string }[] = [
   { name: "Bài mẫu, đủ yêu cầu", expect: [4], response: question.sampleAnswer! },

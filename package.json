@@ -14,7 +14,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "make-admin": "tsx scripts/make-admin.ts",
-    "check-grading": "tsx scripts/check-grading.ts"
+    "check-grading": "tsx scripts/check-grading.ts",
+    "content:import": "tsx scripts/import-to-server.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

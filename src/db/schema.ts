@@ -75,13 +75,50 @@ export const profiles = pgTable("profiles", {
   updatedAt,
 }).enableRLS();
 
+/** Thẻ từ vựng ôn ngắt quãng. `wordId` là mã trong src/content/vocabulary.ts. */
+export const vocabCards = pgTable("vocab_cards", {
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  wordId: text("word_id").notNull(),
+  box: smallint("box").notNull(),
+  dueAt: timestamp("due_at", { withTimezone: true }).notNull(),
+  updatedAt,
+}, (t) => [primaryKey({ columns: [t.userId, t.wordId] }), index("vocab_due_idx").on(t.userId, t.dueAt)]).enableRLS();
+
+/** Điểm cao nhất của bài tập cuối mỗi bài ngữ pháp. */
+export const lessonProgress = pgTable("lesson_progress", {
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  slug: text("slug").notNull(),
+  best: smallint("best").notNull(),
+  updatedAt,
+}, (t) => [primaryKey({ columns: [t.userId, t.slug] })]).enableRLS();
+
 // ---------- Ngân hàng câu hỏi ----------
 
 export const partEnum = pgEnum("part", PART_IDS);
 export const statusEnum = pgEnum("question_status", STATUSES);
 
+/** Bài đọc hoặc bài nghe dùng chung cho nhiều câu (Part 3, 4, 6, 7). */
+export const questionGroups = pgTable("question_groups", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  /** Mã cố định của bài có sẵn trong mã nguồn, để không nạp trùng. */
+  key: text("key").unique(),
+  part: partEnum("part").notNull(),
+  /** Bài đọc, hoặc lời thoại của bài nghe. */
+  passage: text("passage").notNull(),
+  audioUrl: text("audio_url"),
+  createdAt,
+  updatedAt,
+}).enableRLS();
+
+export type QuestionGroup = typeof questionGroups.$inferSelect;
+
 export const questions = pgTable("questions", {
   id: uuid("id").primaryKey().defaultRandom(),
+  /** Mã cố định của câu có sẵn trong mã nguồn, để không nạp trùng. */
+  key: text("key").unique(),
+  groupId: uuid("group_id").references(() => questionGroups.id, { onDelete: "cascade" }),
+  /** Thứ tự trong nhóm. */
+  position: smallint("position").notNull().default(0),
   part: partEnum("part").notNull(),
   status: statusEnum("status").notNull().default("draft"),
   prompt: text("prompt").notNull(),
@@ -100,7 +137,10 @@ export const questions = pgTable("questions", {
   createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
   createdAt,
   updatedAt,
-}, (t) => [index("questions_part_status_idx").on(t.part, t.status)]).enableRLS();
+}, (t) => [
+  index("questions_part_status_idx").on(t.part, t.status),
+  index("questions_group_idx").on(t.groupId),
+]).enableRLS();
 
 // ---------- Bài làm ----------
 

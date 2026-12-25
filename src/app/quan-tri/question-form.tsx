@@ -32,7 +32,7 @@ export function QuestionForm({ question: q }: { question?: Question }) {
           <label className="label" htmlFor="part">Dạng bài</label>
           <select className="field" id="part" name="part" value={partId}
             onChange={(e) => setPartId(e.target.value as PartId)}>
-            {PART_IDS.map((id) => <option key={id} value={id}>{PARTS[id].skill} {PARTS[id].name}</option>)}
+            {PART_IDS.filter((id) => (q ? id === q.part : !PARTS[id].grouped)).map((id) => <option key={id} value={id}>{PARTS[id].skill} {PARTS[id].name}</option>)}
           </select>
         </div>
         <div>

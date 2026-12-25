@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Mở http://localhost:3000. Lần đầu chạy, một database cục bộ và 39 câu mẫu được tạo sẵn trong `.data/pg`.
+Mở http://localhost:3000. Lần đầu chạy, một database cục bộ và 145 câu luyện tập được tạo sẵn trong `.data/pg`.
 
 ## Tạo quản trị viên
 
@@ -29,7 +29,7 @@ Tải lại trang, mục **Quản trị** sẽ xuất hiện.
 ## Đưa lên mạng
 
 1. Tạo database Postgres (ví dụ Supabase) và điền các biến trong `.env.example`.
-2. Đặt `DATABASE_URL` trong `.env.local` rồi chạy `npm run db:migrate` để tạo bảng. Câu mẫu không được chép lên.
+2. Đặt `DATABASE_URL` trong `.env.local` rồi chạy `npm run db:migrate` để tạo bảng. Nạp câu hỏi có sẵn bằng `npm run content:import`: mọi câu vào dạng bản nháp để giáo viên duyệt (thêm `-- --publish` để hiển thị ngay).
 3. Đặt cùng các biến đó ở nơi chạy web (ví dụ Vercel) rồi triển khai.
 
 Trước khi mở cho người dùng thật cần thêm: xác minh email và quên mật khẩu (cần dịch vụ gửi email), chính sách quyền riêng tư.
@@ -54,9 +54,15 @@ Mỗi người được chấm 3 bài một ngày, cả website 100 lần một 
 
 Nơi chạy web phải cho phép yêu cầu kéo dài tới 300 giây, vì việc chấm chạy nền sau khi nộp bài.
 
-## Audio Part 2
+## Nội dung
 
-Audio mẫu trong `public/audio` là giọng máy, tạo bằng `scripts/make-audio.py`. Sửa lời thoại thì phải tạo lại audio.
+- `src/content/grammar.ts`: 16 bài ngữ pháp. `src/content/vocabulary.ts`: 180 từ theo 15 chủ đề.
+- `scripts/bank/`: câu hỏi luyện tập. Mỗi câu có mã `key` riêng; thêm câu mới với mã mới, lần chạy `npm run dev` sau sẽ tự nạp. Sửa câu đã nạp thì sửa ở trang quản trị.
+- Audio là giọng máy. Tạo audio còn thiếu: xem đầu file `scripts/make-audio.py`.
+
+Câu hỏi do dự án tự soạn, chưa qua giáo viên duyệt. Không chép câu hỏi từ đề thi thật, sách hoặc website khác.
+Cấu trúc đề đối chiếu với sổ tay thí sinh của ETS và tài liệu 2026 của IIG Việt Nam (liên kết ở trang `/cau-truc-de-thi`).
+Danh sách từ chọn dựa trên New General Service List và TOEIC Service List (Browne, Culligan, Phillips), giấy phép CC BY-SA 4.0; `src/content/vocabulary.ts` được chia sẻ theo cùng giấy phép.
 
 ## Mã nguồn
 
@@ -64,6 +70,7 @@ Audio mẫu trong `public/audio` là giọng máy, tạo bằng `scripts/make-au
 - `src/lib/question-input.ts`: quy tắc kiểm tra câu hỏi trước khi duyệt hoặc hiển thị.
 - `src/lib/public-question.ts`: phần câu hỏi được phép gửi cho người học (không có đáp án).
 - `src/lib/attempts.ts`: chọn câu, nộp bài, chấm điểm, sổ lỗi sai.
+- `src/lib/srs.ts`, `src/lib/learning.ts`: ôn từ ngắt quãng, tiến độ và gợi ý học mỗi ngày.
 - `src/lib/writing-prompt.ts`: tiêu chí và lời nhắc chấm bài viết. Sửa thì tăng `RUBRIC_VERSION`.
 - `src/lib/submissions.ts`: nộp bài viết, giới hạn lượt, chấm nền.
 - `src/db/schema.ts`: cấu trúc database. Sửa xong chạy `npm run db:generate`.

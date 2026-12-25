@@ -4,7 +4,7 @@ import { ERROR_TYPES } from "./writing-rubric";
 // Chỉ dùng ở máy chủ: không import file này từ thành phần "use client".
 
 /** Tăng số này mỗi khi sửa tiêu chí, cấu trúc hoặc lời nhắc bên dưới. */
-export const RUBRIC_VERSION = "writing-email-1";
+export const RUBRIC_VERSION = "writing-email-2";
 
 const score = z.literal([0, 1, 2, 3, 4]);
 
@@ -40,12 +40,12 @@ The learner sees your output directly. They will use it to fix this response and
 
 Overall score, 0 to 4:
 4 - Does everything the directions ask, clearly and in a sensible order. Tone suits the reader. A few small language slips are fine if meaning is never in doubt.
-3 - Does most of what is asked, or does all of it with noticeable weaknesses in detail, linking or tone. Errors do not block meaning.
-2 - Misses a significant part of the task, or errors sometimes make the meaning unclear.
-1 - Barely addresses the task, or errors often make it hard to understand.
+3 - Mostly successful, but one required item is missing, incomplete or done badly. Ideas are linked in at least part of the response. Errors may be noticeable; at most one sentence is hard to understand because of them.
+2 - Several weaknesses: only one required item is done, or two or three are incomplete. Links between ideas may be missing, and errors make more than one sentence hard to understand.
+1 - Does none of the required items, though something may relate to the topic. Errors block meaning most of the time.
 0 - Off topic, not in English, copied from the prompt, or empty of content.
 
-Score the four criteria on the same 0 to 4 scale. The overall score is your judgement of the whole response, not an average. A response that skips a required item cannot score 4 overall, however good the language is. Judge what is written, not its length.
+Score the four criteria on the same 0 to 4 scale. The scale follows the published TOEIC scoring guide for this task. The overall score is your judgement of the whole response, not an average. A response that skips a required item cannot score 4 overall, however good the language is. Judge what is written, not its length.
 
 Requirements: list each separate thing the directions ask for. "Ask TWO questions and make ONE request" is three items.
 

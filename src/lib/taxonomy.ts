@@ -3,7 +3,9 @@
  * Thêm nhãn mới: thêm một dòng vào `tags`, không cần đổi database.
  * Không đổi mã nhãn đã dùng, vì mã được lưu trong từng câu hỏi.
  */
-export const PART_IDS = ["listening_2", "reading_5", "speaking_picture", "writing_email"] as const;
+export const PART_IDS = [
+  "listening_2", "listening_3", "listening_4", "reading_5", "reading_6", "reading_7", "speaking_picture", "writing_email",
+] as const;
 export type PartId = (typeof PART_IDS)[number];
 
 export const STATUSES = ["draft", "reviewed", "published", "hidden"] as const;
@@ -25,9 +27,23 @@ type Part = {
   summary: string;
   /** Số đáp án của câu trắc nghiệm; 0 nghĩa là bài nói hoặc viết. */
   optionCount: number;
+  /** Nhiều câu hỏi chung một bài đọc hoặc bài nghe. */
+  grouped?: boolean;
   promptLabel: string;
   promptHint: string;
   tags: Record<string, string>;
+};
+
+const COMPREHENSION_TAGS = {
+  main_idea: "Ý chính, mục đích",
+  detail: "Thông tin chi tiết",
+  inference: "Suy luận",
+  speaker_intent: "Ý người nói, người viết",
+};
+const LISTENING_TAGS = {
+  ...COMPREHENSION_TAGS,
+  place_role: "Địa điểm, nghề nghiệp",
+  next_action: "Đề nghị, việc sẽ làm tiếp",
 };
 
 export const PARTS: Record<PartId, Part> = {
@@ -55,6 +71,28 @@ export const PARTS: Record<PartId, Part> = {
       indirect_answer: "Đáp án gián tiếp",
     },
   },
+  listening_3: {
+    slug: "listening-part-3",
+    skill: "Listening",
+    name: "Part 3: Hội thoại",
+    summary: "Nghe một đoạn hội thoại rồi trả lời ba câu hỏi in sẵn.",
+    optionCount: 4,
+    grouped: true,
+    promptLabel: "Câu hỏi",
+    promptHint: "Người học nhìn thấy câu hỏi và đáp án, nhưng không thấy lời thoại.",
+    tags: LISTENING_TAGS,
+  },
+  listening_4: {
+    slug: "listening-part-4",
+    skill: "Listening",
+    name: "Part 4: Bài nói ngắn",
+    summary: "Nghe một người nói (thông báo, tin nhắn, bài phát biểu) rồi trả lời ba câu hỏi.",
+    optionCount: 4,
+    grouped: true,
+    promptLabel: "Câu hỏi",
+    promptHint: "Người học nhìn thấy câu hỏi và đáp án, nhưng không thấy lời bài nói.",
+    tags: LISTENING_TAGS,
+  },
   reading_5: {
     slug: "reading-part-5",
     skill: "Reading",
@@ -78,6 +116,40 @@ export const PARTS: Record<PartId, Part> = {
       conditional: "Câu điều kiện",
       determiner: "Từ hạn định",
       vocabulary: "Từ vựng theo ngữ cảnh",
+    },
+  },
+  reading_6: {
+    slug: "reading-part-6",
+    skill: "Reading",
+    name: "Part 6: Hoàn thành đoạn văn",
+    summary: "Điền từ, cụm từ hoặc cả câu vào bốn chỗ trống của một đoạn văn.",
+    optionCount: 4,
+    grouped: true,
+    promptLabel: "Chỗ trống",
+    promptHint: "Ghi số chỗ trống đúng như trong bài đọc, ví dụ: Chỗ trống (1).",
+    tags: {
+      word_form: "Từ loại, dạng từ",
+      tense: "Thì của động từ",
+      voice: "Chủ động, bị động",
+      vocabulary: "Từ vựng theo ngữ cảnh",
+      linking: "Từ nối ý",
+      sentence_choice: "Chọn câu phù hợp",
+    },
+  },
+  reading_7: {
+    slug: "reading-part-7",
+    skill: "Reading",
+    name: "Part 7: Đọc hiểu",
+    summary: "Đọc quảng cáo, email, tin nhắn, bài báo rồi trả lời câu hỏi.",
+    optionCount: 4,
+    grouped: true,
+    promptLabel: "Câu hỏi",
+    promptHint: "Câu hỏi về bài đọc bên trên.",
+    tags: {
+      ...COMPREHENSION_TAGS,
+      not_true: "Đúng, sai, không được nhắc đến",
+      vocabulary: "Nghĩa của từ trong bài",
+      sentence_insertion: "Chèn câu vào bài",
     },
   },
   speaking_picture: {

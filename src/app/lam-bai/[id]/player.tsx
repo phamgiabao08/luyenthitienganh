@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { AudioPlayer } from "@/components/audio-player";
+import { Passage } from "@/components/passage";
 import { PromptText } from "@/components/prompt-text";
 import { choicesInput, formatDuration } from "@/lib/attempt-input";
 import type { PublicQuestion } from "@/lib/public-question";
@@ -100,11 +101,17 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
         ))}
       </nav>
 
+      {question.passage && (
+        <section aria-label="Bài đọc" className="mt-6 rounded-xl bg-wash p-5 sm:p-6"><Passage text={question.passage} /></section>
+      )}
+      {question.groupId && question.audioUrl && (
+        <div className="mt-6"><AudioPlayer key={question.audioUrl} src={question.audioUrl} /></div>
+      )}
       <h1 ref={heading} tabIndex={-1} className="mt-8 text-xl font-bold outline-none">
         Câu {index + 1} / {questions.length}
       </h1>
-      <div className="mt-4 min-h-28">
-        {question.audioUrl && <AudioPlayer key={question.id} src={question.audioUrl} />}
+      <div className={`mt-4 ${question.groupId ? "" : "min-h-28"}`}>
+        {!question.groupId && question.audioUrl && <AudioPlayer key={question.id} src={question.audioUrl} />}
         {question.prompt && (
           <PromptText text={question.prompt} />
         )}

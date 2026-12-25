@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { eq } from "drizzle-orm";
 import Link from "next/link";
-import { PartList } from "@/components/part-list";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
 import { recentAttempts } from "@/lib/attempts";
+import { todayPlan } from "@/lib/learning";
 import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
 import { recentSubmissions } from "@/lib/submissions";
@@ -27,22 +27,34 @@ function countdown(examDate: string | null | undefined) {
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  const [[profile], history, writings] = await Promise.all([
+  const [[profile], history, writings, plan] = await Promise.all([
     db.select().from(profiles).where(eq(profiles.userId, user.id)),
     recentAttempts(user.id),
     recentSubmissions(user.id),
+    todayPlan(user.id),
   ]);
   return (
     <>
       <h1 className="text-3xl font-bold wrap-anywhere">Chào {user.name}</h1>
       <p className="mt-2 text-lg text-muted">{countdown(profile?.examDate)}</p>
+      <section className="mt-8">
+        <h2 className="mb-3 text-xl font-bold">Hôm nay nên làm</h2>
+        <ol className="divide-y divide-line border-y border-line">
+          {plan.map((step) => (
+            <li key={step.href}>
+              <Link href={step.href} className="block px-2 py-4 hover:bg-wash">
+                <span className="text-lg font-semibold text-brand">{step.title}</span>
+                <span className="block text-muted">{step.reason}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section className="my-10 rounded-xl bg-wash p-5 sm:p-6">
         <h2 className="mb-4 text-xl font-bold">Mục tiêu</h2>
         <GoalForm targetScore={profile?.targetScore ?? null} examDate={profile?.examDate ?? null} />
       </section>
-      <h2 className="mb-4 text-xl font-bold">Chọn dạng bài</h2>
-      <PartList />
-      <h2 className="mt-10 mb-4 text-xl font-bold">Bài đã làm gần đây</h2>
+      <h2 className="mb-4 text-xl font-bold">Bài đã làm gần đây</h2>
       {history.length ? (
         <ul className="divide-y divide-line border-y border-line">
           {history.map((a) => (

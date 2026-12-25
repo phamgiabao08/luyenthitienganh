@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { startAttempt } from "@/app/lam-bai/actions";
-import { AnswerReview } from "@/components/answer-review";
+import { AnswerReview, GroupReview } from "@/components/answer-review";
 import { StartButton } from "@/components/start-button";
 import { REVIEW_SIZE } from "@/lib/attempt-input";
 import { listMistakes } from "@/lib/attempts";
@@ -68,6 +68,7 @@ export default async function MistakesPage({ searchParams }: PageProps<"/so-loi-
       <ol className="mt-6 divide-y divide-line border-t border-line">
         {items.map((m, i) => (
           <li key={m.question.id} className="py-7">
+            {m.group && m.group.id !== items[i - 1]?.group?.id && <GroupReview group={m.group} collapsed />}
             <AnswerReview question={m.question} chosenIndex={m.chosenIndex} title={`Câu ${i + 1}`} />
           </li>
         ))}

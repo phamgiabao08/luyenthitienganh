@@ -4,9 +4,9 @@ import {
 } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { attemptItems, attempts, questions } from "@/db/schema";
+import { attemptItems, attempts, questionGroups, questions } from "@/db/schema";
 import { toPublicQuestion } from "./public-question";
-import type { PartId } from "./taxonomy";
+import { type PartId, PARTS } from "./taxonomy";
 
 const isCorrect = sql<boolean>`coalesce(${attemptItems.chosenIndex} = ${questions.correctIndex}, false)`;
 const GUEST_ATTEMPT_DAYS = 7;
@@ -27,11 +27,12 @@ function mistakesOf(userId: string) {
     .orderBy(attemptItems.questionId, desc(attempts.submittedAt))
     .as("latest");
   return db
-    .select({ question: questions, chosenIndex: latest.chosenIndex })
+    .select({ question: questions, group: questionGroups, chosenIndex: latest.chosenIndex })
     .from(latest)
     .innerJoin(questions, eq(questions.id, latest.questionId))
+    .leftJoin(questionGroups, eq(questionGroups.id, questions.groupId))
     .where(and(eq(latest.correct, false), eq(questions.status, "published")))
-    .orderBy(desc(latest.submittedAt), questions.id);
+    .orderBy(desc(latest.submittedAt), questions.groupId, questions.position, questions.id);
 }
 
 export async function listMistakes(userId: string) {
@@ -63,6 +64,22 @@ async function pickQuestions(o: {
         where ${attemptItems.questionId} = ${questions.id} and ${attempts.userId} = ${o.userId}
         and ${attempts.submittedAt} is not null)`
     : sql`false`;
+  if (PARTS[o.part].grouped) {
+    // Lấy trọn từng bài, chỉ những bài mà mọi câu đều đang hiển thị, đến khi đủ số câu.
+    const sets = await db
+      .select({ ids: sql<string[]>`array_agg(${questions.id} order by ${questions.position})` })
+      .from(questions)
+      .where(and(eq(questions.part, o.part), isNotNull(questions.groupId)))
+      .groupBy(questions.groupId)
+      .having(sql`bool_and(${questions.status} = 'published')`)
+      .orderBy(sql`bool_or(${seen})::int`, sql`random()`);
+    const ids: string[] = [];
+    for (const set of sets) {
+      if (ids.length && ids.length + set.ids.length > o.size) continue;
+      ids.push(...set.ids);
+    }
+    return ids;
+  }
   const rows = await db.select({ id: questions.id }).from(questions)
     .where(and(
       eq(questions.part, o.part),
@@ -102,17 +119,19 @@ export async function getAttempt(id: string, userId: string | null) {
 
 /** Câu hỏi để làm bài: không kèm đáp án. */
 export async function attemptQuestions(attemptId: string) {
-  const rows = await db.select({ question: questions }).from(attemptItems)
+  const rows = await db.select({ question: questions, group: questionGroups }).from(attemptItems)
     .innerJoin(questions, eq(questions.id, attemptItems.questionId))
+    .leftJoin(questionGroups, eq(questionGroups.id, questions.groupId))
     .where(eq(attemptItems.attemptId, attemptId)).orderBy(asc(attemptItems.position));
-  return rows.map((r) => toPublicQuestion(r.question));
+  return rows.map((r) => toPublicQuestion(r.question, r.group));
 }
 
 /** Câu hỏi kèm đáp án. Chỉ gọi khi bài đã nộp. */
 export async function attemptResults(attemptId: string) {
-  return db.select({ question: questions, chosenIndex: attemptItems.chosenIndex, correct: isCorrect })
+  return db.select({ question: questions, group: questionGroups, chosenIndex: attemptItems.chosenIndex, correct: isCorrect })
     .from(attemptItems)
     .innerJoin(questions, eq(questions.id, attemptItems.questionId))
+    .leftJoin(questionGroups, eq(questionGroups.id, questions.groupId))
     .where(eq(attemptItems.attemptId, attemptId)).orderBy(asc(attemptItems.position));
 }
 

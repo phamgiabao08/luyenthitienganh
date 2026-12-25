@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { startAttempt } from "@/app/lam-bai/actions";
-import { AnswerReview } from "@/components/answer-review";
+import { AnswerReview, GroupReview } from "@/components/answer-review";
 import { StartButton } from "@/components/start-button";
 import { formatDuration, scoreByTag } from "@/lib/attempt-input";
 import { attemptResults, getAttempt } from "@/lib/attempts";
@@ -60,6 +60,7 @@ export default async function ResultPage({ params }: PageProps<"/ket-qua/[id]">)
         <ol className="divide-y divide-line">
           {items.map((item, i) => (
             <li key={item.question.id} className="py-7">
+              {item.group && item.group.id !== items[i - 1]?.group?.id && <GroupReview group={item.group} />}
               <AnswerReview question={item.question} chosenIndex={item.chosenIndex} title={`Câu ${i + 1}`} />
             </li>
           ))}

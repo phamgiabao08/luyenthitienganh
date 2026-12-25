@@ -1,99 +1,99 @@
-import type { questions } from "../src/db/schema";
+import type { questions } from "../../src/db/schema";
 
-type NewQuestion = typeof questions.$inferInsert;
+export type NewQuestion = typeof questions.$inferInsert & { key: string };
 
-const sourceNote = "Câu mẫu tự soạn cho bản thử nghiệm, chưa qua giáo viên duyệt";
+export const sourceNote = "Câu mẫu tự soạn cho bản thử nghiệm, chưa qua giáo viên duyệt";
 
-const p5 = (
-  prompt: string, options: string[], correctIndex: number, tag: string, difficulty: number, explanation: string,
+export const p5 = (
+  key: string, prompt: string, options: string[], correctIndex: number, tag: string, difficulty: number, explanation: string,
 ): NewQuestion => ({
-  part: "reading_5", status: "published", prompt, options, correctIndex, tags: [tag], difficulty, explanation, sourceNote,
+  key, part: "reading_5", status: "published", prompt, options, correctIndex, tags: [tag], difficulty, explanation, sourceNote,
 });
 
 /** File audio nằm ở public/audio, tạo bằng scripts/make-audio.py. */
-const p2 = (
+export const p2 = (
   audio: string, prompt: string, options: string[], correctIndex: number, tags: string[], explanation: string,
 ): NewQuestion => ({
-  part: "listening_2", status: "published", prompt, options, correctIndex, tags, explanation,
+  key: audio, part: "listening_2", status: "published", prompt, options, correctIndex, tags, explanation,
   audioUrl: `/audio/${audio}.mp3`,
   sourceNote: `${sourceNote}. Audio: giọng máy Kokoro (Apache 2.0)`,
 });
 
-const email = (tag: string, prompt: string, sampleAnswer: string, explanation: string): NewQuestion => ({
-  part: "writing_email", status: "published", prompt, sampleAnswer, explanation, tags: [tag], difficulty: 2, sourceNote,
+const email = (key: string, tag: string, prompt: string, sampleAnswer: string, explanation: string): NewQuestion => ({
+  key, part: "writing_email", status: "published", prompt, sampleAnswer, explanation, tags: [tag], difficulty: 2, sourceNote,
 });
 
-export const sampleQuestions: NewQuestion[] = [
-  p5("The warehouse team must inspect every pallet ------- before it is loaded onto the truck.",
+export const firstQuestions: NewQuestion[] = [
+  p5("p5-001", "The warehouse team must inspect every pallet ------- before it is loaded onto the truck.",
     ["care", "careful", "carefully", "carefulness"], 2, "word_form", 1,
     "Cần một trạng từ bổ nghĩa cho động từ \"inspect\". \"Carefully\" (một cách cẩn thận) là trạng từ."),
-  p5("Ms. Ortega ------- the regional office twice since the renovation was completed.",
+  p5("p5-002", "Ms. Ortega ------- the regional office twice since the renovation was completed.",
     ["has visited", "visits", "will visit", "was visiting"], 0, "tense", 2,
     "\"Since\" + mốc quá khứ đi với thì hiện tại hoàn thành: \"has visited\"."),
-  p5("All travel receipts must be submitted ------- Friday so that the accounting team can process them on time.",
+  p5("p5-003", "All travel receipts must be submitted ------- Friday so that the accounting team can process them on time.",
     ["until", "by", "during", "among"], 1, "preposition", 2,
     "\"By\" chỉ hạn chót (muộn nhất là thứ Sáu). \"Until\" chỉ hành động kéo dài đến một thời điểm."),
-  p5("------- the shipment arrived two days late, the store opened on schedule.",
+  p5("p5-004", "------- the shipment arrived two days late, the store opened on schedule.",
     ["Despite", "Because", "Unless", "Although"], 3, "conjunction", 2,
     "Hai vế tương phản và sau chỗ trống là một mệnh đề nên dùng \"Although\". \"Despite\" đi với danh từ."),
-  p5("The new parking permits ------- to employees at the front desk tomorrow morning.",
+  p5("p5-005", "The new parking permits ------- to employees at the front desk tomorrow morning.",
     ["will distribute", "distributed", "will be distributed", "are distributing"], 2, "voice", 2,
     "Giấy phép \"được phát\" nên cần bị động; \"tomorrow\" cho biết là tương lai: \"will be distributed\"."),
-  p5("The consultant ------- prepared our marketing plan will present it to the board next week.",
+  p5("p5-006", "The consultant ------- prepared our marketing plan will present it to the board next week.",
     ["who", "which", "whose", "whom"], 0, "relative_clause", 1,
     "Đại từ thay cho người (\"consultant\") và làm chủ ngữ của \"prepared\" nên dùng \"who\"."),
-  p5("The hotel offers a shuttle service that is ------- than taking a taxi from the airport.",
+  p5("p5-007", "The hotel offers a shuttle service that is ------- than taking a taxi from the airport.",
     ["economical", "more economical", "most economical", "economically"], 1, "comparison", 1,
     "\"Than\" báo hiệu so sánh hơn; tính từ dài dùng \"more economical\"."),
-  p5("Mr. Tanaka suggested ------- the training session until the new equipment is installed.",
+  p5("p5-008", "Mr. Tanaka suggested ------- the training session until the new equipment is installed.",
     ["postpone", "to postpone", "postponed", "postponing"], 3, "gerund_infinitive", 2,
     "\"Suggest\" đi với danh động từ: \"suggested postponing\"."),
-  p5("Each of the department managers ------- responsible for approving overtime requests.",
+  p5("p5-009", "Each of the department managers ------- responsible for approving overtime requests.",
     ["are", "is", "be", "have been"], 1, "agreement", 2,
     "Chủ ngữ là \"each\" (số ít) nên động từ là \"is\", dù ngay trước đó là danh từ số nhiều."),
-  p5("Customers who are not satisfied with a purchase may request a full ------- within thirty days.",
+  p5("p5-010", "Customers who are not satisfied with a purchase may request a full ------- within thirty days.",
     ["refund", "receipt", "discount", "invoice"], 0, "vocabulary", 1,
     "Khách không hài lòng thì yêu cầu hoàn tiền: \"a full refund\"."),
-  p5("Our technicians will contact you as soon as the replacement parts -------.",
+  p5("p5-011", "Our technicians will contact you as soon as the replacement parts -------.",
     ["will arrive", "arrive", "arriving", "arrived"], 1, "tense", 2,
     "Sau \"as soon as\" nói về tương lai, dùng thì hiện tại đơn: \"arrive\"."),
-  p5("The committee was impressed by the ------- of Ms. Lindqvist's proposal.",
+  p5("p5-012", "The committee was impressed by the ------- of Ms. Lindqvist's proposal.",
     ["original", "originally", "originate", "originality"], 3, "word_form", 2,
     "Giữa \"the\" và \"of\" cần một danh từ: \"originality\" (tính độc đáo)."),
-  p5("Passengers are reminded to keep ------- belongings with them at all times.",
+  p5("p5-013", "Passengers are reminded to keep ------- belongings with them at all times.",
     ["their", "them", "they", "theirs"], 0, "pronoun", 1,
     "Trước danh từ \"belongings\" cần tính từ sở hữu: \"their\"."),
-  p5("If the client ------- the revised budget, construction will begin in March.",
+  p5("p5-014", "If the client ------- the revised budget, construction will begin in March.",
     ["approved", "approving", "approves", "will approve"], 2, "conditional", 2,
     "Câu điều kiện loại 1: mệnh đề \"if\" dùng hiện tại đơn, mệnh đề chính dùng \"will\"."),
-  p5("Employees ------- in the leadership program should register by the end of the month.",
+  p5("p5-015", "Employees ------- in the leadership program should register by the end of the month.",
     ["interest", "interested", "interesting", "interests"], 1, "participle", 2,
     "Rút gọn của \"who are interested in\". Người có cảm xúc nên dùng phân từ quá khứ \"interested\"."),
-  p5("The museum is open to visitors ------- day except Monday.",
+  p5("p5-016", "The museum is open to visitors ------- day except Monday.",
     ["all", "several", "few", "every"], 3, "determiner", 1,
     "\"Day\" là danh từ số ít nên đi với \"every\". Ba từ còn lại đi với danh từ số nhiều."),
-  p5("The factory reduced its energy costs ------- installing solar panels on the roof.",
+  p5("p5-017", "The factory reduced its energy costs ------- installing solar panels on the roof.",
     ["by", "for", "with", "to"], 0, "preposition", 2,
     "\"By\" + danh động từ diễn tả cách thức: giảm chi phí bằng cách lắp pin mặt trời."),
-  p5("Neither the manager nor her assistants ------- aware of the schedule change yesterday.",
+  p5("p5-018", "Neither the manager nor her assistants ------- aware of the schedule change yesterday.",
     ["was", "is", "were", "has been"], 2, "agreement", 3,
     "Với \"neither... nor...\", động từ chia theo chủ ngữ gần nhất (\"assistants\", số nhiều); \"yesterday\" nên dùng \"were\"."),
-  p5("Because the conference room was -------, the interview was held in the cafeteria.",
+  p5("p5-019", "Because the conference room was -------, the interview was held in the cafeteria.",
     ["vacant", "occupied", "spacious", "portable"], 1, "vocabulary", 2,
     "Phải phỏng vấn ở chỗ khác vì phòng đang có người dùng: \"occupied\". \"Vacant\" có nghĩa ngược lại."),
-  p5("The report must be proofread ------- it is sent to the shareholders.",
+  p5("p5-020", "The report must be proofread ------- it is sent to the shareholders.",
     ["before", "prior", "ahead", "early"], 0, "conjunction", 1,
     "Sau chỗ trống là một mệnh đề nên cần liên từ \"before\". \"Prior\" phải đi với \"to\" và danh từ."),
-  p5("Mr. Osei has decided ------- the position at the Nairobi branch.",
+  p5("p5-021", "Mr. Osei has decided ------- the position at the Nairobi branch.",
     ["accepting", "accept", "accepted", "to accept"], 3, "gerund_infinitive", 1,
     "\"Decide\" đi với động từ nguyên mẫu có \"to\": \"decided to accept\"."),
-  p5("Of the three designs submitted, Ms. Kaya's is the -------.",
+  p5("p5-022", "Of the three designs submitted, Ms. Kaya's is the -------.",
     ["more practical", "practically", "most practical", "practicality"], 2, "comparison", 1,
     "So sánh trong nhóm ba bản thiết kế và có \"the\" nên dùng so sánh nhất: \"most practical\"."),
-  p5("The bakery, ------- opened only last year, has already won two regional awards.",
+  p5("p5-023", "The bakery, ------- opened only last year, has already won two regional awards.",
     ["that", "which", "where", "what"], 1, "relative_clause", 2,
     "Mệnh đề quan hệ có dấu phẩy, cần chủ ngữ cho \"opened\": \"which\". \"That\" không dùng sau dấu phẩy."),
-  p5("The lobby ------- while the hotel remained open to guests last summer.",
+  p5("p5-024", "The lobby ------- while the hotel remained open to guests last summer.",
     ["was renovated", "renovated", "has renovated", "is renovating"], 0, "voice", 2,
     "Sảnh \"được sửa sang\" nên cần bị động; \"last summer\" là quá khứ: \"was renovated\"."),
   p2("p2-01", "Who's going to lead the safety workshop on Monday?",
@@ -128,13 +128,13 @@ export const sampleQuestions: NewQuestion[] = [
     ["No, we need ten more.", "He chairs the committee.", "The food was delicious."], 0, ["negative_question"],
     "Với câu hỏi phủ định, \"No\" nghĩa là không đủ, và phần sau bổ sung là cần thêm mười chiếc."),
   {
-    part: "speaking_picture", status: "draft",
+    key: "sp-01", part: "speaking_picture", status: "draft",
     prompt: "Describe the picture in as much detail as you can.",
     tags: ["office"], difficulty: 2, sourceNote,
     explanation: "Trình tự gợi ý: nơi chốn, người chính và hành động, chi tiết xung quanh, nhận xét chung.",
   },
   {
-    part: "writing_email", status: "published",
+    key: "we-01", part: "writing_email", status: "published",
     prompt: `From: Dana Whitfield, Events Coordinator
 To: Workshop participants
 Subject: Saturday's customer service workshop
@@ -155,7 +155,7 @@ Minh Tran`,
     explanation: "Bài đạt yêu cầu khi có đúng hai câu hỏi và một đề nghị rõ ràng, kèm lời chào và lời kết phù hợp.",
     tags: ["ask_information"], difficulty: 2, sourceNote,
   },
-  email("complaint",
+  email("we-02", "complaint",
     `From: Victor Almeida, Customer Relations, Brightline Office Supplies
 To: Customers with recent orders
 Subject: How was your delivery?
@@ -174,7 +174,7 @@ I look forward to your reply.
 Sincerely,
 Hoa Le`,
     "Nêu rõ hai vấn đề khác nhau (hỏng hàng, sai màu) rồi đề nghị một cách giải quyết cụ thể có thời hạn."),
-  email("scheduling",
+  email("we-03", "scheduling",
     `From: Priya Raman, Human Resources
 To: All staff
 Subject: Annual health check
@@ -193,7 +193,7 @@ Thank you for your help.
 Best regards,
 Quang Vo`,
     "Đưa ra hai thời điểm cụ thể (ngày và giờ), không chỉ nói chung chung, và đặt đúng một câu hỏi liên quan."),
-  email("suggestion",
+  email("we-04", "suggestion",
     `From: Grace Holloway, Office Manager
 To: All departments
 Subject: Making our break room better
@@ -213,3 +213,4 @@ Best regards,
 Linh Pham`,
     "Mỗi đề xuất phải đi kèm lý do riêng. Dùng because, so, since để nối đề xuất với lý do."),
 ];
+

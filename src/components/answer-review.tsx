@@ -1,7 +1,22 @@
 import { AudioPlayer } from "@/components/audio-player";
+import { Passage } from "@/components/passage";
 import { PromptText } from "@/components/prompt-text";
-import type { Question } from "@/db/schema";
+import type { Question, QuestionGroup } from "@/db/schema";
 import { tagLabel } from "@/lib/taxonomy";
+
+/** Bài đọc, hoặc audio kèm lời thoại, đứng trước các câu hỏi của nhóm. */
+export function GroupReview({ group, collapsed }: { group: QuestionGroup; collapsed?: boolean }) {
+  const listening = group.audioUrl !== null;
+  return (
+    <div className="mb-7">
+      {group.audioUrl && <div className="mb-3"><AudioPlayer src={group.audioUrl} /></div>}
+      <details open={!collapsed} className="rounded-xl bg-wash px-5 py-3">
+        <summary className="min-h-9 cursor-pointer font-semibold">{listening ? "Lời thoại" : "Bài đọc"}</summary>
+        <div className="py-3"><Passage text={group.passage} /></div>
+      </details>
+    </div>
+  );
+}
 
 /** Câu hỏi kèm đáp án và giải thích. Chỉ dùng cho câu người học đã nộp. */
 export function AnswerReview({ question: q, chosenIndex, title }: {

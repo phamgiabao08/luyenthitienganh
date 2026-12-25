@@ -1,13 +1,14 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
-import { questions } from "@/db/schema";
+import { questionGroups, questions } from "@/db/schema";
 import { type FieldErrors, fieldErrors, questionInput } from "@/lib/question-input";
 import { requireAdmin } from "@/lib/session";
+import { PARTS } from "@/lib/taxonomy";
 
 export type SaveState = { errors: FieldErrors; message: string } | null;
 
@@ -36,10 +37,21 @@ export async function saveQuestion(id: string | null, _: SaveState, form: FormDa
   if (id) {
     if (!z.uuid().safeParse(id).success) return { errors: {}, message: "Không tìm thấy câu hỏi này." };
     const updated = await db.update(questions).set(parsed.data)
-      .where(eq(questions.id, id)).returning({ id: questions.id });
+      .where(and(eq(questions.id, id), eq(questions.part, parsed.data.part))).returning({ id: questions.id });
     if (!updated.length) return { errors: {}, message: "Không tìm thấy câu hỏi này." };
   } else {
+    if (PARTS[parsed.data.part].grouped) return { errors: {}, message: "Dạng bài này cần có bài đọc hoặc bài nghe chung." };
     await db.insert(questions).values({ ...parsed.data, createdBy: admin.id });
+  }
+  revalidatePath("/", "layout");
+  redirect("/quan-tri?da-luu=1");
+}
+
+export async function saveGroup(id: string, form: FormData) {
+  await requireAdmin();
+  const passage = String(form.get("passage") ?? "").replace(/\r\n?/g, "\n").trim().slice(0, 20_000);
+  if (z.uuid().safeParse(id).success && passage) {
+    await db.update(questionGroups).set({ passage }).where(eq(questionGroups.id, id));
   }
   revalidatePath("/", "layout");
   redirect("/quan-tri?da-luu=1");

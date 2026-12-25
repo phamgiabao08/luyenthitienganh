@@ -1,11 +1,16 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { sampleQuestions } from "../../scripts/sample-questions";
-import type { Question } from "../db/schema";
+import { groups, questions as bank } from "../../scripts/bank";
+import { LESSONS } from "../content/grammar";
+import { audioPath, TOPICS, WORDS } from "../content/vocabulary";
+import type { Question, QuestionGroup } from "../db/schema";
 import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-input";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
 import { toPublicQuestion } from "./public-question";
 import { gradingRequest } from "./writing-prompt";
 import { countWords, markErrors, responseText } from "./writing-rubric";
+import { KNOWN_BOX, LAST_BOX, review } from "./srs";
+import { PARTS } from "./taxonomy";
 import { fieldErrors, questionInput } from "./question-input";
 
 const base = {
@@ -46,7 +51,7 @@ describe("questionInput", () => {
     }
   });
   it("mọi câu mẫu đều hợp lệ", () => {
-    for (const q of sampleQuestions) {
+    for (const q of bank) {
       expect(errorsOf({ ...base, options: [], correctIndex: null, difficulty: 2, ...q,
         explanation: q.explanation ?? "", sampleAnswer: q.sampleAnswer ?? "" }), q.prompt).toEqual({});
     }
@@ -59,8 +64,65 @@ describe("toPublicQuestion", () => {
     const text = JSON.stringify(toPublicQuestion(row));
     for (const secret of ["correctIndex", "GIẢI", "MẪU", "tags", "sourceNote"]) expect(text).not.toContain(secret);
   });
+  it("bài nghe theo nhóm có audio nhưng không có lời thoại", () => {
+    const group = { id: "g", passage: "LỜI THOẠI", audioUrl: "/g.mp3" } as QuestionGroup;
+    const listening = toPublicQuestion({ ...row, part: "listening_3", audioUrl: null, groupId: "g" }, group);
+    expect(listening).toMatchObject({ passage: null, audioUrl: "/g.mp3", prompt: base.prompt });
+    expect(JSON.stringify(listening)).not.toContain("LỜI THOẠI");
+    expect(toPublicQuestion({ ...row, part: "reading_7", groupId: "g" }, group).passage).toBe("LỜI THOẠI");
+  });
   it("Part 2 giấu lời thoại và đáp án", () => {
     expect(toPublicQuestion({ ...row, part: "listening_2" })).toMatchObject({ prompt: null, options: [], audioUrl: "/a.mp3" });
+  });
+});
+
+describe("nội dung", () => {
+  const publicFile = (path: string) => existsSync(`public${path}`);
+  it("bài đọc, bài nghe theo nhóm hợp lệ", () => {
+    for (const g of groups) {
+      const part = PARTS[g.part];
+      expect(part.grouped).toBe(true);
+      expect(g.questions).toHaveLength(g.part === "reading_6" ? 4 : g.part === "reading_7" ? g.questions.length : 3);
+      expect(Boolean(g.audio)).toBe(g.part.startsWith("listening"));
+      if (g.audio) expect(publicFile(`/audio/${g.audio}.mp3`), g.audio).toBe(true);
+      for (const q of g.questions) {
+        expect(new Set(q.options).size, q.prompt).toBe(4);
+        expect(part.tags, q.prompt).toHaveProperty(q.tag);
+      }
+      if (g.part === "reading_6") for (const n of [1, 2, 3, 4]) expect(g.passage).toContain(`---(${n})---`);
+    }
+  });
+  it("mã không trùng và audio có đủ", () => {
+    const keys = [...bank.map((q) => q.key), ...groups.map((g) => g.key)];
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const q of bank) if (q.audioUrl) expect(publicFile(q.audioUrl), q.key).toBe(true);
+    for (const w of WORDS) expect(publicFile(audioPath(w)), w.id).toBe(true);
+  });
+  it("bài ngữ pháp có bài tập hợp lệ và nhãn có thật", () => {
+    expect(new Set(LESSONS.map((l) => l.slug)).size).toBe(LESSONS.length);
+    for (const l of LESSONS) {
+      if (l.tag) expect(PARTS.reading_5.tags).toHaveProperty(l.tag);
+      expect(l.quiz).toHaveLength(5);
+      for (const q of l.quiz) {
+        expect(new Set(q.options).size, q.q).toBe(q.options.length);
+        expect(q.options[q.answer], q.q).toBeTruthy();
+      }
+      for (const s of l.sections) for (const row of s.table?.rows ?? []) expect(row).toHaveLength(s.table!.head.length);
+    }
+  });
+  it("từ vựng không trùng", () => {
+    expect(new Set(TOPICS.map((t) => t.slug)).size).toBe(TOPICS.length);
+    expect(new Set(WORDS.map((w) => w.id)).size).toBe(WORDS.length);
+  });
+});
+
+describe("ôn ngắt quãng", () => {
+  const now = new Date("2026-01-01T00:00:00Z");
+  it("nhớ thì giãn dần, quên thì về đầu", () => {
+    expect(review(0, true, now)).toEqual({ box: 1, dueAt: new Date("2026-01-02T00:00:00Z") });
+    expect(review(2, true, now)).toEqual({ box: KNOWN_BOX, dueAt: new Date("2026-01-08T00:00:00Z") });
+    expect(review(LAST_BOX, true, now).box).toBe(LAST_BOX);
+    expect(review(4, false, now)).toEqual({ box: 0, dueAt: new Date("2026-01-01T00:10:00Z") });
   });
 });
 

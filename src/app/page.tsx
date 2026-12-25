@@ -2,6 +2,12 @@ import Link from "next/link";
 import { PartList } from "@/components/part-list";
 import { getUser } from "@/lib/session";
 
+const STEPS = [
+  { title: "Nắm nền tảng", text: "16 bài ngữ pháp và 180 từ, giải thích bằng tiếng Việt, có bài tập ngắn sau mỗi bài.", href: "/nen-tang", action: "Vào phần Nền tảng" },
+  { title: "Luyện từng phần", text: "Làm câu dạng đề thi. Xem lời giải và biết mình yếu dạng nào ngay sau khi nộp.", href: "/luyen-tap", action: "Chọn phần để luyện" },
+  { title: "Sửa lỗi sai", text: "Câu sai được gom lại để làm lại đến khi đúng, từ vựng được nhắc ôn đúng lúc sắp quên.", href: "/so-loi-sai", action: "Mở sổ lỗi sai" },
+];
+
 export default async function Home() {
   const user = await getUser();
   return (
@@ -12,12 +18,13 @@ export default async function Home() {
             Luyện TOEIC đủ Nghe, Nói, Đọc, Viết
           </h1>
           <p className="mt-4 max-w-prose text-lg text-muted">
-            Chọn đúng dạng bài bạn còn yếu, đặt điểm mục tiêu và ngày thi, rồi luyện từng phần trên điện thoại
-            hoặc máy tính.
+            Bắt đầu từ con số không cũng được: học ngữ pháp và từ vựng cốt lõi, luyện từng phần của đề, rồi sửa đúng
+            những chỗ bạn còn sai.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/luyen-tap" className="btn">Xem bài luyện tập</Link>
-            {!user && <Link href="/dang-nhap?che-do=dang-ky" className="btn-quiet">Tạo tài khoản</Link>}
+            <Link href="/nen-tang" className="btn">Bắt đầu từ nền tảng</Link>
+            <Link href="/luyen-tap" className="btn-quiet">Luyện đề ngay</Link>
+            
           </div>
         </div>
         <figure className="rounded-xl bg-ink p-6 text-white sm:p-8">
@@ -33,8 +40,26 @@ export default async function Home() {
           </p>
         </figure>
       </section>
+      <section className="pb-14">
+        <h2 className="mb-5 text-2xl font-bold">Học theo ba bước</h2>
+        <ol className="grid gap-x-10 gap-y-8 md:grid-cols-3">
+          {STEPS.map((step, i) => (
+            <li key={step.href} className="border-t-2 border-ink pt-4">
+              <h3 className="text-lg font-bold">{i + 1}. {step.title}</h3>
+              <p className="mt-1 text-muted">{step.text}</p>
+              <Link href={!user && step.href === "/so-loi-sai" ? "/dang-nhap?che-do=dang-ky" : step.href}
+                className="inline-block py-2 font-medium text-brand underline underline-offset-4">
+                {!user && step.href === "/so-loi-sai" ? "Tạo tài khoản để lưu lỗi sai" : step.action}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section>
-        <h2 className="mb-4 text-2xl font-bold">Các dạng bài</h2>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6">
+          <h2 className="text-2xl font-bold">Các phần của đề</h2>
+          <Link href="/cau-truc-de-thi" className="py-2 text-brand underline underline-offset-4">Cấu trúc đề thi hiện hành</Link>
+        </div>
         <PartList />
       </section>
     </>

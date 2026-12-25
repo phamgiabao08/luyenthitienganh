@@ -4,15 +4,15 @@ import { StartButton } from "@/components/start-button";
 import { GUEST_SIZE, SIZES } from "@/lib/attempt-input";
 import { availableTags } from "@/lib/attempts";
 import { getUser } from "@/lib/session";
-import { type PartId, tagLabel } from "@/lib/taxonomy";
+import { type PartId, PARTS, tagLabel } from "@/lib/taxonomy";
 
 export async function StartForm({ part, total }: { part: PartId; total: number }) {
-  const [user, tags] = await Promise.all([getUser(), availableTags(part)]);
+  const [user, tags] = await Promise.all([getUser(), PARTS[part].grouped ? [] : availableTags(part)]);
   return (
     <form action={startAttempt} className="mt-8 max-w-md space-y-5 rounded-xl bg-wash p-5 sm:p-6">
       <input type="hidden" name="part" value={part} />
       <input type="hidden" name="mode" value="practice" />
-      <div>
+      {tags.length > 0 && <div>
         <label className="label" htmlFor="tag">Nội dung</label>
         <select className="field" id="tag" name="tag" defaultValue="">
           <option value="">Tất cả ({total} câu)</option>
@@ -20,7 +20,7 @@ export async function StartForm({ part, total }: { part: PartId; total: number }
             .sort((a, b) => a.label.localeCompare(b.label, "vi"))
             .map((t) => <option key={t.tag} value={t.tag}>{t.label} ({t.n} câu)</option>)}
         </select>
-      </div>
+      </div>}
       {user && (
         <div>
           <label className="label" htmlFor="size">Số câu tối đa</label>

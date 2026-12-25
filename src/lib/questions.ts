@@ -1,7 +1,7 @@
 import "server-only";
 import { and, count, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "@/db";
-import { questions } from "@/db/schema";
+import { questionGroups, questions } from "@/db/schema";
 import { toPublicQuestion } from "./public-question";
 import type { PartId, Status } from "./taxonomy";
 
@@ -23,7 +23,7 @@ export async function publishedQuestions(part: PartId, limit = 20) {
     .where(and(eq(questions.part, part), eq(questions.status, "published")))
     .orderBy(desc(questions.createdAt), questions.id)
     .limit(limit);
-  return rows.map(toPublicQuestion);
+  return rows.map((q) => toPublicQuestion(q));
 }
 
 export async function adminQuestions(filter: { part?: PartId; status?: Status; q?: string; page: number }) {
@@ -43,5 +43,10 @@ export async function adminQuestions(filter: { part?: PartId; status?: Status; q
 
 export async function questionById(id: string) {
   const [row] = await db.select().from(questions).where(eq(questions.id, id));
+  return row;
+}
+
+export async function groupById(id: string) {
+  const [row] = await db.select().from(questionGroups).where(eq(questionGroups.id, id));
   return row;
 }
