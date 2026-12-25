@@ -10,6 +10,7 @@ import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-
 import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
 import { compareSentence } from "./dictation";
+import { addDays, dayPlan, minutesNeeded, neededRate, phases, type PlanState, weakParts, weekPlan } from "./plan";
 import { trapsFor } from "../../scripts/bank/traps";
 import { countTraps, isTrap, trapHit } from "./traps";
 import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
@@ -330,7 +331,7 @@ describe("mục tiêu", () => {
     expect(daysUntil("2026-03-01", "2026-02-27")).toBe(2);
   });
   it("cho để trống, chặn điểm sai", () => {
-    expect(goalInput.parse({ targetScore: "", examDate: "" })).toEqual({ targetScore: null, examDate: null });
+    expect(goalInput.parse({ targetScore: "", examDate: "" })).toEqual({ targetScore: null, examDate: null, minutesPerDay: null });
     expect(goalInput.safeParse({ targetScore: "995", examDate: "" }).success).toBe(false);
     expect(goalInput.safeParse({ targetScore: "752", examDate: "" }).success).toBe(false);
   });
@@ -559,6 +560,70 @@ describe("chép chính tả", () => {
   });
   it("tìm được từ gốc trong kho từ vựng", () => {
     expect([lookUp("deliveries")?.word, lookUp("meetings")?.word, lookUp("news")?.word === "new"]).toEqual(["delivery", "meeting", false]);
+  });
+});
+
+describe("lộ trình", () => {
+  const lessons = LESSONS.map(({ slug, title, goal }) => ({ slug, title, goal }));
+  const base: PlanState = {
+    today: "2027-01-04", start: "2027-01-04", examDate: "2027-04-04", target: 650, minutes: 40, level: null, parts: {}, lessonsLeft: lessons, weakLesson: null,
+    words: { due: 0, fresh: 500 }, mistakes: 0, dictation: null, done: { words: 0, lesson: null, parts: [], dictation: null, review: false, exams: [] },
+  };
+  it("các giai đoạn nối liền nhau và dừng trước ngày thi", () => {
+    for (const days of [1, 2, 3, 5, 9, 20, 45, 90, 200, 400]) for (const level of [null, 300, 500, 700]) {
+      const s = { ...base, level, examDate: addDays(base.today, days) };
+      const p = phases(s);
+      expect(p[0].from).toBe(s.start);
+      expect(p.at(-1)!.to).toBe(addDays(s.examDate, -1));
+      expect(p.at(-1)!.id).toBe("exam");
+      for (let i = 1; i < p.length; i++) expect(p[i].from).toBe(addDays(p[i - 1].to, 1));
+    }
+    expect(phases({ ...base, level: 300 })[0].id).toBe("foundation");
+    expect(phases({ ...base, level: 700 })[0].id).toBe("practice");
+    expect(phases({ ...base, lessonsLeft: [] })[0].id).toBe("practice");
+  });
+  it("không quá thời gian đã chọn, trừ ngày thi thử", () => {
+    for (const minutes of [20, 40, 60, 90]) for (let d = 0; d < 89; d++) {
+      const { tasks } = dayPlan({ ...base, minutes, mistakes: 12, dictation: { key: "p3-01", title: "x" } }, d);
+      expect(tasks.length, `${minutes} ${d}`).toBeGreaterThan(0);
+      expect(new Set(tasks.map((t) => t.id)).size).toBe(tasks.length);
+      const exam = tasks.some((t) => t.id.startsWith("exam"));
+      const total = tasks.reduce((n, t) => n + t.minutes, 0);
+      if (!exam) expect(total, `${minutes} ${d}`).toBeLessThanOrEqual(Math.max(minutes, 25));
+    }
+  });
+  it("hai ngày cuối không thi thử, chỉ ôn nhẹ", () => {
+    expect(dayPlan(base, 89).tasks.map((t) => t.id)).toEqual(["words"]);
+    expect(weekPlan({ ...base, examDate: addDays(base.today, 3) })).toHaveLength(3);
+    expect(weekPlan({ ...base, examDate: base.today })).toHaveLength(0);
+  });
+  it("ưu tiên phần yếu và có thi thử đều đặn", () => {
+    const parts = { listening_1: { right: 9, total: 10 }, listening_2: { right: 23, total: 25 }, listening_3: { right: 10, total: 39 }, listening_4: { right: 25, total: 30 }, reading_5: { right: 28, total: 30 }, reading_6: { right: 14, total: 16 }, reading_7: { right: 15, total: 54 } };
+    expect(weakParts({ ...base, parts }, "listening", "practice")[0]).toBe("listening_3");
+    expect(weakParts({ ...base, parts }, "reading", "practice")[0]).toBe("reading_7");
+    const ids = Array.from({ length: 89 }, (_, d) => dayPlan({ ...base, level: 500, parts }, d).tasks.map((t) => t.id)).flat();
+    expect(ids.filter((i) => i === "exam-full").length).toBeGreaterThanOrEqual(3);
+    expect(ids.filter((i) => i === "exam-mini").length).toBeGreaterThanOrEqual(4);
+  });
+  it("làm xong một việc thì danh sách hôm nay giữ nguyên, chỉ đánh dấu", () => {
+    const morning = { ...base, today: "2027-01-05" };
+    const before = dayPlan(morning, 0).tasks;
+    expect(before.map((t) => t.id)).toContain(`lesson-${lessons[0].slug}`);
+    const first = lessons[0];
+    const after = dayPlan({ ...morning, words: { due: 0, fresh: 490 }, lessonsLeft: lessons.slice(1), done: { ...base.done, words: 10, lesson: first } }, 0).tasks;
+    expect(after.map((t) => t.id)).toEqual(before.map((t) => t.id));
+    expect(after.filter((t) => t.done).map((t) => t.id)).toEqual(["words", `lesson-${first.slug}`]);
+  });
+  it("học đủ mọi bài ngữ pháp và không bỏ đề thi quá ba ngày ở giai đoạn nền tảng", () => {
+    const days = Array.from({ length: 80 }, (_, d) => dayPlan(base, d));
+    const ids = days.flatMap((d) => d.tasks.map((t) => t.id)).filter((i) => i.startsWith("lesson"));
+    expect(ids).toEqual(lessons.map((l) => `lesson-${l.slug}`));
+    for (let i = 0; i + 3 <= 20; i++) expect(days.slice(i, i + 3).some((d) => d.tasks.some((t) => t.id.startsWith("part")))).toBe(true);
+  });
+  it("tính khối lượng và tỷ lệ cần đạt", () => {
+    expect(minutesNeeded({ ...base, examDate: addDays(base.today, 30) })).toBeGreaterThan(minutesNeeded(base));
+    expect(neededRate(900, "reading")).toBeGreaterThan(neededRate(500, "reading"));
+    expect(neededRate(990, "listening")).toBeLessThanOrEqual(1);
   });
 });
 

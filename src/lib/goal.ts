@@ -14,4 +14,5 @@ const blankToNull = (v: unknown) => (v === "" || v === undefined ? null : v);
 export const goalInput = z.object({
   targetScore: z.preprocess(blankToNull, z.coerce.number().int().min(10).max(990).multipleOf(5).nullable()),
   examDate: z.preprocess(blankToNull, z.iso.date().nullable()),
+  minutesPerDay: z.preprocess(blankToNull, z.coerce.number().int().min(10).max(240).nullable()),
 });

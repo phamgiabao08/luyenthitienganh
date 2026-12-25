@@ -10,18 +10,20 @@ import { claimGuestAttempts } from "@/lib/guest";
 import { WORDS } from "@/content/vocabulary";
 import { countStatuses, vocabProgress } from "@/lib/vocab-progress";
 import { answerTotals, recentAttempts } from "@/lib/attempts";
-import { todayPlan } from "@/lib/learning";
+import { dayPlan } from "@/lib/plan";
+import { planState } from "@/lib/plan-state";
 import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
 import { purgeRecordings, recentSubmissions } from "@/lib/submissions";
 import { MAX_SPEAKING_SCORE } from "@/lib/speaking-rubric";
 import { MAX_SCORE } from "@/lib/writing-rubric";
+import { TaskCards } from "@/components/task-cards";
 import { GoalForm } from "./goal-form";
 
 export const metadata: Metadata = { title: "Của tôi" };
 
 const SHORTCUTS: { href: string; label: string; icon: IconName }[] = [
-  { href: "/so-loi-sai", label: "Sổ lỗi sai", icon: "repeat" }, { href: "/tu-vung/tu-sai", label: "Sổ từ sai", icon: "cards" },
+  { href: "/lo-trinh", label: "Lộ trình", icon: "calendar" }, { href: "/so-loi-sai", label: "Sổ lỗi sai", icon: "repeat" }, { href: "/tu-vung/tu-sai", label: "Sổ từ sai", icon: "cards" },
   { href: "/chep-chinh-ta", label: "Chép chính tả", icon: "headphones" }, { href: "/lich-su", label: "Lịch sử làm bài", icon: "clock" }, { href: "/tai-khoan", label: "Quản lý tài khoản", icon: "check" },
 ];
 
@@ -44,7 +46,7 @@ export default async function DashboardPage() {
     db.select().from(profiles).where(eq(profiles.userId, user.id)),
     recentAttempts(user.id),
     recentSubmissions(user.id),
-    todayPlan(user.id),
+    planState(user.id),
     vocabProgress(user.id),
     answerTotals(user.id),
   ]);
@@ -67,18 +69,11 @@ export default async function DashboardPage() {
         </dl>
       </section>
       <section className="mt-10">
-        <h2 className="mb-4 text-xl font-bold">Hôm nay nên làm</h2>
-        <ol className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
-          {plan.map((step, i) => (
-            <li key={step.href}>
-              <Link href={step.href} className="card flex h-full flex-col p-5">
-                <span className="grid size-8 place-items-center rounded-full bg-accent font-bold text-navy tabular-nums">{i + 1}</span>
-                <span className="mt-3 text-lg font-bold text-brand">{step.title}</span>
-                <span className="mt-1 text-muted">{step.reason}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6">
+          <h2 className="text-xl font-bold">Hôm nay nên làm</h2>
+          <Link href="/lo-trinh" className="py-2 font-medium text-brand underline underline-offset-4">Xem lộ trình đến ngày thi</Link>
+        </div>
+        <TaskCards tasks={dayPlan(plan, 0).tasks} />
       </section>
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-start">
         <div>
@@ -113,7 +108,7 @@ export default async function DashboardPage() {
         <aside className="space-y-4">
       <section className="rounded-2xl border border-line bg-paper p-5 sm:p-6">
         <h2 className="mb-4 text-xl font-bold">Mục tiêu</h2>
-        <GoalForm targetScore={profile?.targetScore ?? null} examDate={profile?.examDate ?? null} />
+        <GoalForm targetScore={profile?.targetScore ?? null} examDate={profile?.examDate ?? null} minutes={plan.minutes} />
       </section>
           <nav aria-label="Lối tắt" className="rounded-2xl border border-line bg-paper p-2">
             {SHORTCUTS.map((s) => (

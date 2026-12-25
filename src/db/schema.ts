@@ -78,6 +78,10 @@ export const profiles = pgTable("profiles", {
   userId: text("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
   targetScore: integer("target_score"),
   examDate: date("exam_date", { mode: "string" }),
+  /** Số phút học mỗi ngày. */
+  minutesPerDay: smallint("minutes_per_day"),
+  /** Ngày đặt ngày thi hiện tại, làm mốc chia giai đoạn của lộ trình. */
+  planStart: date("plan_start", { mode: "string" }),
   updatedAt,
 }).enableRLS();
 

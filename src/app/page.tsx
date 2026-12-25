@@ -54,7 +54,7 @@ export default function Home() {
       </section>
       <section className="py-14">
         <h2 className="text-2xl font-bold">Lộ trình theo chặng điểm</h2>
-        <p className="mt-1 mb-5 max-w-prose text-muted">Chọn chặng gần với điểm hiện tại của bạn. Mốc điểm chỉ để gợi ý nơi bắt đầu.</p>
+        <p className="mt-1 mb-5 max-w-prose text-muted">Chọn chặng gần với điểm hiện tại của bạn. Mốc điểm chỉ để gợi ý nơi bắt đầu. <Link href="/lo-trinh" className="font-medium text-brand underline underline-offset-4">Lập lộ trình theo ngày thi của bạn</Link></p>
         <Roadmap />
       </section>
       <FeatureHighlights />

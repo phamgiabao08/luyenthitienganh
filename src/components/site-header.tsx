@@ -23,7 +23,7 @@ export async function SiteHeader() {
             ...(user?.role === "admin" ? [{ href: "/quan-tri", label: "Quản trị" }] : []),
           ]} />
         </nav>
-        {user && <MainNav items={[{ href: "/bang-dieu-khien", label: "Của tôi", also: ["/lich-su", "/tai-khoan"] }]} />}
+        {user && <MainNav items={[{ href: "/bang-dieu-khien", label: "Của tôi", also: ["/lo-trinh", "/lich-su", "/tai-khoan"] }]} />}
         {user
           ? <form action={signOut}><button className={link}>Đăng xuất</button></form>
           : <Link href="/dang-nhap" className={link}>Đăng nhập</Link>}
