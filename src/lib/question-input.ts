@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PART_IDS, PARTS, STATUSES } from "./taxonomy";
+import { hasPicture, isAudioOnly, PART_IDS, PARTS, STATUSES } from "./taxonomy";
 
 const optionalText = z.string().trim().max(5000).transform((v) => v || null);
 
@@ -34,8 +34,8 @@ export const questionInput = z
       correctIndex: q.correctIndex !== null && q.correctIndex < optionCount ? q.correctIndex : null,
       sampleAnswer: optionCount ? null : q.sampleAnswer,
       // Với bài nói, đây là audio đọc bài mẫu (không bắt buộc).
-      audioUrl: q.part === "listening_2" || q.part === "speaking_picture" ? q.audioUrl : null,
-      imageUrl: q.part === "speaking_picture" ? q.imageUrl : null,
+      audioUrl: isAudioOnly(q.part) || q.part === "speaking_picture" ? q.audioUrl : null,
+      imageUrl: hasPicture(q.part) ? q.imageUrl : null,
       tags: q.tags.filter((t) => t in tags),
     };
   })
@@ -56,8 +56,8 @@ export const questionInput = z
     } else {
       need(q.sampleAnswer, "sampleAnswer", "Hãy viết bài mẫu");
     }
-    if (q.part === "listening_2") need(q.audioUrl, "audioUrl", "Part 2 cần có audio");
-    if (q.part === "speaking_picture") need(q.imageUrl, "imageUrl", "Bài mô tả tranh cần có ảnh");
+    if (isAudioOnly(q.part)) need(q.audioUrl, "audioUrl", "Part 1 và Part 2 cần có audio");
+    if (hasPicture(q.part)) need(q.imageUrl, "imageUrl", "Dạng bài này cần có ảnh");
     need(q.tags.length, "tags", "Hãy chọn ít nhất một nhãn");
   });
 

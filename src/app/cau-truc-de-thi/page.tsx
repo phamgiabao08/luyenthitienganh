@@ -13,7 +13,7 @@ const TESTS: { title: string; note: string; rows: Row[] }[] = [
   {
     title: "Listening", note: "100 câu, 45 phút, 5 đến 495 điểm",
     rows: [
-      { name: "Part 1", task: "Mô tả tranh", amount: "6 câu" },
+      { name: "Part 1", task: "Mô tả tranh", amount: "6 câu", slug: "listening-part-1" },
       { name: "Part 2", task: "Hỏi và đáp", amount: "25 câu", slug: "listening-part-2" },
       { name: "Part 3", task: "Hội thoại ngắn", amount: "39 câu, 13 đoạn", slug: "listening-part-3" },
       { name: "Part 4", task: "Bài nói ngắn", amount: "30 câu, 10 đoạn", slug: "listening-part-4" },

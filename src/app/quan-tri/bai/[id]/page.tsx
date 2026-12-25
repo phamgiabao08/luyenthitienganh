@@ -22,6 +22,12 @@ export default async function EditGroupPage({ params }: PageProps<"/quan-tri/bai
         <textarea className="field" id="passage" name="passage" rows={20} required defaultValue={group.passage} />
         {group.part === "reading_6" && <p className="mt-1.5 text-sm text-muted">Chỗ trống viết dạng ---(1)---</p>}
       </div>
+      {group.audioUrl && (
+        <div>
+          <label className="label" htmlFor="graphic">Bảng biểu in kèm (không bắt buộc)</label>
+          <textarea className="field" id="graphic" name="graphic" rows={6} defaultValue={group.graphic ?? ""} />
+        </div>
+      )}
       <div className="flex gap-3">
         <button className="btn">Lưu</button>
         <Link href="/quan-tri" className="btn-quiet">Quay lại</Link>

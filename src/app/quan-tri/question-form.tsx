@@ -4,7 +4,7 @@ import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import type { Question } from "@/db/schema";
 import type { FieldErrors } from "@/lib/question-input";
-import { DIFFICULTY_LABEL, PART_IDS, PARTS, type PartId, STATUS_LABEL, STATUSES } from "@/lib/taxonomy";
+import { DIFFICULTY_LABEL, hasPicture, isAudioOnly, PART_IDS, PARTS, type PartId, STATUS_LABEL, STATUSES } from "@/lib/taxonomy";
 import { saveQuestion } from "./actions";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
@@ -57,15 +57,15 @@ export function QuestionForm({ question: q }: { question?: Question }) {
         <FieldError id="prompt-error" message={errors.prompt} />
       </div>
 
-      {(partId === "listening_2" || partId === "speaking_picture") && (
+      {(isAudioOnly(partId) || partId === "speaking_picture") && (
         <div>
-          <label className="label" htmlFor="audioUrl">{partId === "listening_2" ? "Địa chỉ file audio" : "Địa chỉ audio đọc bài mẫu (không bắt buộc)"}</label>
+          <label className="label" htmlFor="audioUrl">{isAudioOnly(partId) ? "Địa chỉ file audio" : "Địa chỉ audio đọc bài mẫu (không bắt buộc)"}</label>
           <input className="field" id="audioUrl" name="audioUrl" inputMode="url" placeholder="https://…"
             defaultValue={q?.audioUrl ?? ""} {...invalid("audioUrl")} />
           <FieldError id="audioUrl-error" message={errors.audioUrl} />
         </div>
       )}
-      {partId === "speaking_picture" && (
+      {hasPicture(partId) && (
         <div>
           <label className="label" htmlFor="imageUrl">Địa chỉ ảnh</label>
           <input className="field" id="imageUrl" name="imageUrl" inputMode="url" placeholder="https://…"

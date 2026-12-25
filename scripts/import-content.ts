@@ -20,9 +20,9 @@ export async function importContent(db: PgDatabase<PgQueryResultHKT>, ceiling: E
         .onConflictDoNothing({ target: questions.key }).returning({ id: questions.id });
       added += rows.length;
     }
-    for (const { key, part, passage, audio, questions: items } of groups) {
+    for (const { key, part, passage, graphic, audio, questions: items } of groups) {
       const [group] = await tx.insert(questionGroups)
-        .values({ key, part, passage, audioUrl: audio ? `/audio/${audio}.mp3` : null })
+        .values({ key, part, passage, graphic, audioUrl: audio ? `/audio/${audio}.mp3` : null })
         .onConflictDoNothing({ target: questionGroups.key }).returning({ id: questionGroups.id });
       if (!group) continue;
       await tx.insert(questions).values(items.map((q, position) => ({

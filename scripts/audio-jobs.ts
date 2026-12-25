@@ -13,6 +13,14 @@ const PAIRS = [
 
 const jobs: Job[] = [];
 
+questions.filter((q) => q.part === "listening_1").forEach((q, i) => {
+  const pair = PAIRS[i % PAIRS.length];
+  jobs.push({
+    file: q.audioUrl!,
+    segments: q.options!.map((option, k) => ({ text: `${"ABCD"[k]}. ${option}`, voice: i % 2 ? pair.man : pair.woman, pause: 0.7 })),
+  });
+});
+
 questions.filter((q) => q.part === "listening_2").forEach((q, i) => {
   const pair = PAIRS[i % PAIRS.length];
   const [asker, answerer] = i % 2 ? [pair.woman, pair.man] : [pair.man, pair.woman];
@@ -34,8 +42,10 @@ groups.filter((g) => g.audio).forEach((g, i) => {
   jobs.push({
     file: `/audio/${g.audio}.mp3`,
     segments: g.passage.split("\n").map((line) => {
-      const [, who, text] = line.match(/^(Man|Woman): (.+)$/)!;
-      return { text, voice: who === "Man" ? pair.man : pair.woman, pause: 0.4 };
+      const [, who, second, text] = line.match(/^(Man|Woman)( 2)?: (.+)$/)!;
+      // Người thứ hai cùng giới dùng giọng của cặp kế tiếp.
+      const { man, woman } = second ? PAIRS[(i + 1) % PAIRS.length] : pair;
+      return { text, voice: who === "Man" ? man : woman, pause: 0.4 };
     }),
   });
 });

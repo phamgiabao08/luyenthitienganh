@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { AudioPlayer } from "@/components/audio-player";
-import { Passage } from "@/components/passage";
+import { Graphic, Passage } from "@/components/passage";
 import { PromptText } from "@/components/prompt-text";
 import { choicesInput, formatDuration } from "@/lib/attempt-input";
 import type { PublicQuestion } from "@/lib/public-question";
@@ -107,10 +107,15 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
       {question.groupId && question.audioUrl && (
         <div className="mt-6"><AudioPlayer key={question.audioUrl} src={question.audioUrl} /></div>
       )}
+      {question.graphic && <div className="mt-4"><Graphic text={question.graphic} /></div>}
       <h1 ref={heading} tabIndex={-1} className="mt-8 text-xl font-bold outline-none">
         Câu {index + 1} / {questions.length}
       </h1>
       <div className={`mt-4 ${question.groupId ? "" : "min-h-28"}`}>
+        {question.imageUrl && (
+          // eslint-disable-next-line @next/next/no-img-element -- ảnh có thể đến từ bất kỳ kho lưu trữ nào
+          <img src={question.imageUrl} alt={`Ảnh của câu ${index + 1}`} className="mb-4 max-h-96 w-full rounded-lg object-contain" />
+        )}
         {!question.groupId && question.audioUrl && <AudioPlayer key={question.id} src={question.audioUrl} />}
         {question.prompt && (
           <PromptText text={question.prompt} />

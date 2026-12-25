@@ -68,10 +68,13 @@ describe("toPublicQuestion", () => {
     const text = JSON.stringify(toPublicQuestion(row));
     for (const secret of ["correctIndex", "GIẢI", "MẪU", "tags", "sourceNote"]) expect(text).not.toContain(secret);
   });
+  it("Part 1 cho thấy ảnh nhưng giấu bốn câu tả", () => {
+    expect(toPublicQuestion({ ...row, part: "listening_1", imageUrl: "/x.jpg" })).toMatchObject({ prompt: null, options: [], imageUrl: "/x.jpg", audioUrl: "/a.mp3" });
+  });
   it("bài nghe theo nhóm có audio nhưng không có lời thoại", () => {
-    const group = { id: "g", passage: "LỜI THOẠI", audioUrl: "/g.mp3" } as QuestionGroup;
+    const group = { id: "g", passage: "LỜI THOẠI", graphic: "BẢNG", audioUrl: "/g.mp3" } as QuestionGroup;
     const listening = toPublicQuestion({ ...row, part: "listening_3", audioUrl: null, groupId: "g" }, group);
-    expect(listening).toMatchObject({ passage: null, audioUrl: "/g.mp3", prompt: base.prompt });
+    expect(listening).toMatchObject({ passage: null, graphic: "BẢNG", audioUrl: "/g.mp3", prompt: base.prompt });
     expect(JSON.stringify(listening)).not.toContain("LỜI THOẠI");
     expect(toPublicQuestion({ ...row, part: "reading_7", groupId: "g" }, group).passage).toBe("LỜI THOẠI");
   });
@@ -97,6 +100,21 @@ describe("nội dung", () => {
         expect(part.tags, q.prompt).toHaveProperty(q.tag);
       }
       if (g.part === "reading_6") for (const n of [1, 2, 3, 4]) expect(g.passage).toContain(`---(${n})---`);
+    }
+  });
+  it("đủ câu cho một đề Listening và Reading trọn bộ", () => {
+    const count = (part: string) => bank.filter((q) => q.part === part).length
+      + groups.filter((g) => g.part === part).reduce((n, g) => n + g.questions.length, 0);
+    const real = { listening_1: 6, listening_2: 25, listening_3: 39, listening_4: 30, reading_5: 30, reading_6: 16, reading_7: 54 };
+    for (const [part, n] of Object.entries(real)) expect(count(part), part).toBeGreaterThanOrEqual(n);
+  });
+  it("câu về bảng biểu và nhiều văn bản có đúng dữ liệu", () => {
+    for (const g of groups) {
+      expect(g.questions.some((q) => q.tag === "graphic"), g.key).toBe(Boolean(g.graphic));
+      const texts = g.passage.match(/^\[Text \d/gm)?.length ?? 1;
+      if (g.questions.some((q) => q.tag === "cross_reference")) expect(texts, g.key).toBeGreaterThan(1);
+      if (texts > 1) expect(g.questions, g.key).toHaveLength(5);
+      if (g.questions.some((q) => q.tag === "sentence_insertion")) for (const n of [1, 2, 3, 4]) expect(g.passage, g.key).toContain(`--[${n}]--`);
     }
   });
   it("mã không trùng và audio có đủ", () => {

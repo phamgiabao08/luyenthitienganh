@@ -50,6 +50,13 @@
       "when": 1798165406081,
       "tag": "0006_drop_vocab_cards",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798169253271,
+      "tag": "0007_part1_and_graphic",
+      "breakpoints": true
     }
   ]
 }

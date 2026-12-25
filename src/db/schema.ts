@@ -133,6 +133,8 @@ export const questionGroups = pgTable("question_groups", {
   part: partEnum("part").notNull(),
   /** Bài đọc, hoặc lời thoại của bài nghe. */
   passage: text("passage").notNull(),
+  /** Bảng biểu in kèm bài nghe; người học nhìn thấy trong lúc làm bài. */
+  graphic: text("graphic"),
   audioUrl: text("audio_url"),
   createdAt,
   updatedAt,

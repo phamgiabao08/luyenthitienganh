@@ -1,5 +1,5 @@
 import { AudioPlayer } from "@/components/audio-player";
-import { Passage } from "@/components/passage";
+import { Graphic, Passage } from "@/components/passage";
 import { PromptText } from "@/components/prompt-text";
 import type { Question, QuestionGroup } from "@/db/schema";
 import { tagLabel } from "@/lib/taxonomy";
@@ -10,6 +10,7 @@ export function GroupReview({ group, collapsed }: { group: QuestionGroup; collap
   return (
     <div className="mb-7">
       {group.audioUrl && <div className="mb-3"><AudioPlayer src={group.audioUrl} /></div>}
+      {group.graphic && <div className="mb-3"><Graphic text={group.graphic} /></div>}
       <details open={!collapsed} className="rounded-xl bg-wash px-5 py-3">
         <summary className="min-h-9 cursor-pointer font-semibold">{listening ? "Lời thoại" : "Bài đọc"}</summary>
         <div className="py-3"><Passage text={group.passage} /></div>
@@ -31,6 +32,8 @@ export function AnswerReview({ question: q, chosenIndex, title }: {
         <span className={correct ? "text-success" : "text-danger"}>{verdict}</span>
         <span className="text-sm font-normal text-muted">{q.tags.map((t) => tagLabel(q.part, t)).join(", ")}</span>
       </h3>
+      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh có thể đến từ bất kỳ kho lưu trữ nào */}
+      {q.imageUrl && <img src={q.imageUrl} alt="Ảnh đề bài" loading="lazy" className="mb-3 max-h-80 max-w-full rounded-lg" />}
       {q.audioUrl && <div className="mb-3"><AudioPlayer src={q.audioUrl} /></div>}
       <PromptText text={q.prompt} />
       <ul className="mt-3 space-y-1">

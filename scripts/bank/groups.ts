@@ -4,13 +4,15 @@ type Q = {
 export type Group = {
   key: string;
   part: "listening_3" | "listening_4" | "reading_6" | "reading_7";
-  /** Bài đọc, hoặc lời thoại của bài nghe. Lời thoại: mỗi lượt một dòng, bắt đầu bằng tên người nói và dấu hai chấm. */
+  /** Bài đọc, hoặc lời thoại của bài nghe. Lời thoại: mỗi lượt một dòng, bắt đầu bằng Man, Woman, Man 2 hoặc Woman 2 và dấu hai chấm. */
   passage: string;
   audio?: string;
+  /** Bảng biểu in kèm bài nghe; dòng đầu là tiêu đề. */
+  graphic?: string;
   questions: Q[];
 };
 
-export const groups: Group[] = [
+export const firstGroups: Group[] = [
   // ---------- Part 3: hội thoại ----------
   {
     key: "p3-01", part: "listening_3", audio: "p3-01",

@@ -12,3 +12,14 @@ export function Passage({ text }: { text: string }) {
     </div>
   );
 }
+
+/** Bảng biểu in kèm bài nghe. Dòng đầu là tiêu đề. */
+export function Graphic({ text }: { text: string }) {
+  const [title, ...rows] = text.split("\n");
+  return (
+    <figure lang="en" className="max-w-md rounded-lg border-2 border-field p-4">
+      <figcaption className="mb-2 text-center font-bold">{title}</figcaption>
+      <ul className="divide-y divide-line">{rows.map((row, i) => <li key={i} className="py-1.5">{row}</li>)}</ul>
+    </figure>
+  );
+}

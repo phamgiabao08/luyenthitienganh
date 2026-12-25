@@ -51,7 +51,8 @@ export async function saveGroup(id: string, form: FormData) {
   await requireAdmin();
   const passage = String(form.get("passage") ?? "").replace(/\r\n?/g, "\n").trim().slice(0, 20_000);
   if (z.uuid().safeParse(id).success && passage) {
-    await db.update(questionGroups).set({ passage }).where(eq(questionGroups.id, id));
+    const graphic = String(form.get("graphic") ?? "").replace(/\r\n?/g, "\n").trim().slice(0, 5000) || null;
+    await db.update(questionGroups).set({ passage, graphic }).where(eq(questionGroups.id, id));
   }
   revalidatePath("/", "layout");
   redirect("/quan-tri?da-luu=1");

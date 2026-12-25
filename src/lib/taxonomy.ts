@@ -4,7 +4,7 @@
  * Không đổi mã nhãn đã dùng, vì mã được lưu trong từng câu hỏi.
  */
 export const PART_IDS = [
-  "listening_2", "listening_3", "listening_4", "reading_5", "reading_6", "reading_7", "speaking_picture", "writing_email",
+  "listening_1", "listening_2", "listening_3", "listening_4", "reading_5", "reading_6", "reading_7", "speaking_picture", "writing_email",
 ] as const;
 export type PartId = (typeof PART_IDS)[number];
 
@@ -44,9 +44,24 @@ const LISTENING_TAGS = {
   ...COMPREHENSION_TAGS,
   place_role: "Địa điểm, nghề nghiệp",
   next_action: "Đề nghị, việc sẽ làm tiếp",
+  graphic: "Kết hợp bảng biểu",
 };
 
 export const PARTS: Record<PartId, Part> = {
+  listening_1: {
+    slug: "listening-part-1",
+    skill: "Listening",
+    name: "Part 1: Mô tả tranh",
+    summary: "Xem một bức ảnh, nghe bốn câu và chọn câu tả đúng nhất.",
+    optionCount: 4,
+    promptLabel: "Yêu cầu",
+    promptHint: "Người học chỉ thấy ảnh. Bốn câu tả tranh chỉ được đọc lên trong audio.",
+    tags: {
+      one_person: "Tranh một người",
+      people_things: "Tranh người và vật",
+      things: "Tranh vật, cảnh",
+    },
+  },
   listening_2: {
     slug: "listening-part-2",
     skill: "Listening",
@@ -150,6 +165,7 @@ export const PARTS: Record<PartId, Part> = {
       not_true: "Đúng, sai, không được nhắc đến",
       vocabulary: "Nghĩa của từ trong bài",
       sentence_insertion: "Chèn câu vào bài",
+      cross_reference: "Nối thông tin nhiều bài",
     },
   },
   speaking_picture: {
@@ -186,6 +202,11 @@ export const PARTS: Record<PartId, Part> = {
     },
   },
 };
+
+/** Dạng bài mà câu hỏi và đáp án chỉ được đọc lên, không in ra. */
+export const isAudioOnly = (part: PartId) => part === "listening_1" || part === "listening_2";
+/** Dạng bài có ảnh đề bài. */
+export const hasPicture = (part: PartId) => part === "listening_1" || part === "speaking_picture";
 
 export function partFromSlug(slug: string): PartId | undefined {
   return PART_IDS.find((id) => PARTS[id].slug === slug);
