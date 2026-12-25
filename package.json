@@ -12,6 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
+    "deploy:db": "tsx scripts/deploy-db.ts",
     "db:migrate": "drizzle-kit migrate",
     "make-admin": "tsx scripts/make-admin.ts",
     "check-grading": "tsx scripts/check-grading.ts",
@@ -20,6 +21,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@vercel/functions": "^4.0.8",
     "better-auth": "^1.7.32",
     "drizzle-orm": "^0.45.4",
     "microsoft-cognitiveservices-speech-sdk": "^1.53.0",

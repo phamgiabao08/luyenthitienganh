@@ -8,6 +8,7 @@ import type { Question, QuestionGroup } from "../db/schema";
 import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-input";
 import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
+import { connectionConfig } from "../db/url";
 import { addRanges, answerSeconds, BLUEPRINT, buildUnits, pickExact, scoreRange } from "./exam";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
 import { toPublicQuestion } from "./public-question";
@@ -432,5 +433,22 @@ describe("thi thử", () => {
     }
     expect(addRanges([{ low: 300, high: 350 }, { low: 200, high: 250 }])).toEqual({ low: 500, high: 600 });
     expect(scoreRange("reading", 0, 0)).toEqual({ low: 5, high: 30 });
+  });
+});
+
+describe("kết nối database", () => {
+  it("luôn mã hóa và kiểm tra chứng chỉ với Supabase, kể cả khi chuỗi ghi khác", () => {
+    const base = "postgresql://postgres.abc:p%40ss@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres";
+    for (const suffix of ["", "?sslmode=require", "?sslmode=disable&sslrootcert=x"]) {
+      const config = connectionConfig(base + suffix);
+      expect(config.connectionString).toBe(base);
+      expect(config.ssl).toMatchObject({ ca: expect.stringContaining("BEGIN CERTIFICATE") });
+      expect(config.ssl).not.toHaveProperty("rejectUnauthorized");
+    }
+  });
+  it("giữ nguyên chuỗi của nơi khác", () => {
+    const url = "postgres://a:b@127.0.0.1:54329/postgres?sslmode=disable";
+    expect(connectionConfig(url)).toEqual({ connectionString: url });
+    expect(connectionConfig("postgres://a:b@supabase.com.evil.test/x").ssl).toBeUndefined();
   });
 });

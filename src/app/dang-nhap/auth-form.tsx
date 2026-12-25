@@ -19,7 +19,7 @@ function messageFor(error: { code?: string; status: number }) {
   }
 }
 
-export function AuthForm({ signUp, googleEnabled }: { signUp: boolean; googleEnabled: boolean }) {
+export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: boolean; googleEnabled: boolean; emailEnabled: boolean }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -73,11 +73,15 @@ export function AuthForm({ signUp, googleEnabled }: { signUp: boolean; googleEna
             autoComplete={signUp ? "new-password" : "current-password"} aria-describedby={signUp ? "pw-hint" : undefined} />
           {signUp && <p id="pw-hint" className="mt-1.5 text-sm text-muted">Ít nhất 8 ký tự.</p>}
         </div>
+        {signUp && (
+          <p className="text-sm text-muted">Khi tạo tài khoản, bạn đồng ý với <Link href="/quyen-rieng-tu" className="underline underline-offset-4">cách website dùng dữ liệu của bạn</Link>.</p>
+        )}
         {error && <p role="alert" className="text-danger">{error}</p>}
         <button className="btn w-full" disabled={pending}>
           {pending ? "Đang xử lý…" : signUp ? "Tạo tài khoản" : "Đăng nhập"}
         </button>
       </form>
+      {!signUp && emailEnabled && <p className="mt-4"><Link href="/quen-mat-khau" className="inline-block py-2 font-medium text-brand underline underline-offset-4">Quên mật khẩu?</Link></p>}
       <p className="mt-6 text-muted">
         {signUp ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
         <Link href={signUp ? "/dang-nhap" : "/dang-nhap?che-do=dang-ky"}

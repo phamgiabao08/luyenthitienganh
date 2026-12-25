@@ -245,6 +245,14 @@ export const submissions = pgTable("submissions", {
   index("submissions_started_idx").on(t.startedAt),
 ]).enableRLS();
 
+/** Số lần gọi AI mỗi ngày. Tách khỏi bài làm để xóa bài hay xóa tài khoản không làm trần chi phí lùi về. */
+export const gradingUsage = pgTable("grading_usage", {
+  /** Ngày theo giờ Việt Nam. */
+  day: date("day", { mode: "string" }).notNull(),
+  skill: text("skill", { enum: ["writing", "speaking"] }).notNull(),
+  runs: integer("runs").notNull(),
+}, (t) => [primaryKey({ columns: [t.day, t.skill] })]).enableRLS();
+
 /** File ghi âm, tách riêng vì lớn và bị xóa sau vài ngày. */
 export const recordings = pgTable("recordings", {
   submissionId: uuid("submission_id").primaryKey().references(() => submissions.id, { onDelete: "cascade" }),

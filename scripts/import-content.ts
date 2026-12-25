@@ -1,4 +1,4 @@
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNotNull, isNull } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { questionGroups, questions } from "../src/db/schema";
 import type { Status } from "../src/lib/taxonomy";
@@ -11,28 +11,36 @@ import { sourceNote } from "./bank/base";
  */
 export async function importContent(db: PgDatabase<PgQueryResultHKT>, ceiling: Extract<Status, "draft" | "published">) {
   return db.transaction(async (tx) => {
-    let added = 0;
-    for (const { key, ...question } of bank) {
+    // Gộp thành vài lệnh lớn: máy dựng website có thể ở rất xa database.
+    const known = new Set((await tx.select({ key: questions.key }).from(questions).where(isNotNull(questions.key))).map((r) => r.key));
+    const fresh = bank.filter((q) => !known.has(q.key));
+    const [unkeyed] = await tx.select({ id: questions.id }).from(questions).where(isNull(questions.key)).limit(1);
+    if (unkeyed) {
       // Câu nạp từ phiên bản cũ chưa có mã: nhận lại theo nội dung thay vì tạo bản trùng.
-      await tx.update(questions).set({ key }).where(and(isNull(questions.key), eq(questions.prompt, question.prompt)));
+      for (const { key, prompt } of fresh) {
+        await tx.update(questions).set({ key }).where(and(isNull(questions.key), eq(questions.prompt, prompt)));
+      }
+    }
+    let added = 0;
+    if (fresh.length) {
       const rows = await tx.insert(questions)
-        .values({ ...question, key, status: ceiling === "draft" ? "draft" : question.status })
+        .values(fresh.map((q) => ({ ...q, status: ceiling === "draft" ? "draft" as const : q.status })))
         .onConflictDoNothing({ target: questions.key }).returning({ id: questions.id });
       added += rows.length;
     }
-    for (const { key, part, passage, graphic, audio, questions: items } of groups) {
-      const [group] = await tx.insert(questionGroups)
-        .values({ key, part, passage, graphic, audioUrl: audio ? `/audio/${audio}.mp3` : null })
-        .onConflictDoNothing({ target: questionGroups.key }).returning({ id: questionGroups.id });
-      if (!group) continue;
-      await tx.insert(questions).values(items.map((q, position) => ({
-        key: `${key}-${position + 1}`, groupId: group.id, position, part, status: ceiling,
+    const newGroups = await tx.insert(questionGroups)
+      .values(groups.map(({ key, part, passage, graphic, audio }) => ({ key, part, passage, graphic, audioUrl: audio ? `/audio/${audio}.mp3` : null })))
+      .onConflictDoNothing({ target: questionGroups.key }).returning({ id: questionGroups.id, key: questionGroups.key });
+    const items = newGroups.flatMap(({ id: groupId, key }) => {
+      const { part, audio, questions: own } = groups.find((g) => g.key === key)!;
+      return own.map((q, position) => ({
+        key: `${key}-${position + 1}`, groupId, position, part, status: ceiling,
         prompt: q.prompt, options: q.options, correctIndex: q.answer, explanation: q.why,
         tags: [q.tag], difficulty: q.difficulty ?? 2,
         sourceNote: audio ? `${sourceNote}. Audio: giọng máy Kokoro (Apache 2.0)` : sourceNote,
-      })));
-      added += items.length;
-    }
-    return added;
+      }));
+    });
+    if (items.length) await tx.insert(questions).values(items);
+    return added + items.length;
   });
 }

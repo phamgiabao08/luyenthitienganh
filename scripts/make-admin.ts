@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Client } from "pg";
 import { user } from "../src/db/schema";
-import { databaseUrl } from "../src/db/url";
+import { connectionConfig, databaseUrl } from "../src/db/url";
 
 async function main() {
   try {
@@ -14,7 +14,7 @@ async function main() {
   const email = process.argv[2]?.trim().toLowerCase();
   if (!email) throw new Error("Thiếu email. Ví dụ: npm run make-admin -- email@example.com");
 
-  const client = new Client({ connectionString: databaseUrl() });
+  const client = new Client(connectionConfig(databaseUrl()));
   await client.connect();
   try {
     const rows = await drizzle(client).update(user).set({ role: "admin" })

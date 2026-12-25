@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { eq } from "drizzle-orm";
 import Link from "next/link";
+import { after } from "next/server";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
 import { recentAttempts } from "@/lib/attempts";
@@ -8,7 +9,7 @@ import { EXAM_INFO } from "@/lib/exam";
 import { todayPlan } from "@/lib/learning";
 import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
-import { recentSubmissions } from "@/lib/submissions";
+import { purgeRecordings, recentSubmissions } from "@/lib/submissions";
 import { PARTS } from "@/lib/taxonomy";
 import { MAX_SPEAKING_SCORE } from "@/lib/speaking-rubric";
 import { MAX_SCORE } from "@/lib/writing-rubric";
@@ -29,6 +30,7 @@ function countdown(examDate: string | null | undefined) {
 
 export default async function DashboardPage() {
   const user = await requireUser();
+  after(purgeRecordings);
   const [[profile], history, writings, plan] = await Promise.all([
     db.select().from(profiles).where(eq(profiles.userId, user.id)),
     recentAttempts(user.id),
@@ -94,6 +96,7 @@ export default async function DashboardPage() {
           </ul>
         </>
       )}
+      <p className="mt-10"><Link href="/tai-khoan" className="inline-block py-2 font-medium text-brand underline underline-offset-4">Quản lý tài khoản</Link></p>
     </>
   );
 }

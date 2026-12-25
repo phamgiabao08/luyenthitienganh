@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { and, desc, eq, gte, lt, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { questions, recordings, type Submission, submissions } from "@/db/schema";
+import { gradingUsage, questions, recordings, type Submission, submissions } from "@/db/schema";
 import { assessSpeech, SpeechSetupError } from "./assess-speech";
 import { gradeSpeaking } from "./grade-speaking";
 import { gradeWriting } from "./grade-writing";
@@ -34,17 +34,17 @@ const EXTRA_RUNS = 5;
 const STALE_MINUTES = 6;
 
 const startOfDay = sql<Date>`date_trunc('day', now() at time zone 'Asia/Ho_Chi_Minh') at time zone 'Asia/Ho_Chi_Minh'`;
+const today = sql<string>`(now() at time zone 'Asia/Ho_Chi_Minh')::date`;
 const alive = sql`${submissions.startedAt} > now() - make_interval(mins => ${STALE_MINUTES})`;
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 async function usageToday(tx: Tx | typeof db, userId: string, skill: Skill) {
   const [row] = await tx.select({
-    used: sql<number>`(count(*) filter (where ${submissions.userId} = ${userId}
-      and (${submissions.status} = 'done' or (${submissions.status} = 'grading' and ${alive}))))::int`,
-    runs: sql<number>`coalesce(sum(${submissions.runs}) filter (where ${submissions.userId} = ${userId}), 0)::int`,
-    total: sql<number>`coalesce(sum(${submissions.runs}), 0)::int`,
-  }).from(submissions).where(and(eq(submissions.skill, skill), gte(submissions.startedAt, startOfDay)));
+    used: sql<number>`(count(*) filter (where ${submissions.status} = 'done' or (${submissions.status} = 'grading' and ${alive})))::int`,
+    runs: sql<number>`coalesce(sum(${submissions.runs}), 0)::int`,
+  }).from(submissions)
+    .where(and(eq(submissions.userId, userId), eq(submissions.skill, skill), gte(submissions.startedAt, startOfDay)));
   return row;
 }
 
@@ -60,9 +60,14 @@ async function withQuota(userId: string, skill: Skill, write: (tx: Tx) => Promis
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('grading-quota'))`);
     const usage = await usageToday(tx, userId, skill);
     if (usage.used >= DAILY_LIMIT[skill] || usage.runs >= DAILY_LIMIT[skill] + EXTRA_RUNS) return { refused: "limit" };
-    if (usage.total >= DAILY_TOTAL[skill]) return { refused: "busy" };
+    const [site] = await tx.select({ runs: gradingUsage.runs }).from(gradingUsage)
+      .where(and(eq(gradingUsage.day, today), eq(gradingUsage.skill, skill)));
+    if ((site?.runs ?? 0) >= DAILY_TOTAL[skill]) return { refused: "busy" };
     const id = await write(tx);
-    return id ? { id } : { refused: "missing" };
+    if (!id) return { refused: "missing" };
+    await tx.insert(gradingUsage).values({ day: today, skill, runs: 1 })
+      .onConflictDoUpdate({ target: [gradingUsage.day, gradingUsage.skill], set: { runs: sql`${gradingUsage.runs} + 1` } });
+    return { id };
   });
 }
 
@@ -77,14 +82,19 @@ export async function createSubmission(userId: string, questionId: string, text:
   });
 }
 
+const audioCutoff = () => new Date(Date.now() - AUDIO_DAYS * 86_400_000);
+
+/** Xóa file ghi âm quá hạn. Gọi ở những trang được mở thường xuyên, nên không cần lịch chạy riêng. */
+export async function purgeRecordings() {
+  await db.delete(recordings).where(lt(recordings.createdAt, audioCutoff()));
+}
+
 export async function createRecording(userId: string, questionId: string, audio: Uint8Array) {
   return withQuota(userId, "speaking", async (tx) => {
     const [question] = await tx.select({ id: questions.id }).from(questions).where(and(
       eq(questions.id, questionId), eq(questions.part, "speaking_picture"), eq(questions.status, "published"),
     ));
     if (!question) return undefined;
-    const cutoff = new Date(Date.now() - AUDIO_DAYS * 86_400_000);
-    await tx.delete(recordings).where(lt(recordings.createdAt, cutoff));
     const [row] = await tx.insert(submissions).values({ userId, questionId, skill: "speaking", text: "" })
       .returning({ id: submissions.id });
     await tx.insert(recordings).values({ submissionId: row.id, audio });
@@ -96,7 +106,7 @@ export async function getRecording(id: string, userId: string) {
   if (!z.uuid().safeParse(id).success) return null;
   const [row] = await db.select({ audio: recordings.audio }).from(recordings)
     .innerJoin(submissions, eq(submissions.id, recordings.submissionId))
-    .where(and(eq(submissions.id, id), eq(submissions.userId, userId)));
+    .where(and(eq(submissions.id, id), eq(submissions.userId, userId), gte(recordings.createdAt, audioCutoff())));
   return row?.audio ?? null;
 }
 

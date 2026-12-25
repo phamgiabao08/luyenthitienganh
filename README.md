@@ -26,13 +26,34 @@ npm run make-admin -- email-cua-ban@example.com
 
 Tải lại trang, mục **Quản trị** sẽ xuất hiện.
 
-## Đưa lên mạng
+## Đưa lên mạng (Vercel và Supabase)
 
-1. Tạo database Postgres (ví dụ Supabase) và điền các biến trong `.env.example`.
-2. Đặt `DATABASE_URL` trong `.env.local` rồi chạy `npm run db:migrate` để tạo bảng. Nạp câu hỏi có sẵn bằng `npm run content:import`: mọi câu vào dạng bản nháp để giáo viên duyệt (thêm `-- --publish` để hiển thị ngay).
-3. Đặt cùng các biến đó ở nơi chạy web (ví dụ Vercel) rồi triển khai.
+1. **Tạo database.** Vào https://supabase.com, tạo project, chọn vùng Singapore và lưu lại mật khẩu database. Trong project, bấm **Connect**, chép chuỗi ở mục **Transaction pooler** (cổng 6543) và thay `[YOUR-PASSWORD]` bằng mật khẩu đó. Mật khẩu có ký tự như `@ # / ?` thì phải mã hóa URL, nên đơn giản nhất là đặt mật khẩu chỉ gồm chữ và số.
+2. **Tạo website.** Vào https://vercel.com, đăng nhập bằng GitHub, chọn **Add New > Project** rồi chọn repo này. Trước khi bấm Deploy, thêm các biến môi trường:
 
-Trước khi mở cho người dùng thật cần thêm: xác minh email và quên mật khẩu (cần dịch vụ gửi email), chính sách quyền riêng tư.
+| Biến | Giá trị |
+|---|---|
+| `DATABASE_URL` | chuỗi kết nối ở bước 1 |
+| `BETTER_AUTH_SECRET` | một chuỗi ngẫu nhiên từ 32 ký tự, ví dụ kết quả của `openssl rand -base64 32` |
+| `PUBLISH_CONTENT` | `1` để câu hỏi hiển thị ngay; bỏ trống nếu muốn duyệt trước |
+| `CONTACT_EMAIL` | email liên hệ, hiện công khai ở trang Quyền riêng tư |
+
+3. **Bấm Deploy.** Mỗi lần triển khai, `scripts/deploy-db.ts` tự tạo hoặc cập nhật bảng và nạp câu hỏi mới. Bản xem thử (preview) không đụng tới việc này.
+4. **Tạo quản trị viên.** Đăng ký tài khoản trên website, rồi mở **SQL Editor** của Supabase và chạy lệnh sau với email của bạn:
+
+```sql
+update "user" set role = 'admin' where email = 'email-cua-ban@example.com';
+```
+
+Từ đó, mỗi lần đẩy mã lên `main` là website tự cập nhật. Các biến còn lại trong `.env.example` là tùy chọn: thêm ở Vercel rồi bấm Redeploy.
+
+- **Quên mật khẩu:** cần tên miền riêng đã xác minh ở https://resend.com, rồi đặt `RESEND_API_KEY` và `EMAIL_FROM`. Chưa đặt thì liên kết "Quên mật khẩu" ẩn đi.
+- **Tên miền riêng:** thêm ở Vercel, rồi đặt `BETTER_AUTH_URL` bằng địa chỉ mới.
+- **Hiển thị các câu đang là bản nháp** sau khi đã duyệt: `update questions set status = 'published' where status = 'draft';`
+- **Đừng đặt `DATABASE_URL` của website thật vào `.env.local`**, vì khi đó `npm run dev` sẽ sửa thẳng vào dữ liệu thật.
+- Gói Hobby của Vercel chỉ dành cho mục đích cá nhân, phi thương mại. Nếu thu phí hoặc đặt quảng cáo thì cần gói trả tiền.
+
+Email chưa được xác minh khi đăng ký. Trang `/quyen-rieng-tu` mô tả những gì mã nguồn đang làm, chưa qua người có chuyên môn pháp lý xem xét.
 
 ## Bật chấm bài viết bằng AI
 
@@ -68,7 +89,7 @@ Thử với một bài nói có sẵn (gọi Azure và Claude thật, có tính 
 npm run check-speaking
 ```
 
-Trình duyệt chỉ cho dùng micro ở `localhost` hoặc địa chỉ `https://`. File ghi âm nằm trong database và tự xóa sau 3 ngày; mỗi người 3 bài một ngày, cả website 50 lần một ngày (`SPEAKING_DAILY_LIMIT`, `SPEAKING_DAILY_TOTAL`).
+Trình duyệt chỉ cho dùng micro ở `localhost` hoặc địa chỉ `https://`. File ghi âm nằm trong database, sau 3 ngày thì không nghe lại được và bị xóa ở lần dọn kế tiếp; mỗi người 3 bài một ngày, cả website 50 lần một ngày (`SPEAKING_DAILY_LIMIT`, `SPEAKING_DAILY_TOTAL`).
 
 ## Nội dung
 

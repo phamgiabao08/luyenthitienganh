@@ -5,7 +5,7 @@
  */
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Client } from "pg";
-import { databaseUrl } from "../src/db/url";
+import { connectionConfig, databaseUrl } from "../src/db/url";
 import { importContent } from "./import-content";
 
 async function main() {
@@ -15,7 +15,7 @@ async function main() {
     // Không có .env.local thì dùng database cục bộ.
   }
   const publish = process.argv.includes("--publish");
-  const client = new Client({ connectionString: databaseUrl() });
+  const client = new Client(connectionConfig(databaseUrl()));
   await client.connect();
   try {
     const added = await importContent(drizzle(client), publish ? "published" : "draft");
