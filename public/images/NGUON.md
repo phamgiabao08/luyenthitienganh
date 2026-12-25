@@ -35,5 +35,6 @@
 | `giao-dien/doc.webp` | Josh Felise <a rel="nofollow" class="external text" href="https://unsplash.com/@jfelise">jfelise</a> | https://commons.wikimedia.org/wiki/File:Smiling_in_the_library_(Unsplash).jpg |
 | `giao-dien/noi.webp` | Tim Napier timn2005 | https://commons.wikimedia.org/wiki/File:Microphone_in_hall.jpg |
 | `giao-dien/viet.webp` | Freddy Castro readysetfreddy | https://commons.wikimedia.org/wiki/File:Coffee,_notebooks_and_pen_(Unsplash).jpg |
-| `giao-dien/trang-chu.webp` | Yingchou Han hyingchou | https://commons.wikimedia.org/wiki/File:Stockholm_man_with_headphones_(Unsplash).jpg |
 | `giao-dien/thi-thu.webp` | Tu Tram Pham <a rel="nofollow" class="external text" href="https://unsplash.com/@tutrampham">tutrampham</a> | https://commons.wikimedia.org/wiki/File:White_library_tall_windows_(Unsplash).jpg |
+
+`giao-dien/trang-chu.webp` và `giao-dien/trang-chu-dien-thoai.webp`: ảnh do chủ dự án cung cấp và đồng ý đăng trên website này. Không thuộc giấy phép CC0, không dùng lại ở nơi khác.

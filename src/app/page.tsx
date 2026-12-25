@@ -11,7 +11,11 @@ export default function Home() {
   return (
     <>
       <section className="relative mb-5 overflow-hidden rounded-3xl bg-hero text-white">
-        <Photo eager src="/images/giao-dien/trang-chu.webp" className="h-52 w-full sm:h-64 md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[46%]" />
+        {/* Bản máy tính có mép trái hòa vào khung xanh; bản điện thoại nằm trên chữ nên nền sáng đều. */}
+        <picture>
+          <source media="(min-width: 48rem)" srcSet="/images/giao-dien/trang-chu.webp" />
+          <Photo eager src="/images/giao-dien/trang-chu-dien-thoai.webp" className="h-72 w-full object-[50%_85%] sm:h-80 md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[46%] md:object-bottom" />
+        </picture>
         <div className="relative px-6 py-9 sm:px-10 sm:py-14 md:w-[56%]">
           <p className="mb-3 inline-block rounded-md bg-accent px-2.5 py-1 text-sm font-bold text-navy">Miễn phí</p>
           <h1 className="text-white text-3xl leading-tight font-bold text-balance sm:text-5xl sm:leading-tight">Luyện TOEIC đủ Nghe, Nói, Đọc, Viết</h1>

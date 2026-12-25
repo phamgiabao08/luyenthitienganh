@@ -99,7 +99,7 @@ Trình duyệt chỉ cho dùng micro ở `localhost` hoặc địa chỉ `https:
 - `scripts/bank/`: câu hỏi luyện tập. Mỗi câu có mã `key` riêng; thêm câu mới với mã mới, lần chạy `npm run dev` sau sẽ tự nạp. Sửa câu đã nạp thì sửa ở trang quản trị.
 - Audio là giọng máy. Tạo audio còn thiếu: xem đầu file `scripts/make-audio.py`.
 
-Ảnh trong `public/images` có giấy phép CC0, nguồn từng ảnh ghi trong `scripts/bank/speaking.ts` và `scripts/bank/part1.ts`.
+Ảnh trong `public/images` có giấy phép CC0 (trừ ảnh đầu trang chủ, xem `public/images/NGUON.md`), nguồn từng ảnh ghi trong `scripts/bank/speaking.ts` và `scripts/bank/part1.ts`.
 Câu hỏi do dự án tự soạn, chưa qua giáo viên duyệt. Không chép câu hỏi từ đề thi thật, sách hoặc website khác.
 Cấu trúc đề đối chiếu với sổ tay thí sinh của ETS và tài liệu 2026 của IIG Việt Nam (liên kết ở trang `/cau-truc-de-thi`).
 Danh sách từ chọn dựa trên New General Service List và TOEIC Service List (Browne, Culligan, Phillips), giấy phép CC BY-SA 4.0; `src/content/vocabulary.ts` được chia sẻ theo cùng giấy phép. Giấy phép này không áp dụng cho `vocabulary-extra.ts`, vốn ghi là nội dung tự soạn của chủ dự án.
