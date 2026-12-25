@@ -1,6 +1,6 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
-import { and, desc, eq, gte, lt, or, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, lt, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
 import { gradingUsage, questions, recordings, type Submission, submissions } from "@/db/schema";
@@ -8,7 +8,8 @@ import { assessSpeech, SpeechSetupError } from "./assess-speech";
 import { gradeSpeaking } from "./grade-speaking";
 import { gradeWriting } from "./grade-writing";
 import type { SpeakingFeedback } from "./speaking-prompt";
-import { AUDIO_DAYS } from "./speaking-rubric";
+import { AUDIO_DAYS, SPEAKING_TASKS } from "./speaking-rubric";
+import { isSpeaking, isWriting, PART_IDS } from "./taxonomy";
 import type { WritingFeedback } from "./writing-prompt";
 
 function limit(name: string, fallback: number) {
@@ -17,6 +18,16 @@ function limit(name: string, fallback: number) {
 }
 
 export type Skill = Submission["skill"];
+
+const SPEAKING_PARTS = PART_IDS.filter(isSpeaking);
+const WRITING_PARTS = PART_IDS.filter(isWriting);
+
+/** Đã cài đủ khóa dịch vụ để chấm chưa. Chưa thì người học vẫn luyện và tự chấm được, nhưng không có nút nộp. */
+export function gradingReady(skill: Skill) {
+  const { ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, AZURE_SPEECH_KEY, AZURE_SPEECH_REGION, AZURE_SPEECH_ENDPOINT } = process.env;
+  const claude = Boolean(ANTHROPIC_API_KEY || ANTHROPIC_AUTH_TOKEN);
+  return skill === "writing" ? claude : claude && Boolean(AZURE_SPEECH_KEY && (AZURE_SPEECH_REGION || AZURE_SPEECH_ENDPOINT));
+}
 
 /** Số bài một người được chấm mỗi ngày. */
 export const DAILY_LIMIT: Record<Skill, number> = {
@@ -74,7 +85,7 @@ async function withQuota(userId: string, skill: Skill, write: (tx: Tx) => Promis
 export async function createSubmission(userId: string, questionId: string, text: string) {
   return withQuota(userId, "writing", async (tx) => {
     const [question] = await tx.select({ id: questions.id }).from(questions).where(and(
-      eq(questions.id, questionId), eq(questions.part, "writing_email"), eq(questions.status, "published"),
+      eq(questions.id, questionId), inArray(questions.part, WRITING_PARTS), eq(questions.status, "published"),
     ));
     if (!question) return undefined;
     const [row] = await tx.insert(submissions).values({ userId, questionId, text }).returning({ id: submissions.id });
@@ -89,15 +100,18 @@ export async function purgeRecordings() {
   await db.delete(recordings).where(lt(recordings.createdAt, audioCutoff()));
 }
 
-export async function createRecording(userId: string, questionId: string, audio: Uint8Array) {
+export async function createRecording(userId: string, questionId: string, audio: Uint8Array, marks: number[] | null) {
   return withQuota(userId, "speaking", async (tx) => {
-    const [question] = await tx.select({ id: questions.id }).from(questions).where(and(
-      eq(questions.id, questionId), eq(questions.part, "speaking_picture"), eq(questions.status, "published"),
+    const [question] = await tx.select({ part: questions.part }).from(questions).where(and(
+      eq(questions.id, questionId), inArray(questions.part, SPEAKING_PARTS), eq(questions.status, "published"),
     ));
-    if (!question) return undefined;
+    if (!question || !isSpeaking(question.part)) return undefined;
+    // Bài nhiều câu phải cho biết mỗi câu bắt đầu ở đâu.
+    const count = SPEAKING_TASKS[question.part].answers.length;
+    if (count > 1 ? marks?.length !== count : marks !== null) return undefined;
     const [row] = await tx.insert(submissions).values({ userId, questionId, skill: "speaking", text: "" })
       .returning({ id: submissions.id });
-    await tx.insert(recordings).values({ submissionId: row.id, audio });
+    await tx.insert(recordings).values({ submissionId: row.id, audio, marks });
     return row.id;
   });
 }
@@ -125,10 +139,10 @@ export async function restartSubmission(userId: string, id: string) {
   });
 }
 
-async function transcribe(id: string) {
-  const [recording] = await db.select({ audio: recordings.audio }).from(recordings).where(eq(recordings.submissionId, id));
+async function transcribe(id: string, reference: string | undefined) {
+  const [recording] = await db.select({ audio: recordings.audio, marks: recordings.marks }).from(recordings).where(eq(recordings.submissionId, id));
   if (!recording) throw new Error("File ghi âm đã bị xóa");
-  return assessSpeech(recording.audio);
+  return assessSpeech(recording.audio, { reference, marks: recording.marks });
 }
 
 /** Chạy nền sau khi đã trả trang về cho người học. Không bao giờ ném lỗi ra ngoài. */
@@ -138,19 +152,19 @@ export async function gradeSubmission(id: string) {
   if (!row) return;
   // Chỉ ghi nếu vẫn là lần chấm này, phòng khi người học đã bấm chấm lại.
   const thisRun = and(eq(submissions.id, id), eq(submissions.status, "grading"), eq(submissions.runs, row.submission.runs));
+  const { part, prompt, options, imageUrl } = row.question;
   try {
-    if (row.submission.skill === "speaking") {
-      const speech = row.submission.speech ?? await transcribe(id);
+    if (isSpeaking(part)) {
+      const speech = row.submission.speech ?? await transcribe(id, part === "speaking_read" ? prompt : undefined);
       if (!speech) {
         await db.update(submissions).set({ status: "failed", problem: "no_speech" }).where(thisRun);
         return;
       }
       await db.update(submissions).set({ speech, text: speech.transcript }).where(thisRun);
-      if (!row.question.imageUrl) throw new Error("Đề mô tả tranh không có ảnh");
-      const { feedback, model, rubricVersion } = await gradeSpeaking({ id, imageUrl: row.question.imageUrl, speech });
+      const { feedback, model, rubricVersion } = await gradeSpeaking({ id, part, prompt, questions: options, imageUrl, speech });
       await db.update(submissions).set({ status: "done", feedback, model, rubricVersion }).where(thisRun);
-    } else {
-      const { feedback, model, rubricVersion } = await gradeWriting({ id, prompt: row.question.prompt, response: row.submission.text });
+    } else if (isWriting(part)) {
+      const { feedback, model, rubricVersion } = await gradeWriting({ id, part, prompt, imageUrl, response: row.submission.text });
       await db.update(submissions).set({ status: "done", feedback, model, rubricVersion }).where(thisRun);
     }
   } catch (error) {
@@ -180,9 +194,10 @@ export async function getSubmission(id: string, userId: string) {
 
 export async function recentSubmissions(userId: string, max = 10) {
   return db.select({
-    id: submissions.id, skill: submissions.skill, createdAt: submissions.createdAt, status: submissions.status,
+    id: submissions.id, skill: submissions.skill, part: questions.part, createdAt: submissions.createdAt, status: submissions.status,
     score: sql<number | null>`(${submissions.feedback} ->> 'score')::int`,
-  }).from(submissions).where(eq(submissions.userId, userId)).orderBy(desc(submissions.createdAt)).limit(max);
+  }).from(submissions).innerJoin(questions, eq(questions.id, submissions.questionId))
+    .where(eq(submissions.userId, userId)).orderBy(desc(submissions.createdAt)).limit(max);
 }
 
 export async function rateFeedback(userId: string, id: string, helpful: boolean) {

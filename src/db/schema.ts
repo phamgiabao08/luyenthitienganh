@@ -274,6 +274,8 @@ export const gradingUsage = pgTable("grading_usage", {
 export const recordings = pgTable("recordings", {
   submissionId: uuid("submission_id").primaryKey().references(() => submissions.id, { onDelete: "cascade" }),
   audio: bytea("audio").notNull(),
+  /** Giây bắt đầu của từng câu trả lời, khi một bài có nhiều câu. */
+  marks: real("marks").array(),
   createdAt,
 }, (t) => [index("recordings_created_idx").on(t.createdAt)]).enableRLS();
 

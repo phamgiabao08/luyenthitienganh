@@ -21,7 +21,7 @@ export async function publishedQuestions(part: PartId, limit = 20) {
     .select()
     .from(questions)
     .where(and(eq(questions.part, part), eq(questions.status, "published")))
-    .orderBy(desc(questions.createdAt), questions.id)
+    .orderBy(questions.difficulty, questions.key, questions.id)
     .limit(limit);
   return rows.map((q) => toPublicQuestion(q));
 }

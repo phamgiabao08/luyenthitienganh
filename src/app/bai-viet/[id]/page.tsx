@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PromptText } from "@/components/prompt-text";
 import { requireUser } from "@/lib/session";
 import { getSubmission } from "@/lib/submissions";
-import { PARTS } from "@/lib/taxonomy";
+import { isWriting, PARTS } from "@/lib/taxonomy";
 import { Feedback } from "./feedback";
 import { Rating, RetryButton, Waiting } from "./controls";
 
@@ -15,7 +15,8 @@ export const maxDuration = 300;
 export default async function SubmissionPage({ params }: PageProps<"/bai-viet/[id]">) {
   const user = await requireUser();
   const submission = await getSubmission((await params).id, user.id);
-  if (submission?.skill !== "writing") notFound();
+  if (submission?.skill !== "writing" || !isWriting(submission.question.part)) notFound();
+  const part = submission.question.part;
   const { question, feedback, status } = submission;
   return (
     <div className="mx-auto max-w-2xl">
@@ -35,7 +36,7 @@ export default async function SubmissionPage({ params }: PageProps<"/bai-viet/[i
       )}
       {status === "done" && feedback ? (
         <>
-          <Feedback text={submission.text} feedback={feedback} />
+          <Feedback part={part} text={submission.text} feedback={feedback} />
           {question.sampleAnswer && (
             <details className="mt-10 border-t border-line pt-4">
               <summary className="min-h-11 cursor-pointer text-xl font-bold">Bài mẫu của đề này</summary>
@@ -51,6 +52,8 @@ export default async function SubmissionPage({ params }: PageProps<"/bai-viet/[i
       )}
       <details className="mt-4 border-t border-line pt-4">
         <summary className="min-h-11 cursor-pointer text-xl font-bold">Đề bài</summary>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh có thể đến từ bất kỳ kho lưu trữ nào */}
+        {question.imageUrl && <img src={question.imageUrl} alt="Ảnh đề bài" className="mt-3 max-h-80 w-full rounded-lg object-contain" />}
         <div className="mt-3"><PromptText text={question.prompt} /></div>
       </details>
       {status === "done" && <Rating id={submission.id} value={submission.helpful} />}

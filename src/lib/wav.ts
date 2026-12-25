@@ -34,6 +34,19 @@ export function wavSeconds(bytes: Uint8Array): number | null {
   return ok ? (bytes.byteLength - HEADER) / 2 / SAMPLE_RATE : null;
 }
 
+/** Cắt một đoạn (tính bằng giây) thành file WAV riêng. */
+export function sliceWav(bytes: Uint8Array, from: number, to: number): Uint8Array {
+  const at = (seconds: number) => HEADER + Math.min(Math.max(0, Math.round(seconds * SAMPLE_RATE)) * 2, bytes.byteLength - HEADER);
+  const data = bytes.slice(at(from), at(to));
+  const out = new Uint8Array(HEADER + data.byteLength);
+  out.set(bytes.subarray(0, HEADER));
+  out.set(data, HEADER);
+  const view = new DataView(out.buffer);
+  view.setUint32(4, out.byteLength - 8, true);
+  view.setUint32(40, data.byteLength, true);
+  return out;
+}
+
 /** Độ to trung bình, 0 đến 1. Dưới SILENCE nghĩa là micro gần như không thu được gì. */
 export const SILENCE = 0.003;
 export function loudness(samples: Float32Array) {

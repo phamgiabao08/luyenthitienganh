@@ -4,10 +4,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
+import { questionById } from "@/lib/questions";
 import { requireUser } from "@/lib/session";
 import {
-  createSubmission, DAILY_LIMIT, gradeSubmission, rateFeedback, type Refusal, restartSubmission,
+  createSubmission, DAILY_LIMIT, gradeSubmission, gradingReady, rateFeedback, type Refusal, restartSubmission,
 } from "@/lib/submissions";
+import { isWriting } from "@/lib/taxonomy";
 import { responseText } from "@/lib/writing-rubric";
 
 const MESSAGE: Record<Refusal, string> = {
@@ -18,9 +20,11 @@ const MESSAGE: Record<Refusal, string> = {
 
 export async function submitWriting(questionId: string, text: string): Promise<{ error: string }> {
   const user = await requireUser();
-  const parsed = responseText.safeParse(text);
+  const question = z.uuid().safeParse(questionId).success ? await questionById(questionId) : undefined;
+  if (!question || !isWriting(question.part)) return { error: MESSAGE.missing };
+  const parsed = responseText(question.part).safeParse(text);
   if (!parsed.success) return { error: parsed.error.issues[0].message };
-  if (!z.uuid().safeParse(questionId).success) return { error: MESSAGE.missing };
+  if (!gradingReady("writing")) return { error: "Phần chấm bằng AI chưa được bật. Bài viết vẫn được giữ trên thiết bị này." };
   const result = await createSubmission(user.id, questionId, parsed.data);
   if ("refused" in result) return { error: MESSAGE[result.refused] };
   after(() => gradeSubmission(result.id));

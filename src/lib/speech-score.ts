@@ -19,6 +19,8 @@ export type SpeechResult = {
   wordsPerMinute: number;
   /** Từ phát âm chưa rõ, từ yếu nhất trước, không lặp. */
   weakWords: { word: string; accuracy: number }[];
+  /** Lời nói của từng câu trả lời, khi một bài có nhiều câu. */
+  answers?: string[];
 };
 
 /** Azure coi dưới 60 là phát âm sai. */

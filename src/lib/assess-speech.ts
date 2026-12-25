@@ -1,6 +1,6 @@
 import * as sdk from "microsoft-cognitiveservices-speech-sdk";
 import { combineSpeech, type SpeechResult, type SpeechSegment } from "./speech-score";
-import { wavSeconds } from "./wav";
+import { sliceWav, wavSeconds } from "./wav";
 
 const TIME_LIMIT_MS = 60_000;
 
@@ -21,17 +21,11 @@ function hideKey(message: string) {
   return message.replaceAll(process.env.AZURE_SPEECH_KEY || "\0", "***");
 }
 
-/**
- * Chuyển lời nói thành văn bản và đo phát âm. Trả về null nếu không nghe được từ nào.
- * Dùng chế độ liên tục vì người học hay ngừng giữa chừng, chế độ một câu sẽ dừng ở chỗ ngừng đầu tiên.
- */
-export async function assessSpeech(wav: Uint8Array): Promise<SpeechResult | null> {
-  const seconds = wavSeconds(wav);
-  if (seconds === null) throw new Error("File ghi âm sai định dạng");
+/** Nhận dạng và đo phát âm một đoạn ghi âm liền. `reference` là văn bản mẫu của bài đọc to; nói tự do thì để trống. */
+async function listen(wav: Uint8Array, reference: string): Promise<SpeechSegment[]> {
   const recognizer = new sdk.SpeechRecognizer(speechConfig(), sdk.AudioConfig.fromWavFileInput(Buffer.from(wav)));
-  // Nói tự do nên không có văn bản mẫu.
   const pronunciation = new sdk.PronunciationAssessmentConfig(
-    "", sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Word, false,
+    reference, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Word, false,
   );
   pronunciation.enableProsodyAssessment = true;
   pronunciation.applyTo(recognizer);
@@ -71,5 +65,24 @@ export async function assessSpeech(wav: Uint8Array): Promise<SpeechResult | null
     clearTimeout(timer);
     recognizer.close();
   }
-  return combineSpeech(segments, seconds);
+  return segments;
+}
+
+/**
+ * Chuyển lời nói thành văn bản và đo phát âm. Trả về null nếu không nghe được từ nào.
+ * Dùng chế độ liên tục vì người học hay ngừng giữa chừng, chế độ một câu sẽ dừng ở chỗ ngừng đầu tiên.
+ * `marks` là giây bắt đầu của từng câu trả lời; mỗi câu được nhận dạng riêng để không lẫn vào nhau.
+ */
+export async function assessSpeech(wav: Uint8Array, options: { reference?: string; marks?: number[] | null } = {}): Promise<SpeechResult | null> {
+  const seconds = wavSeconds(wav);
+  if (seconds === null) throw new Error("File ghi âm sai định dạng");
+  if (!options.marks?.length) return combineSpeech(await listen(wav, options.reference ?? ""), seconds);
+  const parts: SpeechSegment[][] = [];
+  // Lần lượt từng câu, vì gói miễn phí của Azure chỉ cho một yêu cầu cùng lúc.
+  for (const [i, from] of options.marks.entries()) {
+    const to = options.marks[i + 1] ?? seconds;
+    parts.push(to - from < 0.5 ? [] : await listen(sliceWav(wav, from, to), ""));
+  }
+  const all = combineSpeech(parts.flat(), seconds);
+  return all && { ...all, answers: parts.map((p) => p.map((s) => s.text.trim()).filter(Boolean).join(" ")) };
 }

@@ -15,8 +15,9 @@ import { planState } from "@/lib/plan-state";
 import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
 import { purgeRecordings, recentSubmissions } from "@/lib/submissions";
-import { MAX_SPEAKING_SCORE } from "@/lib/speaking-rubric";
-import { MAX_SCORE } from "@/lib/writing-rubric";
+import { SPEAKING_TASKS } from "@/lib/speaking-rubric";
+import { isSpeaking, isWriting, type PartId, PARTS } from "@/lib/taxonomy";
+import { WRITING_TASKS } from "@/lib/writing-rubric";
 import { TaskCards } from "@/components/task-cards";
 import { GoalForm } from "./goal-form";
 
@@ -26,6 +27,8 @@ const SHORTCUTS: { href: string; label: string; icon: IconName }[] = [
   { href: "/lo-trinh", label: "Lộ trình", icon: "calendar" }, { href: "/so-loi-sai", label: "Sổ lỗi sai", icon: "repeat" }, { href: "/tu-vung/tu-sai", label: "Sổ từ sai", icon: "cards" },
   { href: "/chep-chinh-ta", label: "Chép chính tả", icon: "headphones" }, { href: "/lich-su", label: "Lịch sử làm bài", icon: "clock" }, { href: "/tai-khoan", label: "Quản lý tài khoản", icon: "check" },
 ];
+
+const maxScore = (part: PartId) => (isSpeaking(part) ? SPEAKING_TASKS[part].max : isWriting(part) ? WRITING_TASKS[part].max : 0);
 
 const dateFormat = new Intl.DateTimeFormat("vi-VN", {
   timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric",
@@ -93,9 +96,9 @@ export default async function DashboardPage() {
             {writings.map((w) => (
               <li key={w.id}>
                 <Link href={`/${w.skill === "speaking" ? "bai-noi" : "bai-viet"}/${w.id}`} className="flex flex-wrap justify-between gap-x-6 px-5 py-3.5 hover:bg-wash">
-                  <span className="font-medium">{w.skill === "speaking" ? "Speaking Mô tả tranh" : "Writing Trả lời email"}</span>
+                  <span className="font-medium">{PARTS[w.part].skill} {PARTS[w.part].name}</span>
                   <span className="text-muted">
-                    {w.status === "done" ? `Ước lượng ${w.score} / ${w.skill === "speaking" ? MAX_SPEAKING_SCORE : MAX_SCORE}` : w.status === "failed" ? "Chưa chấm được" : "Đang chấm"},{" "}
+                    {w.status === "done" ? `Ước lượng ${w.score} / ${maxScore(w.part)}` : w.status === "failed" ? "Chưa chấm được" : "Đang chấm"},{" "}
                     {dateFormat.format(w.createdAt)}
                   </span>
                 </Link>

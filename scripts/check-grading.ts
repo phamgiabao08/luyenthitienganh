@@ -33,7 +33,7 @@ async function main() {
     // Không có .env.local: dùng thông tin đăng nhập sẵn có trên máy.
   }
   const results = await Promise.allSettled(cases.map((c) =>
-    gradeWriting({ id: crypto.randomUUID(), prompt: question.prompt, response: c.response })));
+    gradeWriting({ id: crypto.randomUUID(), part: "writing_email", imageUrl: null, prompt: question.prompt, response: c.response })));
   let failed = 0;
   results.forEach((result, i) => {
     const { name, expect, response } = cases[i];

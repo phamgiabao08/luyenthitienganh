@@ -2,22 +2,35 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { formatDuration } from "@/lib/attempt-input";
-import { countWords, MAX_CHARS, responseText, WRITING_MINUTES } from "@/lib/writing-rubric";
+import type { WritingPart } from "@/lib/taxonomy";
+import { checkSentence, countWords, ESSAY_TARGET, responseText, WRITING_TASKS } from "@/lib/writing-rubric";
 import { submitWriting } from "../actions";
 
-function Countdown() {
-  const [left, setLeft] = useState(WRITING_MINUTES * 60_000);
+function Countdown({ seconds }: { seconds: number }) {
+  const [left, setLeft] = useState(seconds * 1000);
   useEffect(() => {
-    const end = Date.now() + WRITING_MINUTES * 60_000;
+    const end = Date.now() + seconds * 1000;
     const timer = setInterval(() => setLeft(end - Date.now()), 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [seconds]);
   return left > 0
     ? <span className="tabular-nums">Còn {formatDuration(left)}</span>
-    : <span className="font-medium">Đã quá {WRITING_MINUTES} phút, bạn vẫn có thể viết tiếp</span>;
+    : <span className="font-medium">Đã quá thời gian gợi ý, bạn vẫn có thể viết tiếp</span>;
 }
 
-export function Editor({ questionId, remaining, dailyLimit }: { questionId: string; remaining: number; dailyLimit: number }) {
+/** Kiểm tra ngay trên trình duyệt, không cần AI. */
+function SentenceCheck({ text, prompt }: { text: string; prompt: string }) {
+  const c = checkSentence(text, prompt);
+  const rows = [...c.used.map((u) => ({ ok: u.ok, label: `Đã dùng “${u.phrase}”` })), { ok: c.oneSentence, label: "Đúng một câu, có dấu kết câu" }, { ok: c.capital, label: "Viết hoa đầu câu" }];
+  return (
+    <ul aria-label="Kiểm tra nhanh" className="mt-3 flex flex-wrap gap-2 text-sm">
+      {rows.map((r) => <li key={r.label} className={`rounded-md px-2.5 py-1.5 font-medium ${r.ok ? "bg-success-wash text-success" : "bg-wash text-muted"}`}>{r.ok ? "✓ " : ""}{r.label}<span className="sr-only">{r.ok ? ": đạt" : ": chưa"}</span></li>)}
+    </ul>
+  );
+}
+
+export function Editor({ questionId, part, prompt, ready, remaining, dailyLimit }: { questionId: string; part: WritingPart; prompt: string; ready: boolean; remaining: number; dailyLimit: number }) {
+  const task = WRITING_TASKS[part];
   const storageKey = `bai-viet:${questionId}`;
   const [text, setText] = useState("");
   const [error, setError] = useState("");
@@ -45,7 +58,7 @@ export function Editor({ questionId, remaining, dailyLimit }: { questionId: stri
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    const parsed = responseText.safeParse(text);
+    const parsed = responseText(part).safeParse(text);
     if (!parsed.success) return setError(parsed.error.issues[0].message);
     setError("");
     startTransition(async () => {
@@ -67,19 +80,23 @@ export function Editor({ questionId, remaining, dailyLimit }: { questionId: stri
     <form onSubmit={submit}>
       <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-4 text-sm">
         <label htmlFor="bai-viet" className="font-semibold">Bài viết của bạn</label>
-        <Countdown />
+        <Countdown seconds={task.seconds} />
       </div>
-      <textarea id="bai-viet" lang="en" className="field min-h-72 leading-relaxed" value={text} rows={14}
-        onChange={(e) => write(e.target.value)} maxLength={MAX_CHARS} disabled={pending}
+      <textarea id="bai-viet" lang="en" className="field leading-relaxed" value={text} rows={task.rows}
+        onChange={(e) => write(e.target.value)} maxLength={task.maxChars} disabled={pending}
         spellCheck={false} autoCorrect="off" autoCapitalize="off" aria-describedby="ghi-chu loi-nop" />
-      <p className="mt-1.5 text-sm text-muted tabular-nums">{countWords(text)} từ</p>
+      <p className="mt-1.5 text-sm text-muted tabular-nums">{countWords(text)} từ{part === "writing_essay" && `, nên đạt từ ${ESSAY_TARGET} từ`}</p>
+      {part === "writing_sentence" && <SentenceCheck text={text} prompt={prompt} />}
       <p id="loi-nop" role="alert" className="mt-2 text-danger">{error}</p>
-      <button className="btn-cta mt-3 w-full sm:w-auto" disabled={pending || remaining === 0}>
-        {pending ? "Đang nộp…" : "Nộp bài để AI chấm"}
-      </button>
+      {ready && (
+        <button className="btn-cta mt-3 w-full sm:w-auto" disabled={pending || remaining === 0}>
+          {pending ? "Đang nộp…" : "Nộp bài để AI chấm"}
+        </button>
+      )}
       <p id="ghi-chu" className="mt-3 text-sm text-muted">
-        {remaining === 0 ? "Bạn đã hết lượt chấm hôm nay. Lượt mới có vào ngày mai." : `Hôm nay bạn còn ${remaining} / ${dailyLimit} lượt chấm.`}{" "}
-        Bài viết được gửi tới dịch vụ AI để chấm, nên đừng ghi thông tin cá nhân thật.
+        {!ready ? "Phần chấm bằng AI chưa được bật. Bạn vẫn viết được và tự chấm bằng bài mẫu; bản nháp được giữ trên thiết bị này."
+          : <>{remaining === 0 ? "Bạn đã hết lượt chấm hôm nay. Lượt mới có vào ngày mai." : `Hôm nay bạn còn ${remaining} / ${dailyLimit} lượt chấm.`}{" "}
+            Bài viết được gửi tới dịch vụ AI để chấm, nên đừng ghi thông tin cá nhân thật.</>}
       </p>
     </form>
   );

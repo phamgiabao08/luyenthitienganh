@@ -6,8 +6,8 @@ export type SkillName = (typeof PARTS)[keyof typeof PARTS]["skill"];
 export const SKILL: Record<SkillName, { vi: string; text: string; wash: string; photo: string; about: string }> = {
   Listening: { vi: "Nghe", text: "text-listening", wash: "bg-listening-wash", photo: "/images/giao-dien/nghe.webp", about: "Tả tranh, hỏi đáp, hội thoại và bài nói ngắn." },
   Reading: { vi: "Đọc", text: "text-reading", wash: "bg-reading-wash", photo: "/images/giao-dien/doc.webp", about: "Hoàn thành câu, đoạn văn và đọc hiểu." },
-  Speaking: { vi: "Nói", text: "text-speaking", wash: "bg-speaking-wash", photo: "/images/giao-dien/noi.webp", about: "Nhìn ảnh và mô tả bằng lời, có đo phát âm." },
-  Writing: { vi: "Viết", text: "text-writing", wash: "bg-writing-wash", photo: "/images/giao-dien/viet.webp", about: "Viết email trả lời đúng yêu cầu của đề." },
+  Speaking: { vi: "Nói", text: "text-speaking", wash: "bg-speaking-wash", photo: "/images/giao-dien/noi.webp", about: "Đọc to, mô tả tranh, trả lời câu hỏi và nêu ý kiến." },
+  Writing: { vi: "Viết", text: "text-writing", wash: "bg-writing-wash", photo: "/images/giao-dien/viet.webp", about: "Viết câu theo tranh, trả lời email và viết bài luận." },
 };
 export const SKILL_NAMES = Object.keys(SKILL) as SkillName[];
 

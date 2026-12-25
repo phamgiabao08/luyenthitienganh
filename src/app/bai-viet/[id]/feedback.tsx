@@ -1,12 +1,14 @@
 import { MarkedText } from "@/components/marked-text";
 import { PromptText } from "@/components/prompt-text";
 import type { WritingFeedback } from "@/lib/writing-prompt";
-import { CRITERIA_LABEL, MAX_SCORE } from "@/lib/writing-rubric";
+import type { WritingPart } from "@/lib/taxonomy";
+import { WRITING_TASKS } from "@/lib/writing-rubric";
 
-export function Feedback({ text, feedback: f }: { text: string; feedback: WritingFeedback }) {
+export function Feedback({ part, text, feedback: f }: { part: WritingPart; text: string; feedback: WritingFeedback }) {
+  const { max, criteria } = WRITING_TASKS[part];
   return (
     <>
-      <h1 className="mt-1 text-3xl font-bold">Điểm ước lượng: {f.score} / {MAX_SCORE}</h1>
+      <h1 className="mt-1 text-3xl font-bold">Điểm ước lượng: {f.score} / {max}</h1>
       <p className="mt-3 max-w-prose text-lg">{f.summary}</p>
       <p className="mt-2 text-sm text-muted">Điểm do AI chấm để tham khảo, không phải điểm thi chính thức.</p>
 
@@ -26,10 +28,10 @@ export function Feedback({ text, feedback: f }: { text: string; feedback: Writin
       <section className="mt-10">
         <h2 className="mb-3 text-xl font-bold">Theo từng tiêu chí</h2>
         <dl className="divide-y divide-line rounded-2xl border border-line bg-paper px-5">
-          {(Object.keys(CRITERIA_LABEL) as (keyof typeof CRITERIA_LABEL)[]).map((key) => (
+          {Object.keys(criteria).filter((key) => f.criteria[key]).map((key) => (
             <div key={key} className="py-3">
               <dt className="flex justify-between gap-4 font-semibold">
-                {CRITERIA_LABEL[key]}<span className="tabular-nums">{f.criteria[key].score} / {MAX_SCORE}</span>
+                {criteria[key]}<span className="tabular-nums">{f.criteria[key].score} / {max}</span>
               </dt>
               <dd className="mt-1 text-muted">{f.criteria[key].comment}</dd>
             </div>

@@ -16,7 +16,7 @@ async function main() {
   const speech = await assessSpeech(await readFile(file));
   if (!speech) throw new Error("Azure không nghe được từ nào trong file này.");
   console.log("Azure Speech:", JSON.stringify(speech, null, 2));
-  const { feedback, model, usage } = await gradeSpeaking({ id: crypto.randomUUID(), imageUrl: IMAGE, speech });
+  const { feedback, model, usage } = await gradeSpeaking({ id: crypto.randomUUID(), part: "speaking_picture", prompt: "", questions: [], imageUrl: IMAGE, speech });
   console.log(`Claude (${model}):`, JSON.stringify(feedback, null, 2));
   console.log(`${usage.input_tokens} token vào, ${usage.output_tokens} token ra`);
 }

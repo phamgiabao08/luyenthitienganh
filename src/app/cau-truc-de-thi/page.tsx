@@ -31,19 +31,19 @@ const TESTS: { title: string; note: string; rows: Row[] }[] = [
   {
     title: "Speaking", note: "11 câu, khoảng 20 phút, 0 đến 200 điểm",
     rows: [
-      { name: "Câu 1 và 2", task: "Đọc to một đoạn văn", amount: "45 giây chuẩn bị, 45 giây đọc" },
+      { name: "Câu 1 và 2", task: "Đọc to một đoạn văn", amount: "45 giây chuẩn bị, 45 giây đọc", slug: "speaking-doc-to" },
       { name: "Câu 3 và 4", task: "Mô tả tranh", amount: "45 giây chuẩn bị, 30 giây nói", slug: "speaking-mo-ta-tranh" },
-      { name: "Câu 5 đến 7", task: "Trả lời câu hỏi", amount: "15, 15 và 30 giây nói" },
-      { name: "Câu 8 đến 10", task: "Trả lời dựa trên thông tin cho sẵn", amount: "45 giây đọc, rồi 15, 15 và 30 giây nói" },
-      { name: "Câu 11", task: "Nêu ý kiến", amount: "45 giây chuẩn bị, 60 giây nói" },
+      { name: "Câu 5 đến 7", task: "Trả lời câu hỏi", amount: "15, 15 và 30 giây nói", slug: "speaking-tra-loi-cau-hoi" },
+      { name: "Câu 8 đến 10", task: "Trả lời dựa trên thông tin cho sẵn", amount: "45 giây đọc, rồi 15, 15 và 30 giây nói", slug: "speaking-dua-vao-thong-tin" },
+      { name: "Câu 11", task: "Nêu ý kiến", amount: "45 giây chuẩn bị, 60 giây nói", slug: "speaking-neu-y-kien" },
     ],
   },
   {
     title: "Writing", note: "8 câu, khoảng 60 phút, 0 đến 200 điểm",
     rows: [
-      { name: "Câu 1 đến 5", task: "Viết câu dựa vào tranh", amount: "8 phút cho cả năm câu" },
+      { name: "Câu 1 đến 5", task: "Viết câu dựa vào tranh", amount: "8 phút cho cả năm câu", slug: "writing-viet-cau-theo-tranh" },
       { name: "Câu 6 và 7", task: "Trả lời email", amount: "10 phút mỗi câu", slug: "writing-tra-loi-email" },
-      { name: "Câu 8", task: "Viết bài luận nêu ý kiến", amount: "30 phút" },
+      { name: "Câu 8", task: "Viết bài luận nêu ý kiến", amount: "30 phút", slug: "writing-bai-luan" },
     ],
   },
 ];

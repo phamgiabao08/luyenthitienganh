@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { hasPicture, isAudioOnly, PART_IDS, PARTS, STATUSES } from "./taxonomy";
+import { hasPicture, isAudioOnly, isSpeaking, PART_IDS, PARTS, STATUSES } from "./taxonomy";
 
 const optionalText = z.string().trim().max(5000).transform((v) => v || null);
 
@@ -27,14 +27,15 @@ export const questionInput = z
   })
   .transform((q) => {
     // Bỏ dữ liệu không thuộc dạng bài, phòng khi người soạn đổi dạng giữa chừng.
-    const { optionCount, tags } = PARTS[q.part];
+    const { optionCount, questionCount, tags } = PARTS[q.part];
+    const count = optionCount || questionCount || 0;
     return {
       ...q,
-      options: optionCount ? Array.from({ length: optionCount }, (_, i) => q.options[i] ?? "") : [],
+      options: count ? Array.from({ length: count }, (_, i) => q.options[i] ?? "") : [],
       correctIndex: q.correctIndex !== null && q.correctIndex < optionCount ? q.correctIndex : null,
       sampleAnswer: optionCount ? null : q.sampleAnswer,
       // Với bài nói, đây là audio đọc bài mẫu (không bắt buộc).
-      audioUrl: isAudioOnly(q.part) || q.part === "speaking_picture" ? q.audioUrl : null,
+      audioUrl: isAudioOnly(q.part) || isSpeaking(q.part) ? q.audioUrl : null,
       imageUrl: hasPicture(q.part) ? q.imageUrl : null,
       tags: q.tags.filter((t) => t in tags),
     };
@@ -47,7 +48,8 @@ export const questionInput = z
     need(q.prompt, "prompt", "Hãy nhập nội dung");
     need(q.sourceNote, "sourceNote", "Hãy ghi nguồn, ví dụ: tự soạn");
     if (q.status !== "reviewed" && q.status !== "published") return;
-    if (q.options.length) {
+    if (PARTS[q.part].questionCount) need(q.options.every(Boolean), "options", "Hãy điền đủ các câu hỏi");
+    if (PARTS[q.part].optionCount) {
       need(q.options.every(Boolean), "options", "Hãy điền đủ các đáp án");
       need(new Set(q.options.map((o) => o.toLowerCase())).size === q.options.length, "options",
         "Các đáp án không được trùng nhau");

@@ -2,6 +2,7 @@
 import { audioPath, sentencePath, WORDS } from "../src/content/vocabulary";
 import { dictationAudio } from "../src/content/dictation";
 import { splitSentences } from "../src/lib/dictation";
+import { questionAudio } from "../src/lib/speaking-rubric";
 import { groups, questions } from "./bank";
 
 /** `misread`: từ mà máy đọc sai, kèm phiên âm đúng để sửa. */
@@ -56,6 +57,14 @@ questions.filter((q) => q.part === "listening_2").forEach((q, i) => {
 
 questions.filter((q) => q.part === "speaking_picture").forEach((q, i) => {
   jobs.push({ file: q.audioUrl!, segments: [{ text: q.sampleAnswer!, voice: i % 2 ? PAIRS[0].woman : PAIRS[0].man, pause: 0.3 }] });
+});
+
+// Các dạng nói còn lại: bài mẫu, và với bài có câu hỏi thì mỗi câu hỏi một file do người khác giới đọc.
+questions.filter((q) => ["speaking_read", "speaking_questions", "speaking_information", "speaking_opinion"].includes(q.part)).forEach((q, i) => {
+  const pair = PAIRS[i % PAIRS.length];
+  const [speaker, caller] = i % 2 ? [pair.woman, pair.man] : [pair.man, pair.woman];
+  jobs.push({ file: q.audioUrl!, segments: q.sampleAnswer!.split("\n\n").flatMap((answer) => chunks(answer).map((text, k, all) => ({ text, voice: speaker, pause: k === all.length - 1 ? 0.9 : 0.35 }))) });
+  q.options?.forEach((text, k) => jobs.push({ file: questionAudio(q.audioUrl!, k)!, segments: [{ text, voice: caller, pause: 0.2 }] }));
 });
 
 groups.filter((g) => g.audio).forEach((g, i) => {

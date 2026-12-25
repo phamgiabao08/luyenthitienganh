@@ -4,7 +4,7 @@ import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import type { Question } from "@/db/schema";
 import type { FieldErrors } from "@/lib/question-input";
-import { DIFFICULTY_LABEL, hasPicture, isAudioOnly, PART_IDS, PARTS, type PartId, STATUS_LABEL, STATUSES } from "@/lib/taxonomy";
+import { DIFFICULTY_LABEL, hasPicture, isAudioOnly, isSpeaking, PART_IDS, PARTS, type PartId, STATUS_LABEL, STATUSES } from "@/lib/taxonomy";
 import { saveQuestion } from "./actions";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
@@ -51,13 +51,13 @@ export function QuestionForm({ question: q }: { question?: Question }) {
 
       <div>
         <label className="label" htmlFor="prompt">{part.promptLabel}</label>
-        <textarea className="field" id="prompt" name="prompt" rows={partId === "writing_email" ? 12 : 3}
+        <textarea className="field" id="prompt" name="prompt" rows={["writing_email", "speaking_information"].includes(partId) ? 12 : 4}
           defaultValue={q?.prompt} {...invalid("prompt")} />
         <p className="mt-1.5 text-sm text-muted">{part.promptHint}</p>
         <FieldError id="prompt-error" message={errors.prompt} />
       </div>
 
-      {(isAudioOnly(partId) || partId === "speaking_picture") && (
+      {(isAudioOnly(partId) || isSpeaking(partId)) && (
         <div>
           <label className="label" htmlFor="audioUrl">{isAudioOnly(partId) ? "Địa chỉ file audio" : "Địa chỉ audio đọc bài mẫu (không bắt buộc)"}</label>
           <input className="field" id="audioUrl" name="audioUrl" inputMode="url" placeholder="https://…"
@@ -93,11 +93,21 @@ export function QuestionForm({ question: q }: { question?: Question }) {
           <FieldError id="correctIndex-error" message={errors.correctIndex} />
         </fieldset>
       ) : (
-        <div>
-          <label className="label" htmlFor="sampleAnswer">Bài mẫu</label>
+        <div className="space-y-6">
+          {part.questionCount && (
+            <fieldset>
+              <legend className="label">Câu hỏi được đọc lên</legend>
+              <div className="space-y-2">{Array.from({ length: part.questionCount }, (_, i) => <input key={i} className="field" name="options" defaultValue={q?.options[i]} aria-label={`Câu hỏi ${i + 1}`} />)}</div>
+              <p className="mt-1.5 text-sm text-muted">Audio câu hỏi đặt cạnh audio bài mẫu, thêm -q1, -q2, -q3 vào tên file. Không có audio thì câu hỏi hiện bằng chữ.</p>
+              <FieldError id="options-error" message={errors.options} />
+            </fieldset>
+          )}
+          <div>
+          <label className="label" htmlFor="sampleAnswer">Bài mẫu{part.questionCount ? " (các câu trả lời cách nhau một dòng trống)" : ""}</label>
           <textarea className="field" id="sampleAnswer" name="sampleAnswer" rows={8}
             defaultValue={q?.sampleAnswer ?? ""} {...invalid("sampleAnswer")} />
           <FieldError id="sampleAnswer-error" message={errors.sampleAnswer} />
+          </div>
         </div>
       )}
 

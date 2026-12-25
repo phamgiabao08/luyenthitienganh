@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { getUser } from "@/lib/session";
 import { MAX_AUDIO_BYTES, MIN_SECONDS } from "@/lib/speaking-rubric";
-import { createRecording, DAILY_LIMIT, getRecording, gradeSubmission } from "@/lib/submissions";
+import { createRecording, DAILY_LIMIT, getRecording, gradeSubmission, gradingReady } from "@/lib/submissions";
 import { wavSeconds } from "@/lib/wav";
 
 /** Việc chấm chạy nền trong thời hạn này (giây). */
@@ -27,6 +27,14 @@ async function readLimited(request: Request, max: number) {
   return new Uint8Array(Buffer.concat(chunks));
 }
 
+/** Giây bắt đầu của từng câu trả lời, tăng dần từ 0. Không gửi thì là null, gửi sai thì undefined. */
+function parseMarks(value: string | null, seconds: number) {
+  if (value === null) return null;
+  const marks = value.split(",").map(Number);
+  const ok = marks.length <= 5 && marks[0] === 0 && marks.every((m, i) => Number.isFinite(m) && m <= seconds && (i === 0 || m >= marks[i - 1]));
+  return ok ? marks : undefined;
+}
+
 /** Nộp bài nói cho đề [id]. */
 export async function POST(request: Request, { params }: RouteContext<"/api/ghi-am/[id]">) {
   const user = await getUser();
@@ -38,7 +46,10 @@ export async function POST(request: Request, { params }: RouteContext<"/api/ghi-
   const seconds = audio && wavSeconds(audio);
   if (!audio || !seconds) return fail(400, "File ghi âm không hợp lệ. Hãy thu lại.");
   if (seconds < MIN_SECONDS) return fail(400, "Bài nói quá ngắn. Hãy thu lại và nói lâu hơn.");
-  const result = await createRecording(user.id, id, audio);
+  const marks = parseMarks(request.headers.get("x-moc"), seconds);
+  if (marks === undefined) return fail(400, "File ghi âm không hợp lệ. Hãy thu lại.");
+  if (!gradingReady("speaking")) return fail(503, "Phần chấm bằng AI chưa được bật.");
+  const result = await createRecording(user.id, id, audio, marks);
   if ("refused" in result) {
     return result.refused === "missing" ? fail(404, "Không tìm thấy đề này. Hãy chọn đề khác.")
       : fail(429, result.refused === "limit"
