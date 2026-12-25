@@ -10,9 +10,9 @@ type Stage = { label: string; range: string; goal: string; level: Level; lessons
 
 /** Mốc điểm là gợi ý để chọn nơi bắt đầu, không phải cam kết học xong sẽ đạt. */
 const STAGES: Stage[] = [
-  { label: "Chặng 1: Nền tảng", range: "0–350", goal: "Hiểu câu đơn giản, nghe được từ quen, làm được những phần ngắn nhất của đề.", level: "basic", lessons: [1, 8], parts: [1, 2, 5], next: { href: "/on-tu", text: "Học 10 từ đầu tiên" } },
-  { label: "Chặng 2: Bứt phá", range: "350–600", goal: "Đủ từ vựng cho các chủ đề hay gặp, theo kịp hội thoại và đoạn văn ngắn.", level: "toeic", lessons: [9, 14], parts: [3, 4, 6], next: { href: "/luyen-tap", text: "Luyện từng phần" } },
-  { label: "Chặng 3: Luyện đề", range: "600–850+", goal: "Làm trọn đề đúng giờ, đọc nhanh bài dài và sửa hết những lỗi còn lặp lại.", level: "extended", lessons: [15, 16], parts: [7], next: { href: "/thi-thu", text: "Thi thử trọn bộ" } },
+  { label: "Chặng 1: Nền tảng", range: "0–350", goal: "Hiểu câu đơn giản, nghe được từ quen, làm được những phần ngắn nhất của đề.", level: "basic", lessons: [1, 12], parts: [1, 2, 5], next: { href: "/on-tu", text: "Học 10 từ đầu tiên" } },
+  { label: "Chặng 2: Bứt phá", range: "350–600", goal: "Đủ từ vựng cho các chủ đề hay gặp, theo kịp hội thoại và đoạn văn ngắn.", level: "toeic", lessons: [13, 25], parts: [3, 4, 6], next: { href: "/luyen-tap", text: "Luyện từng phần" } },
+  { label: "Chặng 3: Luyện đề", range: "600–850+", goal: "Làm trọn đề đúng giờ, đọc nhanh bài dài và sửa hết những lỗi còn lặp lại.", level: "extended", lessons: [26, 32], parts: [7], next: { href: "/thi-thu", text: "Thi thử trọn bộ" } },
 ];
 
 const list = "mt-3 space-y-0.5";
@@ -38,7 +38,8 @@ export function Roadmap() {
               <section>
                 <IconTile name="book" className="mb-3 bg-reading-wash text-reading" /><h3 className="text-lg font-bold">Ngữ pháp</h3>
                 <p className="text-muted">{lessons.length} bài, từ bài {stage.lessons[0]} đến bài {stage.lessons[1]}</p>
-                <ul className={list}>{lessons.map((l) => <li key={l.slug}><Link href={`/ngu-phap/${l.slug}`} className={item}>{l.title}</Link></li>)}</ul>
+                <ul className={list}>{lessons.slice(0, SHOWN).map((l) => <li key={l.slug}><Link href={`/ngu-phap/${l.slug}`} className={item}>{l.title}</Link></li>)}</ul>
+                {lessons.length > SHOWN && <Link href="/nen-tang" className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4">Xem cả {lessons.length} bài</Link>}
               </section>
               <section>
                 <IconTile name="target" className="mb-3 bg-speaking-wash text-speaking" /><h3 className="text-lg font-bold">Chiến thuật làm bài</h3>

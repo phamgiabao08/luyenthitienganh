@@ -29,8 +29,15 @@ export default async function LessonPage({ params }: Props) {
       <h1 className="mt-4 text-3xl font-bold">{lesson.title}</h1>
       <p className="mt-2 text-lg text-muted">{lesson.goal}</p>
 
-      {lesson.sections.map((s) => (
-        <section key={s.heading} className="mt-10">
+      <nav aria-label="Trong bài này" className="mt-6 rounded-2xl border border-line bg-paper p-5">
+        <p className="font-bold">Trong bài này</p>
+        <ol className="mt-1 list-decimal pl-5">
+          {lesson.sections.map((s, i) => <li key={s.heading}><a href={`#muc-${i + 1}`} className="inline-flex min-h-10 items-center text-brand underline-offset-4 hover:underline">{s.heading}</a></li>)}
+        </ol>
+      </nav>
+
+      {lesson.sections.map((s, i) => (
+        <section key={s.heading} id={`muc-${i + 1}`} className="mt-10 scroll-mt-6">
           <h2 className="text-xl font-bold">{s.heading}</h2>
           {s.text && <p className="mt-2 max-w-prose leading-relaxed">{s.text}</p>}
           {s.table && (
@@ -68,7 +75,8 @@ export default async function LessonPage({ params }: Props) {
         </ul>
       </section>
 
-      <LessonQuiz slug={lesson.slug} quiz={lesson.quiz} signedIn={Boolean(user)} />
+      <LessonQuiz slug={lesson.slug} title="Kiểm tra nhanh" note="Chọn đáp án, lời giải hiện ngay. Đúng từ 4 trên 5 câu là qua bài." quiz={lesson.quiz} signedIn={Boolean(user)} />
+      <LessonQuiz title="Luyện thêm kiểu Part 5" note="Bốn lựa chọn như đề thi, không tính vào điểm qua bài." quiz={lesson.extra} signedIn={Boolean(user)} />
 
       <div className="mt-10 flex flex-wrap gap-3 border-t border-line pt-6">
         {next && <Link href={`/ngu-phap/${next.slug}`} className="btn">Bài tiếp: {next.title}</Link>}

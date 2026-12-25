@@ -2,7 +2,7 @@ import "server-only";
 import { and, countDistinct, eq, gte, isNotNull, lt, sql } from "drizzle-orm";
 import { cache } from "react";
 import { DICTATION_SETS } from "@/content/dictation";
-import { LESSONS } from "@/content/grammar";
+import { BEGINNER_LESSONS, LESSONS } from "@/content/grammar";
 import { WORDS } from "@/content/vocabulary";
 import { db } from "@/db";
 import { attemptItems, attempts, dictationResults, lessonProgress, profiles, questions, vocabAttempts } from "@/db/schema";
@@ -20,9 +20,6 @@ import { dueWordCount, statusOf, vocabProgress } from "./vocab-progress";
 const RECENT_DAYS = 45;
 /** Đánh dấu xong một phần khi hôm nay đã nộp ít nhất chừng này câu. */
 const MIN_ANSWERS = 5;
-
-/** Tám bài đầu dành cho người mới bắt đầu, như chặng 1 ở trang chủ. */
-const BEGINNER_LESSONS = 8;
 
 /** Từ nên biết trước ngày thi: cơ bản và trọng tâm. Bộ mở rộng để học thêm. */
 const CORE_WORDS = WORDS.filter((w) => !w.id.startsWith("mo-rong"));
@@ -72,7 +69,8 @@ export const planState = cache(async (userId: string): Promise<PlanState & { pro
   const tags = new Map<string, number>();
   for (const { question } of mistakes) if (question.part === "reading_5") for (const tag of question.tags) tags.set(tag, (tags.get(tag) ?? 0) + 1);
   const [worst] = [...tags].filter(([tag, n]) => n >= 2 && LESSONS.some((l) => l.tag === tag)).sort((a, b) => b[1] - a[1]);
-  const weak = worst && LESSONS.find((l) => l.tag === worst[0]);
+  // Một nhãn có thể có nhiều bài: ưu tiên bài chưa đạt.
+  const weak = worst && (LESSONS.find((l) => l.tag === worst[0] && !passed.has(l.slug)) ?? LESSONS.find((l) => l.tag === worst[0]));
 
   // Từ khoảng 600 điểm thì bỏ qua các bài nhập môn, trừ bài đúng chỗ đang hay sai.
   const lessonsLeft = LESSONS.filter((l, i) => !passed.has(l.slug) && (l === weak || i >= BEGINNER_LESSONS || (level.total ?? 0) < 600))

@@ -141,7 +141,12 @@ describe("nội dung", () => {
     for (const l of LESSONS) {
       if (l.tag) expect(PARTS.reading_5.tags).toHaveProperty(l.tag);
       expect(l.quiz).toHaveLength(5);
-      for (const q of l.quiz) {
+      expect(l.extra).toHaveLength(4);
+      expect(new Set(l.sections.map((s) => s.heading)).size, l.slug).toBe(l.sections.length);
+      expect(l.sections.length, l.slug).toBeGreaterThanOrEqual(4);
+      for (const q of l.extra) expect([q.options.length, q.q.includes("-------")], q.q).toEqual([4, true]);
+      for (const q of [...l.quiz, ...l.extra]) {
+        expect(q.why, q.q).toBeTruthy();
         expect(new Set(q.options).size, q.q).toBe(q.options.length);
         expect(q.options[q.answer], q.q).toBeTruthy();
       }
@@ -617,7 +622,9 @@ describe("lộ trình", () => {
   it("học đủ mọi bài ngữ pháp và không bỏ đề thi quá ba ngày ở giai đoạn nền tảng", () => {
     const days = Array.from({ length: 80 }, (_, d) => dayPlan(base, d));
     const ids = days.flatMap((d) => d.tasks.map((t) => t.id)).filter((i) => i.startsWith("lesson"));
-    expect(ids).toEqual(lessons.map((l) => `lesson-${l.slug}`));
+    // Đúng thứ tự, và ba tháng với 40 phút mỗi ngày thì học được gần hết.
+    expect(ids).toEqual(lessons.slice(0, ids.length).map((l) => `lesson-${l.slug}`));
+    expect(ids.length).toBeGreaterThanOrEqual(30);
     for (let i = 0; i + 3 <= 20; i++) expect(days.slice(i, i + 3).some((d) => d.tasks.some((t) => t.id.startsWith("part")))).toBe(true);
   });
   it("tính khối lượng và tỷ lệ cần đạt", () => {

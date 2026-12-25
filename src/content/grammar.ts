@@ -1,5 +1,9 @@
+import { DEEPER } from "./grammar-deeper";
+import { NEW_LESSONS } from "./grammar-new";
+
 /**
  * Bài ngữ pháp, xếp theo thứ tự nên học. Nội dung tự soạn.
+ * 16 bài đầu tiên nằm ở file này, phần bổ sung ở grammar-deeper.ts, 16 bài thêm sau ở grammar-new.ts.
  * Không đổi `slug` đã phát hành: tiến độ của người học được lưu theo slug.
  */
 type Example = [english: string, vietnamese: string];
@@ -18,10 +22,13 @@ export type Lesson = {
   tag?: string;
   sections: Section[];
   mistakes: { wrong: string; right: string; why: string }[];
+  /** Năm câu tính điểm để qua bài. */
   quiz: Quiz[];
+  /** Câu kiểu Part 5 để luyện thêm, không tính điểm. */
+  extra: Quiz[];
 };
 
-export const LESSONS: Lesson[] = [
+const FIRST_LESSONS: Omit<Lesson, "extra">[] = [
   {
     slug: "cau-co-ban",
     title: "Câu tiếng Anh cơ bản",
@@ -523,3 +530,43 @@ export const LESSONS: Lesson[] = [
     ],
   },
 ];
+
+export type LessonGroup = { title: string; about: string; slugs: string[] };
+
+/** Thứ tự học. Hai chặng đầu là nền tảng. */
+export const LESSON_GROUPS: LessonGroup[] = [
+  { title: "Chặng 1: Các mảnh ghép của câu", about: "Câu gồm những gì, từ nào đứng ở đâu.", slugs: ["cau-co-ban", "cau-hoi", "there-is-it-is", "tu-loai", "danh-tu-mao-tu", "danh-tu-ghep", "dai-tu", "luong-tu"] },
+  { title: "Chặng 2: Động từ và thời gian", about: "Chọn đúng thì, đúng dạng và chia đúng chủ ngữ.", slugs: ["thi-hien-tai", "thi-qua-khu", "thi-tuong-lai", "hoa-hop-chu-vi", "dong-tu-khuyet-thieu", "thi-hoan-thanh", "bi-dong", "ving-to-v", "nho-nguoi-khac", "dong-tu-tan-ngu"] },
+  { title: "Chặng 3: Diễn đạt rõ hơn", about: "Bổ nghĩa, so sánh, giới từ và nối ý.", slugs: ["tinh-tu-trang-tu", "so-sanh", "gioi-tu", "gioi-tu-ket-hop", "lien-tu", "menh-de-thoi-gian-muc-dich", "tu-noi"] },
+  { title: "Chặng 4: Câu dài và nâng cao", about: "Mệnh đề, rút gọn, điều kiện và câu trang trọng.", slugs: ["menh-de-quan-he", "menh-de-danh-ngu", "cau-dieu-kien", "phan-tu", "rut-gon-cau", "de-nghi-that", "dao-ngu"] },
+];
+
+/** Số bài dành cho người mới: hết phần ba thì cơ bản. */
+export const BEGINNER_LESSONS = 12;
+
+const written = new Map<string, Lesson>([
+  ...FIRST_LESSONS.map((l): [string, Lesson] => {
+    const more = DEEPER[l.slug];
+    return [l.slug, { ...l, sections: [...l.sections, ...more.sections], mistakes: [...l.mistakes, ...(more.mistakes ?? [])], extra: more.extra }];
+  }),
+  ...NEW_LESSONS.map((l): [string, Lesson] => [l.slug, l]),
+]);
+
+/** Xếp lại lựa chọn theo một thứ tự cố định suy từ chính câu hỏi, để đáp án không dồn vào một vị trí. */
+function mix(item: Quiz): Quiz {
+  let seed = 7;
+  for (const c of item.q + item.why) seed = (seed * 31 + c.charCodeAt(0)) % 2147483647;
+  const order = item.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    seed = (seed * 48271) % 2147483647;
+    const j = seed % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { ...item, options: order.map((i) => item.options[i]), answer: order.indexOf(item.answer) };
+}
+
+export const LESSONS: Lesson[] = LESSON_GROUPS.flatMap((g) => g.slugs).map((slug) => {
+  const lesson = written.get(slug);
+  if (!lesson) throw new Error(`Thiếu bài ngữ pháp: ${slug}`);
+  return { ...lesson, quiz: lesson.quiz.map(mix), extra: lesson.extra.map(mix) };
+});
