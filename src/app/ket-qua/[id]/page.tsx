@@ -60,7 +60,7 @@ export default async function ResultPage({ params }: PageProps<"/ket-qua/[id]">)
             return (
               <li key={t.tag} className="grid grid-cols-[1fr_auto] items-center gap-x-4 px-5 py-3 sm:grid-cols-[1fr_9rem_3.5rem]">
                 <span>{tagLabel(partId, t.tag)}</span>
-                <span aria-hidden className="hidden h-2 rounded-full bg-line sm:block"><span className={`block h-full rounded-full ${tagLevel.bar}`} style={{ width: `${tagLevel.percent}%` }} /></span>
+                <span aria-hidden className="hidden h-2 rounded-full bg-line sm:block"><span className={`grow block h-full rounded-full ${tagLevel.bar}`} style={{ width: `${tagLevel.percent}%` }} /></span>
                 <span className="text-right font-medium tabular-nums">{t.right} / {t.total}</span>
               </li>
             );

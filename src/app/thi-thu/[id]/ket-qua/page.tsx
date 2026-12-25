@@ -73,7 +73,7 @@ export default async function ExamResultPage({ params, searchParams }: PageProps
             return (
               <li key={p.id}>
                 <p className="flex justify-between gap-4"><span className="font-medium">{PARTS[p.id].name}</span><span className="shrink-0 text-right tabular-nums">{p.right} / {p.total}<span className={`ml-2 font-semibold ${level.text}`}>{level.percent}%, {level.label}</span></span></p>
-                <div aria-hidden className="mt-1.5 h-2 rounded-full bg-line"><div className={`h-full rounded-full ${level.bar}`} style={{ width: `${level.percent}%` }} /></div>
+                <div aria-hidden className="mt-1.5 h-2 rounded-full bg-line"><div className={`grow h-full rounded-full ${level.bar}`} style={{ width: `${level.percent}%` }} /></div>
               </li>
             );
           })}

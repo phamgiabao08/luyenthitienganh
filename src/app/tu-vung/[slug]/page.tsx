@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { type IconName, IconTile } from "@/components/icon";
 import { Photo } from "@/components/photo";
 import { AccentSwitch } from "@/components/vocab/accent-switch";
 import { ReadAloud } from "@/components/vocab/read-aloud";
@@ -10,10 +11,17 @@ import { WordDetails } from "@/components/vocab/word-details";
 import { topicPhoto } from "@/content/topic-photos";
 import { lessonsOf, TOPICS } from "@/content/vocabulary";
 import { getUser } from "@/lib/session";
-import { MODE_INFO, MODES, STATUS_LABEL, supports, type WordStatus } from "@/lib/vocab";
+import { type Mode, MODE_INFO, MODES, STATUS_LABEL, supports, type WordStatus } from "@/lib/vocab";
 import { statusOf, vocabProgress } from "@/lib/vocab-progress";
 
 type Props = PageProps<"/tu-vung/[slug]">;
+
+const MODE_ICON: Record<Mode, { icon: IconName; color: string }> = {
+  flashcard: { icon: "cards", color: "bg-select text-brand" }, mcq: { icon: "choose", color: "bg-select text-brand" }, match: { icon: "pair", color: "bg-select text-brand" },
+  listen: { icon: "headphones", color: "bg-reading-wash text-reading" }, sentence: { icon: "speech", color: "bg-reading-wash text-reading" },
+  cloze: { icon: "blank", color: "bg-writing-wash text-writing" }, part5: { icon: "paper", color: "bg-writing-wash text-writing" },
+  dictation: { icon: "keyboard", color: "bg-speaking-wash text-speaking" },
+};
 
 const STATUS_COLOR: Record<WordStatus, string> = {
   new: "text-muted", learning: "text-brand", remembered: "text-success", fading: "text-danger", skipped: "text-muted",
@@ -40,7 +48,7 @@ export default async function TopicPage({ params, searchParams }: Props) {
   const unfinished = lessons.findIndex((words) => words.some((w) => statusOf(progress, w.id) === "new"));
   const open = lessons[Number(bai) - 1] ? Number(bai) - 1 : Math.max(0, unfinished);
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-5xl">
       <Link href="/tu-vung" className="text-brand underline underline-offset-4">Tất cả chủ đề</Link>
       <Photo eager src={topicPhoto(topic.slug)} className="mt-3 h-40 w-full rounded-2xl sm:h-56" />
       <h1 className="mt-5 text-3xl font-bold">{topic.title}</h1>
@@ -61,11 +69,12 @@ export default async function TopicPage({ params, searchParams }: Props) {
       {lessons.map((words, i) => (!paged || i === open) && (
         <section key={i} className="mt-10">
           <h2 className="text-xl font-bold">{lessons.length > 1 ? `Bài ${i + 1}` : "Luyện tập"}<span className="ml-2 text-base font-normal text-muted">{words.length} từ</span></h2>
-          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {MODES.filter((mode) => words.some((w) => supports(mode, w))).map((mode) => (
               <li key={mode}>
-                <Link href={`/tu-vung/${topic.slug}/luyen?bai=${i + 1}&dang=${mode}`} className="flex h-full min-h-14 flex-col justify-center rounded-xl border border-line bg-paper px-4 py-2.5 hover:border-brand hover:bg-select">
-                  <span className="font-semibold">{MODE_INFO[mode].label}</span><span className="text-sm text-muted">{MODE_INFO[mode].hint}</span>
+                <Link href={`/tu-vung/${topic.slug}/luyen?bai=${i + 1}&dang=${mode}`} className="card flex h-full items-center gap-3 p-3 sm:p-4">
+                  <IconTile name={MODE_ICON[mode].icon} className={MODE_ICON[mode].color} />
+                  <span><span className="block font-semibold">{MODE_INFO[mode].label}</span><span className="hidden text-sm text-muted sm:block">{MODE_INFO[mode].hint}</span></span>
                 </Link>
               </li>
             ))}

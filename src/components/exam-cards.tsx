@@ -1,3 +1,4 @@
+import { Icon, type IconName } from "@/components/icon";
 import { StartButton } from "@/components/start-button";
 import { beginExam } from "@/app/thi-thu/actions";
 import { EXAM_INFO, EXAM_KINDS, type ExamKind, examSize } from "@/lib/exam";
@@ -10,6 +11,8 @@ const COLOR: Record<ExamKind, string> = {
   full: "bg-hero text-white", mini: "bg-accent text-navy", listening: "bg-listening-wash text-listening", reading: "bg-reading-wash text-reading",
 };
 
+const ICON: Record<ExamKind, IconName> = { full: "target", mini: "bolt", listening: "headphones", reading: "book" };
+
 /** Lưới thẻ đề thi. Mỗi lần bấm, website ghép một đề, ưu tiên câu người học chưa làm. */
 export async function ExamCards({ lobby = false }: { lobby?: boolean }) {
   const totals = await examTotals();
@@ -18,9 +21,13 @@ export async function ExamCards({ lobby = false }: { lobby?: boolean }) {
       {EXAM_KINDS.map((kind) => {
         const taken = totals.get(kind) ?? 0;
         return (
-          <li key={kind} className="flex flex-col rounded-2xl border border-line bg-paper p-5">
-            <p className={`self-start rounded-md px-2.5 py-1 text-sm font-bold ${COLOR[kind]}`}>{EXAM_INFO[kind].badge} ({EXAM_INFO[kind].minutes} phút)</p>
-            <h3 className="mt-4 text-xl font-bold">{NAME[kind]}</h3>
+          <li key={kind} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper">
+            <div className={`flex items-center justify-between px-5 py-4 ${COLOR[kind]}`}>
+              <p className="font-bold">{EXAM_INFO[kind].badge} ({EXAM_INFO[kind].minutes} phút)</p>
+              <Icon name={ICON[kind]} className="size-7" />
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+            <h3 className="text-xl font-bold">{NAME[kind]}</h3>
             <p className="mt-1 text-muted">{EXAM_INFO[kind].detail}</p>
             <p className="mt-auto pt-4 pb-4 font-medium tabular-nums">{examSize(kind)} câu{taken > 0 && <span className="font-normal text-muted">, {taken.toLocaleString("vi-VN")} lượt thi</span>}</p>
             <form action={beginExam} className="[&_button]:w-full">
@@ -28,6 +35,7 @@ export async function ExamCards({ lobby = false }: { lobby?: boolean }) {
               {lobby && <input type="hidden" name="from" value="lobby" />}
               <StartButton cta>Vào thi ngay <span aria-hidden className="ml-1.5">→</span></StartButton>
             </form>
+            </div>
           </li>
         );
       })}

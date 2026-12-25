@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconTile } from "@/components/icon";
 import { RoadmapTabs } from "@/components/roadmap-tabs";
 import { LESSONS } from "@/content/grammar";
 import { STRATEGIES } from "@/content/strategies";
@@ -29,18 +30,18 @@ export function Roadmap() {
             <p className="max-w-prose text-lg">{stage.goal}</p>
             <div className="mt-6 grid gap-8 md:grid-cols-3">
               <section>
-                <h3 className="text-lg font-bold">Từ vựng</h3>
+                <IconTile name="cards" className="mb-3 bg-select text-brand" /><h3 className="text-lg font-bold">Từ vựng</h3>
                 <p className="text-muted">{topics.reduce((n, t) => n + t.words.length, 0).toLocaleString("vi-VN")} từ, {topics.length} chủ đề</p>
                 <ul className={list}>{topics.slice(0, SHOWN).map((t) => <li key={t.slug}><Link href={`/tu-vung/${t.slug}`} className={item}>{t.title.replace(EXTENDED_SUFFIX, "")}</Link></li>)}</ul>
                 {topics.length > SHOWN && <Link href="/tu-vung" className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4">Xem cả {topics.length} chủ đề</Link>}
               </section>
               <section>
-                <h3 className="text-lg font-bold">Ngữ pháp</h3>
+                <IconTile name="book" className="mb-3 bg-reading-wash text-reading" /><h3 className="text-lg font-bold">Ngữ pháp</h3>
                 <p className="text-muted">{lessons.length} bài, từ bài {stage.lessons[0]} đến bài {stage.lessons[1]}</p>
                 <ul className={list}>{lessons.map((l) => <li key={l.slug}><Link href={`/ngu-phap/${l.slug}`} className={item}>{l.title}</Link></li>)}</ul>
               </section>
               <section>
-                <h3 className="text-lg font-bold">Chiến thuật làm bài</h3>
+                <IconTile name="target" className="mb-3 bg-speaking-wash text-speaking" /><h3 className="text-lg font-bold">Chiến thuật làm bài</h3>
                 <p className="text-muted">Các bước làm và bẫy hay gặp</p>
                 <ul className={list}>{stage.parts.map((n) => <li key={n}><Link href={`/chien-thuat#part-${n}`} className={item}>{PARTS[STRATEGIES[n - 1].part].name}</Link></li>)}</ul>
               </section>

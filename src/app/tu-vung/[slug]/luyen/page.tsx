@@ -19,7 +19,7 @@ export default async function PracticePage({ params, searchParams }: PageProps<"
   // Bỏ từ đã biết sẵn, trừ khi như vậy thì không còn từ nào.
   const words = lesson.filter((w) => supports(mode, w) && !skipped.has(w.id));
   return (
-    <div className="mx-auto max-w-xl">
+    <div className="mx-auto max-w-3xl">
       <h1 className="text-2xl font-bold">{MODE_INFO[mode].label}: {topic.title}</h1>
       <Practice key={crypto.randomUUID()} exercises={buildPractice(mode, words.length ? words : lesson, WORDS, Math.random)}
         signedIn={Boolean(user)} again="Luyện lại" back={{ href: `/tu-vung/${topic.slug}?bai=${query.bai}`, label: "Chọn dạng khác" }} />

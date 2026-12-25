@@ -95,7 +95,7 @@ export function ListeningRoom({ units, startAt, choices, choose, onMove, onDone,
 
   const lastNumber = units.at(-1)!.start + units.at(-1)!.questions.length;
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-3xl">
       <audio ref={audio} preload="auto" className="hidden"
         onTimeUpdate={(e) => setProgress(e.currentTarget.duration ? e.currentTarget.currentTime / e.currentTarget.duration : 0)}
         onEnded={() => { setLeft(answerSeconds(units[index])); setPhase("answering"); }}
@@ -147,7 +147,7 @@ export function ListeningRoom({ units, startAt, choices, choose, onMove, onDone,
                 <img src={unit.questions[0].imageUrl} alt={`Ảnh của câu ${unit.start + 1}`} className="mt-5 max-h-96 w-full rounded-lg object-contain" />
               )}
               {unit.questions[0].graphic && <div className="mt-5"><Graphic text={unit.questions[0].graphic} /></div>}
-              <div className="mt-5 space-y-9">
+              <div className="mt-5 space-y-9 rounded-2xl border border-line bg-paper p-5 sm:p-7">
                 {unit.questions.map((q, i) => <QuestionBlock key={q.id} question={q} position={unit.start + i} choices={choices} choose={choose} />)}
               </div>
             </>

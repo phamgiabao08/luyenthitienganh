@@ -12,7 +12,7 @@ export default async function DailyPage({ searchParams }: PageProps<"/on-tu">) {
   const user = await getUser();
   const exercises = await dailySession(user?.id ?? null, topic?.slug);
   return (
-    <div className="mx-auto max-w-xl">
+    <div className="mx-auto max-w-3xl">
       <h1 className="text-2xl font-bold">Học từ hôm nay{topic && `: ${topic.title}`}</h1>
       <Practice key={crypto.randomUUID()} exercises={exercises} signedIn={Boolean(user)} again="Học tiếp"
         back={topic ? { href: `/tu-vung/${topic.slug}`, label: "Xem cả chủ đề" } : { href: "/tu-vung", label: "Về phần Từ vựng" }} />

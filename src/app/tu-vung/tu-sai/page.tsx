@@ -22,7 +22,7 @@ export default async function WrongWordsPage({ searchParams }: PageProps<"/tu-vu
   if (skill) {
     const words = wrong.filter((w) => w.skill === skill).slice(0, MAX_WORDS).map((w) => w.word);
     return (
-      <div className="mx-auto max-w-xl">
+      <div className="mx-auto max-w-3xl">
         <h1 className="text-2xl font-bold">Sửa từ sai: {SKILL_LABEL[skill].toLowerCase()}</h1>
         <Practice key={crypto.randomUUID()} exercises={buildPractice(FIX_MODE[skill], words, WORDS, Math.random)} signedIn
           again="Luyện tiếp" back={{ href: "/tu-vung/tu-sai", label: "Về sổ từ sai" }} />

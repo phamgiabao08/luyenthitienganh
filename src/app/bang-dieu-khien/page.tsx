@@ -4,6 +4,7 @@ import Link from "next/link";
 import { after } from "next/server";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
+import { Icon, type IconName, IconTile } from "@/components/icon";
 import { HistoryList } from "@/components/history-list";
 import { claimGuestAttempts } from "@/lib/guest";
 import { WORDS } from "@/content/vocabulary";
@@ -18,6 +19,11 @@ import { MAX_SCORE } from "@/lib/writing-rubric";
 import { GoalForm } from "./goal-form";
 
 export const metadata: Metadata = { title: "Của tôi" };
+
+const SHORTCUTS: { href: string; label: string; icon: IconName }[] = [
+  { href: "/so-loi-sai", label: "Sổ lỗi sai", icon: "repeat" }, { href: "/tu-vung/tu-sai", label: "Sổ từ sai", icon: "cards" },
+  { href: "/lich-su", label: "Lịch sử làm bài", icon: "clock" }, { href: "/tai-khoan", label: "Quản lý tài khoản", icon: "check" },
+];
 
 const dateFormat = new Intl.DateTimeFormat("vi-VN", {
   timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric",
@@ -43,11 +49,11 @@ export default async function DashboardPage() {
     answerTotals(user.id),
   ]);
   const words = countStatuses(WORDS, progress);
-  const stats = [
-    { value: (words.remembered + words.fading + words.skipped).toLocaleString("vi-VN"), label: "từ đã nhớ" },
-    { value: words.learning.toLocaleString("vi-VN"), label: "từ đang học" },
-    { value: answered.total.toLocaleString("vi-VN"), label: "câu đã làm" },
-    { value: answered.total ? `${Math.round((answered.right / answered.total) * 100)}%` : "–", label: "tỷ lệ đúng" },
+  const stats: { icon: IconName; value: string; label: string }[] = [
+    { icon: "cards", value: (words.remembered + words.fading + words.skipped).toLocaleString("vi-VN"), label: "từ đã nhớ" },
+    { icon: "repeat", value: words.learning.toLocaleString("vi-VN"), label: "từ đang học" },
+    { icon: "choose", value: answered.total.toLocaleString("vi-VN"), label: "câu đã làm" },
+    { icon: "target", value: answered.total ? `${Math.round((answered.right / answered.total) * 100)}%` : "–", label: "tỷ lệ đúng" },
   ];
   return (
     <>
@@ -56,13 +62,13 @@ export default async function DashboardPage() {
         <p className="mt-1 text-lg">{countdown(profile?.examDate)}{profile?.targetScore && ` Mục tiêu ${profile.targetScore} điểm.`}</p>
         <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse rounded-xl bg-white px-4 py-3 text-navy"><dt className="text-sm">{s.label}</dt><dd className="text-2xl font-bold text-hero tabular-nums">{s.value}</dd></div>
+            <div key={s.label} className="relative flex flex-col-reverse rounded-xl bg-white px-4 py-3 text-navy"><Icon name={s.icon} className="absolute top-3 right-3 size-6 text-hero" /><dt className="text-sm">{s.label}</dt><dd className="text-2xl font-bold text-hero tabular-nums">{s.value}</dd></div>
           ))}
         </dl>
       </section>
       <section className="mt-10">
         <h2 className="mb-4 text-xl font-bold">Hôm nay nên làm</h2>
-        <ol className="grid gap-4 md:grid-cols-3">
+        <ol className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
           {plan.map((step, i) => (
             <li key={step.href}>
               <Link href={step.href} className="card flex h-full flex-col p-5">
@@ -74,10 +80,8 @@ export default async function DashboardPage() {
           ))}
         </ol>
       </section>
-      <section className="my-10 rounded-2xl border border-line bg-paper p-5 sm:p-6">
-        <h2 className="mb-4 text-xl font-bold">Mục tiêu</h2>
-        <GoalForm targetScore={profile?.targetScore ?? null} examDate={profile?.examDate ?? null} />
-      </section>
+      <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-start">
+        <div>
       <h2 className="mb-4 text-xl font-bold">Bài đã làm gần đây</h2>
       {history.length ? (
         <>
@@ -85,7 +89,7 @@ export default async function DashboardPage() {
           <Link href="/lich-su" className="mt-2 inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4">Xem toàn bộ lịch sử</Link>
         </>
       ) : (
-        <p className="text-muted">Bạn chưa nộp bài nào. Kết quả sẽ hiện ở đây sau bài đầu tiên.</p>
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-paper p-5 sm:p-6"><IconTile name="paper" className="bg-select text-brand" /><p className="flex-1 basis-52 text-muted">Bạn chưa nộp bài nào. Kết quả sẽ hiện ở đây sau bài đầu tiên.</p><Link href="/luyen-tap" className="btn">Làm bài đầu tiên</Link></div>
       )}
       {writings.length > 0 && (
         <>
@@ -105,7 +109,19 @@ export default async function DashboardPage() {
           </ul>
         </>
       )}
-      <p className="mt-10"><Link href="/tai-khoan" className="inline-block py-2 font-medium text-brand underline underline-offset-4">Quản lý tài khoản</Link></p>
+        </div>
+        <aside className="space-y-4">
+      <section className="rounded-2xl border border-line bg-paper p-5 sm:p-6">
+        <h2 className="mb-4 text-xl font-bold">Mục tiêu</h2>
+        <GoalForm targetScore={profile?.targetScore ?? null} examDate={profile?.examDate ?? null} />
+      </section>
+          <nav aria-label="Lối tắt" className="rounded-2xl border border-line bg-paper p-2">
+            {SHORTCUTS.map((s) => (
+              <Link key={s.href} href={s.href} className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium hover:bg-select hover:text-brand"><Icon name={s.icon} className="size-5 text-brand" />{s.label}</Link>
+            ))}
+          </nav>
+        </aside>
+      </div>
     </>
   );
 }

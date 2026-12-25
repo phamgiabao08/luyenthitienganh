@@ -83,9 +83,12 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
     });
   }
 
+  // Bài đọc dài: chia đôi màn hình, bài bên trái, câu hỏi bên phải.
+  const split = Boolean(question.passage);
   return (
-    <div className="mx-auto max-w-2xl">
-      <div className="flex items-baseline justify-between gap-4">
+    <div className={split ? "" : "mx-auto grid max-w-5xl gap-6 lg:grid-cols-[1fr_17rem] lg:items-start lg:gap-8"}>
+      <aside className={`rounded-2xl border border-line bg-paper p-4 sm:p-5 ${split ? "mb-6" : "lg:sticky lg:top-6 lg:order-2"}`}>
+      <div className={split ? "flex items-baseline justify-between gap-4" : "flex items-baseline justify-between gap-4 lg:flex-col lg:items-start lg:gap-1"}>
         <p className="font-medium">{title}</p>
         <Clock startedAt={startedAt} />
       </div>
@@ -100,15 +103,15 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
           </button>
         ))}
       </nav>
-
-      {question.passage && (
-        <section aria-label="Bài đọc" className="mt-6 rounded-xl border border-line bg-paper p-5 shadow-sm sm:p-6"><Passage text={question.passage} /></section>
-      )}
-      {question.groupId && question.audioUrl && (
-        <div className="mt-6"><AudioPlayer key={question.audioUrl} src={question.audioUrl} /></div>
-      )}
-      {question.graphic && <div className="mt-4"><Graphic text={question.graphic} /></div>}
-      <h1 ref={heading} tabIndex={-1} className="mt-8 text-xl font-bold outline-none">
+      </aside>
+      <div className={split ? "grid gap-6 lg:grid-cols-2 lg:items-start" : ""}>
+        {question.passage && (
+          <section aria-label="Bài đọc" className="rounded-2xl border border-line bg-paper p-5 sm:p-7 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto"><Passage text={question.passage} /></section>
+        )}
+        <div className="rounded-2xl border border-line bg-paper p-5 sm:p-7">
+          {question.groupId && question.audioUrl && <div className="mb-6"><AudioPlayer key={question.audioUrl} src={question.audioUrl} /></div>}
+          {question.graphic && <div className="mb-6"><Graphic text={question.graphic} /></div>}
+      <h1 ref={heading} tabIndex={-1} className="text-xl font-bold outline-none">
         Câu {index + 1} / {questions.length}
       </h1>
       <div className={`mt-4 ${question.groupId ? "" : "min-h-28"}`}>
@@ -150,6 +153,8 @@ export function Player({ id, title, optionCount, startedAt, questions }: Props) 
           </p>
         )}
         {error && <p className="text-danger">{error}</p>}
+      </div>
+        </div>
       </div>
     </div>
   );

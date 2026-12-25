@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ExamCards } from "@/components/exam-cards";
 import { FeatureHighlights } from "@/components/feature-highlights";
-import { PartList } from "@/components/part-list";
 import { Photo } from "@/components/photo";
 import { Roadmap } from "@/components/roadmap";
 import { SKILL, SKILL_NAMES, SkillIcon } from "@/components/skill";
@@ -29,13 +28,16 @@ export default function Home() {
         </div>
       </section>
       <StatsBar />
-      <section className="pb-14">
+      <section className="py-14">
         <h2 className="text-2xl font-bold">Vào thi thử</h2>
         <p className="mt-1 mb-5 max-w-prose text-muted">Bấm giờ như phòng thi, có ước lượng điểm và chỉ ra phần cần luyện thêm. Cần tài khoản để lưu bài.</p>
         <ExamCards />
       </section>
-      <section className="pb-14">
-        <h2 className="mb-5 text-2xl font-bold">Bạn muốn luyện kỹ năng nào?</h2>
+      <section className="band py-14">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6">
+          <h2 className="text-2xl font-bold">Bạn muốn luyện kỹ năng nào?</h2>
+          <Link href="/cau-truc-de-thi" className="py-2 text-brand underline underline-offset-4">Cấu trúc đề thi hiện hành</Link>
+        </div>
         <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {SKILL_NAMES.map((name) => (
             <li key={name}>
@@ -50,19 +52,12 @@ export default function Home() {
           ))}
         </ul>
       </section>
-      <section className="pb-14">
+      <section className="py-14">
         <h2 className="text-2xl font-bold">Lộ trình theo chặng điểm</h2>
         <p className="mt-1 mb-5 max-w-prose text-muted">Chọn chặng gần với điểm hiện tại của bạn. Mốc điểm chỉ để gợi ý nơi bắt đầu.</p>
         <Roadmap />
       </section>
       <FeatureHighlights />
-      <section>
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6">
-          <h2 className="text-2xl font-bold">Các phần của đề</h2>
-          <Link href="/cau-truc-de-thi" className="py-2 text-brand underline underline-offset-4">Cấu trúc đề thi hiện hành</Link>
-        </div>
-        <PartList />
-      </section>
     </>
   );
 }

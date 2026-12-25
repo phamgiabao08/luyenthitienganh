@@ -146,9 +146,36 @@
   }
   /* Thẻ bấm được cả khối. */
   .card {
-    @apply overflow-hidden rounded-2xl border border-line bg-paper transition-[border-color,box-shadow] hover:border-brand hover:shadow-md;
+    @apply overflow-hidden rounded-2xl border border-line bg-paper transition-[border-color,box-shadow,translate] duration-200 hover:border-brand hover:shadow-lg motion-safe:hover:-translate-y-1;
+  }
+  /* Dải nền trắng tràn hết bề ngang màn hình mà không tạo thanh cuộn ngang. */
+  .band {
+    background: var(--color-paper);
+    box-shadow: 0 0 0 100vmax var(--color-paper);
+    clip-path: inset(0 -100vmax);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .grow {
+      transform-origin: left;
+      animation: grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .rise {
+      animation: rise 220ms ease-out;
+    }
   }
   .label {
     @apply mb-1.5 block text-sm font-semibold;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }

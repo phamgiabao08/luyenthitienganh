@@ -6,6 +6,8 @@ import { sentencePath, type Word } from "@/content/word";
 import { clozeHint, diffLetters, type Exercise, MAX_HINT, type Mode, sameWord } from "@/lib/vocab";
 import type { Result } from "./practice";
 import { play, playFile, SLOW } from "./sound";
+import { Photo } from "@/components/photo";
+import { topicPhoto } from "@/content/topic-photos";
 import { SpeakButton } from "./speak-button";
 import { WordDetails } from "./word-details";
 
@@ -15,7 +17,7 @@ type Shared = {
   onNext: (right: boolean) => void;
 };
 
-const panel = "rounded-xl border border-line bg-paper shadow-sm p-5 sm:p-6";
+const panel = "rise rounded-2xl border border-line bg-paper shadow-sm p-5 sm:p-6";
 
 /** Phím tắt bằng chữ số. Từ tiếng Anh không chứa chữ số nên dùng được cả khi đang gõ. */
 function useDigitKeys(onDigit: (digit: number) => boolean) {
@@ -71,7 +73,9 @@ export function FlashCard({ word, intro, onAnswer, onNext, onSkip }: Shared & { 
     onNext(right);
   }
   return (
-    <article className={`${panel} flex min-h-80 flex-col`}>
+    <article className="rise grid overflow-hidden rounded-2xl border border-line bg-paper shadow-sm md:grid-cols-[2fr_3fr]">
+      <Photo eager src={topicPhoto(word.id.split("/")[0])} className="h-32 w-full md:h-full" />
+      <div className="flex min-h-80 flex-col p-5 sm:p-7">
       <WordHead word={word} />
       <div aria-live="polite" className="mt-5 flex-1">{open && <WordDetails word={word} />}</div>
       <div className="mt-6 flex flex-wrap gap-3">
@@ -88,6 +92,7 @@ export function FlashCard({ word, intro, onAnswer, onNext, onSkip }: Shared & { 
             <button ref={main} type="button" className="btn flex-1" onClick={() => grade(true)}>Đã nhớ</button>
           </>
         )}
+      </div>
       </div>
     </article>
   );

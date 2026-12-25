@@ -34,7 +34,7 @@ export default async function VocabularyPage() {
                 <span className="font-bold text-balance">{t.title.replace(EXTENDED_SUFFIX, "")}</span>
                 <span className="mt-0.5 hidden text-sm text-muted sm:block">{t.summary}</span>
                 <span className="mt-auto pt-2 text-sm text-muted tabular-nums">{started ? `Nhớ ${known} / ${t.words.length} từ` : `${t.words.length} từ`}</span>
-                {started && <span aria-hidden className="mt-1.5 block h-1.5 rounded-full bg-line"><span className="block h-full rounded-full bg-accent" style={{ width: `${(known / t.words.length) * 100}%` }} /></span>}
+                {started && <span aria-hidden className="mt-1.5 block h-1.5 rounded-full bg-line"><span className="grow block h-full rounded-full bg-accent" style={{ width: `${(known / t.words.length) * 100}%` }} /></span>}
               </span>
             </Link>
           </li>

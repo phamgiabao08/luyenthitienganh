@@ -10,7 +10,7 @@ export async function SiteHeader() {
   const user = await getUser();
   return (
     <header className="border-b border-line bg-paper">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 px-4 py-2 text-sm sm:text-base">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 py-2 text-sm sm:text-base">
         <Link href="/" className="mr-auto inline-flex min-h-11 items-center text-xl font-bold text-brand">{SITE_NAME}</Link>
         {/* Trên điện thoại, menu nằm riêng một hàng dưới tên website. */}
         <nav aria-label="Chính" className="order-last -mx-1.5 flex w-full flex-wrap items-center sm:order-none sm:mx-0 sm:w-auto">

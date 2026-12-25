@@ -57,7 +57,7 @@ export function Practice({ exercises, signedIn, back, again }: Props) {
   if (!current) {
     const wrong = results.filter((r) => !r.right);
     return (
-      <div className="mt-6 rounded-xl bg-wash p-6">
+      <div className="rise mt-6 rounded-2xl border border-line bg-paper p-6 sm:p-8">
         <h2 className="text-xl font-bold">Xong rồi</h2>
         <p className="mt-2">Bạn đúng ngay lần đầu {results.length - wrong.length} / {results.length} từ.
           {signedIn ? " Lịch ôn đã được cập nhật." : " Đăng nhập để website lưu tiến độ và nhắc ôn đúng ngày."}</p>
@@ -87,7 +87,7 @@ export function Practice({ exercises, signedIn, back, again }: Props) {
         <AccentSwitch />
       </div>
       <div aria-hidden className="mt-3 h-1.5 rounded-full bg-line">
-        <div className="h-full rounded-full bg-brand" style={{ width: `${Math.round(finished / exercises.length * 100)}%` }} />
+        <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${Math.round(finished / exercises.length * 100)}%` }} />
       </div>
       <div className="mt-5">
         {exercise.mode === "flashcard" && <FlashCard key={key} {...shared} word={exercise.word} intro={exercise.intro} onSkip={signedIn ? skip : undefined} />}

@@ -64,7 +64,7 @@ export function ReadingRoom({ units, leftMs, choices, choose, onFinish, pending 
   const goToQuestion = (position: number) => go(units.findIndex((u) => position >= u.start && position < u.start + u.questions.length), position);
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className={unit.questions[0].passage ? "" : "mx-auto max-w-3xl"}>
       <div className="sticky top-0 z-10 -mx-4 border-b border-line bg-page px-4 py-2">
         <div className="flex items-center justify-between gap-3">
           <span role="timer" className={`text-xl font-bold tabular-nums ${left < WARN_MS ? "text-danger" : ""}`}><span className="sr-only">Còn lại </span>{formatDuration(left)}</span>
@@ -94,8 +94,9 @@ export function ReadingRoom({ units, leftMs, choices, choose, onFinish, pending 
 
       <p className="mt-5 text-sm text-muted">{PARTS[unit.part].skill} {PARTS[unit.part].name}</p>
       <h1 ref={top} tabIndex={-1} className="mt-1 text-lg font-bold outline-none">{DIRECTIONS[unit.part]}</h1>
-      {unit.questions[0].passage && <section aria-label="Bài đọc" className="mt-4 rounded-xl border border-line bg-paper p-5 shadow-sm sm:p-6"><Passage text={unit.questions[0].passage} /></section>}
-      <div className="mt-6 space-y-10">
+      <div className={unit.questions[0].passage ? "mt-4 grid gap-6 lg:grid-cols-2 lg:items-start" : "mt-4"}>
+      {unit.questions[0].passage && <section aria-label="Bài đọc" className="rounded-2xl border border-line bg-paper p-5 sm:p-7 lg:sticky lg:top-32 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto"><Passage text={unit.questions[0].passage} /></section>}
+      <div className="space-y-10 rounded-2xl border border-line bg-paper p-5 sm:p-7">
         {unit.questions.map((q, i) => {
           const position = unit.start + i;
           const flagged = flags.includes(position);
@@ -108,7 +109,8 @@ export function ReadingRoom({ units, leftMs, choices, choose, onFinish, pending 
           );
         })}
       </div>
-      <div className="mt-9 flex justify-between gap-3">
+      </div>
+      <div className="mt-6 flex justify-between gap-3">
         <button type="button" className="btn-quiet" disabled={index === 0} onClick={() => go(index - 1)}>Trang trước</button>
         <span className="self-center text-sm text-muted tabular-nums">{index + 1} / {units.length}</span>
         <button type="button" className="btn" disabled={index === units.length - 1} onClick={() => go(index + 1)}>Trang tiếp</button>

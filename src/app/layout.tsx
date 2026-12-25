@@ -29,10 +29,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Chạy trước khi vẽ trang, để người chọn nền tối không bị lóe trắng. */}
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("giao-dien");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}` }} />
         <SiteHeader />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-12">{children}</main>
-        <footer className="mt-8 border-t border-line bg-paper">
-          <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
-            <div>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-12">{children}</main>
+        <footer className="border-t border-line bg-paper">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
+            <div className="col-span-2 sm:col-span-1">
               <p className="text-xl font-bold text-brand">{SITE_NAME}</p>
               <p className="mt-2 mb-5 max-w-xs text-muted">Luyện TOEIC bằng tiếng Việt, từ con số không đến khi làm trọn đề.</p>
               <ThemeSwitch />
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </nav>
             ))}
           </div>
-          <p className="mx-auto max-w-5xl border-t border-line px-4 py-5 text-sm text-muted">
+          <p className="mx-auto max-w-6xl border-t border-line px-4 py-5 text-sm text-muted">
             TOEIC là nhãn hiệu đã đăng ký của ETS. {SITE_NAME} là website độc lập, không liên kết với ETS và không được ETS bảo trợ.
           </p>
         </footer>
