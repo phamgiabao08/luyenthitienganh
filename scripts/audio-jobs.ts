@@ -1,5 +1,5 @@
 /** In ra danh sách audio cần tạo, dạng JSON, cho scripts/make-audio.py. */
-import { audioPath, WORDS } from "../src/content/vocabulary";
+import { audioPath, sentencePath, WORDS } from "../src/content/vocabulary";
 import { groups, questions } from "./bank";
 
 type Segment = { text: string; voice: string; pause: number };
@@ -40,9 +40,12 @@ groups.filter((g) => g.audio).forEach((g, i) => {
   });
 });
 
-for (const word of WORDS) {
+WORDS.forEach((word, i) => {
   jobs.push({ file: audioPath(word, "us"), segments: [{ text: word.word, voice: "af_heart", pause: 0.1 }] });
   jobs.push({ file: audioPath(word, "uk"), segments: [{ text: word.word, voice: "bf_emma", pause: 0.1 }] });
-}
+  // Câu ví dụ luân phiên tám giọng, để quen với nhiều người nói như trong đề thi.
+  const pair = PAIRS[i % PAIRS.length];
+  jobs.push({ file: sentencePath(word), segments: [{ text: word.examples[0].en, voice: i % 8 < 4 ? pair.woman : pair.man, pause: 0.2 }] });
+});
 
 console.log(JSON.stringify(jobs));

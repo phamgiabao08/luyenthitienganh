@@ -222,6 +222,78 @@ performance | a show, or how well someone does a job | Sales performance improve
 donation | money or goods given to help others | She made a donation to the hospital. | Cô ấy đã quyên góp cho bệnh viện. | make a donation; generous donation | donate; donor | -
 subscribe | to pay regularly to receive something | Thousands of people subscribe to the magazine. | Hàng nghìn người đặt mua tạp chí này. | subscribe to | subscription; subscriber | describe
 award | a prize for doing something well | The award was given to a young designer. | Giải thưởng được trao cho một nhà thiết kế trẻ. | win an award; award ceremony | awarded | reward
+candidate | a person who is being considered for a job | The best candidate had ten years of experience. | Ứng viên giỏi nhất có mười năm kinh nghiệm. | job candidate; qualified candidate | candidacy | -
+salary | the fixed money a worker is paid each month or year | Her salary went up by five percent. | Lương của cô ấy tăng năm phần trăm. | annual salary; starting salary | salaried | celery
+payroll | the list of workers and the money each one is paid | Questions about payroll go to Ms. Tran. | Câu hỏi về bảng lương xin gửi cô Tran. | on the payroll; payroll department | - | -
+employee | a person who works for a company | One employee was absent today. | Hôm nay có một nhân viên vắng mặt. | full-time employee; new employee | employ; employer; employment | employer
+retire | to stop working because of age | Many people retire at sixty-five. | Nhiều người nghỉ hưu ở tuổi sáu mươi lăm. | retire from; retire early | retirement; retired; retiree | resign
+pension | money paid regularly to someone who no longer works | Her pension starts in June. | Lương hưu của bà ấy bắt đầu từ tháng Sáu. | pension plan; receive a pension | pensioner | -
+qualification | a skill or type of experience that makes someone right for a job | A driver's license is a basic qualification for the job. | Bằng lái xe là yêu cầu cơ bản của công việc. | professional qualification | qualify; qualified; unqualified | -
+internship | a period of training at a company for a student | She found an internship at a bank. | Cô ấy tìm được chỗ thực tập ở ngân hàng. | summer internship; paid internship | intern | -
+purchase | to buy something | We plan to purchase a new van. | Chúng tôi dự định mua xe tải nhỏ mới. | purchase online; purchase order | purchaser; purchasing | -
+package | a box or bag that is sent or delivered | Please sign for the package. | Vui lòng ký nhận bưu kiện. | send a package; package tour | packaging; pack | -
+retailer | a business that sells goods directly to the public | The retailer opened four new stores. | Nhà bán lẻ đã mở bốn cửa hàng mới. | online retailer; major retailer | retail | -
+catalog | a book or list of goods you can buy | You will find the price in the catalog. | Bạn sẽ thấy giá trong danh mục. | online catalog; product catalog | - | -
+item | one thing in a list or group of things | Each item has a price tag. | Mỗi món hàng đều có nhãn giá. | sale item; item number | itemize; itemized | -
+delivery | the act of bringing goods to a place | We offer free delivery on large orders. | Chúng tôi giao hàng miễn phí cho đơn lớn. | free delivery; delivery date | deliver | -
+coupon | a piece of paper that lets you pay less | The coupon expires on Friday. | Phiếu giảm giá hết hạn vào thứ Sáu. | discount coupon; use a coupon | - | -
+stock | goods that a store has ready to sell | The blue shirts are out of stock. | Áo sơ mi xanh đã hết hàng. | in stock; out of stock | - | -
+tax | money that people must pay to the government | The new tax starts in January. | Thuế mới áp dụng từ tháng Một. | income tax; sales tax | taxation; taxable | -
+payment | an amount of money that is paid | Your payment is due today. | Hôm nay là hạn thanh toán của bạn. | make a payment; monthly payment | pay; payable; payer | -
+account | an arrangement with a bank to keep your money there | The money is in my account. | Tiền đã vào tài khoản của tôi. | bank account; open an account | accountant; accounting | amount
+profit | money a business keeps after paying its costs | Profit fell in the second quarter. | Lợi nhuận giảm trong quý hai. | make a profit; net profit | profitable; profitability | revenue
+investment | money put into something to earn more money | They made a large investment in the plant. | Họ đầu tư lớn vào nhà máy. | make an investment; safe investment | invest; investor | -
+currency | the money used in a country | The local currency is the peso. | Tiền tệ địa phương là đồng peso. | foreign currency; currency exchange | - | current
+fee | money paid for a service | The entrance fee is ten dollars. | Phí vào cửa là mười đô la. | membership fee; late fee | - | fare
+withdraw | to take money out of a bank | You can withdraw cash at any machine. | Bạn có thể rút tiền ở bất kỳ máy nào. | withdraw cash; withdraw from | withdrawal | -
+customer | a person who buys things from a store | Each customer receives a free bag. | Mỗi khách hàng được tặng một cái túi. | customer service; regular customer | custom | client
+advertisement | a notice or short film that tries to sell something | The advertisement will appear on Sunday. | Quảng cáo sẽ xuất hiện vào Chủ nhật. | job advertisement; place an advertisement | advertise; advertiser; advertising | -
+agreement | an arrangement that two sides accept | They signed the agreement last week. | Họ đã ký thỏa thuận tuần trước. | sign an agreement; reach an agreement | agree; agreeable; disagree | -
+survey | a set of questions asked to many people | More than half of the staff answered the survey. | Hơn nửa số nhân viên đã trả lời khảo sát. | conduct a survey; survey results | surveyor | -
+strategy | a careful plan for reaching a goal | The strategy worked well in Europe. | Chiến lược này hiệu quả ở châu Âu. | marketing strategy; business strategy | strategic; strategically | -
+brand | a type of product made by one company | Which brand of tea do you prefer? | Bạn thích nhãn hiệu trà nào? | brand name; leading brand | branded; branding | -
+franchise | the right to run a store under a company's name | It costs a lot to open a franchise. | Mở cửa hàng nhượng quyền tốn nhiều tiền. | open a franchise; fast-food franchise | franchisee | -
+partnership | a relationship in which two companies work together | The partnership helped both companies grow. | Quan hệ hợp tác giúp cả hai công ty phát triển. | in partnership with; business partnership | partner | -
+menu | a list of the food a restaurant serves | The menu changes every week. | Thực đơn thay đổi mỗi tuần. | on the menu; lunch menu | - | -
+appetizer | a small dish eaten before the main meal | Would you like an appetizer first? | Quý khách có dùng món khai vị trước không? | order an appetizer | appetite; appetizing | -
+dessert | sweet food eaten at the end of a meal | We had fruit for dessert. | Chúng tôi ăn trái cây tráng miệng. | for dessert; dessert menu | - | desert
+buffet | a meal where people take food from a long table | The lunch buffet costs fifteen dollars. | Bữa trưa tự chọn giá mười lăm đô la. | breakfast buffet; buffet table | - | -
+portion | the amount of food served to one person | I would like a small portion, please. | Cho tôi một phần nhỏ thôi. | large portion; portion of | - | -
+waiter | a man who serves food in a restaurant | Ask the waiter for the bill. | Hãy nhờ người phục vụ tính tiền. | head waiter | wait; waitress | -
+snack | a small amount of food eaten between meals | I usually have a snack at three. | Tôi thường ăn vặt lúc ba giờ. | light snack; snack bar | - | -
+delicious | having a very good taste | They serve delicious bread here. | Ở đây có bánh mì ngon. | delicious meal; taste delicious | deliciously | -
+pharmacy | a store where medicine is sold | Is there a pharmacy near here? | Gần đây có nhà thuốc không? | local pharmacy; go to the pharmacy | pharmacist | -
+surgery | medical treatment in which a doctor cuts the body | He is resting after surgery. | Anh ấy đang nghỉ ngơi sau phẫu thuật. | have surgery; heart surgery | surgeon; surgical | -
+checkup | a general examination by a doctor or dentist | I have a dental checkup at nine. | Tôi có hẹn khám răng lúc chín giờ. | annual checkup; dental checkup | check | -
+nutrition | the food your body needs to be healthy | The label gives nutrition information. | Nhãn có ghi thông tin dinh dưỡng. | nutrition facts; proper nutrition | nutritious; nutritionist; nutrient | -
+vaccine | a substance that protects people from a disease | The clinic ran out of the flu vaccine. | Phòng khám đã hết vắc xin cúm. | flu vaccine; receive a vaccine | vaccinate; vaccination | -
+allergy | a condition that makes you ill when you eat or touch something | She has an allergy to nuts. | Cô ấy bị dị ứng các loại hạt. | food allergy; allergy to | allergic | -
+emergency | a sudden and dangerous situation | Call this number in case of emergency. | Hãy gọi số này khi có trường hợp khẩn cấp. | emergency exit; emergency room | emergent | -
+diagnose | to find out what illness someone has | It can take time to diagnose this disease. | Có thể mất thời gian để chẩn đoán bệnh này. | diagnose with; diagnose a problem | diagnosis; diagnostic | -
+apartment | a set of rooms to live in, inside a larger building | Our apartment is on the top floor. | Căn hộ của chúng tôi ở tầng trên cùng. | rent an apartment; apartment building | - | department
+rent | money paid regularly to live in a place | The landlord raised the rent. | Chủ nhà đã tăng tiền thuê. | pay the rent; monthly rent | rental; renter | -
+landlord | a person who owns a building and lets others live there for money | Call the landlord about the broken window. | Hãy gọi chủ nhà về cửa sổ bị vỡ. | contact the landlord | - | -
+garage | a place where cars are kept or repaired | My car is in the garage. | Xe của tôi ở trong nhà để xe. | parking garage; garage door | - | -
+hallway | a long narrow space with doors to rooms | Do not leave boxes in the hallway. | Đừng để thùng đồ ở hành lang. | down the hallway; narrow hallway | hall | highway
+furniture | things such as tables, chairs and beds | We bought new furniture for the office. | Chúng tôi mua đồ nội thất mới cho văn phòng. | office furniture; piece of furniture | furnish; furnished | -
+construction | the work of building houses, roads or bridges | The road is closed for construction. | Con đường đóng để thi công. | under construction; construction site | construct; constructive; constructor | -
+repair | to fix something that is broken | Can you repair my watch? | Bạn sửa đồng hồ của tôi được không? | repair a car; repair shop | repairable | -
+factory | a building where goods are made in large numbers | About 300 people work at the factory. | Khoảng 300 người làm việc ở nhà máy. | factory worker; car factory | - | -
+assembly | the process of putting parts together | The assembly takes about an hour. | Việc lắp ráp mất khoảng một tiếng. | assembly line; assembly instructions | assemble; assembler | -
+software | programs that tell a computer what to do | Please update the software tonight. | Vui lòng cập nhật phần mềm tối nay. | install software; software update | - | hardware
+device | a small machine made for a particular purpose | This device measures heat. | Thiết bị này đo nhiệt độ. | mobile device; electronic device | - | advice
+electronic | using small parts that control electricity, as computers do | An electronic ticket will be sent to you. | Vé điện tử sẽ được gửi cho bạn. | electronic mail; electronic equipment | electronics; electronically | electric
+quality | how good or bad something is | We never change the quality of our food. | Chúng tôi không bao giờ thay đổi chất lượng món ăn. | high quality; quality control | qualitative | quantity
+laboratory | a room where scientists do tests | Food is not allowed in the laboratory. | Không được mang đồ ăn vào phòng thí nghiệm. | research laboratory; laboratory test | - | -
+operate | to use and control a machine | It takes two people to operate the crane. | Cần hai người để vận hành cần cẩu. | operate a machine; operate a business | operation; operator; operational | -
+ticket | a piece of paper that lets you enter or travel | Keep your ticket until the end of the trip. | Hãy giữ vé đến hết chuyến đi. | buy a ticket; ticket office | - | -
+museum | a building where art or old things are shown | We visited the science museum. | Chúng tôi đã tham quan bảo tàng khoa học. | art museum; museum guide | - | -
+stage | the raised floor where actors or singers perform | The lights above the stage are new. | Đèn phía trên sân khấu là đèn mới. | on stage; stage lights | staging | -
+rehearsal | a practice before a show | Everyone must attend the rehearsal. | Mọi người phải có mặt ở buổi diễn tập. | dress rehearsal; attend a rehearsal | rehearse | -
+celebrate | to do something special for a happy event | They will celebrate with a big party. | Họ sẽ ăn mừng bằng một bữa tiệc lớn. | celebrate an anniversary; celebrate success | celebration; celebratory | -
+invitation | a request to come to an event | The invitation says seven o'clock. | Thiệp mời ghi bảy giờ. | send an invitation; accept an invitation | invite; inviting | -
+host | to provide the place and services for an event | The company will host a dinner for its clients. | Công ty sẽ tổ chức bữa tối cho khách hàng. | host an event; host a party | hostess | -
+speech | a talk given to a group of people | His speech lasted ten minutes. | Bài phát biểu của ông ấy kéo dài mười phút. | give a speech; opening speech | speak; speaker | -
 `;
 
 type Details = {

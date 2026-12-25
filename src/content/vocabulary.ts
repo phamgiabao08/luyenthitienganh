@@ -9,6 +9,7 @@
  * Không đổi `slug` hoặc từ đã phát hành: tiến độ ôn tập của người học được lưu theo "slug/từ".
  */
 import { details } from "./vocabulary-details";
+import { type WordQuestion, wordQuestions } from "./vocabulary-questions";
 
 export type Word = {
   id: string; word: string; pos: string; ipa: string; meaning: string;
@@ -21,6 +22,8 @@ export type Word = {
   /** Họ từ, phục vụ câu hỏi từ loại ở Part 5. */
   family: string[];
   confusedWith: string[];
+  /** Câu kiểu Part 5; đáp án đúng đứng đầu. Chỉ có ở chủ đề TOEIC. */
+  question?: WordQuestion;
 };
 export type Topic = { slug: string; title: string; summary: string; level: "basic" | "toeic"; words: Word[] };
 
@@ -40,6 +43,7 @@ function topic(level: Topic["level"], slug: string, title: string, summary: stri
       definition: extra.definition,
       examples: [{ en: example, vi: translation }, extra.example],
       collocations: extra.collocations, family: extra.family, confusedWith: extra.confusedWith,
+      question: wordQuestions.get(word),
     };
   });
   return { slug, title, summary, level, words };
@@ -147,6 +151,14 @@ overtime | n | ˈoʊvərtaɪm | giờ làm thêm | He worked overtime to finish 
 certificate | n | sərˈtɪfɪkət | giấy chứng nhận | You will receive a certificate at the end. | Bạn sẽ nhận giấy chứng nhận khi kết thúc.
 vacancy | n | ˈveɪkənsi | vị trí trống; phòng trống | There is a vacancy in the sales team. | Đội kinh doanh có một vị trí trống.
 resign | v | rɪˈzaɪn | từ chức, xin nghỉ việc | Mr. Cole resigned last month. | Ông Cole đã xin nghỉ việc tháng trước.
+candidate | n | ˈkændɪdət | ứng viên, người được xem xét | Three candidates passed the first round. | Ba ứng viên đã qua vòng đầu.
+salary | n | ˈsæləri | lương (tháng, năm) | The salary is paid at the end of the month. | Lương được trả vào cuối tháng.
+payroll | n | ˈpeɪroʊl | bảng lương | Fifty people are on the payroll. | Có năm mươi người trong bảng lương.
+employee | n | ɪmˈplɔɪiː | nhân viên | Every employee has a name badge. | Mỗi nhân viên đều có thẻ tên.
+retire | v | rɪˈtaɪər | nghỉ hưu | Ms. Ford will retire next year. | Bà Ford sẽ nghỉ hưu vào năm sau.
+pension | n | ˈpenʃn | lương hưu | He receives a pension from the company. | Ông ấy nhận lương hưu từ công ty.
+qualification | n | ˌkwɑːlɪfɪˈkeɪʃn | trình độ, bằng cấp | List your qualifications on the form. | Hãy ghi bằng cấp của bạn vào đơn.
+internship | n | ˈɪntɜːrnʃɪp | kỳ thực tập | The internship lasts three months. | Kỳ thực tập kéo dài ba tháng.
 `),
   topic("toeic", "mua-hang", "Mua hàng và vận chuyển", "Đặt hàng, hóa đơn, giao hàng, đổi trả.", `
 invoice | n | ˈɪnvɔɪs | hóa đơn | The invoice shows the total amount. | Hóa đơn ghi tổng số tiền.
@@ -161,6 +173,14 @@ defective | adj | dɪˈfektɪv | bị lỗi | Defective items can be exchanged. 
 warranty | n | ˈwɔːrənti | bảo hành | The printer has a two-year warranty. | Máy in được bảo hành hai năm.
 discount | n | ˈdɪskaʊnt | giảm giá | Members get a ten percent discount. | Thành viên được giảm giá mười phần trăm.
 exchange | v | ɪksˈtʃeɪndʒ | đổi | I'd like to exchange this shirt. | Tôi muốn đổi cái áo này.
+purchase | v | ˈpɜːrtʃəs | mua | You can purchase tickets online. | Bạn có thể mua vé trực tuyến.
+package | n | ˈpækɪdʒ | gói hàng, bưu kiện | A package arrived for you this morning. | Sáng nay có một bưu kiện gửi cho bạn.
+retailer | n | ˈriːteɪlər | nhà bán lẻ | They are the largest shoe retailer in Asia. | Họ là nhà bán lẻ giày lớn nhất châu Á.
+catalog | n | ˈkætəlɔːɡ | danh mục hàng | Our new catalog has two hundred items. | Danh mục mới của chúng tôi có hai trăm mặt hàng.
+item | n | ˈaɪtəm | món hàng, mục | This item is no longer available. | Món hàng này không còn nữa.
+delivery | n | dɪˈlɪvəri | việc giao hàng | Delivery takes two to three days. | Giao hàng mất hai đến ba ngày.
+coupon | n | ˈkuːpɑːn | phiếu giảm giá | Show this coupon at the checkout. | Hãy đưa phiếu giảm giá này ở quầy thu ngân.
+stock | n | stɑːk | hàng có sẵn; cổ phiếu | That size is not in stock. | Cỡ đó hiện không có hàng.
 `),
   topic("toeic", "tai-chinh", "Tài chính và ngân sách", "Ngân hàng, kế toán, chi phí, thuế.", `
 budget | n | ˈbʌdʒɪt | ngân sách | The project is within budget. | Dự án nằm trong ngân sách.
@@ -175,6 +195,14 @@ transaction | n | trænˈzækʃn | giao dịch | Each transaction is recorded. |
 overdue | adj | ˌoʊvərˈduː | quá hạn | Your payment is two weeks overdue. | Khoản thanh toán của bạn đã quá hạn hai tuần.
 estimate | n | ˈestɪmət | bản ước tính, báo giá | The plumber gave us an estimate. | Thợ sửa ống nước đã đưa chúng tôi bản báo giá.
 audit | n | ˈɔːdɪt | cuộc kiểm toán | The annual audit begins next week. | Cuộc kiểm toán hằng năm bắt đầu tuần tới.
+tax | n | tæks | thuế | The price does not include tax. | Giá chưa gồm thuế.
+payment | n | ˈpeɪmənt | khoản thanh toán | We accept payment by card or cash. | Chúng tôi nhận thanh toán bằng thẻ hoặc tiền mặt.
+account | n | əˈkaʊnt | tài khoản | I'd like to open a savings account. | Tôi muốn mở tài khoản tiết kiệm.
+profit | n | ˈprɑːfɪt | lợi nhuận | The company made a small profit. | Công ty có lãi chút ít.
+investment | n | ɪnˈvestmənt | khoản đầu tư | The building was a good investment. | Tòa nhà là một khoản đầu tư tốt.
+currency | n | ˈkɜːrənsi | tiền tệ | You can exchange currency at the airport. | Bạn có thể đổi tiền ở sân bay.
+fee | n | fiː | phí | There is a small fee for parking. | Có thu một khoản phí nhỏ để đỗ xe.
+withdraw | v | wɪðˈdrɔː | rút (tiền); rút lui | She wants to withdraw two hundred dollars. | Cô ấy muốn rút hai trăm đô la.
 `),
   topic("toeic", "kinh-doanh", "Hợp đồng và tiếp thị", "Đàm phán, sáp nhập, quảng cáo và khách hàng.", `
 client | n | ˈklaɪənt | khách hàng (dịch vụ) | We have a lunch with a client today. | Hôm nay chúng tôi ăn trưa với khách hàng.
@@ -189,6 +217,14 @@ competitor | n | kəmˈpetɪtər | đối thủ cạnh tranh | Our main competit
 feedback | n | ˈfiːdbæk | ý kiến phản hồi | Customer feedback has been positive. | Phản hồi của khách hàng rất tích cực.
 questionnaire | n | ˌkwestʃəˈner | bảng câu hỏi khảo sát | Please complete this short questionnaire. | Vui lòng điền bảng khảo sát ngắn này.
 expand | v | ɪkˈspænd | mở rộng | The bakery plans to expand next year. | Tiệm bánh dự định mở rộng vào năm sau.
+customer | n | ˈkʌstəmər | khách hàng | The customer asked for a smaller size. | Khách hàng hỏi cỡ nhỏ hơn.
+advertisement | n | ˌædvərˈtaɪzmənt | quảng cáo | I saw your advertisement in the newspaper. | Tôi thấy quảng cáo của bạn trên báo.
+agreement | n | əˈɡriːmənt | thỏa thuận | The two sides reached an agreement. | Hai bên đã đạt được thỏa thuận.
+survey | n | ˈsɜːrveɪ | cuộc khảo sát | The survey asks about our service. | Khảo sát hỏi về dịch vụ của chúng tôi.
+strategy | n | ˈstrætədʒi | chiến lược | We need a new sales strategy. | Chúng tôi cần chiến lược bán hàng mới.
+brand | n | brænd | nhãn hiệu | This brand is popular with young people. | Nhãn hiệu này được giới trẻ ưa chuộng.
+franchise | n | ˈfræntʃaɪz | nhượng quyền, cửa hàng nhượng quyền | He owns a coffee shop franchise. | Anh ấy sở hữu một quán cà phê nhượng quyền.
+partnership | n | ˈpɑːrtnərʃɪp | quan hệ hợp tác | Our partnership began ten years ago. | Chúng tôi bắt đầu hợp tác mười năm trước.
 `),
   topic("toeic", "du-lich", "Du lịch và đi lại", "Sân bay, nhà ga, khách sạn, đặt chỗ và trễ chuyến.", `
 reservation | n | ˌrezərˈveɪʃn | việc đặt chỗ | I have a reservation for two nights. | Tôi đã đặt phòng hai đêm.
@@ -235,6 +271,14 @@ vegetarian | adj | ˌvedʒəˈteriən | chay, ăn chay | Do you have any vegetar
 dine | v | daɪn | dùng bữa | They dined with the visitors last night. | Tối qua họ dùng bữa với khách.
 recipe | n | ˈresəpi | công thức nấu ăn | This soup is an old family recipe. | Món súp này là công thức gia truyền.
 server | n | ˈsɜːrvər | người phục vụ; máy chủ | Our server brought the bill. | Người phục vụ đã mang hóa đơn tới.
+menu | n | ˈmenjuː | thực đơn | May I see the menu, please? | Cho tôi xem thực đơn được không?
+appetizer | n | ˈæpɪtaɪzər | món khai vị | We ordered soup as an appetizer. | Chúng tôi gọi súp làm món khai vị.
+dessert | n | dɪˈzɜːrt | món tráng miệng | The dessert comes with ice cream. | Món tráng miệng có kèm kem.
+buffet | n | bəˈfeɪ | tiệc tự chọn | A breakfast buffet is served until ten. | Bữa sáng tự chọn phục vụ đến mười giờ.
+portion | n | ˈpɔːrʃn | khẩu phần, phần | The portions here are very large. | Khẩu phần ở đây rất lớn.
+waiter | n | ˈweɪtər | nam phục vụ bàn | The waiter is taking their order. | Người phục vụ đang ghi món cho họ.
+snack | n | snæk | đồ ăn vặt | Snacks are sold in the lobby. | Đồ ăn vặt được bán ở sảnh.
+delicious | adj | dɪˈlɪʃəs | ngon | The fish was delicious. | Món cá rất ngon.
 `),
   topic("toeic", "suc-khoe", "Sức khỏe", "Phòng khám, bảo hiểm y tế, đơn thuốc.", `
 appointment | n | əˈpɔɪntmənt | cuộc hẹn | I have an appointment with the dentist. | Tôi có hẹn với nha sĩ.
@@ -249,6 +293,14 @@ fitness | n | ˈfɪtnəs | thể lực, sự khỏe khoắn | The hotel has a fi
 injury | n | ˈɪndʒəri | chấn thương | Safety gloves help prevent injuries. | Găng tay bảo hộ giúp tránh chấn thương.
 recover | v | rɪˈkʌvər | hồi phục | He is recovering from surgery. | Anh ấy đang hồi phục sau phẫu thuật.
 physician | n | fɪˈzɪʃn | bác sĩ | Please consult your physician first. | Vui lòng hỏi ý kiến bác sĩ của bạn trước.
+pharmacy | n | ˈfɑːrməsi | nhà thuốc | The pharmacy is across from the clinic. | Nhà thuốc ở đối diện phòng khám.
+surgery | n | ˈsɜːrdʒəri | ca phẫu thuật | Her surgery is scheduled for Monday. | Ca phẫu thuật của cô ấy được xếp vào thứ Hai.
+checkup | n | ˈtʃekʌp | buổi khám tổng quát | You should have a checkup every year. | Bạn nên khám tổng quát mỗi năm.
+nutrition | n | nuˈtrɪʃn | dinh dưỡng | Good nutrition is important for children. | Dinh dưỡng tốt rất quan trọng với trẻ em.
+vaccine | n | vækˈsiːn | vắc xin | The vaccine is free for staff. | Vắc xin được tiêm miễn phí cho nhân viên.
+allergy | n | ˈælərdʒi | dị ứng | Tell the waiter about any food allergy. | Hãy báo người phục vụ nếu bạn dị ứng thức ăn.
+emergency | n | ɪˈmɜːrdʒənsi | trường hợp khẩn cấp | In an emergency, use the stairs. | Khi khẩn cấp, hãy dùng cầu thang bộ.
+diagnose | v | ˌdaɪəɡˈnoʊs | chẩn đoán | The test helps doctors diagnose the problem. | Xét nghiệm giúp bác sĩ chẩn đoán vấn đề.
 `),
   topic("toeic", "nha-o", "Nhà ở và tòa nhà", "Thuê nhà, sửa chữa, xây dựng, tiện ích.", `
 tenant | n | ˈtenənt | người thuê nhà | The tenants pay for electricity. | Người thuê nhà trả tiền điện.
@@ -263,6 +315,14 @@ leak | n | liːk | chỗ rò rỉ | There is a leak in the ceiling. | Trần nh�
 appliance | n | əˈplaɪəns | thiết bị gia dụng | All kitchen appliances are new. | Mọi thiết bị nhà bếp đều mới.
 occupancy | n | ˈɑːkjəpənsi | việc sử dụng phòng, nhà | The building is ready for occupancy. | Tòa nhà đã sẵn sàng để vào ở.
 contractor | n | ˈkɑːntræktər | nhà thầu | The contractor will start work on Monday. | Nhà thầu sẽ bắt đầu thi công vào thứ Hai.
+apartment | n | əˈpɑːrtmənt | căn hộ | The apartment has two bedrooms. | Căn hộ có hai phòng ngủ.
+rent | n | rent | tiền thuê nhà | The rent is due on the first. | Tiền thuê nhà phải trả vào ngày mùng một.
+landlord | n | ˈlændlɔːrd | chủ nhà cho thuê | The landlord fixed the heater. | Chủ nhà đã sửa máy sưởi.
+garage | n | ɡəˈrɑːʒ | nhà để xe | The garage has space for two cars. | Nhà để xe đủ chỗ cho hai chiếc.
+hallway | n | ˈhɔːlweɪ | hành lang | The restroom is down the hallway. | Nhà vệ sinh ở cuối hành lang.
+furniture | n | ˈfɜːrnɪtʃər | đồ nội thất | The furniture will be delivered tomorrow. | Đồ nội thất sẽ được giao ngày mai.
+construction | n | kənˈstrʌkʃn | việc xây dựng | Construction will finish in the spring. | Việc xây dựng sẽ xong vào mùa xuân.
+repair | v | rɪˈper | sửa chữa | It will cost a lot to repair the roof. | Sửa mái nhà sẽ tốn nhiều tiền.
 `),
   topic("toeic", "san-xuat", "Sản xuất và công nghệ", "Nhà máy, kiểm tra chất lượng, máy tính và phòng thí nghiệm.", `
 equipment | n | ɪˈkwɪpmənt | thiết bị | The new equipment saves time. | Thiết bị mới giúp tiết kiệm thời gian.
@@ -277,6 +337,14 @@ manual | n | ˈmænjuəl | sách hướng dẫn | Read the manual before you beg
 password | n | ˈpæswɜːrd | mật khẩu | Change your password every three months. | Hãy đổi mật khẩu ba tháng một lần.
 specification | n | ˌspesɪfɪˈkeɪʃn | thông số kỹ thuật | The parts match our specifications. | Các linh kiện đúng thông số của chúng tôi.
 efficiently | adv | ɪˈfɪʃntli | một cách hiệu quả | The new line runs more efficiently. | Dây chuyền mới chạy hiệu quả hơn.
+factory | n | ˈfæktri | nhà máy | The factory makes car parts. | Nhà máy sản xuất phụ tùng ô tô.
+assembly | n | əˈsembli | sự lắp ráp | Some assembly is required. | Cần tự lắp ráp một phần.
+software | n | ˈsɔːftwer | phần mềm | The software is easy to use. | Phần mềm này dễ dùng.
+device | n | dɪˈvaɪs | thiết bị (nhỏ) | Please turn off all electronic devices. | Vui lòng tắt mọi thiết bị điện tử.
+electronic | adj | ɪˌlekˈtrɑːnɪk | điện tử | We sell electronic goods. | Chúng tôi bán hàng điện tử.
+quality | n | ˈkwɑːləti | chất lượng | The quality of the cloth is excellent. | Chất lượng vải rất tốt.
+laboratory | n | ˈlæbrətɔːri | phòng thí nghiệm | Samples are tested in the laboratory. | Các mẫu được kiểm tra trong phòng thí nghiệm.
+operate | v | ˈɑːpəreɪt | vận hành | Do you know how to operate this machine? | Bạn có biết vận hành máy này không?
 `),
   topic("toeic", "su-kien", "Giải trí và sự kiện", "Triển lãm, hội thảo, vé và khách tham dự.", `
 exhibition | n | ˌeksɪˈbɪʃn | triển lãm | The exhibition runs through June. | Triển lãm kéo dài hết tháng Sáu.
@@ -291,6 +359,14 @@ performance | n | pərˈfɔːrməns | buổi biểu diễn; hiệu suất | The 
 donation | n | doʊˈneɪʃn | khoản quyên góp | The museum accepts donations. | Bảo tàng nhận tiền quyên góp.
 subscribe | v | səbˈskraɪb | đăng ký nhận định kỳ | Subscribe to our newsletter for updates. | Hãy đăng ký bản tin để nhận tin mới.
 award | n | əˈwɔːrd | giải thưởng | The film won three awards. | Bộ phim đã đoạt ba giải thưởng.
+ticket | n | ˈtɪkɪt | vé | Each ticket costs twelve dollars. | Mỗi vé giá mười hai đô la.
+museum | n | mjuˈziːəm | bảo tàng | The museum is closed on Mondays. | Bảo tàng đóng cửa thứ Hai.
+stage | n | steɪdʒ | sân khấu | The singer walked onto the stage. | Ca sĩ bước lên sân khấu.
+rehearsal | n | rɪˈhɜːrsl | buổi diễn tập | The final rehearsal is on Thursday. | Buổi diễn tập cuối vào thứ Năm.
+celebrate | v | ˈselɪbreɪt | ăn mừng, kỷ niệm | We will celebrate our tenth anniversary. | Chúng tôi sẽ kỷ niệm mười năm thành lập.
+invitation | n | ˌɪnvɪˈteɪʃn | lời mời, thiệp mời | Thank you for the invitation to dinner. | Cảm ơn lời mời dùng bữa tối.
+host | v | hoʊst | đăng cai, tổ chức | Our city will host the games. | Thành phố chúng ta sẽ đăng cai đại hội.
+speech | n | spiːtʃ | bài phát biểu | The president gave a short speech. | Chủ tịch đọc một bài phát biểu ngắn.
 `),
 ];
 
@@ -302,6 +378,11 @@ export type Accent = "us" | "uk";
 export function audioPath(word: Word, accent: Accent = "us") {
   const name = word.id.replace("/", "-").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return `/audio/${accent === "uk" ? "words-uk" : "words"}/${name}.mp3`;
+}
+
+/** Audio đọc câu ví dụ đầu tiên của từ. */
+export function sentencePath(word: Word) {
+  return audioPath(word).replace("/words/", "/sentences/");
 }
 
 /** Số từ trong một bài học nhỏ. */

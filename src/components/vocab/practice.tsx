@@ -91,7 +91,7 @@ export function Practice({ exercises, signedIn, back, again }: Props) {
       </div>
       <div className="mt-5">
         {exercise.mode === "flashcard" && <FlashCard key={key} {...shared} word={exercise.word} intro={exercise.intro} onSkip={signedIn ? skip : undefined} />}
-        {(exercise.mode === "mcq" || exercise.mode === "listen") && <ChoiceCard key={key} {...shared} exercise={exercise} />}
+        {"choices" in exercise && <ChoiceCard key={key} {...shared} exercise={exercise} />}
         {exercise.mode === "cloze" && <ClozeCard key={key} {...shared} exercise={exercise} />}
         {exercise.mode === "dictation" && <DictationCard key={key} {...shared} word={exercise.word} />}
         {exercise.mode === "match" && <MatchCard key={key} {...shared} exercise={exercise} />}

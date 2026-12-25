@@ -7,7 +7,7 @@ import { countStatuses, dueWordCount, vocabProgress, wrongWords } from "@/lib/vo
 
 export const metadata: Metadata = {
   title: "Từ vựng TOEIC",
-  description: `${WORDS.length} từ theo chủ đề TOEIC, học qua sáu dạng bài và ôn đúng lúc sắp quên.`,
+  description: `${WORDS.length} từ theo chủ đề TOEIC, học qua tám dạng bài và ôn đúng lúc sắp quên.`,
 };
 
 const SHOWN: WordStatus[] = ["new", "learning", "remembered", "fading"];
@@ -45,6 +45,8 @@ export default async function VocabularyPage() {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link href="/on-tu" className="btn">{due ? `Ôn ${due} từ và học tiếp` : "Học từ hôm nay"}</Link>
         {wrong.length > 0 && <Link href="/tu-vung/tu-sai" className="btn-quiet">Sổ từ sai ({new Set(wrong.map((w) => w.word.id)).size})</Link>}
+        <Link href="/tu-vung/kiem-tra" className="btn-quiet">Kiểm tra từ đã biết</Link>
+        <Link href="/tu-vung/de-nham" className="btn-quiet">Cặp từ dễ nhầm</Link>
       </div>
       {user && (
         <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">

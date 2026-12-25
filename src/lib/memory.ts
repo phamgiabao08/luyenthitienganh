@@ -1,4 +1,4 @@
-import { type Card, createEmptyCard, fsrs, Rating } from "ts-fsrs";
+import { type Card, createEmptyCard, fsrs, type Grade, Rating } from "ts-fsrs";
 
 /**
  * Lịch ôn theo thuật toán FSRS: ước tính lúc nào người học còn khoảng 90% khả năng nhớ, rồi nhắc vào ngày đó.
@@ -26,8 +26,11 @@ export function newCard(now: Date) {
   return store(createEmptyCard(now));
 }
 
-export function gradeCard(stored: StoredCard | null, result: "wrong" | "hinted" | "right", now: Date) {
-  const rating = result === "wrong" ? Rating.Again : result === "hinted" ? Rating.Hard : Rating.Good;
+/** `known`: đã biết sẵn từ trước, xác nhận qua bài kiểm tra đầu vào. */
+export type AnswerResult = "wrong" | "hinted" | "right" | "known";
+
+export function gradeCard(stored: StoredCard | null, result: AnswerResult, now: Date) {
+  const rating = { wrong: Rating.Again, hinted: Rating.Hard, right: Rating.Good, known: Rating.Easy }[result] as Grade;
   const { card } = scheduler.next(stored ?? createEmptyCard(now), now, rating);
   // Sai thì gặp lại ở phiên kế tiếp. Đúng thì đến hạn từ đầu ngày, học buổi nào trong ngày cũng được.
   const dueAt = result === "wrong" ? new Date(now.getTime() + RETRY_MINUTES * 60_000) : startOfDay(card.due);

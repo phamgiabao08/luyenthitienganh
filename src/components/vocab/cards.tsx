@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { Word } from "@/content/vocabulary";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { PromptText } from "@/components/prompt-text";
+import { sentencePath, type Word } from "@/content/vocabulary";
 import { clozeHint, diffLetters, type Exercise, MAX_HINT, type Mode, sameWord } from "@/lib/vocab";
 import type { Result } from "./practice";
-import { play, SLOW } from "./sound";
+import { play, playFile, SLOW } from "./sound";
 import { SpeakButton } from "./speak-button";
 import { WordDetails } from "./word-details";
 
@@ -92,25 +93,29 @@ export function FlashCard({ word, intro, onAnswer, onNext, onSkip }: Shared & { 
   );
 }
 
-export function ChoiceCard({ exercise, onAnswer, onNext }: Shared & { exercise: Extract<Exercise, { mode: "mcq" | "listen" }> }) {
+type Choice = Extract<Exercise, { choices: string[] }>;
+
+/** Mọi dạng chọn một trong bốn: chọn nghĩa, nghe từ, nghe câu, câu kiểu Part 5. */
+export function ChoiceCard({ exercise, onAnswer, onNext }: Shared & { exercise: Choice }) {
   const { word, choices, answer, mode } = exercise;
-  const listening = mode === "listen";
+  const listening = mode === "listen" || mode === "sentence";
   const [chosen, setChosen] = useState<number | null>(null);
   // Bài nghe: chỉ hiện lựa chọn sau khi đã nghe, để không đoán trước.
   const [heard, setHeard] = useState(!listening);
   const [silent, setSilent] = useState(false);
+  const sound = useCallback((rate?: number) => (mode === "sentence" ? playFile(sentencePath(word), rate) : play(word, rate)), [mode, word]);
 
   async function hear(rate?: number) {
-    setSilent(!(await play(word, rate)));
+    setSilent(!(await sound(rate)));
     setHeard(true);
   }
   useEffect(() => {
     if (!listening) return;
     let stale = false;
     // Trình duyệt có thể chặn phát tự động; khi đó người học bấm nút Nghe.
-    void play(word).then((ok) => { if (ok && !stale) setHeard(true); });
+    void sound().then((ok) => { if (ok && !stale) setHeard(true); });
     return () => { stale = true; };
-  }, [listening, word]);
+  }, [listening, sound]);
 
   function choose(index: number) {
     if (chosen !== null || !heard) return;
@@ -123,26 +128,34 @@ export function ChoiceCard({ exercise, onAnswer, onNext }: Shared & { exercise: 
     else return false;
     return true;
   });
+  const english = mode === "sentence" || mode === "part5";
 
   return (
     <article className={panel}>
-      {listening ? (
+      {listening && (
         <>
-          <p className="font-semibold">Nghe và chọn nghĩa đúng</p>
+          <p className="font-semibold">{mode === "sentence" ? "Nghe câu và chọn từ có trong câu" : "Nghe và chọn nghĩa đúng"}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={() => hear()}>Nghe</button>
             <button type="button" className="btn-quiet" onClick={() => hear(SLOW)}>Nghe chậm</button>
           </div>
           {silent && <p role="alert" className="mt-2 text-danger">Không phát được âm thanh. Hãy kiểm tra mạng hoặc loa.</p>}
         </>
-      ) : <WordHead word={word} />}
+      )}
+      {mode === "mcq" && <WordHead word={word} />}
+      {mode === "part5" && (
+        <>
+          <p className="mb-3 font-semibold">Chọn từ đúng cho chỗ trống</p>
+          <PromptText text={exercise.sentence.replace("___", "-------")} />
+        </>
+      )}
       {heard && (
-        <div role="group" aria-label="Chọn nghĩa" className="mt-5 space-y-2">
+        <div role="group" aria-label="Lựa chọn" className="mt-5 space-y-2">
           {choices.map((choice, i) => {
             const mark = chosen === null ? "border-field bg-paper hover:bg-select" : i === answer
               ? "border-success bg-success-wash" : i === chosen ? "border-danger bg-danger-wash" : "border-line bg-paper opacity-60";
             return (
-              <button key={i} type="button" disabled={chosen !== null} aria-pressed={chosen === i} onClick={() => choose(i)}
+              <button key={i} type="button" lang={english ? "en" : undefined} disabled={chosen !== null} aria-pressed={chosen === i} onClick={() => choose(i)}
                 className={`flex min-h-12 w-full items-center gap-3 rounded-lg border px-4 py-2 text-left font-medium ${mark}`}>
                 <span aria-hidden className="text-sm text-muted">{i + 1}</span>{choice}
               </button>
@@ -152,7 +165,11 @@ export function ChoiceCard({ exercise, onAnswer, onNext }: Shared & { exercise: 
       )}
       {chosen === null
         ? <p className="mt-4 hidden text-sm text-muted sm:block">Phím tắt: 1 đến 4 để chọn{listening && ", 0 để nghe lại"}.</p>
-        : <Outcome right={chosen === answer} word={word} onNext={() => onNext(chosen === answer)} />}
+        : (
+          <Outcome right={chosen === answer} word={word} onNext={() => onNext(chosen === answer)}>
+            {mode === "part5" && <p className="mt-1">{exercise.why}</p>}
+          </Outcome>
+        )}
     </article>
   );
 }

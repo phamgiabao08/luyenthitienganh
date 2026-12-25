@@ -12,26 +12,34 @@ export const SKILL_LABEL: Record<Skill, string> = {
   meaning: "Nhớ nghĩa", listening: "Nghe ra từ", usage: "Dùng trong câu", spelling: "Viết đúng chính tả",
 };
 
-export const MODES = ["flashcard", "mcq", "match", "listen", "cloze", "dictation"] as const;
+export const MODES = ["flashcard", "mcq", "match", "listen", "sentence", "cloze", "part5", "dictation"] as const;
 export type Mode = (typeof MODES)[number];
 export const MODE_INFO: Record<Mode, { label: string; hint: string; skill: Skill }> = {
   flashcard: { label: "Thẻ ghi nhớ", hint: "Xem từ, nhớ lại nghĩa", skill: "meaning" },
   mcq: { label: "Chọn nghĩa", hint: "Bốn lựa chọn", skill: "meaning" },
   match: { label: "Tìm cặp", hint: "Ghép từ với nghĩa", skill: "meaning" },
   listen: { label: "Nghe chọn nghĩa", hint: "Nghe trước, chọn sau", skill: "listening" },
+  sentence: { label: "Nghe câu", hint: "Nhận ra từ trong câu nói", skill: "listening" },
   cloze: { label: "Điền từ", hint: "Gõ từ còn thiếu trong câu", skill: "usage" },
+  part5: { label: "Câu kiểu Part 5", hint: "Chọn từ đúng như đề thi", skill: "usage" },
   dictation: { label: "Nghe chính tả", hint: "Nghe rồi gõ lại", skill: "spelling" },
 };
 
-/** Dạng bài mặc định khi đến lượt ôn một kỹ năng. */
-const REVIEW_MODE: Record<Skill, "mcq" | "listen" | "cloze" | "dictation"> = {
-  meaning: "mcq", listening: "listen", usage: "cloze", spelling: "dictation",
+/** Các dạng bài dùng khi đến lượt ôn một kỹ năng; mỗi lần chọn một dạng để không học vẹt theo khuôn. */
+const REVIEW_MODES: Record<Skill, readonly Exclude<Mode, "match" | "flashcard">[]> = {
+  meaning: ["mcq"], listening: ["listen", "sentence"], usage: ["cloze", "part5"], spelling: ["dictation"],
 };
+
+/** Từ này có làm được dạng bài này không. */
+export const supports = (mode: Mode, word: Word) => mode !== "part5" || word.question !== undefined;
 
 export type Exercise =
   /** `intro`: lần đầu gặp từ, chỉ xem chứ chưa chấm. */
   | { mode: "flashcard"; word: Word; intro: boolean }
   | { mode: "mcq" | "listen"; word: Word; choices: string[]; answer: number }
+  /** Nghe câu ví dụ, chọn từ có trong câu. */
+  | { mode: "sentence"; word: Word; choices: string[]; answer: number }
+  | { mode: "part5"; word: Word; sentence: string; choices: string[]; answer: number; why: string }
   | { mode: "cloze"; word: Word; cloze: Cloze }
   | { mode: "dictation"; word: Word }
   /** `meanings` là mã từ theo thứ tự hiển thị ở cột nghĩa. */
@@ -64,6 +72,27 @@ export function pickDistractors(word: Word, pool: readonly Word[], count: number
     picked.push(candidate);
   }
   return picked;
+}
+
+/** Số lần thêm, bớt, đổi chữ cái để từ này thành từ kia. */
+function editDistance(a: string, b: string) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** Từ viết gần giống, để người học phải nghe kỹ. Bỏ những từ cũng có mặt trong câu. */
+export function similarWords(word: Word, pool: readonly Word[], count: number): Word[] {
+  const sentence = word.examples[0].en.toLowerCase();
+  return pool.filter((w) => w.id !== word.id && !sentence.includes(w.word.slice(0, 4).toLowerCase()))
+    .map((w) => ({ w, distance: editDistance(w.word, word.word) / Math.max(w.word.length, word.word.length) }))
+    .sort((a, b) => a.distance - b.distance).slice(0, count).map(({ w }) => w);
 }
 
 export type Cloze = { before: string; target: string; after: string; translation: string };
@@ -138,6 +167,16 @@ function singleExercise(mode: Exclude<Mode, "match">, word: Word, pool: readonly
   if (mode === "flashcard") return { mode, word, intro: false };
   if (mode === "cloze") return { mode, word, cloze: makeCloze(word, random) };
   if (mode === "dictation") return { mode, word };
+  if (mode === "sentence") {
+    const options = shuffle([word, ...similarWords(word, pool, 3)], random);
+    return { mode, word, choices: options.map((w) => w.word), answer: options.indexOf(word) };
+  }
+  if (mode === "part5") {
+    if (!word.question) throw new Error(`Từ chưa có câu kiểu Part 5: ${word.word}`);
+    const { sentence, options, why } = word.question;
+    const choices = shuffle(options, random);
+    return { mode, word, sentence, choices, answer: choices.indexOf(options[0]), why };
+  }
   return choiceExercise(mode, word, pool, random);
 }
 
@@ -154,8 +193,21 @@ function matchRounds(words: readonly Word[], random: Random): Exercise[] {
 
 /** Luyện một dạng bài với một danh sách từ. */
 export function buildPractice(mode: Mode, words: readonly Word[], pool: readonly Word[], random: Random): Exercise[] {
-  const order = shuffle(words, random);
+  const order = shuffle(words.filter((w) => supports(mode, w)), random);
   return mode === "match" ? matchRounds(order, random) : order.map((w) => singleExercise(mode, w, pool, random));
+}
+
+/** Bài kiểm tra đầu vào: lấy lần lượt mỗi chủ đề một từ cho đến khi đủ, để phủ đều. */
+export function buildPlacement(topics: readonly (readonly Word[])[], count: number, pool: readonly Word[], random: Random) {
+  const piles = topics.map((words) => shuffle(words, random));
+  const picked: Word[] = [];
+  for (let round = 0; picked.length < count && piles.some((p) => p.length > round); round++) {
+    for (const pile of piles) if (pile[round] && picked.length < count) picked.push(pile[round]);
+  }
+  return picked.map((word) => {
+    const options = shuffle([word, ...pickDistractors(word, pool, 3, random)], random);
+    return { word, choices: options.map((w) => w.meaning), answer: options.indexOf(word) };
+  });
 }
 
 const MAX_REVIEWS = 15;
@@ -179,7 +231,10 @@ export function buildDailySession(input: {
   const rest = due.filter((d) => !matched.includes(d));
   const reviews: Exercise[] = [
     ...matchRounds(matched.map((d) => d.word), random),
-    ...rest.map((d) => singleExercise(REVIEW_MODE[d.skill], d.word, pool, random)),
+    ...rest.map((d) => {
+      const modes = REVIEW_MODES[d.skill].filter((mode) => supports(mode, d.word));
+      return singleExercise(modes[Math.floor(random() * modes.length)], d.word, pool, random);
+    }),
   ];
   const room = Math.min(MAX_NEW, Math.max(0, Math.floor((SESSION_LOAD - due.length) / 2)));
   const learning = fresh.filter((w) => !seen.has(w.id)).slice(0, room);

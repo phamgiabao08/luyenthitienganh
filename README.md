@@ -72,7 +72,7 @@ Trình duyệt chỉ cho dùng micro ở `localhost` hoặc địa chỉ `https:
 
 ## Nội dung
 
-- `src/content/grammar.ts`: 16 bài ngữ pháp. `src/content/vocabulary.ts`: 216 từ theo 15 chủ đề (chi tiết từng từ ở `vocabulary-details.ts`).
+- `src/content/grammar.ts`: 16 bài ngữ pháp. `src/content/vocabulary.ts`: 288 từ theo 15 chủ đề (chi tiết từng từ ở `vocabulary-details.ts`, câu kiểu Part 5 ở `vocabulary-questions.ts`, cặp dễ nhầm ở `confused-words.ts`).
 - `scripts/bank/`: câu hỏi luyện tập. Mỗi câu có mã `key` riêng; thêm câu mới với mã mới, lần chạy `npm run dev` sau sẽ tự nạp. Sửa câu đã nạp thì sửa ở trang quản trị.
 - Audio là giọng máy. Tạo audio còn thiếu: xem đầu file `scripts/make-audio.py`.
 
@@ -87,7 +87,7 @@ Danh sách từ chọn dựa trên New General Service List và TOEIC Service Li
 - `src/lib/question-input.ts`: quy tắc kiểm tra câu hỏi trước khi duyệt hoặc hiển thị.
 - `src/lib/public-question.ts`: phần câu hỏi được phép gửi cho người học (không có đáp án).
 - `src/lib/attempts.ts`: chọn câu, nộp bài, chấm điểm, sổ lỗi sai.
-- `src/lib/vocab.ts`: sáu dạng bài từ vựng, chọn đáp án nhiễu, tạo phiên học. `src/lib/memory.ts`: lịch ôn FSRS (thư viện ts-fsrs, MIT). `src/lib/vocab-progress.ts`: tiến độ, sổ từ sai.
+- `src/lib/vocab.ts`: tám dạng bài từ vựng, chọn đáp án nhiễu, tạo phiên học. `src/lib/memory.ts`: lịch ôn FSRS (thư viện ts-fsrs, MIT). `src/lib/vocab-progress.ts`: tiến độ, sổ từ sai.
 - `src/lib/learning.ts`: tiến độ ngữ pháp và gợi ý học mỗi ngày.
 - `src/lib/assess-speech.ts`, `src/lib/speaking-prompt.ts`: đo phát âm và chấm bài nói.
 - `src/lib/writing-prompt.ts`: tiêu chí và lời nhắc chấm bài viết. Sửa thì tăng `RUBRIC_VERSION`.

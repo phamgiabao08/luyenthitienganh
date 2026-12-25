@@ -2,7 +2,8 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { groups, questions as bank } from "../../scripts/bank";
 import { LESSONS } from "../content/grammar";
-import { audioPath, lessonsOf, TOPICS, WORDS } from "../content/vocabulary";
+import { CONFUSED_PAIRS } from "../content/confused-words";
+import { audioPath, lessonsOf, sentencePath, TOPICS, WORDS } from "../content/vocabulary";
 import type { Question, QuestionGroup } from "../db/schema";
 import { choicesInput, formatDuration, scoreByTag, startInput } from "./attempt-input";
 import { combineSpeech } from "./speech-score";
@@ -12,7 +13,7 @@ import { toPublicQuestion } from "./public-question";
 import { gradingRequest } from "./writing-prompt";
 import { countWords, markErrors, responseText } from "./writing-rubric";
 import { gradeCard, startOfDay } from "./memory";
-import { buildDailySession, buildPractice, clozeHint, diffLetters, makeCloze, MODES, pickDistractors, sameWord, wordStatus } from "./vocab";
+import { buildDailySession, buildPlacement, buildPractice, clozeHint, diffLetters, makeCloze, MODES, pickDistractors, sameWord, similarWords, supports, wordStatus } from "./vocab";
 import { PARTS } from "./taxonomy";
 import { fieldErrors, questionInput } from "./question-input";
 
@@ -106,7 +107,7 @@ describe("nội dung", () => {
       if (q.imageUrl) expect(publicFile(q.imageUrl), q.key).toBe(true);
       if (q.part === "speaking_picture") expect(q.sampleAnswer!.split(/\s+/).length, q.key).toBeLessThanOrEqual(80);
     }
-    for (const w of WORDS) for (const accent of ["us", "uk"] as const) expect(publicFile(audioPath(w, accent)), w.id).toBe(true);
+    for (const w of WORDS) for (const file of [audioPath(w, "us"), audioPath(w, "uk"), sentencePath(w)]) expect(publicFile(file), file).toBe(true);
   });
   it("bài ngữ pháp có bài tập hợp lệ và nhãn có thật", () => {
     expect(new Set(LESSONS.map((l) => l.slug)).size).toBe(LESSONS.length);
@@ -204,7 +205,7 @@ describe("ôn từ vựng", () => {
     expect(clozeHint(word, "fare", 2)).toContain("f _ _ _");
     expect(clozeHint(word, "fare", 3)).toContain("tiền vé");
   });
-  it("sáu dạng bài dùng chung một bộ từ", () => {
+  it("mọi dạng bài dùng chung một bộ từ", () => {
     const words = TOPICS[4].words.slice(0, 10);
     for (const mode of MODES) {
       const items = buildPractice(mode, words, WORDS, random);
@@ -216,6 +217,9 @@ describe("ôn từ vựng", () => {
           expect(new Set(e.meanings)).toEqual(new Set(e.words.map((w) => w.id)));
         }
         if (e.mode === "mcq" || e.mode === "listen") expect(e.choices[e.answer]).toBe(e.word.meaning);
+        if (e.mode === "sentence") expect(e.choices[e.answer]).toBe(e.word.word);
+        if (e.mode === "part5") expect(e.choices[e.answer]).toBe(e.word.question!.options[0]);
+        if ("choices" in e) expect(new Set(e.choices).size).toBe(4);
       }
     }
   });
@@ -225,13 +229,41 @@ describe("ôn từ vựng", () => {
       { word: WORDS[0], skill: "listening" as const }, { word: WORDS[6], skill: "spelling" as const }, { word: WORDS[7], skill: "usage" as const },
     ];
     const items = buildDailySession({ due, fresh: WORDS.slice(20), pool: WORDS, random });
-    expect(items.slice(0, 3).map((e) => e.mode)).toEqual(["match", "dictation", "cloze"]);
+    expect(items.slice(0, 2).map((e) => e.mode)).toEqual(["match", "dictation"]);
+    expect(["cloze", "part5"]).toContain(items[2].mode);
     const intro = items.filter((e) => e.mode === "flashcard");
     expect(intro).toHaveLength(8);
     expect(items.filter((e) => e.mode === "mcq")).toHaveLength(8);
     expect(buildDailySession({ due: WORDS.slice(0, 60).map((word) => ({ word, skill: "usage" })), fresh: WORDS.slice(60), pool: WORDS, random })
-      .filter((e) => e.mode === "cloze")).toHaveLength(15);
+      .filter((e) => e.mode === "cloze" || e.mode === "part5")).toHaveLength(15);
     expect(buildDailySession({ due: [], fresh: [], pool: WORDS, random })).toEqual([]);
+  });
+  it("chủ đề cơ bản không có dạng Part 5, chủ đề TOEIC có đủ", () => {
+    for (const t of TOPICS) for (const w of t.words) expect(supports("part5", w), w.id).toBe(t.level === "toeic");
+    expect(buildPractice("part5", TOPICS[0].words, WORDS, random)).toEqual([]);
+  });
+  it("từ gần giống không trùng và không có mặt trong câu", () => {
+    for (const word of WORDS) {
+      const others = similarWords(word, WORDS, 3);
+      expect(others).toHaveLength(3);
+      for (const o of others) expect(word.examples[0].en.toLowerCase().split(/\W+/), word.word).not.toContain(o.word);
+    }
+  });
+  it("kiểm tra đầu vào phủ đều các chủ đề và không lặp từ", () => {
+    const items = buildPlacement(TOPICS.map((t) => t.words), 20, WORDS, random);
+    expect(items).toHaveLength(20);
+    expect(new Set(items.map((i) => i.word.id)).size).toBe(20);
+    expect(new Set(items.map((i) => i.word.id.split("/")[0])).size).toBe(TOPICS.length);
+    for (const i of items) expect(i.choices[i.answer]).toBe(i.word.meaning);
+    expect(buildPlacement([[], [WORDS[0]]], 20, WORDS, random)).toHaveLength(1);
+    expect(gradeCard(null, "known", now).stability).toBeGreaterThanOrEqual(7);
+  });
+  it("cặp dễ nhầm có đủ câu luyện cho cả hai từ", () => {
+    expect(new Set(CONFUSED_PAIRS.map((p) => p.slug)).size).toBe(CONFUSED_PAIRS.length);
+    for (const p of CONFUSED_PAIRS) {
+      expect(new Set(p.practice.map((q) => q.answer)), p.slug).toEqual(new Set([0, 1]));
+      for (const q of p.practice) expect(q.sentence, p.slug).toContain("___");
+    }
   });
   it("bài học có 10 đến 15 từ, hai chủ đề đủ 30 từ", () => {
     for (const t of TOPICS) {

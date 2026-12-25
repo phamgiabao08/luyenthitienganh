@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AccentSwitch } from "@/components/vocab/accent-switch";
+import { ReadAloud } from "@/components/vocab/read-aloud";
 import { SkipButton } from "@/components/vocab/skip-button";
 import { SpeakButton } from "@/components/vocab/speak-button";
 import { WordDetails } from "@/components/vocab/word-details";
 import { lessonsOf, TOPICS } from "@/content/vocabulary";
 import { getUser } from "@/lib/session";
-import { MODE_INFO, MODES, STATUS_LABEL, type WordStatus } from "@/lib/vocab";
+import { MODE_INFO, MODES, STATUS_LABEL, supports, type WordStatus } from "@/lib/vocab";
 import { statusOf, vocabProgress } from "@/lib/vocab-progress";
 
 type Props = PageProps<"/tu-vung/[slug]">;
@@ -42,7 +43,7 @@ export default async function TopicPage({ params }: Props) {
         <section key={i} className="mt-10">
           <h2 className="text-xl font-bold">{lessons.length > 1 ? `Bài ${i + 1}` : "Luyện tập"}<span className="ml-2 text-base font-normal text-muted">{words.length} từ</span></h2>
           <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {MODES.map((mode) => (
+            {MODES.filter((mode) => words.some((w) => supports(mode, w))).map((mode) => (
               <li key={mode}>
                 <Link href={`/tu-vung/${topic.slug}/luyen?bai=${i + 1}&dang=${mode}`} className="flex h-full min-h-14 flex-col justify-center rounded-lg border border-line px-3 py-2 hover:bg-wash">
                   <span className="font-semibold">{MODE_INFO[mode].label}</span><span className="text-sm text-muted">{MODE_INFO[mode].hint}</span>
@@ -68,6 +69,7 @@ export default async function TopicPage({ params }: Props) {
                         <SpeakButton word={w} />
                         {user && <SkipButton wordId={w.id} skipped={status === "skipped"} />}
                       </div>
+                      <ReadAloud word={w} />
                     </div>
                   </details>
                 </li>

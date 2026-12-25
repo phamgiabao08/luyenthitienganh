@@ -29,10 +29,12 @@ export function useAccent(): Accent {
   }, readAccent, () => "us");
 }
 
-/** Phát âm một từ; dừng âm đang phát trước đó. Trả về false nếu trình duyệt không phát được. */
-export async function play(word: Word, rate = 1) {
+export const play = (word: Word, rate = 1) => playFile(audioPath(word, readAccent()), rate);
+
+/** Phát một file; dừng âm đang phát trước đó. Trả về false nếu trình duyệt không phát được. */
+export async function playFile(src: string, rate = 1) {
   current?.pause();
-  current = new Audio(audioPath(word, readAccent()));
+  current = new Audio(src);
   current.playbackRate = rate;
   try {
     await current.play();

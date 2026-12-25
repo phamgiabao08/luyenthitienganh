@@ -3,8 +3,8 @@ import { and, asc, count, desc, eq, lte, sql } from "drizzle-orm";
 import { TOPICS, type Word, WORDS } from "@/content/vocabulary";
 import { db } from "@/db";
 import { vocabAttempts, vocabSkills, vocabSkipped } from "@/db/schema";
-import { gradeCard, newCard, tomorrow } from "./memory";
-import { buildDailySession, type Mode, MODE_INFO, type Skill, SKILLS, type WordStatus, wordStatus } from "./vocab";
+import { type AnswerResult, gradeCard, newCard, tomorrow } from "./memory";
+import { buildDailySession, buildPlacement, type Mode, MODE_INFO, type Skill, SKILLS, type WordStatus, wordStatus } from "./vocab";
 
 const wordById = new Map(WORDS.map((w) => [w.id, w]));
 export const isWord = (id: string) => wordById.has(id);
@@ -56,7 +56,12 @@ export async function dueWordCount(userId: string) {
 
 /** Từ chưa học, theo thứ tự chủ đề; chủ đề đang chọn được đưa lên đầu. */
 function freshWords(progress: Progress, topicSlug?: string) {
-  const words = [...(TOPICS.find((t) => t.slug === topicSlug)?.words ?? []), ...WORDS];
+  // Ai đã nhớ phần lớn từ cơ bản từng gặp thì học chủ đề TOEIC trước.
+  const basics = TOPICS.filter((t) => t.level === "basic").flatMap((t) => t.words).map((w) => statusOf(progress, w.id)).filter((s) => s !== "new");
+  const knowsBasics = basics.length >= 3 && basics.filter((s) => s !== "learning").length / basics.length >= 0.7;
+  const first = knowsBasics ? "toeic" : "basic";
+  const order = [...TOPICS].sort((a, b) => Number(b.level === first) - Number(a.level === first));
+  const words = [...(TOPICS.find((t) => t.slug === topicSlug)?.words ?? []), ...order.flatMap((t) => t.words)];
   return [...new Set(words)].filter((w) => statusOf(progress, w.id) === "new");
 }
 
@@ -65,7 +70,16 @@ export async function dailySession(userId: string | null, topicSlug?: string) {
   return buildDailySession({ due, fresh: freshWords(progress, topicSlug), pool: WORDS, random: Math.random });
 }
 
-export type Answer = { wordId: string; mode: Mode; result: "wrong" | "hinted" | "right"; typed?: string; ms: number };
+export const PLACEMENT_SIZE = 20;
+
+/** Một lượt kiểm tra đầu vào, chỉ gồm từ chưa học. */
+export async function placementTest(userId: string | null) {
+  const progress = await vocabProgress(userId);
+  const fresh = TOPICS.map((t) => t.words.filter((w) => statusOf(progress, w.id) === "new"));
+  return buildPlacement(fresh, PLACEMENT_SIZE, WORDS, Math.random);
+}
+
+export type Answer = { wordId: string; mode: Mode; result: AnswerResult; typed?: string; ms: number };
 
 /** Ghi một câu trả lời, xếp lịch ôn, mở mức kế tiếp hoặc lùi một mức. */
 export async function recordAnswer(userId: string, answer: Answer, now = new Date()) {
