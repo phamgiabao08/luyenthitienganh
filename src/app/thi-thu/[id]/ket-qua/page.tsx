@@ -67,7 +67,7 @@ export default async function ExamResultPage({ params, searchParams }: PageProps
 
       <section className="mt-10">
         <h2 className="mb-3 text-xl font-bold">Theo từng phần</h2>
-        <ul className="space-y-4">
+        <ul className="space-y-4 rounded-2xl border border-line bg-paper p-5 sm:p-6">
           {parts.map((p) => {
             const level = partLevel(p.right, p.total);
             return (
@@ -83,10 +83,10 @@ export default async function ExamResultPage({ params, searchParams }: PageProps
       {weakest.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-3 text-xl font-bold">Nên luyện trước</h2>
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
             {weakest.map((t) => (
               <li key={`${t.part}-${t.tag}`}>
-                <Link href={`/luyen-tap/${PARTS[t.part].slug}`} className="flex justify-between gap-4 px-2 py-3 hover:bg-wash">
+                <Link href={`/luyen-tap/${PARTS[t.part].slug}`} className="flex justify-between gap-4 px-5 py-3 hover:bg-wash">
                   <span><span className="font-medium">{tagLabel(t.part, t.tag)}</span><span className="block text-sm text-muted">{PARTS[t.part].skill} {PARTS[t.part].name}</span></span>
                   <span className="shrink-0 text-muted tabular-nums">Đúng {t.right} / {t.total}</span>
                 </Link>
@@ -111,9 +111,9 @@ export default async function ExamResultPage({ params, searchParams }: PageProps
           <Link href={href(shownPart, true)} scroll={false} aria-current={showAll} className="chip">Tất cả</Link>
         </nav>
         {shown.length === 0 && <p className="mt-6 rounded-lg bg-wash px-4 py-6">Bạn đúng hết phần này.</p>}
-        <ol className="divide-y divide-line">
+        <ol className="mt-4 space-y-4">
           {shown.map((item, i) => (
-            <li key={item.position} className="py-7">
+            <li key={item.position} className="[&:not(:first-child):has(details)]:pt-6">
               {item.group && item.group.id !== shown[i - 1]?.group?.id && <GroupReview group={item.group} collapsed />}
               <AnswerReview question={item.question} chosenIndex={item.chosenIndex} title={`Câu ${item.position + 1}`} />
             </li>

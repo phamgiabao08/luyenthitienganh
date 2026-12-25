@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MainNav } from "@/components/main-nav";
 import { signOut } from "@/app/actions";
 import { getUser } from "@/lib/session";
 import { SITE_NAME } from "@/lib/site";
@@ -12,18 +13,17 @@ export async function SiteHeader() {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 px-4 py-2 text-sm sm:text-base">
         <Link href="/" className="mr-auto inline-flex min-h-11 items-center text-xl font-bold text-brand">{SITE_NAME}</Link>
         {/* Trên điện thoại, menu nằm riêng một hàng dưới tên website. */}
-        <nav aria-label="Chính" className="order-last -mx-2 flex w-full flex-wrap items-center sm:order-none sm:mx-0 sm:w-auto">
-          <Link href="/tu-vung" className={link}>Từ vựng</Link>
-          <Link href="/nen-tang" className={link}>Ngữ pháp</Link>
-          <Link href="/luyen-tap" className={link}>Luyện đề</Link>
-          {user && (
-            <>
-              <Link href="/so-loi-sai" className={link}>Lỗi sai</Link>
-              {user.role === "admin" && <Link href="/quan-tri" className={link}>Quản trị</Link>}
-            </>
-          )}
+        <nav aria-label="Chính" className="order-last -mx-1.5 flex w-full flex-wrap items-center sm:order-none sm:mx-0 sm:w-auto">
+          <MainNav items={[
+            { href: "/tu-vung", label: "Từ vựng", also: ["/on-tu"] },
+            { href: "/nen-tang", label: "Ngữ pháp", also: ["/ngu-phap"] },
+            { href: "/luyen-tap", label: "Luyện đề", also: ["/lam-bai", "/ket-qua", "/chien-thuat", "/viet-bai", "/noi"] },
+            { href: "/thi-thu", label: "Thi thử" },
+            ...(user ? [{ href: "/so-loi-sai", label: "Lỗi sai" }] : []),
+            ...(user?.role === "admin" ? [{ href: "/quan-tri", label: "Quản trị" }] : []),
+          ]} />
         </nav>
-        {user && <Link href="/bang-dieu-khien" className={link}>Của tôi</Link>}
+        {user && <MainNav items={[{ href: "/bang-dieu-khien", label: "Của tôi", also: ["/lich-su", "/tai-khoan"] }]} />}
         {user
           ? <form action={signOut}><button className={link}>Đăng xuất</button></form>
           : <Link href="/dang-nhap" className={link}>Đăng nhập</Link>}

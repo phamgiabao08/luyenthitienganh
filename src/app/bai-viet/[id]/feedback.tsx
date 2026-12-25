@@ -25,7 +25,7 @@ export function Feedback({ text, feedback: f }: { text: string; feedback: Writin
 
       <section className="mt-10">
         <h2 className="mb-3 text-xl font-bold">Theo từng tiêu chí</h2>
-        <dl className="divide-y divide-line border-y border-line">
+        <dl className="divide-y divide-line rounded-2xl border border-line bg-paper px-5">
           {(Object.keys(CRITERIA_LABEL) as (keyof typeof CRITERIA_LABEL)[]).map((key) => (
             <div key={key} className="py-3">
               <dt className="flex justify-between gap-4 font-semibold">

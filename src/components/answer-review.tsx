@@ -9,10 +9,10 @@ import { TRAPS, trapHit } from "@/lib/traps";
 export function GroupReview({ group, collapsed }: { group: QuestionGroup; collapsed?: boolean }) {
   const listening = group.audioUrl !== null;
   return (
-    <div className="mb-7">
+    <div className="mb-4">
       {group.audioUrl && <div className="mb-3"><AudioPlayer src={group.audioUrl} /></div>}
       {group.graphic && <div className="mb-3"><Graphic text={group.graphic} /></div>}
-      <details open={!collapsed} className="rounded-xl bg-wash px-5 py-3">
+      <details open={!collapsed} className="rounded-2xl border border-line bg-paper px-5 py-3 sm:px-6">
         <summary className="min-h-9 cursor-pointer font-semibold">{listening ? "Lời thoại" : "Bài đọc"}</summary>
         <div className="py-3"><Passage text={group.passage} /></div>
       </details>
@@ -28,7 +28,7 @@ export function AnswerReview({ question: q, chosenIndex, title }: {
   const trap = trapHit(q, chosenIndex);
   const verdict = correct ? "Đúng" : chosenIndex === null ? "Bỏ qua" : "Sai";
   return (
-    <article>
+    <article className="rounded-2xl border border-line bg-paper p-5 sm:p-6">
       <h3 className="mb-2 flex flex-wrap items-baseline gap-x-3 font-bold">
         {title}
         <span className={correct ? "text-success" : "text-danger"}>{verdict}</span>
@@ -56,7 +56,7 @@ export function AnswerReview({ question: q, chosenIndex, title }: {
           );
         })}
       </ul>
-      {trap && <p className="mt-3 max-w-prose"><strong>Bẫy: {TRAPS[trap].label}.</strong> {TRAPS[trap].tip}</p>}
+      {trap && <p className="mt-4 rounded-lg bg-speaking-wash px-4 py-3"><strong>Bẫy: {TRAPS[trap].label}.</strong> {TRAPS[trap].tip}</p>}
       {q.explanation && <p className="mt-3 max-w-prose whitespace-pre-line text-muted">{q.explanation}</p>}
     </article>
   );

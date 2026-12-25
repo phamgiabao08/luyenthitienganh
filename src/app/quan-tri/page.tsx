@@ -41,7 +41,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/quan-tri">
       </Form>
       <p className="mb-2 text-sm text-muted">{total} câu hỏi</p>
       {rows.length === 0 && <p className="rounded-lg bg-wash px-4 py-6">Không có câu hỏi nào khớp. Hãy bỏ bớt điều kiện lọc.</p>}
-      <ul className="divide-y divide-line border-y border-line">
+      <ul className="divide-y divide-line rounded-2xl border border-line bg-paper px-5">
         {rows.map((row) => (
           <li key={row.id}>
             <Link href={`/quan-tri/${row.id}`}

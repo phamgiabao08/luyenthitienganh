@@ -64,25 +64,25 @@ export default async function TopicPage({ params, searchParams }: Props) {
           <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {MODES.filter((mode) => words.some((w) => supports(mode, w))).map((mode) => (
               <li key={mode}>
-                <Link href={`/tu-vung/${topic.slug}/luyen?bai=${i + 1}&dang=${mode}`} className="flex h-full min-h-14 flex-col justify-center rounded-lg border border-line px-3 py-2 hover:bg-wash">
+                <Link href={`/tu-vung/${topic.slug}/luyen?bai=${i + 1}&dang=${mode}`} className="flex h-full min-h-14 flex-col justify-center rounded-xl border border-line bg-paper px-4 py-2.5 hover:border-brand hover:bg-select">
                   <span className="font-semibold">{MODE_INFO[mode].label}</span><span className="text-sm text-muted">{MODE_INFO[mode].hint}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <ul className="mt-5 divide-y divide-line border-y border-line">
+          <ul className="mt-5 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
             {words.map((w) => {
               const status = statusOf(progress, w.id);
               return (
                 <li key={w.id}>
                   <details className="group">
-                    <summary className="flex min-h-14 cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-0.5 px-2 py-3 hover:bg-wash">
+                    <summary className="flex min-h-14 cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-0.5 px-5 py-3 hover:bg-wash">
                       <span lang="en" className="text-lg font-bold">{w.word}</span>
                       <span className="text-sm text-muted">{w.ipa} {w.pos}</span>
                       <span className="w-full sm:w-auto sm:flex-1">{w.meaning}</span>
                       {user && status !== "new" && <span className={`text-sm font-medium ${STATUS_COLOR[status]}`}>{STATUS_LABEL[status]}</span>}
                     </summary>
-                    <div className="px-2 pb-5">
+                    <div className="px-5 pb-5">
                       <WordDetails word={w} showMeaning={false} />
                       <div className="mt-3 flex flex-wrap gap-2">
                         <SpeakButton word={w} />

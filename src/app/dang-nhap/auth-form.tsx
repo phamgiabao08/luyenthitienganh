@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Photo } from "@/components/photo";
 import { authClient } from "@/lib/auth-client";
 
 const HOME = "/bang-dieu-khien";
@@ -48,8 +49,11 @@ export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: bool
   }
 
   return (
-    <div className="mx-auto max-w-sm">
+    <div className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border border-line bg-paper md:grid-cols-2">
+      <Photo eager src="/images/giao-dien/dang-nhap.webp" className="hidden h-full w-full md:block" />
+      <div className="mx-auto w-full max-w-md p-6 sm:p-10">
       <h1 className="mb-6 text-3xl font-bold">{signUp ? "Tạo tài khoản" : "Đăng nhập"}</h1>
+        <p className="-mt-4 mb-6 text-muted">{signUp ? "Miễn phí. Lưu lại kết quả, câu sai và từ đã học." : "Học tiếp từ chỗ bạn đã dừng."}</p>
       {googleEnabled && (
         <button type="button" className="btn-quiet mb-6 w-full"
           onClick={() => authClient.signIn.social({ provider: "google", callbackURL: HOME })}>
@@ -77,7 +81,7 @@ export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: bool
           <p className="text-sm text-muted">Khi tạo tài khoản, bạn đồng ý với <Link href="/quyen-rieng-tu" className="underline underline-offset-4">cách website dùng dữ liệu của bạn</Link>.</p>
         )}
         {error && <p role="alert" className="text-danger">{error}</p>}
-        <button className="btn w-full" disabled={pending}>
+        <button className="btn-cta w-full" disabled={pending}>
           {pending ? "Đang xử lý…" : signUp ? "Tạo tài khoản" : "Đăng nhập"}
         </button>
       </form>
@@ -89,6 +93,7 @@ export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: bool
           {signUp ? "Đăng nhập" : "Tạo tài khoản"}
         </Link>
       </p>
+      </div>
     </div>
   );
 }

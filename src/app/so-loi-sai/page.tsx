@@ -65,9 +65,9 @@ export default async function MistakesPage({ searchParams }: PageProps<"/so-loi-
         <input type="hidden" name="tag" value={tag ?? ""} />
         <StartButton>Làm lại {Math.min(items.length, REVIEW_SIZE)} câu</StartButton>
       </form>
-      <ol className="mt-6 divide-y divide-line border-t border-line">
+      <ol className="mt-6 space-y-4">
         {items.map((m, i) => (
-          <li key={m.question.id} className="py-7">
+          <li key={m.question.id} className="[&:not(:first-child):has(details)]:pt-6">
             {m.group && m.group.id !== items[i - 1]?.group?.id && <GroupReview group={m.group} collapsed />}
             <AnswerReview question={m.question} chosenIndex={m.chosenIndex} title={`Câu ${i + 1}`} />
           </li>

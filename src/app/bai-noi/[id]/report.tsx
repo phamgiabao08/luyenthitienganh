@@ -38,7 +38,7 @@ export function SpeakingReport({ feedback: f, speech }: { feedback: SpeakingFeed
         {speech.weakWords.length > 0 && (
           <>
             <h3 className="mt-6 mb-2 font-bold">Từ nên luyện phát âm</h3>
-            <ul className="divide-y divide-line border-y border-line">
+            <ul className="divide-y divide-line rounded-2xl border border-line bg-paper px-5">
               {speech.weakWords.map(({ word }) => (
                 <li key={word} className="flex items-start justify-between gap-4 py-3">
                   <div><p lang="en" className="text-lg font-semibold">{word}</p>{tips.has(word) && <p className="text-muted">{tips.get(word)}</p>}</div>
@@ -52,7 +52,7 @@ export function SpeakingReport({ feedback: f, speech }: { feedback: SpeakingFeed
 
       <section className="mt-10">
         <h2 className="mb-3 text-xl font-bold">Nội dung và ngôn ngữ</h2>
-        <dl className="divide-y divide-line border-y border-line">
+        <dl className="divide-y divide-line rounded-2xl border border-line bg-paper px-5">
           {(Object.keys(SPEAKING_CRITERIA) as (keyof typeof SPEAKING_CRITERIA)[]).map((key) => (
             <div key={key} className="py-3">
               <dt className="flex justify-between gap-4 font-semibold">

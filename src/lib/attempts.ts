@@ -163,6 +163,16 @@ export async function submitChoices(attemptId: string, choices: (number | null)[
   });
 }
 
+/** Tổng số câu đã nộp và số câu đúng. */
+export async function answerTotals(userId: string) {
+  const [row] = await db.select({ total: count(), right: sql<number>`(count(*) filter (where ${isCorrect}))::int` })
+    .from(attemptItems)
+    .innerJoin(attempts, eq(attempts.id, attemptItems.attemptId))
+    .innerJoin(questions, eq(questions.id, attemptItems.questionId))
+    .where(and(eq(attempts.userId, userId), isNotNull(attempts.submittedAt)));
+  return row;
+}
+
 /** Bẫy người này đã mắc trong mọi bài đã nộp, nhiều nhất lên đầu. */
 export async function trapHistory(userId: string) {
   const rows = await db.select({ traps: questions.traps, correctIndex: questions.correctIndex, chosenIndex: attemptItems.chosenIndex })

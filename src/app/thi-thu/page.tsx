@@ -51,12 +51,12 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
       {history.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-3 text-xl font-bold">Các lần đã thi</h2>
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
             {history.map((e) => {
               const { low, high } = addRanges(e.scores.map((s) => scoreRange(s.section, s.right, s.total)));
               return (
                 <li key={e.id}>
-                  <Link href={`/thi-thu/${e.id}/ket-qua`} className="flex flex-wrap items-baseline justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
+                  <Link href={`/thi-thu/${e.id}/ket-qua`} className="flex flex-wrap items-baseline justify-between gap-x-6 px-5 py-3.5 hover:bg-wash">
                     <span><span className="font-semibold">{EXAM_INFO[e.kind].label}</span> <span className="text-muted">{dateFormat.format(e.submittedAt)}</span></span>
                     <span className="font-semibold tabular-nums">{low} – {high}</span>
                   </Link>

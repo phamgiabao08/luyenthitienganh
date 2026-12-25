@@ -46,7 +46,7 @@ export default async function WrongWordsPage({ searchParams }: PageProps<"/tu-vu
               <h2 className="text-xl font-bold">{SKILL_LABEL[s]} <span className="font-normal text-muted">({rows.length})</span></h2>
               <Link href={`/tu-vung/tu-sai?luyen=${s}`} className="btn">Luyện lại</Link>
             </div>
-            <ul className="mt-3 divide-y divide-line border-y border-line">
+            <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-paper px-5">
               {rows.map(({ word, typed, times }) => (
                 <li key={word.id} className="flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">

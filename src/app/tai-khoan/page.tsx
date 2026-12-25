@@ -15,7 +15,7 @@ export default async function AccountPage() {
   return (
     <div className="mx-auto max-w-lg">
       <h1 className="text-3xl font-bold">Tài khoản</h1>
-      <dl className="mt-6 divide-y divide-line border-y border-line">
+      <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-paper px-5">
         <div className="py-3"><dt className="text-sm text-muted">Tên</dt><dd className="font-medium wrap-anywhere">{user.name}</dd></div>
         <div className="py-3"><dt className="text-sm text-muted">Email</dt><dd className="font-medium wrap-anywhere">{user.email}</dd></div>
       </dl>

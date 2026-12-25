@@ -6,7 +6,9 @@ import { db } from "@/db";
 import { profiles } from "@/db/schema";
 import { HistoryList } from "@/components/history-list";
 import { claimGuestAttempts } from "@/lib/guest";
-import { recentAttempts } from "@/lib/attempts";
+import { WORDS } from "@/content/vocabulary";
+import { countStatuses, vocabProgress } from "@/lib/vocab-progress";
+import { answerTotals, recentAttempts } from "@/lib/attempts";
 import { todayPlan } from "@/lib/learning";
 import { daysUntil } from "@/lib/goal";
 import { requireUser } from "@/lib/session";
@@ -32,30 +34,47 @@ export default async function DashboardPage() {
   const user = await requireUser();
   after(purgeRecordings);
   await claimGuestAttempts(user.id);
-  const [[profile], history, writings, plan] = await Promise.all([
+  const [[profile], history, writings, plan, progress, answered] = await Promise.all([
     db.select().from(profiles).where(eq(profiles.userId, user.id)),
     recentAttempts(user.id),
     recentSubmissions(user.id),
     todayPlan(user.id),
+    vocabProgress(user.id),
+    answerTotals(user.id),
   ]);
+  const words = countStatuses(WORDS, progress);
+  const stats = [
+    { value: (words.remembered + words.fading + words.skipped).toLocaleString("vi-VN"), label: "từ đã nhớ" },
+    { value: words.learning.toLocaleString("vi-VN"), label: "từ đang học" },
+    { value: answered.total.toLocaleString("vi-VN"), label: "câu đã làm" },
+    { value: answered.total ? `${Math.round((answered.right / answered.total) * 100)}%` : "–", label: "tỷ lệ đúng" },
+  ];
   return (
     <>
-      <h1 className="text-3xl font-bold wrap-anywhere">Chào {user.name}</h1>
-      <p className="mt-2 text-lg text-muted">{countdown(profile?.examDate)}</p>
-      <section className="mt-8">
-        <h2 className="mb-3 text-xl font-bold">Hôm nay nên làm</h2>
-        <ol className="divide-y divide-line border-y border-line">
-          {plan.map((step) => (
+      <section className="rounded-3xl bg-hero p-6 text-white sm:p-8">
+        <h1 className="text-3xl font-bold text-white wrap-anywhere">Chào {user.name}</h1>
+        <p className="mt-1 text-lg">{countdown(profile?.examDate)}{profile?.targetScore && ` Mục tiêu ${profile.targetScore} điểm.`}</p>
+        <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse rounded-xl bg-white px-4 py-3 text-navy"><dt className="text-sm">{s.label}</dt><dd className="text-2xl font-bold text-hero tabular-nums">{s.value}</dd></div>
+          ))}
+        </dl>
+      </section>
+      <section className="mt-10">
+        <h2 className="mb-4 text-xl font-bold">Hôm nay nên làm</h2>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {plan.map((step, i) => (
             <li key={step.href}>
-              <Link href={step.href} className="block px-2 py-4 hover:bg-wash">
-                <span className="text-lg font-semibold text-brand">{step.title}</span>
-                <span className="block text-muted">{step.reason}</span>
+              <Link href={step.href} className="card flex h-full flex-col p-5">
+                <span className="grid size-8 place-items-center rounded-full bg-accent font-bold text-navy tabular-nums">{i + 1}</span>
+                <span className="mt-3 text-lg font-bold text-brand">{step.title}</span>
+                <span className="mt-1 text-muted">{step.reason}</span>
               </Link>
             </li>
           ))}
         </ol>
       </section>
-      <section className="my-10 rounded-xl bg-wash p-5 sm:p-6">
+      <section className="my-10 rounded-2xl border border-line bg-paper p-5 sm:p-6">
         <h2 className="mb-4 text-xl font-bold">Mục tiêu</h2>
         <GoalForm targetScore={profile?.targetScore ?? null} examDate={profile?.examDate ?? null} />
       </section>
@@ -71,10 +90,10 @@ export default async function DashboardPage() {
       {writings.length > 0 && (
         <>
           <h2 className="mt-10 mb-4 text-xl font-bold">Bài nói và viết gần đây</h2>
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
             {writings.map((w) => (
               <li key={w.id}>
-                <Link href={`/${w.skill === "speaking" ? "bai-noi" : "bai-viet"}/${w.id}`} className="flex flex-wrap justify-between gap-x-6 px-2 py-3.5 hover:bg-wash">
+                <Link href={`/${w.skill === "speaking" ? "bai-noi" : "bai-viet"}/${w.id}`} className="flex flex-wrap justify-between gap-x-6 px-5 py-3.5 hover:bg-wash">
                   <span className="font-medium">{w.skill === "speaking" ? "Speaking Mô tả tranh" : "Writing Trả lời email"}</span>
                   <span className="text-muted">
                     {w.status === "done" ? `Ước lượng ${w.score} / ${w.skill === "speaking" ? MAX_SPEAKING_SCORE : MAX_SCORE}` : w.status === "failed" ? "Chưa chấm được" : "Đang chấm"},{" "}

@@ -66,7 +66,7 @@ export default function TestFormatPage() {
           <section key={test.title}>
             <h2 className="text-2xl font-bold">{test.title}</h2>
             <p className="mt-1 mb-3 text-muted">{test.note}</p>
-            <ul className="divide-y divide-line border-y border-line">
+            <ul className="divide-y divide-line rounded-2xl border border-line bg-paper px-5">
               {test.rows.map((row) => {
                 const id = row.slug ? partFromSlug(row.slug) : undefined;
                 return (
