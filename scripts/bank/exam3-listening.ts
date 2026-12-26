@@ -19,27 +19,27 @@ export const exam3Part1 = [
 ];
 
 export const exam3Part2 = [
-  p2("p2-51", "Where should I put these folders?", ["On the shelf by the window.", "They're thirty cents each.", "An older version."], 0, ["wh_where"],
+  p2("p2-51", "Where should I put these folders?", ["On the shelf by the window.", "They're thirty cents each at the store.", "This is an older version of the form."], 0, ["wh_where"],
     "Hỏi chỗ đặt. (C) dùng \"older\" gần âm với \"folder\"."),
-  p2("p2-52", "Who's giving the opening speech tomorrow?", ["At ten o'clock.", "Ms. Alvarado, I believe.", "Yes, the door is open."], 1, ["wh_who"],
+  p2("p2-52", "Who's giving the opening speech tomorrow?", ["At ten o'clock in the main hall.", "Ms. Alvarado, I believe.", "Yes, the door is already open."], 1, ["wh_who"],
     "Hỏi người. (A) trả lời thời gian, (C) lặp lại \"open\" với nghĩa khác."),
   p2("p2-53", "Why was the shipment delayed?", ["By truck, usually.", "On Wednesday.", "There was a storm on the coast."], 2, ["wh_why"],
     "Lý do: có bão. (A) trả lời cho \"how\"."),
   p2("p2-54", "Have you finished the sales figures?", ["I need another hour.", "It's on sale this week.", "He finished second."], 0, ["yes_no", "indirect_answer"],
     "\"Cần thêm một tiếng\" tức là chưa xong. (B) và (C) lặp lại từ với ý khác."),
-  p2("p2-55", "Should we take the stairs or the elevator?", ["On the third floor.", "Yes, I take it daily.", "It's only one floor up."], 2, ["choice_question", "indirect_answer"],
+  p2("p2-55", "Should we take the stairs or the elevator?", ["On the third floor, next to the lounge.", "Yes, I take it daily.", "It's only one floor up."], 2, ["choice_question", "indirect_answer"],
     "Chỉ có một tầng, ngụ ý đi thang bộ. Câu hỏi lựa chọn không trả lời bằng Yes."),
   p2("p2-56", "How far is the convention center from here?", ["About three hundred people.", "A ten-minute walk.", "Since last April."], 1, ["wh_how"],
     "Hỏi khoảng cách, có thể đáp bằng thời gian đi bộ."),
   p2("p2-57", "You ordered more paper, didn't you?", ["Yes, it'll arrive on Monday.", "In alphabetical order.", "I read it in the paper."], 0, ["tag_question"],
     "Xác nhận và cho biết ngày hàng đến. (B), (C) dùng \"order\", \"paper\" với nghĩa khác."),
-  p2("p2-58", "When will the results be announced?", ["It was a great result.", "In the main lobby.", "As soon as they're checked."], 2, ["wh_when"],
+  p2("p2-58", "When will the results be announced?", ["It was a great result.", "In the main lobby, near the entrance.", "As soon as they're checked."], 2, ["wh_when"],
     "Đáp bằng một mệnh đề thời gian thay cho giờ cụ thể."),
   p2("p2-59", "Can you show me how to use this scanner?", ["A new password.", "Sure, just give me a minute.", "Yes, it was a good show."], 1, ["request_offer"],
     "Nhận lời giúp. (C) dùng \"show\" với nghĩa buổi diễn."),
-  p2("p2-60", "What's the fastest way to the station?", ["At this hour, the subway.", "Twenty platforms.", "It leaves at noon."], 0, ["wh_what"],
+  p2("p2-60", "What's the fastest way to the station?", ["At this hour, the subway.", "There are twenty platforms in all.", "It usually leaves around noon."], 0, ["wh_what"],
     "Hỏi cách đi nhanh nhất: tàu điện ngầm vào giờ này."),
-  p2("p2-61", "I can't find my security badge.", ["It's a secure Web site.", "Have you looked in your car?", "Badly damaged."], 1, ["statement"],
+  p2("p2-61", "I can't find my security badge.", ["It's a secure Web site for employees.", "Have you looked in your car?", "Badly damaged."], 1, ["statement"],
     "Câu trần thuật nêu vấn đề, người đáp gợi ý chỗ tìm. (C) dùng \"badly\" gần âm với \"badge\"."),
   p2("p2-62", "Isn't Mr. Dawson on vacation this week?", ["The hotel was lovely.", "Ten days a year.", "No, that's next week."], 2, ["negative_question"],
     "Sửa lại thông tin: tuần sau mới nghỉ."),
@@ -49,9 +49,9 @@ export const exam3Part2 = [
     "\"Would you mind\" hỏi có phiền không, nên \"Not at all\" là đồng ý làm."),
   p2("p2-65", "Which candidate did you like best?", ["The date hasn't been set.", "Yes, I like it.", "The one from Toronto."], 2, ["wh_what"],
     "Chọn một người trong nhóm: the one. (A) dùng \"date\" gần âm với \"candidate\"."),
-  p2("p2-66", "Did the client accept our offer?", ["They want a week to decide.", "He's an accountant.", "Officially, it's blue."], 0, ["yes_no", "indirect_answer"],
+  p2("p2-66", "Did the client accept our offer?", ["They want a week to decide.", "He's an accountant.", "Officially, the building opens in June."], 0, ["yes_no", "indirect_answer"],
     "Chưa trả lời Yes hay No được vì khách cần thêm một tuần. (C) \"officially\" gần âm với \"offer\"."),
-  p2("p2-67", "How did you hear about this position?", ["It's in a good position.", "I'll be here until six.", "From a former colleague."], 2, ["wh_how"],
+  p2("p2-67", "How did you hear about this position?", ["It's in a good position by the window.", "I'll be here until six.", "From a former colleague."], 2, ["wh_how"],
     "Hỏi nguồn tin. (B) dùng \"here\" đồng âm với \"hear\"."),
   p2("p2-68", "Let's invite the interns to lunch.", ["The menu is on the wall.", "That's a nice idea.", "He turned it down."], 1, ["statement"],
     "Đáp lại lời đề nghị bằng cách tán thành. (C) dùng \"turned\" gần âm với \"interns\"."),
@@ -61,13 +61,13 @@ export const exam3Part2 = [
     "Mọi người đã có trên điện thoại, tức là không cần in. (A) gần âm với \"agenda\"."),
   p2("p2-71", "The train to Lyon leaves at six, doesn't it?", ["Six people are going.", "I trained last night.", "Actually, it was moved to seven."], 2, ["tag_question"],
     "Sửa thông tin: đã đổi sang bảy giờ. (A) lặp lại \"six\", (B) dùng \"trained\" gần âm với \"train\"."),
-  p2("p2-72", "Why don't we meet at the café instead?", ["Fine, I'll see you there.", "Because it was closed.", "No, I don't eat meat."], 0, ["request_offer"],
+  p2("p2-72", "Why don't we meet at the café instead?", ["Fine, I'll see you there.", "Because it was closed.", "No, I don't eat very much meat."], 0, ["request_offer"],
     "\"Why don't we\" là lời rủ, không phải hỏi lý do. (C) \"meat\" đồng âm với \"meet\"."),
   p2("p2-73", "What did the technician say about the heater?", ["At the theater.", "She'll have to order a part.", "It's very hot today."], 1, ["wh_what"],
     "Kỹ thuật viên phải đặt linh kiện. (A) \"theater\" gần âm với \"heater\"."),
-  p2("p2-74", "Are these seats taken?", ["Take your time.", "It seats fifty.", "No, please sit down."], 2, ["yes_no"],
+  p2("p2-74", "Are these seats taken?", ["Take as much time as you need.", "It seats about fifty people.", "No, please sit down."], 2, ["yes_no"],
     "Hỏi ghế có người chưa. (A) và (B) dùng \"take\", \"seats\" với nghĩa khác."),
-  p2("p2-75", "I thought the budget meeting was today.", ["It's been postponed.", "I bought it yesterday.", "Around the budget table."], 0, ["statement"],
+  p2("p2-75", "I thought the budget meeting was today.", ["It's been postponed.", "I bought it yesterday.", "There are six chairs around the table."], 0, ["statement"],
     "Giải thích vì sao hôm nay không họp. (B) \"bought\" gần âm với \"thought\"."),
 ];
 
@@ -100,7 +100,7 @@ p2-71 rs-
 p2-72 -ts
 p2-73 s-l
 p2-74 rr-
-p2-75 -sr
+p2-75 -sl
 `;
 
 const talk = (key: string, passage: string, questions: CompactQuestion[], graphic?: string) =>

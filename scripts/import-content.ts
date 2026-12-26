@@ -4,6 +4,7 @@ import { questionGroups, questions } from "../src/db/schema";
 import type { Status } from "../src/lib/taxonomy";
 import { groups, questions as bank } from "./bank";
 import { sourceNote } from "./bank/base";
+import { REVISED_OPTIONS } from "./bank/revisions";
 import { trapsFor } from "./bank/traps";
 
 /**
@@ -42,9 +43,23 @@ export async function importContent(db: PgDatabase<PgQueryResultHKT>, ceiling: E
       }));
     });
     if (items.length) await tx.insert(questions).values(items);
+    await reviseOptions(tx);
     await labelOldQuestions(tx);
     return added + items.length;
   });
+}
+
+/** Thay các lựa chọn đã viết lại, chỉ ở những câu còn đúng bản cũ. Xem bank/revisions.ts. */
+async function reviseOptions(tx: Pick<PgDatabase<PgQueryResultHKT>, "execute">) {
+  const changes = bank.filter((q) => REVISED_OPTIONS[q.key]).map((q) => ({
+    key: q.key, before: REVISED_OPTIONS[q.key], after: q.options ?? [],
+    traps: trapsFor({ ...q, options: q.options ?? [], correctIndex: q.correctIndex ?? null }),
+  }));
+  await tx.execute(sql`
+    update questions q set updated_at = now(),
+      options = array(select jsonb_array_elements_text(d.after)), traps = array(select jsonb_array_elements_text(d.traps))
+    from jsonb_to_recordset(${JSON.stringify(changes)}::jsonb) as d(key text, before jsonb, after jsonb, traps jsonb)
+    where q.key = d.key and to_jsonb(q.options) = d.before`);
 }
 
 /** Gắn nhãn bẫy cho câu đã nạp từ trước. Bỏ qua câu mà quản trị viên đã sửa lựa chọn, vì nhãn sẽ lệch. */

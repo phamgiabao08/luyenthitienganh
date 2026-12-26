@@ -42,7 +42,8 @@ questions.filter((q) => q.part === "listening_1").forEach((q, i) => {
 });
 
 questions.filter((q) => q.part === "listening_2").forEach((q, i) => {
-  const pair = listeningPair(i);
+  // p2-60: giọng Canada đọc "At this hour" không rõ, nên dùng cặp giọng kế tiếp.
+  const pair = listeningPair(q.key === "p2-60" ? i + 1 : i);
   const [asker, answerer] = i % 2 ? [pair.woman, pair.man] : [pair.man, pair.woman];
   jobs.push({
     file: q.audioUrl!,

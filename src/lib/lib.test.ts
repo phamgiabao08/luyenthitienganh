@@ -14,6 +14,7 @@ import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, sliceWav, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
 import { compareSentence } from "./dictation";
 import { addDays, dayPlan, minutesNeeded, neededRate, phases, type PlanState, weakParts, weekPlan } from "./plan";
+import { REVISED_OPTIONS } from "../../scripts/bank/revisions";
 import { trapsFor } from "../../scripts/bank/traps";
 import { countTraps, isTrap, trapHit } from "./traps";
 import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
@@ -543,6 +544,27 @@ describe("quay lại sau khi đăng nhập", () => {
   it("chỉ nhận trang có trong danh sách", () => {
     expect(nextPage("thi-thu")?.href).toBe("/thi-thu");
     for (const bad of ["//evil.example", "https://evil.example", "/thi-thu", "toString", "__proto__", "", undefined, ["thi-thu"]]) expect(nextPage(bad)).toBeNull();
+  });
+});
+
+describe("Part 2", () => {
+  const list = bank.filter((q) => q.part === "listening_2").map((q) => ({ key: q.key, options: q.options!, right: q.correctIndex! }));
+
+  it("không đoán được đáp án qua độ dài", () => {
+    const rank = (compare: (right: number, others: number[]) => boolean) =>
+      list.filter(({ options, right }) => compare(options[right].length, options.filter((_, i) => i !== right).map((o) => o.length))).length / list.length;
+    // Đoán bừa đúng khoảng một phần ba, nên chọn câu dài nhất hay ngắn nhất cũng không được hơn mức đó nhiều.
+    expect(rank((right, others) => right > Math.max(...others))).toBeLessThan(0.4);
+    expect(rank((right, others) => right < Math.min(...others))).toBeLessThan(0.4);
+  });
+
+  it("câu viết lại giữ nguyên đáp án đúng ở đúng vị trí", () => {
+    for (const [key, before] of Object.entries(REVISED_OPTIONS)) {
+      const q = list.find((x) => x.key === key)!;
+      expect(q.options, key).toHaveLength(before.length);
+      expect(q.options[q.right], key).toBe(before[q.right]);
+      expect(q.options, key).not.toEqual(before);
+    }
   });
 });
 
