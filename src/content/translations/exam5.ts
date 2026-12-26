@@ -13,7 +13,7 @@ Nam: Tấm bản đồ. Từ đó đến nay mình đã chuyển chỗ hai phòn
 Nữ: Tôi nhớ chuyện đó! Anh có bản mới hơn không?
 Nam: Tôi có vẽ một bản cho buổi diễn tập chữa cháy. Tôi sẽ gửi cho chị. Chị cũng có thể thêm một trang về giờ mở cửa căng tin.
 Nữ: Ý hay đấy. Thứ Hai họ đến, nên thứ Năm tôi muốn in xong hết.
-Nam: Vậy chị dùng máy in tầng ba nhé. Máy của mình sắp hết mực.
+Nam: Vậy chị dùng máy in tầng ba nhé. Máy ở tầng này sắp hết mực.
 #p3-55
 Nam: Xin lỗi, tàu này có dừng ở Fulton không?
 Nữ: Cuối tuần thì không, tiếc quá. Anh phải xuống ở phố Grant rồi đi xe buýt số năm.

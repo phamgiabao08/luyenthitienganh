@@ -132,7 +132,7 @@ Man: The map. We've moved two departments since then, and last summer half the g
 Woman: I remember that! Do you have a newer one?
 Man: I drew one for the fire drill. I'll send it to you. You might also add a page about the cafeteria hours.
 Woman: Good idea. They arrive on Monday, so I want to print everything by Thursday.
-Man: Then use the printer on the third floor. Ours is running out of ink.`, [
+Man: Then use the printer on the third floor. The one on this floor is almost out of ink.`, [
     ["What is the woman preparing?", "Some information for new staff | A schedule for a fire drill | A lunch menu | A plan for moving two departments", 0, "main_idea", "-mnm", "\"The welcome folder for the new interns.\""],
     ["What problem did last year's interns have?", "They missed a meal. | They got lost. | They had no printer. | They arrived on the wrong day.", 1, "inference", "n-mn", "Bản đồ cũ khiến nửa nhóm đi nhầm xuống tầng hầm.", 2],
     ["What does the man recommend?", "Buying more ink | Printing everything on Monday | Drawing a new map | Using a different printer", 3, "next_action", "mmm-", "\"Use the printer on the third floor.\" Bản đồ thì anh đã vẽ sẵn."],
@@ -247,7 +247,7 @@ Man: Just something to sit on. The food's being taken care of, and there'll be g
 Woman: Excuse me. I'm looking for a wall paint for my daughter's bedroom. She wants something bright, but not too bright.
 Man: How about one of these? They're all washable, which is useful in a child's room.
 Woman: That's exactly what I need. She draws on everything! Is there one that dries quickly? I'd like to finish in a day.
-Man: Let me show you the chart. This one dries in an hour, so you can put on a second coat the same morning.
+Man: Let me show you the list. This one dries in an hour, so you can put on a second coat the same morning.
 Woman: Perfect. The room is about twelve square meters. Will one can be enough?
 Man: For two coats, I'd take two. You can always return a can if you haven't opened it.`, [
     ["Who is the woman shopping for?", "A neighbor | A customer | Her daughter | Her sister", 2, "detail", "nn-n", "\"A wall paint for my daughter's bedroom.\""],

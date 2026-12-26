@@ -72,10 +72,10 @@ Fires are allowed only in the stone circles ---(1)--- each tent space. Never lea
 Quiet hours are from 10 P.M. to 7 A.M. During these hours, please keep voices and music ---(3)---.
 
 The beach is safe for swimming when the green flag is flying. If the flag is red, do not go into the water, ---(4)--- calm it looks.`, [
-    ["Chỗ trống (1)", "into | during | beside | until", 2, "preposition", "", "Vòng đá nằm cạnh mỗi chỗ dựng lều."],
+    ["Chỗ trống (1)", "into | during | beside | until", 2, "vocabulary", "", "Vòng đá nằm cạnh mỗi chỗ dựng lều."],
     ["Chỗ trống (2)", "The campsite has space for sixty tents. | A bucket of water is provided for this purpose. | Our shop sells bread and milk each morning. | Many families come back to the campsite every single year.", 1, "sentence_choice", "", "\"For this purpose\" là để dập lửa, ý của câu trước."],
     ["Chỗ trống (3)", "low | lowly | lower than | lowering", 0, "word_form", "", "\"Keep something low\": giữ cho nhỏ tiếng, cần tính từ."],
-    ["Chỗ trống (4)", "whatever | whenever | whichever | however", 3, "conjunction", "", "\"However calm it looks\": dù trông êm đến đâu."],
+    ["Chỗ trống (4)", "whatever | whenever | whichever | however", 3, "linking", "", "\"However calm it looks\": dù trông êm đến đâu."],
   ]),
   text("p6-23", `
 KARLSBERG (September 30) — After three years of work, the new city library will open its doors on Saturday. The building was designed by local architect Sanne Holm, ---(1)--- won an international competition for the project.
@@ -83,10 +83,10 @@ KARLSBERG (September 30) — After three years of work, the new city library wil
 Its most unusual feature is the roof, which is covered with grass. Visitors ---(2)--- to walk on it and enjoy a view of the old town. ---(3)---
 
 The library holds 90,000 books, twice as many as the old one. "But we did not build it just for books," says director Emil Brandt. "We built it for people who need a quiet place, a warm place or simply ---(4)--- to meet."`, [
-    ["Chỗ trống (1)", "she | who | whose | which", 1, "relative_clause", "", "Thay cho người (Sanne Holm) và làm chủ ngữ của \"won\"."],
+    ["Chỗ trống (1)", "she | who | whose | which", 1, "linking", "", "Thay cho người (Sanne Holm) và làm chủ ngữ của \"won\"."],
     ["Chỗ trống (2)", "invite | are inviting | are invited | inviting", 2, "voice", "", "Khách được mời: bị động."],
     ["Chỗ trống (3)", "On clear days, even the sea can be seen. | The old library was built in 1931. | Books must be returned within a month. | Ms. Holm also designs furniture for schools.", 0, "sentence_choice", "", "Nói tiếp về tầm nhìn từ mái nhà."],
-    ["Chỗ trống (4)", "nobody | anything | everyone | somewhere", 3, "pronoun", "", "Một nơi nào đó để gặp nhau: \"somewhere to meet\"."],
+    ["Chỗ trống (4)", "nobody | anything | everyone | somewhere", 3, "vocabulary", "", "Một nơi nào đó để gặp nhau: \"somewhere to meet\"."],
   ]),
   text("p6-24", `
 Dear Ms. Albright,
@@ -102,7 +102,7 @@ We were very sorry to lose him when his family moved to your city. I am sure tha
 Sincerely,
 Greta Nyman`, [
     ["Chỗ trống (1)", "learns | will learn | is learning | had learned", 3, "tense", "", "Kể chuyện quá khứ, việc hoàn tất trước mốc \"within a year\"."],
-    ["Chỗ trống (2)", "that | which | what | it", 1, "relative_clause", "", "\"Which\" thay cho cả ý phía trước: việc luôn đúng giờ."],
+    ["Chỗ trống (2)", "that | which | what | it", 1, "linking", "", "\"Which\" thay cho cả ý phía trước: việc luôn đúng giờ."],
     ["Chỗ trống (3)", "Several of them still ask me how he is doing. | Our bakery is closed on public holidays. | The morning shift ends at eleven o'clock. | We have raised our prices only once since we opened.", 0, "sentence_choice", "", "Minh họa cho việc khách quý mến anh; \"them\" là khách hàng."],
     ["Chỗ trống (4)", "add | additional | addition | additionally", 2, "word_form", "", "Sau tính từ \"valuable\" cần danh từ."],
   ]),
@@ -271,7 +271,7 @@ Leila Haddad (11:14 A.M.) Two, aged six and nine. I'll put the small life jacket
     ["What do the people most likely do?", "They repair boats. | They take people on trips. | They sell sailing equipment. | They study sea animals.", 1, "inference", "", "Khách đặt chuyến đi thuyền, họ sắp thuyền và người lái."],
     ["Why will Mr. Reid NOT take the Ferreira family?", "He does not have a license. | He is on vacation. | He has to teach. | He will be repairing the big boat.", 2, "detail", "", "\"I'm teaching a sailing class all day.\""],
     ["At 11:09 A.M., what does Ms. Haddad mean when she writes, \"Of course you did\"?", "She now remembers Ms. Tanaka's news. | She does not believe Ms. Tanaka. | She thinks the captain's test was easy. | She is worried about the trip.", 0, "speaker_intent", "", "Cô nhớ ra Tanaka vừa có bằng lái thuyền, và đã từng chúc mừng (\"again\").", 2],
-    ["What will Ms. Tanaka do before the trip?", "Call the Ferreira family | Look for life jackets | Check the time of the tide | Put fuel in the boat", 3, "next_action", "", "\"Remember to fill the tank first.\" - \"Will do.\""],
+    ["What will Ms. Tanaka do before the trip?", "Call the Ferreira family | Look for life jackets | Check the time of the tide | Put fuel in the boat", 3, "inference", "", "\"Remember to fill the tank first.\" - \"Will do.\""],
   ]),
   text("p7-85", `
 THE COMPANY THAT ASKS YOU TO BUY LESS

@@ -73,10 +73,10 @@ The balance of $320 is due when the move is complete. You may pay ---(4)--- by c
 
 Sincerely,
 Owen Baxter`, [
-    ["Chỗ trống (1)", "trust | to trust | trusting | trusted", 2, "gerund_infinitive", "", "Sau giới từ \"for\" dùng danh động từ. \"Trust us with something\": giao cho chúng tôi."],
-    ["Chỗ trống (2)", "marked | marking | marks | marker", 0, "participle", "", "Hộp được ghi tên phòng, song song với \"closed\"."],
+    ["Chỗ trống (1)", "trust | to trust | trusting | trusted", 2, "word_form", "", "Sau giới từ \"for\" dùng danh động từ. \"Trust us with something\": giao cho chúng tôi."],
+    ["Chỗ trống (2)", "marked | marking | marks | marker", 0, "word_form", "", "Hộp được ghi tên phòng, song song với \"closed\"."],
     ["Chỗ trống (3)", "Orchard Lane is a quiet street. | Our trucks were bought last year and are very comfortable. | The apartment has two bedrooms. | Our insurance does not cover small personal items.", 3, "sentence_choice", "", "Nêu lý do cho câu sau: nên tự mang đồ quý giá."],
-    ["Chỗ trống (4)", "both | either | neither | whether", 1, "conjunction", "", "Cặp \"either ... or\": bằng thẻ hoặc tiền mặt."],
+    ["Chỗ trống (4)", "both | either | neither | whether", 1, "linking", "", "Cặp \"either ... or\": bằng thẻ hoặc tiền mặt."],
   ]),
   text("p6-15", `
 HARBOR CITY (March 12) — The city's first night market will open on Friday, April 4, in the parking area ---(1)--- the old fish hall.
@@ -86,7 +86,7 @@ More than fifty stalls will offer food, clothing and handmade gifts from 6 P.M. 
 The idea came from a group of students at Harbor City College, who ---(3)--- it to the mayor last summer. "At first we thought she would say no," said Ines Moreau, one of the students. "Instead, she asked how soon we could start."
 
 If the market is ---(4)---, the city plans to hold it every weekend until October.`, [
-    ["Chỗ trống (1)", "among | behind | through | onto", 1, "preposition", "", "Bãi đỗ xe nằm phía sau chợ cá cũ."],
+    ["Chỗ trống (1)", "among | behind | through | onto", 1, "vocabulary", "", "Bãi đỗ xe nằm phía sau chợ cá cũ."],
     ["Chỗ trống (2)", "Fish has become more expensive this year. | The mayor was elected in 2022. | Parking will not be allowed downtown. | Entrance to the market is free of charge.", 3, "sentence_choice", "", "Đoạn đang giới thiệu khu chợ có gì, câu về vé vào cửa hợp nhất."],
     ["Chỗ trống (3)", "proposed | propose | will propose | proposing", 0, "tense", "", "\"Last summer\" nên dùng quá khứ đơn."],
     ["Chỗ trống (4)", "success | succeed | successful | successfully", 2, "word_form", "", "Sau \"is\" cần tính từ."],
@@ -260,7 +260,7 @@ Priya Nair (1:43 P.M.) Perfect. And I'll call the printer to say that they might
     ["What are the people working on?", "A travel booking | A printed document | A family photo album | A telephone list", 1, "main_idea", "", "Tờ giới thiệu sẽ gửi cho nhà in lúc năm giờ."],
     ["What mistake did Mr. Byrne find?", "A wrong telephone number | A missing page | An old photograph | An incorrect price", 0, "detail", "", "\"The phone number on the back page is our old one.\""],
     ["At 1:38 P.M., what does Mr. Byrne imply when he writes, \"I took about two hundred pictures\"?", "He needs more time for his work. | He is tired after his vacation. | One of his photos might be used. | The agency should pay him.", 2, "speaker_intent", "", "Ảnh của công ty du lịch quá nhỏ, anh gợi ý dùng ảnh của mình."],
-    ["What will Ms. Nair do next?", "Go home to get a file | Prepare an empty page | Visit a castle | Contact the printer", 3, "next_action", "", "\"I'll call the printer.\" Việc chuẩn bị trang là của Renata."],
+    ["What will Ms. Nair do next?", "Go home to get a file | Prepare an empty page | Visit a castle | Contact the printer", 3, "inference", "", "\"I'll call the printer.\" Việc chuẩn bị trang là của Renata."],
   ]),
   text("p7-55", `
 SMALL TOWN, BIG SCREEN

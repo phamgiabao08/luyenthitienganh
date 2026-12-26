@@ -72,8 +72,8 @@ Items found on our buses and trains are kept at Central Station for sixty days. 
 If you have lost something, please complete the form on our Web site as soon as possible. Describe the item in detail, ---(2)--- its color, size and any special marks. ---(3)--- You will need to show identification when you collect it.
 
 Please note that we cannot send items by mail. If you are ---(4)--- to come yourself, you may ask another person to come with a signed letter from you.`, [
-    ["Chỗ trống (1)", "or | but | nor | so", 0, "conjunction", "", "Hai khả năng: tặng tổ chức từ thiện hoặc bỏ đi."],
-    ["Chỗ trống (2)", "include | included | inclusion | including", 3, "preposition", "", "\"Including\": bao gồm màu sắc, kích thước."],
+    ["Chỗ trống (1)", "or | but | nor | so", 0, "linking", "", "Hai khả năng: tặng tổ chức từ thiện hoặc bỏ đi."],
+    ["Chỗ trống (2)", "include | included | inclusion | including", 3, "vocabulary", "", "\"Including\": bao gồm màu sắc, kích thước."],
     ["Chỗ trống (3)", "Tickets can be bought on the platform or on the train. | We will call you if we find something that matches. | Buses run every ten minutes during the day. | Our charity work began in 1998.", 1, "sentence_choice", "", "Sau khi mô tả món đồ thì công ty gọi báo, rồi khách mới đến nhận."],
     ["Chỗ trống (4)", "impossible | incapable | unable | unlikely", 2, "vocabulary", "", "Người không thể đến: \"unable to\". \"Impossible\" không dùng cho người."],
   ]),
@@ -89,10 +89,10 @@ Would you be free ---(3)--- the second week of September? The visit should take 
 Best wishes,
 Clara Voss
 Home Table Magazine`, [
-    ["Chỗ trống (1)", "between | among | along | across", 1, "preposition", "", "Nằm trong số mười món: \"among\". \"Between\" dùng cho hai."],
+    ["Chỗ trống (1)", "between | among | along | across", 1, "vocabulary", "", "Nằm trong số mười món: \"among\". \"Between\" dùng cho hai."],
     ["Chỗ trống (2)", "Rice is grown in many countries. | You may enter the contest only once. | Our magazine has moved to a new and much larger office near the park. | Your name and a short story about the dish will be printed with it.", 3, "sentence_choice", "", "\"It\" là công thức sẽ đăng ở số tháng 11, câu sau nói thêm \"also\"."],
-    ["Chỗ trống (3)", "during | while | when | among", 0, "preposition", "", "Theo sau là cụm danh từ chỉ khoảng thời gian."],
-    ["Chỗ trống (4)", "few | small | little | less", 2, "determiner", "", "\"Eat very little\": ăn rất ít. \"Few\" chỉ dùng cho danh từ đếm được."],
+    ["Chỗ trống (3)", "during | while | when | among", 0, "vocabulary", "", "Theo sau là cụm danh từ chỉ khoảng thời gian."],
+    ["Chỗ trống (4)", "few | small | little | less", 2, "vocabulary", "", "\"Eat very little\": ăn rất ít. \"Few\" chỉ dùng cho danh từ đếm được."],
   ]),
   text("p6-20", `
 MARLOW BAY (June 7) — Whale watchers have had an ---(1)--- spring. According to the local tour company Blue Horizon, boats have seen whales on 58 of the last 60 days.
