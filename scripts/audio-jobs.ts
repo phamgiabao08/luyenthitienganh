@@ -3,17 +3,15 @@ import { audioPath, sentencePath, WORDS } from "../src/content/vocabulary";
 import { dictationAudio } from "../src/content/dictation";
 import { splitSentences } from "../src/lib/dictation";
 import { questionAudio } from "../src/lib/speaking-rubric";
+import { KOKORO_PAIRS, listeningPair, pictureVoice, speakerVoice } from "../src/content/voices";
 import { groups, questions } from "./bank";
 
 /** `misread`: từ mà máy đọc sai, kèm phiên âm đúng để sửa. */
 type Segment = { text: string; voice: string; pause: number; misread?: { word: string; ipa: string } };
 type Job = { file: string; segments: Segment[] };
 
-/** Hai người nói khác nhau, luân phiên giọng Mỹ và Anh. */
-const PAIRS = [
-  { man: "am_michael", woman: "af_heart" }, { man: "bm_george", woman: "af_bella" },
-  { man: "am_puck", woman: "bf_emma" }, { man: "bm_fable", woman: "af_nicole" },
-];
+/** Bài nói mẫu và câu ví dụ chỉ dùng giọng Mỹ, Anh. */
+const PAIRS = KOKORO_PAIRS;
 
 /** Từ mở rộng mà bộ phiên âm tự động đọc sai trọng âm hoặc sai nghĩa (ví dụ "resume" là hồ sơ xin việc). */
 const MISREAD = new Set([
@@ -36,15 +34,15 @@ function chunks(text: string, limit = 200): string[] {
 const jobs: Job[] = [];
 
 questions.filter((q) => q.part === "listening_1").forEach((q, i) => {
-  const pair = PAIRS[i % PAIRS.length];
+  const voice = pictureVoice(i);
   jobs.push({
     file: q.audioUrl!,
-    segments: q.options!.map((option, k) => ({ text: `${"ABCD"[k]}. ${option}`, voice: i % 2 ? pair.man : pair.woman, pause: 0.7 })),
+    segments: q.options!.map((option, k) => ({ text: `${"ABCD"[k]}. ${option}`, voice, pause: 0.7 })),
   });
 });
 
 questions.filter((q) => q.part === "listening_2").forEach((q, i) => {
-  const pair = PAIRS[i % PAIRS.length];
+  const pair = listeningPair(i);
   const [asker, answerer] = i % 2 ? [pair.woman, pair.man] : [pair.man, pair.woman];
   jobs.push({
     file: q.audioUrl!,
@@ -68,14 +66,11 @@ questions.filter((q) => ["speaking_read", "speaking_questions", "speaking_inform
 });
 
 groups.filter((g) => g.audio).forEach((g, i) => {
-  const pair = PAIRS[i % PAIRS.length];
   jobs.push({
     file: `/audio/${g.audio}.mp3`,
     segments: g.passage.split("\n").flatMap((line) => {
-      const [, who, second, text] = line.match(/^(Man|Woman)( 2)?: (.+)$/)!;
-      // Người thứ hai cùng giới dùng giọng của cặp kế tiếp.
-      const { man, woman } = second ? PAIRS[(i + 1) % PAIRS.length] : pair;
-      return chunks(text).map((chunk) => ({ text: chunk, voice: who === "Man" ? man : woman, pause: 0.4 }));
+      const [, speaker, text] = line.match(/^((?:Man|Woman)(?: 2)?): (.+)$/)!;
+      return chunks(text).map((chunk) => ({ text: chunk, voice: speakerVoice(i, speaker), pause: 0.4 }));
     }),
   });
 });
@@ -83,8 +78,7 @@ groups.filter((g) => g.audio).forEach((g, i) => {
 // Chép chính tả: mỗi câu một file, cùng giọng với bài nghe gốc.
 groups.filter((g) => g.audio).forEach((g, i) => {
   splitSentences(g.passage).forEach(({ speaker, text }, index) => {
-    const { man, woman } = PAIRS[(speaker.endsWith("2") ? i + 1 : i) % PAIRS.length];
-    jobs.push({ file: dictationAudio(g.key, index), segments: [{ text, voice: speaker.startsWith("Man") ? man : woman, pause: 0.15 }] });
+    jobs.push({ file: dictationAudio(g.key, index), segments: [{ text, voice: speakerVoice(i, speaker), pause: 0.15 }] });
   });
 });
 

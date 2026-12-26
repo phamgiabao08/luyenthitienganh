@@ -1,6 +1,7 @@
 import { groups } from "../../scripts/bank";
 import { chooseBlanks, type DictationSentence, type DictationWord, splitSentences, tokenize } from "../lib/dictation";
 import { WORDS } from "./vocabulary";
+import { type Accent, accentOf, speakerVoice } from "./voices";
 
 /** Bài chép chính tả lấy từ lời thoại Part 3 và Part 4 trong ngân hàng câu hỏi. Mỗi câu có file audio riêng, tạo bằng scripts/make-audio.py. */
 const TITLES: Record<string, string> = {
@@ -35,7 +36,7 @@ const scan = (text: string, visit: (word: string, index: number, first: boolean)
   });
 };
 
-const heard = groups.filter((g) => g.audio).map((g) => ({ key: g.key, lines: splitSentences(g.passage) }));
+const heard = groups.filter((g) => g.audio).map((g, index) => ({ key: g.key, index, lines: splitSentences(g.passage) }));
 for (const { text } of heard.flatMap((g) => g.lines)) {
   scan(text, (word, _, first) => {
     if (/^[a-z]/.test(word)) common.add(word);
@@ -69,9 +70,9 @@ export function lookUp(word: string): DictationWord | undefined {
 
 export const dictationAudio = (key: string, index: number) => `/audio/chinh-ta/${key}-${String(index + 1).padStart(2, "0")}.mp3`;
 
-export type DictationSet = { key: string; part: 3 | 4; number: number; title: string; audio: string; sentences: DictationSentence[] };
+export type DictationSet = { key: string; part: 3 | 4; number: number; title: string; audio: string; sentences: (DictationSentence & { accent: Accent })[] };
 
-export const DICTATION_SETS: DictationSet[] = heard.map(({ key, lines }) => ({
+export const DICTATION_SETS: DictationSet[] = heard.map(({ key, index: position, lines }) => ({
   key, part: (key.startsWith("p3") ? 3 : 4) as 3 | 4, number: Number(key.slice(3)), title: TITLES[key] ?? "", audio: `/audio/${key}.mp3`,
   sentences: lines.map(({ speaker, text }, index) => {
     const tokens = tokenize(text);
@@ -81,7 +82,7 @@ export const DICTATION_SETS: DictationSet[] = heard.map(({ key, lines }) => ({
       const found = t.parts.length === 1 && !nameAt.includes(i) && lookUp(t.parts[0]);
       if (found) words[i] = found;
     });
-    return { speaker, text, audio: dictationAudio(key, index), names: nameAt, blanks: chooseBlanks(tokens, nameAt, Object.keys(words).map(Number)), words };
+    return { speaker, accent: accentOf(speakerVoice(position, speaker)), text, audio: dictationAudio(key, index), names: nameAt, blanks: chooseBlanks(tokens, nameAt, Object.keys(words).map(Number)), words };
   }),
 })).sort((a, b) => a.part - b.part || a.number - b.number);
 

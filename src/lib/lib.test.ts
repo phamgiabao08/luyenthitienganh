@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { groups, questions as bank } from "../../scripts/bank";
 import { LESSONS } from "../content/grammar";
 import { CONFUSED_PAIRS } from "../content/confused-words";
+import { accentOf, speakerVoice } from "../content/voices";
 import { DICTATION_SETS, lookUp } from "../content/dictation";
 import { audioPath, lessonsOf, sentencePath, TOPICS, WORDS } from "../content/vocabulary";
 import type { Question, QuestionGroup } from "../db/schema";
@@ -533,6 +534,19 @@ describe("lời báo khi triển khai lỗi", () => {
     expect(connectionProblem({ message: "timeout expired" })).toContain("tạm dừng");
     expect(connectionProblem({ code: "SELF_SIGNED_CERT_IN_CHAIN", message: "self-signed certificate in certificate chain" })).toContain("lỗi trong mã nguồn");
     expect(connectionProblem({ code: "42P01", message: "lạ" })).toBe("lạ (42P01)");
+  });
+});
+
+describe("giọng đọc", () => {
+  it("mỗi người trong một bài có giọng riêng, và phần nghe có đủ bốn giọng", () => {
+    const accents = new Map<string, number>();
+    groups.filter((g) => g.audio).forEach((g, i) => {
+      const speakers = [...new Set(g.passage.split("\n").map((l) => l.split(": ")[0]))];
+      const voices = speakers.map((s) => speakerVoice(i, s));
+      expect(new Set(voices).size, g.key).toBe(speakers.length);
+      for (const v of voices) accents.set(accentOf(v), (accents.get(accentOf(v)) ?? 0) + 1);
+    });
+    for (const a of ["us", "uk", "au", "ca"]) expect(accents.get(a) ?? 0, a).toBeGreaterThanOrEqual(8);
   });
 });
 

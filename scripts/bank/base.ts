@@ -16,7 +16,7 @@ export const p2 = (
 ): NewQuestion => ({
   key: audio, part: "listening_2", status: "published", prompt, options, correctIndex, tags, explanation,
   audioUrl: `/audio/${audio}.mp3`,
-  sourceNote: `${sourceNote}. Audio: giọng máy Kokoro (Apache 2.0)`,
+  sourceNote: `${sourceNote}. Audio: giọng máy, nguồn ghi ở trang /nguon`,
 });
 
 const email = (key: string, tag: string, prompt: string, sampleAnswer: string, explanation: string): NewQuestion => ({

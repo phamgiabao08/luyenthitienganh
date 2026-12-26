@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AudioPlayer } from "@/components/audio-player";
 import { playFile, SLOW } from "@/components/vocab/sound";
 import type { DictationSet } from "@/content/dictation";
+import { ACCENT_LABEL } from "@/content/voices";
 import { compareSentence, type DictationLevel, type DictationSentence, type DictationWord, type Heard, tokenize } from "@/lib/dictation";
 import { finishDictation, saveMissed } from "../actions";
 
@@ -77,7 +78,7 @@ export function Dictation({ set, level, signedIn, next }: { set: DictationSet; l
           <AudioPlayer src={set.audio} />
           <div className="mt-4 space-y-2">
             {set.sentences.map((s, i) => (
-              <p key={i}>{s.speaker !== set.sentences[i - 1]?.speaker && <span className="block pt-1 text-sm font-semibold text-muted">{WHO[s.speaker]}</span>}<span lang="en">{s.text}</span></p>
+              <p key={i}>{s.speaker !== set.sentences[i - 1]?.speaker && <span className="block pt-1 text-sm font-semibold text-muted">{WHO[s.speaker]}, giọng {ACCENT_LABEL[s.accent]}</span>}<span lang="en">{s.text}</span></p>
             ))}
           </div>
         </div>
@@ -86,7 +87,7 @@ export function Dictation({ set, level, signedIn, next }: { set: DictationSet; l
   }
   return (
     <>
-      <p className="mt-6 text-muted">Câu {index + 1} / {set.sentences.length}. <span className="font-medium text-ink">{WHO[sentence.speaker]}</span></p>
+      <p className="mt-6 text-muted">Câu {index + 1} / {set.sentences.length}. <span className="font-medium text-ink">{WHO[sentence.speaker]}, giọng {ACCENT_LABEL[sentence.accent]}</span></p>
       <div aria-hidden className="mt-2 h-1.5 rounded-full bg-line">
         <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${Math.round(index / set.sentences.length * 100)}%` }} />
       </div>

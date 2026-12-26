@@ -8,7 +8,7 @@ export const photo = (
   prompt: "Select the statement that best describes the picture.",
   options, correctIndex, tags: [tag], difficulty, explanation,
   imageUrl: `/images/mo-ta-${image}.jpg`, audioUrl: `/audio/p1-${n}.mp3`,
-  sourceNote: `${sourceNote}. Ảnh: ${by}, giấy phép CC0, https://commons.wikimedia.org/wiki/File:${file}. Audio: giọng máy Kokoro (Apache 2.0)`,
+  sourceNote: `${sourceNote}. Ảnh: ${by}, giấy phép CC0, https://commons.wikimedia.org/wiki/File:${file}. Audio: giọng máy, nguồn ghi ở trang /nguon`,
 });
 
 export const part1Questions = [
