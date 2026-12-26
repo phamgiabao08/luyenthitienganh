@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { googleEnabled } from "@/lib/auth";
+import { emailEnabled } from "@/lib/email";
 import { SITE_NAME } from "@/lib/site";
 import { AUDIO_DAYS } from "@/lib/speaking-rubric";
 import { gradingReady } from "@/lib/submissions";
@@ -20,7 +22,7 @@ export default function PrivacyPage() {
       <section>
         <h2>Dữ liệu được lưu</h2>
         <ul>
-          <li>Tên, email và mật khẩu đã mã hóa một chiều. Nếu đăng nhập bằng Google: tên, email, ảnh đại diện và mã đăng nhập do Google cấp.</li>
+          <li>Tên, email và mật khẩu đã mã hóa một chiều.{googleEnabled && " Nếu đăng nhập bằng Google: tên, email và mã số tài khoản Google, không có mật khẩu hay ảnh của bạn."}</li>
           <li>Địa chỉ mạng (IP) và loại trình duyệt của các lần đăng nhập, để giữ đăng nhập và chặn dò mật khẩu.</li>
           <li>Mục tiêu điểm, ngày thi, câu trả lời, kết quả và tiến độ học của bạn.</li>
           {grading ? (
@@ -42,7 +44,8 @@ export default function PrivacyPage() {
             </>
           )}
           <li><strong>Nơi đặt website và database</strong> xử lý mọi dữ liệu để website hoạt động. Máy chủ có thể ở ngoài Việt Nam.</li>
-          <li><strong>Resend</strong> nhận email của bạn khi bạn yêu cầu đặt lại mật khẩu.</li>
+          {googleEnabled && <li><strong>Google</strong> biết bạn đăng nhập vào website này nếu bạn chọn Tiếp tục với Google. Kết quả học không được gửi cho Google.</li>}
+          {emailEnabled && <li><strong>Resend</strong> nhận email của bạn khi bạn yêu cầu đặt lại mật khẩu.</li>}
         </ul>
         <p className="mt-3">{grading && "Tên và email không được gửi kèm khi chấm bài. Bài viết và bài nói thì được gửi nguyên văn, nên đừng đưa thông tin riêng tư vào đó. "}Website không bán dữ liệu và không gắn quảng cáo hay công cụ theo dõi.</p>
       </section>

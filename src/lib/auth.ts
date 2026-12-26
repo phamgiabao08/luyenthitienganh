@@ -5,6 +5,7 @@ import { nextCookies } from "better-auth/next-js";
 import { after } from "next/server";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
+import { claimEmailForGoogle } from "./google-account";
 import { emailEnabled, sendEmail } from "./email";
 import { SITE_NAME } from "./site";
 
@@ -38,7 +39,16 @@ export const auth = betterAuth({
   // Gửi email sau khi đã trả lời, để thời gian chờ không tiết lộ email nào có tài khoản.
   advanced: { backgroundTasks: { handler: (promise) => after(() => promise) } },
   socialProviders: googleEnabled
-    ? { google: { clientId: GOOGLE_CLIENT_ID!, clientSecret: GOOGLE_CLIENT_SECRET! } }
+    ? {
+      google: {
+        clientId: GOOGLE_CLIENT_ID!, clientSecret: GOOGLE_CLIENT_SECRET!, prompt: "select_account",
+        // Chạy sau khi Google đã xác nhận và trước khi tìm tài khoản. Ảnh đại diện không dùng đến nên không lưu.
+        mapProfileToUser: async (profile) => {
+          await claimEmailForGoogle(profile.email, profile.email_verified);
+          return { image: undefined };
+        },
+      },
+    }
     : {},
   user: {
     deleteUser: { enabled: true },
@@ -47,8 +57,15 @@ export const auth = betterAuth({
       role: { type: "string", required: false, defaultValue: "learner", input: false },
     },
   },
-  // Email chưa được xác minh, nên không tự gộp tài khoản Google vào tài khoản mật khẩu trùng email.
-  account: { accountLinking: { enabled: false } },
+  // Chỉ dùng Google để đăng nhập, không gọi dịch vụ nào của Google thay người học, nên không giữ các mã truy cập.
+  account: { updateAccountOnSignIn: false },
+  databaseHooks: {
+    account: {
+      create: {
+        before: async (account) => ({ data: { ...account, accessToken: null, refreshToken: null, idToken: null, accessTokenExpiresAt: null, refreshTokenExpiresAt: null } }),
+      },
+    },
+  },
   // Lưu ở database để giới hạn vẫn đúng khi website chạy trên nhiều máy chủ.
   rateLimit: { storage: "database" },
   plugins: [nextCookies()],

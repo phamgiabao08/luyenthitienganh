@@ -6,6 +6,7 @@ import { TaskCards } from "@/components/task-cards";
 import { daysUntil } from "@/lib/goal";
 import { examDay, minutesNeeded, neededRate, PHASE_INFO, phases, weakParts, weekPlan, wordsPerDay } from "@/lib/plan";
 import { planState } from "@/lib/plan-state";
+import { claimGuestAttempts } from "@/lib/guest";
 import { requireUser } from "@/lib/session";
 import { PARTS } from "@/lib/taxonomy";
 
@@ -17,6 +18,7 @@ const show = (date: string) => date.slice(5, 10).split("-").reverse().join("/");
 
 export default async function PlanPage() {
   const user = await requireUser("lo-trinh");
+  await claimGuestAttempts(user.id);
   const state = await planState(user.id);
   const { today, target, level, examDate } = state;
   const past = examDate !== null && examDate < today;
