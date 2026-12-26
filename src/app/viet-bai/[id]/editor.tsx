@@ -94,7 +94,7 @@ export function Editor({ questionId, part, prompt, ready, remaining, dailyLimit 
         </button>
       )}
       <p id="ghi-chu" className="mt-3 text-sm text-muted">
-        {!ready ? "Phần chấm bằng AI chưa được bật. Bạn vẫn viết được và tự chấm bằng bài mẫu; bản nháp được giữ trên thiết bị này."
+        {!ready ? "Viết xong, mở bài mẫu bên dưới để tự chấm. Bài viết chỉ được lưu trên thiết bị này, không gửi đi đâu."
           : <>{remaining === 0 ? "Bạn đã hết lượt chấm hôm nay. Lượt mới có vào ngày mai." : `Hôm nay bạn còn ${remaining} / ${dailyLimit} lượt chấm.`}{" "}
             Bài viết được gửi tới dịch vụ AI để chấm, nên đừng ghi thông tin cá nhân thật.</>}
       </p>

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
 import { AUDIO_DAYS } from "@/lib/speaking-rubric";
+import { gradingReady } from "@/lib/submissions";
 
 export const metadata: Metadata = { title: "Quyền riêng tư", description: `${SITE_NAME} lưu dữ liệu gì, gửi cho ai và cách xóa.` };
 export const dynamic = "force-dynamic";
 
 // Trang này mô tả đúng những gì mã nguồn đang làm. Thêm nơi nhận dữ liệu hoặc loại dữ liệu mới thì phải sửa ở đây.
 export default function PrivacyPage() {
+  const grading = gradingReady("writing");
   const contact = process.env.CONTACT_EMAIL;
   return (
     <div className="mx-auto max-w-2xl space-y-8 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
@@ -21,20 +23,28 @@ export default function PrivacyPage() {
           <li>Tên, email và mật khẩu đã mã hóa một chiều. Nếu đăng nhập bằng Google: tên, email, ảnh đại diện và mã đăng nhập do Google cấp.</li>
           <li>Địa chỉ mạng (IP) và loại trình duyệt của các lần đăng nhập, để giữ đăng nhập và chặn dò mật khẩu.</li>
           <li>Mục tiêu điểm, ngày thi, câu trả lời, kết quả và tiến độ học của bạn.</li>
-          <li>Bài viết, nội dung bài nói và nhận xét của AI.</li>
-          <li>File ghi âm bài nói, chỉ giữ {AUDIO_DAYS} ngày. Sau đó bạn không nghe lại được nữa và file bị xóa ở lần dọn dẹp kế tiếp.</li>
+          {grading ? (
+            <>
+              <li>Bài viết, nội dung bài nói và nhận xét của AI.</li>
+              <li>File ghi âm bài nói, chỉ giữ {AUDIO_DAYS} ngày. Sau đó bạn không nghe lại được nữa và file bị xóa ở lần dọn dẹp kế tiếp.</li>
+            </>
+          ) : <li>Bài nói và bài viết luyện tập chỉ nằm trên thiết bị của bạn, website không nhận được.</li>}
         </ul>
         <p className="mt-3">Làm bài khi chưa đăng nhập thì câu trả lời được lưu mà không gắn với tên hay email.</p>
       </section>
       <section>
         <h2>Dữ liệu được gửi cho bên khác</h2>
         <ul>
-          <li><strong>Anthropic (Claude)</strong> nhận bài viết, hoặc nội dung bài nói đã chuyển thành chữ, để chấm điểm.</li>
-          <li><strong>Microsoft Azure</strong> nhận file ghi âm để chuyển thành chữ và đo phát âm.</li>
+          {grading && (
+            <>
+              <li><strong>Anthropic (Claude)</strong> nhận bài viết, hoặc nội dung bài nói đã chuyển thành chữ, để chấm điểm.</li>
+              <li><strong>Microsoft Azure</strong> nhận file ghi âm để chuyển thành chữ và đo phát âm.</li>
+            </>
+          )}
           <li><strong>Nơi đặt website và database</strong> xử lý mọi dữ liệu để website hoạt động. Máy chủ có thể ở ngoài Việt Nam.</li>
           <li><strong>Resend</strong> nhận email của bạn khi bạn yêu cầu đặt lại mật khẩu.</li>
         </ul>
-        <p className="mt-3">Tên và email không được gửi kèm khi chấm bài. Bài viết và bài nói thì được gửi nguyên văn, nên đừng đưa thông tin riêng tư vào đó. Website không bán dữ liệu và không gắn quảng cáo hay công cụ theo dõi.</p>
+        <p className="mt-3">{grading && "Tên và email không được gửi kèm khi chấm bài. Bài viết và bài nói thì được gửi nguyên văn, nên đừng đưa thông tin riêng tư vào đó. "}Website không bán dữ liệu và không gắn quảng cáo hay công cụ theo dõi.</p>
       </section>
       <section>
         <h2>Lưu trên thiết bị của bạn</h2>

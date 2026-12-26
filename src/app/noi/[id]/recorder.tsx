@@ -304,7 +304,7 @@ export function Recorder({ questionId, part, questions, remaining, dailyLimit, r
 
       <p role="alert" className="mt-3 text-danger">{error}</p>
       <p className="mt-3 max-w-prose text-sm text-muted">
-        {!ready ? "Phần chấm bằng AI chưa được bật. Bạn vẫn thu âm, nghe lại và tự chấm bằng bài mẫu bên dưới. Bản thu chỉ nằm trên thiết bị của bạn."
+        {!ready ? "Thu xong, bạn nghe lại rồi mở bài mẫu bên dưới để tự chấm. Bản thu chỉ nằm trên thiết bị của bạn và mất khi rời trang."
           : <>{remaining === 0 ? "Bạn đã hết lượt chấm nói hôm nay, nhưng vẫn có thể thu và nghe lại để tự luyện." : `Hôm nay bạn còn ${remaining} / ${dailyLimit} lượt chấm nói.`}{" "}
             Khi nộp, giọng nói được gửi tới dịch vụ AI để chấm. File ghi âm bị xóa sau {AUDIO_DAYS} ngày.</>}
       </p>
