@@ -10,17 +10,22 @@ const TITLES: Record<string, string> = {
   "p3-14": "Sửa xe và thay lốp", "p3-15": "Máy bay hay tàu hỏa", "p3-16": "Bánh ghi sai chữ", "p3-17": "Tìm văn phòng mới", "p3-18": "Tham quan khu vườn",
   "p3-19": "Đồng phục sai cỡ", "p3-20": "Kết quả khảo sát khách hàng", "p3-21": "Kết quả xét nghiệm", "p3-22": "Mất hợp đồng quảng cáo", "p3-23": "Đăng ký lớp chụp ảnh",
   "p3-24": "Sơ đồ chỗ ngồi", "p3-25": "Phỏng vấn xin việc", "p3-26": "Xem căn hộ",
+  "p3-27": "Trả sách trễ hạn", "p3-28": "Tìm thêm ghế", "p3-29": "Đổi chuyến bay", "p3-30": "Chai nước bị rò", "p3-31": "Cây xanh cho sảnh",
+  "p3-32": "Đường đến bảo tàng", "p3-33": "Dã ngoại công ty", "p3-34": "Máy điều hòa kêu to", "p3-35": "Tài khoản bị khóa", "p3-36": "Bảng hiệu tiệm bánh",
+  "p3-37": "Bài báo khen nhà hàng", "p3-38": "Cắt nước sáng thứ Năm", "p3-39": "Đi xem văn phòng",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
   "p4-16": "Chương trình về họp hành", "p4-17": "Hủy chuyến phà", "p4-18": "Bài nói chia tay công ty", "p4-19": "Văn phòng luật chuyển địa chỉ", "p4-20": "Ngày đầu đào tạo",
+  "p4-21": "Dẫn khách qua cầu", "p4-22": "Hết loại giấy vàng", "p4-23": "Chương trình làm vườn", "p4-24": "Cách chấm công mới", "p4-25": "Tổng đài nhà hát",
+  "p4-26": "Doanh số theo khu vực", "p4-27": "Rô-bốt lau cửa sổ", "p4-28": "Cơ trưởng thông báo", "p4-29": "Giải nhà thiết kế trẻ", "p4-30": "Sửa xe đạp",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");
 const NOT_NAMES = new Set("I I'm I'll I'd I've ID A.M P.M Web Congratulations Happy Birthday January February March April May June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(" "));
 
 /** Tên riêng: viết hoa giữa câu. Tên chỉ đứng đầu câu thì không tự nhận ra được nên ghi tay. */
-const names = new Set(["Priya", "Raj", "Sam", "Pine", "Hillside"]);
+const names = new Set(["Priya", "Raj", "Sam", "Pine", "Hillside", "Raymond", "Nora"]);
 const common = new Set<string>();
 const scan = (text: string, visit: (word: string, index: number, first: boolean) => void) => {
   let first = true;
