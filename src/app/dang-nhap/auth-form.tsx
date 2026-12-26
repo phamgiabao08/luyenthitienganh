@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Photo } from "@/components/photo";
 import { authClient } from "@/lib/auth-client";
+import type { nextPage } from "@/lib/next-page";
 
 const HOME = "/bang-dieu-khien";
 
@@ -20,8 +21,12 @@ function messageFor(error: { code?: string; status: number }) {
   }
 }
 
-export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: boolean; googleEnabled: boolean; emailEnabled: boolean }) {
+export function AuthForm({ signUp, googleEnabled, emailEnabled, next }: {
+  signUp: boolean; googleEnabled: boolean; emailEnabled: boolean; next: ReturnType<typeof nextPage>;
+}) {
   const router = useRouter();
+  const home = next?.href ?? HOME;
+  const [shown, setShown] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -37,7 +42,7 @@ export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: bool
         ? await authClient.signUp.email({ name: String(form.get("name")).trim(), email, password })
         : await authClient.signIn.email({ email, password });
       if (!result.error) {
-        router.push(HOME);
+        router.push(home);
         router.refresh();
         return;
       }
@@ -53,10 +58,10 @@ export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: bool
       <Photo eager src="/images/giao-dien/dang-nhap.webp" className="hidden h-full w-full md:block" />
       <div className="mx-auto w-full max-w-md p-6 sm:p-10">
       <h1 className="mb-6 text-3xl font-bold">{signUp ? "Tạo tài khoản" : "Đăng nhập"}</h1>
-        <p className="-mt-4 mb-6 text-muted">{signUp ? "Miễn phí. Lưu lại kết quả, câu sai và từ đã học." : "Học tiếp từ chỗ bạn đã dừng."}</p>
+        <p className="-mt-4 mb-6 text-muted">{next ? `${next.reason}${signUp ? " Tạo tài khoản miễn phí." : ""}` : signUp ? "Miễn phí. Lưu lại kết quả, câu sai và từ đã học." : "Học tiếp từ chỗ bạn đã dừng."}</p>
       {googleEnabled && (
         <button type="button" className="btn-quiet mb-6 w-full"
-          onClick={() => authClient.signIn.social({ provider: "google", callbackURL: HOME })}>
+          onClick={() => authClient.signIn.social({ provider: "google", callbackURL: home })}>
           Tiếp tục với Google
         </button>
       )}
@@ -73,9 +78,13 @@ export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: bool
         </div>
         <div>
           <label className="label" htmlFor="password">Mật khẩu</label>
-          <input className="field" id="password" name="password" type="password" required minLength={signUp ? 8 : 1}
+          <input className="field" id="password" name="password" type={shown ? "text" : "password"} required minLength={signUp ? 8 : 1}
             autoComplete={signUp ? "new-password" : "current-password"} aria-describedby={signUp ? "pw-hint" : undefined} />
-          {signUp && <p id="pw-hint" className="mt-1.5 text-sm text-muted">Ít nhất 8 ký tự.</p>}
+          {signUp && <p id="pw-hint" className="mt-1.5 text-sm text-muted">Ít nhất 8 ký tự.{!emailEnabled && " Website chưa hỗ trợ lấy lại mật khẩu, nên hãy ghi lại ở nơi an toàn."}</p>}
+          <label className="mt-1 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+            <input type="checkbox" className="size-5 accent-brand" checked={shown} onChange={(e) => setShown(e.target.checked)} />
+            Hiện mật khẩu
+          </label>
         </div>
         {signUp && (
           <p className="text-sm text-muted">Khi tạo tài khoản, bạn đồng ý với <Link href="/quyen-rieng-tu" className="underline underline-offset-4">cách website dùng dữ liệu của bạn</Link>.</p>
@@ -88,7 +97,7 @@ export function AuthForm({ signUp, googleEnabled, emailEnabled }: { signUp: bool
       {!signUp && emailEnabled && <p className="mt-4"><Link href="/quen-mat-khau" className="inline-block py-2 font-medium text-brand underline underline-offset-4">Quên mật khẩu?</Link></p>}
       <p className="mt-6 text-muted">
         {signUp ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
-        <Link href={signUp ? "/dang-nhap" : "/dang-nhap?che-do=dang-ky"}
+        <Link href={{ pathname: "/dang-nhap", query: { ...(!signUp && { "che-do": "dang-ky" }), ...(next && { tiep: next.id }) } }}
           className="inline-block py-2 font-medium text-brand underline underline-offset-4">
           {signUp ? "Đăng nhập" : "Tạo tài khoản"}
         </Link>

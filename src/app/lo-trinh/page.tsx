@@ -11,12 +11,12 @@ import { PARTS } from "@/lib/taxonomy";
 
 export const metadata: Metadata = { title: "Lộ trình của tôi" };
 
-const short = new Intl.DateTimeFormat("vi-VN", { timeZone: "UTC", day: "2-digit", month: "2-digit" });
 const weekday = new Intl.DateTimeFormat("vi-VN", { timeZone: "UTC", weekday: "long" });
-const show = (date: string) => short.format(new Date(date));
+/** "2026-12-26" thành "26/12". Bộ định dạng vi-VN cho ra "26-12", dễ đọc nhầm khi ghép hai ngày. */
+const show = (date: string) => date.slice(5, 10).split("-").reverse().join("/");
 
 export default async function PlanPage() {
-  const user = await requireUser();
+  const user = await requireUser("lo-trinh");
   const state = await planState(user.id);
   const { today, target, level, examDate } = state;
   const past = examDate !== null && examDate < today;

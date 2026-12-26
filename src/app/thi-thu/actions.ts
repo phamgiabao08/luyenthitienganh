@@ -4,14 +4,16 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { EXAM_KINDS } from "@/lib/exam";
 import { createExam, saveExam, startReading, submitExam, unfinishedExam } from "@/lib/exams";
-import { requireUser } from "@/lib/session";
+import { getUser, requireUser } from "@/lib/session";
 
 const choicesInput = z.array(z.number().int().min(0).max(3).nullable()).max(200);
 const cursorInput = z.number().int().min(0).max(200);
 type Choices = (number | null)[];
 
 export async function beginExam(form: FormData) {
-  const user = await requireUser();
+  const user = await getUser();
+  // Khách bấm vào thi thường chưa có tài khoản, nên đưa thẳng đến chỗ tạo rồi quay lại phòng thi.
+  if (!user) redirect("/dang-nhap?che-do=dang-ky&tiep=thi-thu");
   const kind = z.enum(EXAM_KINDS).safeParse(form.get("kind"));
   if (!kind.success) redirect("/thi-thu");
   // Bấm từ trang khác khi còn bài dở: về phòng chờ để chọn thi tiếp hay bỏ, thay vì xóa mất bài đó.

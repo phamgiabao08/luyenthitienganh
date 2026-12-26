@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { groups, questions as bank } from "../../scripts/bank";
 import { LESSONS } from "../content/grammar";
 import { CONFUSED_PAIRS } from "../content/confused-words";
+import { nextPage } from "./next-page";
 import { LINES, PASSAGES, pieces, translatePassage } from "../content/translations";
 import { accentOf, speakerVoice } from "../content/voices";
 import { DICTATION_SETS, lookUp } from "../content/dictation";
@@ -538,6 +539,13 @@ describe("lời báo khi triển khai lỗi", () => {
   });
 });
 
+describe("quay lại sau khi đăng nhập", () => {
+  it("chỉ nhận trang có trong danh sách", () => {
+    expect(nextPage("thi-thu")?.href).toBe("/thi-thu");
+    for (const bad of ["//evil.example", "https://evil.example", "/thi-thu", "toString", "__proto__", "", undefined, ["thi-thu"]]) expect(nextPage(bad)).toBeNull();
+  });
+});
+
 describe("bản dịch", () => {
   it("mọi bài nghe, bài đọc đều có bản dịch khớp từng đoạn", () => {
     expect([...PASSAGES.keys()].sort()).toEqual(groups.map((g) => g.key).sort());
@@ -725,6 +733,15 @@ describe("lộ trình", () => {
     expect(ids).toEqual(lessons.slice(0, ids.length).map((l) => `lesson-${l.slug}`));
     expect(ids.length).toBeGreaterThanOrEqual(30);
     for (let i = 0; i + 3 <= 20; i++) expect(days.slice(i, i + 3).some((d) => d.tasks.some((t) => t.id.startsWith("part")))).toBe(true);
+  });
+  it("người mới hôm nào vào cũng có ngay bài ngữ pháp đầu tiên, và không bị lặp hôm sau", () => {
+    for (let d = 0; d < 6; d++) {
+      const s = { ...base, today: addDays(base.today, d), start: addDays(base.today, d) };
+      const ids = [0, 1, 2, 3].flatMap((o) => dayPlan(s, o).tasks.map((t) => t.id)).filter((i) => i.startsWith("lesson"));
+      expect(ids[0]).toBe(`lesson-${lessons[0].slug}`);
+      expect(dayPlan(s, 0).tasks.map((t) => t.id)).toContain(ids[0]);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
   });
   it("tính khối lượng và tỷ lệ cần đạt", () => {
     expect(minutesNeeded({ ...base, examDate: addDays(base.today, 30) })).toBeGreaterThan(minutesNeeded(base));

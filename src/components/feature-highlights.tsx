@@ -10,7 +10,7 @@ export function FeatureHighlights() {
       <div className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
         <div>
           <h2 className="text-2xl font-bold text-balance">Biết vì sao sai, ngay sau khi nộp</h2>
-          <p className="mt-2 text-lg text-muted">Mỗi câu có lời giải bằng tiếng Việt. Phần nghe hiện cả lời thoại và cho nghe lại, chậm hoặc nhanh tùy bạn.</p>
+          <p className="mt-2 text-lg text-muted">Mỗi câu có lời giải bằng tiếng Việt. Bài nghe hiện cả lời thoại, bài nghe và bài đọc đều có bản dịch để bật khi cần.</p>
           <Link href="/luyen-tap/listening-part-3" className="btn-quiet mt-4">Làm thử một bài nghe</Link>
         </div>
         <figure className="rounded-2xl border border-line bg-page p-5 shadow-sm">

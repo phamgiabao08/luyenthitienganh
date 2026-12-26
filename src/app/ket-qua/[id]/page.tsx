@@ -53,7 +53,7 @@ export default async function ResultPage({ params }: PageProps<"/ket-qua/[id]">)
       )}
 
       <section className="mt-10">
-        <h2 className="mb-3 text-xl font-bold">Theo từng nhãn</h2>
+        <h2 className="mb-3 text-xl font-bold">Theo từng dạng câu</h2>
         <ul className="divide-y divide-line rounded-2xl border border-line bg-paper">
           {byTag.map((t) => {
             const tagLevel = partLevel(t.right, t.total);

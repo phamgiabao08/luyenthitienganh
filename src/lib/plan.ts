@@ -154,8 +154,11 @@ export function dayPlan(s: PlanState, offset: number): Day {
     return partTask(s, ranked[Math.floor(n / 2) % Math.min(2, ranked.length)], today);
   });
   const queue = today && s.done.lesson ? [s.done.lesson, ...s.lessonsLeft] : s.lessonsLeft;
-  const lessonDay = isLessonDay(date, phase);
-  const nth = Array.from({ length: offset }, (_, k) => addDays(s.today, k)).filter((d) => isLessonDay(d, phaseOn(d))).length;
+  // Người chưa luyện phần nào thì bắt đầu bằng ngữ pháp ngay hôm nay, thay vì gặp ngay câu hỏi thi.
+  const newcomer = !Object.keys(s.parts).length;
+  const learns = (d: string) => isLessonDay(d, phaseOn(d)) || (newcomer && d === s.today && phaseOn(d) === "foundation");
+  const lessonDay = learns(date);
+  const nth = Array.from({ length: offset }, (_, k) => addDays(s.today, k)).filter(learns).length;
   const next = lessonDay ? queue[nth] : undefined;
   const lesson: Task | null = next
     ? { id: `lesson-${next.slug}`, href: `/ngu-phap/${next.slug}`, title: `Ngữ pháp: ${next.title}`, minutes: 15, reason: next.goal, done: today && s.done.lesson?.slug === next.slug }

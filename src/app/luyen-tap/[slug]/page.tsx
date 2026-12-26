@@ -31,8 +31,11 @@ export default async function PartPage({ params }: Props) {
       <h1 className="mt-4 text-3xl font-bold">{part.skill} {part.name}</h1>
       <p className="mt-2 text-muted">{part.summary}</p>
       {part.optionCount > 0 && total > 0 && <StartForm part={id} total={total} />}
+      {part.optionCount > 0 && (
+        <p className="mt-6">Chưa quen phần này? <Link href={`/chien-thuat#part-${id.at(-1)}`} className="text-brand underline underline-offset-4">Xem cách làm và bẫy hay gặp</Link></p>
+      )}
       {(id === "listening_3" || id === "listening_4") && (
-        <p className="mt-6">Muốn nghe kỹ từng câu? <Link href={`/chep-chinh-ta#part-${id.at(-1)}`} className="text-brand underline underline-offset-4">Chép chính tả các bài này</Link></p>
+        <p className="mt-3">Muốn nghe kỹ từng câu? <Link href={`/chep-chinh-ta#part-${id.at(-1)}`} className="text-brand underline underline-offset-4">Chép chính tả các bài này</Link></p>
       )}
       {items.length > 0 && (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

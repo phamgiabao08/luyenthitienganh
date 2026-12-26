@@ -146,14 +146,14 @@ function SentenceCard({ sentence, level, first, last, onAnswer, onNext }: {
       {!outcome ? (
         <form ref={form} onSubmit={submit} className="mt-5">
           {filling ? (
-            <p lang="en" className="text-lg leading-[3.25rem]">
+            <p lang="en" className="text-lg leading-[3.75rem]">
               {tokens.map((t, i) => {
                 if (!sentence.blanks.includes(i)) return <span key={i}>{t.show} </span>;
                 const [, before, after] = t.show.match(/^([^A-Za-z0-9]*).*?([^A-Za-z0-9]*)$/)!;
                 return (
                   <span key={i} className="whitespace-nowrap">{before}
                     <input {...inputProps} maxLength={30} aria-label={`Chỗ trống ${sentence.blanks.indexOf(i) + 1}`} value={blanks[i] ?? ""} onChange={(e) => setBlanks({ ...blanks, [i]: e.target.value })}
-                      style={{ width: `${Math.max(5, t.parts[0].length + 3)}ch` }} className="min-h-11 rounded-lg border border-field bg-paper px-2 text-center font-semibold" />
+                      style={{ width: `${Math.max(5, t.parts[0].length + 3)}ch` }} className="h-11 rounded-lg border border-field bg-paper px-2 text-center font-semibold" />
                     {after} </span>
                 );
               })}

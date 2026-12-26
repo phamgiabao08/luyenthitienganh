@@ -33,6 +33,16 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
           <Link href={`/thi-thu/${current.id}`} className="btn mt-4">Thi tiếp</Link>
         </section>
       )}
+      {!user && (
+        <section className="mt-6 rounded-2xl bg-select p-5 sm:p-6">
+          <h2 className="text-lg font-bold">Bài thi dài nên cần tài khoản để lưu bài giữa chừng</h2>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Link href="/dang-nhap?che-do=dang-ky&tiep=thi-thu" className="btn">Tạo tài khoản miễn phí</Link>
+            <Link href="/dang-nhap?tiep=thi-thu" className="btn-quiet">Đăng nhập</Link>
+          </div>
+          <p className="mt-4">Chưa muốn tạo tài khoản? <Link href="/luyen-tap/reading-part-5" className="font-medium text-brand underline underline-offset-4">Làm thử 5 câu Part 5</Link></p>
+        </section>
+      )}
       <section className="mt-8">
         <h2 className="text-xl font-bold">Trước khi thi</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
@@ -43,11 +53,7 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
           <li>Lỡ mất mạng hoặc tắt trang, câu đã chọn vẫn được giữ, nhưng đồng hồ Reading vẫn chạy.</li>
         </ul>
       </section>
-      {user ? (
-        <section className="mt-8"><h2 className="mb-4 text-xl font-bold">Chọn bài thi</h2><ExamCards lobby /></section>
-      ) : (
-        <p className="mt-6 rounded-xl bg-wash p-5">Bài thi dài nên cần tài khoản để lưu bài giữa chừng.<br /><Link href="/dang-nhap" className="btn mt-3">Đăng nhập để thi</Link></p>
-      )}
+      <section className="mt-8"><h2 className="mb-4 text-xl font-bold">{user ? "Chọn bài thi" : "Các bài thi"}</h2><ExamCards lobby /></section>
       {history.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-3 text-xl font-bold">Các lần đã thi</h2>
