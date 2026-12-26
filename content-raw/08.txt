@@ -1,0 +1,239 @@
+diagnostic|adj|c|để chẩn đoán|The car went through a diagnostic test.|Chiếc xe được kiểm tra chẩn đoán.|a diagnostic test
+applicable|adj|n|có thể áp dụng|Write "none" if the question is not applicable.|Ghi "không" nếu câu hỏi không áp dụng.|where applicable
+homework|n|j|bài tập về nhà|I have to finish my homework tonight.|Tối nay tôi phải làm xong bài tập.|do homework
+facilitate|v|k|tạo điều kiện, làm dễ dàng|Good signs facilitate movement in the station.|Biển báo tốt giúp đi lại trong ga dễ dàng.|facilitate a discussion
+photocopier|n|o|máy photocopy|The photocopier is next to the elevator.|Máy photocopy ở cạnh thang máy.|use the photocopier
+substantially|adv|g|đáng kể|Costs have fallen substantially.|Chi phí đã giảm đáng kể.|substantially higher
+thorough|adj|k|kỹ lưỡng|The doctor did a thorough check.|Bác sĩ khám kỹ lưỡng.|a thorough search
+bookstore|n|f|hiệu sách|The bookstore has a small café.|Hiệu sách có quán cà phê nhỏ.|an online bookstore
+favorable|adj|u|thuận lợi, tốt|The hotel received favorable reviews.|Khách sạn nhận được đánh giá tốt.|favorable terms
+painter|n|p|họa sĩ; thợ sơn|The painter will start with the kitchen.|Thợ sơn sẽ bắt đầu từ bếp.|a house painter
+sue|v|n|kiện|He threatened to sue the company.|Anh ta dọa kiện công ty.|sue for damages
+stack|n|h|chồng|There is a stack of plates on the shelf.|Trên kệ có một chồng đĩa.|a stack of papers
+salesperson|n|f|nhân viên bán hàng|The salesperson showed us three models.|Nhân viên bán hàng cho chúng tôi xem ba mẫu.|a friendly salesperson
+soar|v|t|tăng vọt; bay vút|Prices soar before the holidays.|Giá tăng vọt trước kỳ nghỉ lễ.|soar to
+omit|v|s|bỏ sót, lược bỏ|Do not omit any details.|Đừng bỏ sót chi tiết nào.|omit from
+spite|n|y|(in spite of) mặc dù|In spite of the cold, they swam in the lake.|Mặc dù lạnh, họ vẫn bơi trong hồ.|in spite of
+cab|n|h|xe taxi|Let's share a cab to the airport.|Mình đi chung taxi ra sân bay nhé.|call a cab
+photography|n|p|nhiếp ảnh|She teaches photography on weekends.|Cô ấy dạy nhiếp ảnh vào cuối tuần.|a photography class
+usage|n|o|sự sử dụng, cách dùng|Water usage is higher in summer.|Mùa hè lượng nước dùng nhiều hơn.|data usage
+economically|adv|m|về mặt kinh tế; tiết kiệm|The region is economically strong.|Vùng này mạnh về kinh tế.|economically important
+proficiency|n|j|sự thành thạo|The job requires proficiency in English.|Công việc yêu cầu thành thạo tiếng Anh.|language proficiency
+basketball|n|q|bóng rổ|They play basketball in the gym.|Họ chơi bóng rổ trong nhà thi đấu.|a basketball court
+pet|n|i|thú cưng|Do you have a pet?|Bạn có nuôi thú cưng không?|a pet shop
+elevate|v|t|nâng lên|Elevate your foot to reduce the pain.|Kê cao chân để giảm đau.|elevate to
+textbook|n|j|sách giáo khoa|Open your textbook to page thirty.|Mở sách giáo khoa trang ba mươi.|a history textbook
+conductor|n|h|người soát vé; nhạc trưởng|The conductor checked our tickets.|Người soát vé kiểm tra vé của chúng tôi.|the train conductor
+embed|v|o|nhúng, gắn vào|You can embed a video in the page.|Bạn có thể nhúng video vào trang.|embed in
+intern|n|k|thực tập sinh|The intern will start on Monday.|Thực tập sinh bắt đầu làm từ thứ Hai.|a summer intern
+semester|n|j|học kỳ|The semester ends in December.|Học kỳ kết thúc vào tháng 12.|the fall semester
+congratulation|n|b|lời chúc mừng|A card of congratulation was sent to the winner.|Một tấm thiệp chúc mừng được gửi đến người thắng.|congratulations on
+optional|adj|g|không bắt buộc|The tour of the garden is optional.|Tham quan vườn là tùy chọn.|optional extras
+downturn|n|m|sự suy giảm|The downturn hurt small hotels.|Đợt suy giảm ảnh hưởng xấu đến khách sạn nhỏ.|an economic downturn
+erase|v|o|xóa|Please erase the board after class.|Vui lòng xóa bảng sau giờ học.|erase a file
+disposal|n|d|sự vứt bỏ, xử lý|The city handles the disposal of old furniture.|Thành phố lo xử lý đồ nội thất cũ.|waste disposal
+soup|n|e|súp|The soup of the day is tomato.|Súp hôm nay là súp cà chua.|chicken soup
+ethics|n|x|đạo đức|All staff take a course in business ethics.|Mọi nhân viên học một khóa đạo đức kinh doanh.|a code of ethics
+wallet|n|f|cái ví|I left my wallet at home.|Tôi để quên ví ở nhà.|a leather wallet
+evident|adj|u|rõ ràng, hiển nhiên|It was evident that she was tired.|Rõ ràng cô ấy đã mệt.|clearly evident
+casual|adj|f|thường ngày, thoải mái|Casual clothes are fine for the party.|Mặc thoải mái đến bữa tiệc là được.|casual Friday
+violate|v|n|vi phạm|Drivers who violate the rule must pay a fine.|Tài xế vi phạm quy định phải nộp phạt.|violate the law
+popularity|n|p|sự phổ biến|The game quickly gained popularity.|Trò chơi nhanh chóng trở nên phổ biến.|grow in popularity
+reluctant|adj|b|miễn cưỡng|He was reluctant to leave his job.|Anh ấy miễn cưỡng nghỉ việc.|reluctant to
+faculty|n|j|khoa; ban giảng viên|The faculty meets once a month.|Ban giảng viên họp mỗi tháng một lần.|a faculty member
+housekeeper|n|d|người dọn phòng, quản gia|The housekeeper left fresh towels.|Người dọn phòng để lại khăn sạch.|a hotel housekeeper
+knowledgeable|adj|j|am hiểu|Our guide was very knowledgeable.|Hướng dẫn viên của chúng tôi rất am hiểu.|knowledgeable about
+organizer|n|k|người tổ chức|The organizer thanked the volunteers.|Người tổ chức cảm ơn tình nguyện viên.|an event organizer
+subscriber|n|p|người đăng ký dài hạn|Each subscriber receives a monthly magazine.|Mỗi người đăng ký nhận tạp chí hằng tháng.|a new subscriber
+booklet|n|p|sách mỏng|The booklet explains how to use the oven.|Cuốn sách nhỏ giải thích cách dùng lò.|an instruction booklet
+copyright|n|n|bản quyền|The copyright belongs to the author.|Bản quyền thuộc về tác giả.|copyright law
+packet|n|d|gói nhỏ|Add one packet of sugar.|Cho thêm một gói đường.|a packet of seeds
+formally|adv|n|một cách chính thức|The hotel was formally opened in May.|Khách sạn chính thức khai trương vào tháng 5.|dress formally
+forum|n|s|diễn đàn|Post your question on our online forum.|Đăng câu hỏi lên diễn đàn của chúng tôi.|an online forum
+desirable|adj|u|đáng mong muốn|Experience is desirable but not necessary.|Có kinh nghiệm thì tốt nhưng không bắt buộc.|highly desirable
+auto|n|h|ô tô|He works in an auto repair shop.|Anh ấy làm ở tiệm sửa ô tô.|auto parts
+deduction|n|m|khoản khấu trừ|The deduction appears on your pay slip.|Khoản khấu trừ ghi trên phiếu lương.|a tax deduction
+economical|adj|m|tiết kiệm|This small car is very economical.|Chiếc xe nhỏ này rất tiết kiệm.|economical to run
+simplify|v|t|đơn giản hóa|The new form will simplify the process.|Mẫu đơn mới sẽ đơn giản hóa quy trình.|simplify a task
+pant|n|f|(thường dùng pants) quần dài|One pant leg was wet.|Một ống quần bị ướt.|a pair of pants
+ongoing|adj|g|đang diễn ra|The repairs are ongoing.|Việc sửa chữa vẫn đang tiến hành.|an ongoing project
+administrator|n|k|quản trị viên|Contact the system administrator for a new password.|Liên hệ quản trị viên hệ thống để lấy mật khẩu mới.|a hospital administrator
+cancellation|n|l|sự hủy|There is no fee for cancellation.|Không tính phí khi hủy.|a cancellation fee
+distributor|n|l|nhà phân phối|We signed a contract with a distributor in Chile.|Chúng tôi ký hợp đồng với nhà phân phối ở Chile.|a local distributor
+gram|n|g|gam|The recipe calls for one gram of salt.|Công thức cần một gam muối.|per gram
+merit|n|y|giá trị, công trạng|Promotion is based on merit.|Thăng chức dựa trên năng lực.|on merit
+jet|n|h|máy bay phản lực|The team traveled by private jet.|Đội đi bằng máy bay riêng.|jet lag
+realistic|adj|u|thực tế|Set a realistic goal.|Đặt mục tiêu thực tế.|a realistic price
+trash|n|d|rác|Please take out the trash.|Vui lòng đổ rác.|a trash can
+windy|adj|i|có gió|It is too windy to eat outside.|Gió quá nên không ăn ngoài trời được.|a windy day
+merchant|n|l|thương nhân|The merchant sold tea and spices.|Người lái buôn bán trà và gia vị.|a wine merchant
+instruct|v|s|chỉ dẫn|The guide will instruct you on safety.|Người hướng dẫn sẽ chỉ dẫn bạn về an toàn.|instruct someone to
+luncheon|n|e|tiệc trưa|The awards luncheon starts at noon.|Tiệc trưa trao giải bắt đầu lúc 12 giờ.|a luncheon meeting
+overview|n|s|cái nhìn tổng quan|She gave an overview of the project.|Cô ấy trình bày tổng quan dự án.|a brief overview
+informal|adj|b|thân mật, không trang trọng|It was an informal meeting over coffee.|Đó là cuộc gặp thân mật bên ly cà phê.|informal dress
+accomplishment|n|k|thành tựu|Learning to swim was a big accomplishment.|Học được bơi là một thành tựu lớn.|a great accomplishment
+expiration|n|g|sự hết hạn|Check the expiration date on the milk.|Kiểm tra hạn dùng của sữa.|expiration date
+optimistic|adj|b|lạc quan|We are optimistic about next year.|Chúng tôi lạc quan về năm tới.|optimistic about
+reliability|n|u|độ tin cậy|The car is known for its reliability.|Chiếc xe nổi tiếng bền bỉ.|product reliability
+nap|n|c|giấc ngủ ngắn|I took a nap after lunch.|Tôi chợp mắt sau bữa trưa.|take a nap
+sender|n|s|người gửi|The package was returned to the sender.|Gói hàng được trả lại người gửi.|return to sender
+vacuum|v|d|hút bụi|Please vacuum the carpet on Friday.|Vui lòng hút bụi thảm vào thứ Sáu.|a vacuum cleaner
+traditionally|adv|p|theo truyền thống|Rice is traditionally served with this dish.|Theo truyền thống món này ăn với cơm.|traditionally used
+yearly|adj|g|hằng năm|The yearly fee includes insurance.|Phí hằng năm đã gồm bảo hiểm.|a yearly event
+appreciation|n|b|sự cảm kích|Please accept this gift as a sign of our appreciation.|Xin nhận món quà này thay lời cảm ơn của chúng tôi.|in appreciation of
+cargo|n|h|hàng hóa (chở)|The ship carries cargo and passengers.|Con tàu chở hàng và hành khách.|a cargo ship
+cooperate|v|x|hợp tác|The two schools cooperate on research.|Hai trường hợp tác nghiên cứu.|cooperate with
+distract|v|s|làm xao nhãng|Phones distract drivers.|Điện thoại làm tài xế xao nhãng.|distract from
+exemption|n|n|sự miễn trừ|Students can apply for a fee exemption.|Sinh viên có thể xin miễn phí.|a tax exemption
+hourly|adj|g|theo giờ|The hourly rate is fifteen dollars.|Mức giá theo giờ là mười lăm đô la.|hourly pay
+mechanical|adj|o|thuộc cơ khí|The flight was delayed by a mechanical problem.|Chuyến bay trễ vì lỗi kỹ thuật.|a mechanical engineer
+mislead|v|s|gây hiểu lầm|The ad may mislead customers.|Quảng cáo có thể làm khách hiểu lầm.|mislead the public
+attorney|n|n|luật sư|Her attorney read the contract.|Luật sư của cô ấy đọc hợp đồng.|a defense attorney
+scholarship|n|j|học bổng|He won a scholarship to study abroad.|Anh ấy giành học bổng du học.|a full scholarship
+induction|n|k|buổi giới thiệu cho nhân viên mới|All new staff attend an induction.|Mọi nhân viên mới dự buổi giới thiệu.|an induction course
+boardroom|n|k|phòng họp ban giám đốc|The meeting is in the boardroom.|Cuộc họp ở phòng họp ban giám đốc.|a boardroom table
+caterer|n|e|người cung cấp dịch vụ ăn uống|The caterer will bring the food at five.|Bên phục vụ tiệc sẽ mang đồ ăn đến lúc năm giờ.|a wedding caterer
+influential|adj|x|có ảnh hưởng|She is an influential writer.|Bà ấy là nhà văn có ảnh hưởng.|highly influential
+outdated|adj|o|lỗi thời|This map is outdated.|Bản đồ này lỗi thời rồi.|outdated equipment
+postcard|n|s|bưu thiếp|Send me a postcard from Rome.|Gửi cho tôi một bưu thiếp từ Rome nhé.|a picture postcard
+revision|n|s|sự sửa đổi|The plan needs some revision.|Kế hoạch cần sửa đôi chỗ.|under revision
+assurance|n|s|sự đảm bảo|He gave his assurance that the work would be done.|Anh ấy cam đoan công việc sẽ xong.|quality assurance
+yen|n|m|đồng yên|The price is shown in yen.|Giá ghi bằng đồng yên.|Japanese yen
+tomato|n|e|cà chua|Add a slice of tomato to the sandwich.|Thêm một lát cà chua vào bánh.|tomato sauce
+integral|adj|y|không thể thiếu|Music is an integral part of the festival.|Âm nhạc là phần không thể thiếu của lễ hội.|an integral part
+excessive|adj|g|quá mức|Excessive speed caused the accident.|Tốc độ quá mức gây ra tai nạn.|excessive noise
+anytime|adv|g|bất cứ lúc nào|You can call me anytime.|Bạn có thể gọi tôi bất cứ lúc nào.|anytime soon
+badge|n|k|thẻ tên, phù hiệu|Visitors must wear a badge.|Khách phải đeo thẻ.|a name badge
+brake|n|h|phanh|He pressed the brake to stop the car.|Anh ấy đạp phanh để dừng xe.|the hand brake
+coordinator|n|k|điều phối viên|She is the coordinator of the summer program.|Cô ấy là điều phối viên chương trình hè.|a project coordinator
+interfere|v|x|can thiệp, cản trở|Noise can interfere with your sleep.|Tiếng ồn có thể cản trở giấc ngủ.|interfere with
+equip|v|o|trang bị|They plan to equip every room with a screen.|Họ định trang bị màn hình cho mọi phòng.|be equipped with
+graphic|adj|p|thuộc đồ họa|He works as a graphic designer.|Anh ấy là nhà thiết kế đồ họa.|graphic design
+inexperience|n|k|sự thiếu kinh nghiệm|His mistakes come from inexperience.|Lỗi của anh ấy là do thiếu kinh nghiệm.|lack and inexperience
+lengthy|adj|g|dài dòng, kéo dài|After a lengthy discussion, they agreed.|Sau cuộc thảo luận dài, họ đồng ý.|a lengthy process
+librarian|n|j|thủ thư|Ask the librarian for help.|Hãy nhờ thủ thư giúp.|a school librarian
+meantime|n|g|trong lúc đó|In the meantime, please take a seat.|Trong lúc chờ, mời bạn ngồi.|in the meantime
+performer|n|p|người biểu diễn|The performer bowed to the audience.|Người biểu diễn cúi chào khán giả.|a street performer
+irrelevant|adj|y|không liên quan|That detail is irrelevant.|Chi tiết đó không liên quan.|irrelevant to
+pizza|n|e|bánh pizza|We ordered a large pizza.|Chúng tôi gọi một pizza cỡ lớn.|a slice of pizza
+jazz|n|p|nhạc jazz|A jazz band plays here on Fridays.|Thứ Sáu có ban nhạc jazz chơi ở đây.|jazz music
+reviewer|n|p|người đánh giá|One reviewer called it the best café in town.|Một người đánh giá gọi đây là quán cà phê ngon nhất thị trấn.|a book reviewer
+junior|adj|k|cấp dưới, trẻ hơn|He started as a junior clerk.|Anh ấy bắt đầu là nhân viên cấp thấp.|junior staff
+translation|n|s|bản dịch|The translation will be ready tomorrow.|Bản dịch sẽ xong vào ngày mai.|an English translation
+unexpected|adj|b|bất ngờ|We had an unexpected visitor.|Chúng tôi có vị khách bất ngờ.|an unexpected delay
+unfamiliar|adj|b|không quen thuộc|I am unfamiliar with this area.|Tôi không quen khu này.|unfamiliar with
+kilometer|n|g|ki-lô-mét|The hotel is one kilometer from the beach.|Khách sạn cách biển một ki-lô-mét.|per kilometer
+actress|n|p|nữ diễn viên|The actress signed photos for her fans.|Nữ diễn viên ký ảnh tặng người hâm mộ.|a stage actress
+alternate|adj|g|xen kẽ; thay thế|Drivers should take an alternate route.|Tài xế nên đi đường khác.|on alternate days
+layout|n|h|cách bố trí|I like the layout of this office.|Tôi thích cách bố trí văn phòng này.|page layout
+congratulate|v|b|chúc mừng|I would like to congratulate the winners.|Tôi xin chúc mừng những người thắng cuộc.|congratulate someone on
+lecturer|n|j|giảng viên|The lecturer posts her notes online.|Giảng viên đăng bài giảng lên mạng.|a guest lecturer
+purse|n|f|ví, túi xách nữ|She keeps her keys in her purse.|Cô ấy để chìa khóa trong túi xách.|a leather purse
+rearrange|v|r|sắp xếp lại|We need to rearrange the chairs.|Chúng ta cần xếp lại ghế.|rearrange a meeting
+reopen|v|l|mở cửa trở lại|The pool will reopen in May.|Hồ bơi sẽ mở lại vào tháng 5.|reopen to the public
+soap|n|d|xà phòng|Wash your hands with soap.|Rửa tay bằng xà phòng.|a bar of soap
+lifetime|n|g|cả đời|It was the trip of a lifetime.|Đó là chuyến đi để đời.|a lifetime guarantee
+likewise|adv|v|tương tự như vậy|The food was great, and the service was likewise excellent.|Đồ ăn ngon, và dịch vụ cũng tuyệt như vậy.|do likewise
+willingness|n|b|sự sẵn lòng|We value a willingness to learn.|Chúng tôi coi trọng tinh thần ham học.|willingness to
+tempt|v|b|lôi cuốn, cám dỗ|Can I tempt you with some cake?|Tôi mời bạn chút bánh được không?|tempt someone to
+considerably|adv|g|đáng kể|The new route is considerably shorter.|Tuyến đường mới ngắn hơn đáng kể.|vary considerably
+liter|n|g|lít|One liter of water is enough.|Một lít nước là đủ.|per liter
+hobby|n|q|sở thích|Gardening is a popular hobby.|Làm vườn là sở thích phổ biến.|take up a hobby
+microscope|n|w|kính hiển vi|Look at the leaf under the microscope.|Nhìn chiếc lá dưới kính hiển vi.|under a microscope
+stimulus|n|m|sự kích thích|Lower taxes were a stimulus to trade.|Thuế thấp là động lực cho thương mại.|a stimulus package
+newsstand|n|f|quầy báo|I bought a map at the newsstand.|Tôi mua bản đồ ở quầy báo.|a corner newsstand
+rack|n|d|giá, kệ|Put your bag on the rack.|Đặt túi của bạn lên giá.|a luggage rack
+flaw|n|y|khiếm khuyết|There is a flaw in the design.|Thiết kế có một khiếm khuyết.|a serious flaw
+remodel|v|d|sửa sang lại|They plan to remodel the kitchen.|Họ định sửa sang lại bếp.|remodel a store
+outlook|n|m|triển vọng|The outlook for tourism is good.|Triển vọng du lịch rất tốt.|a positive outlook
+tunnel|n|h|đường hầm|The train goes through a long tunnel.|Tàu đi qua một đường hầm dài.|a road tunnel
+unlimited|adj|g|không giới hạn|This plan includes unlimited calls.|Gói này gồm gọi không giới hạn.|unlimited access
+opt|v|s|chọn|Most guests opt for the buffet.|Phần lớn khách chọn tiệc tự chọn.|opt for
+zoo|n|q|sở thú|The children fed the goats at the zoo.|Bọn trẻ cho dê ăn ở sở thú.|a trip to the zoo
+alert|n|n|cảnh báo|You will get an alert on your phone.|Bạn sẽ nhận được cảnh báo trên điện thoại.|a weather alert
+auditorium|n|p|khán phòng|The auditorium holds five hundred people.|Khán phòng chứa năm trăm người.|the school auditorium
+rumor|n|s|tin đồn|There is a rumor that the store will close.|Có tin đồn cửa hàng sẽ đóng cửa.|spread a rumor
+graduation|n|j|lễ tốt nghiệp|Her family came to her graduation.|Gia đình đến dự lễ tốt nghiệp của cô ấy.|graduation ceremony
+meaningful|adj|y|có ý nghĩa|She wants to do meaningful work.|Cô ấy muốn làm công việc có ý nghĩa.|a meaningful gift
+icy|adj|i|đóng băng, lạnh giá|Drive slowly on icy roads.|Lái chậm trên đường đóng băng.|an icy wind
+irregular|adj|g|không đều|He works irregular hours.|Anh ấy làm việc giờ giấc không đều.|an irregular verb
+login|n|o|sự đăng nhập|Your login name is your e-mail address.|Tên đăng nhập là địa chỉ email của bạn.|a login page
+pharmaceutical|adj|c|thuộc dược phẩm|She works for a pharmaceutical company.|Cô ấy làm cho một công ty dược.|the pharmaceutical industry
+administer|v|k|quản lý; cho dùng (thuốc)|A nurse will administer the medicine.|Y tá sẽ cho dùng thuốc.|administer a test
+mineral|n|w|khoáng chất|Milk contains more than one mineral.|Sữa chứa nhiều hơn một khoáng chất.|mineral water
+motorcycle|n|h|xe máy|He rides a motorcycle to work.|Anh ấy đi xe máy đi làm.|a motorcycle helmet
+memorize|v|j|học thuộc|Try to memorize ten words a day.|Cố học thuộc mười từ mỗi ngày.|memorize a number
+planner|n|k|người lập kế hoạch; sổ kế hoạch|The wedding planner chose the flowers.|Người tổ chức đám cưới chọn hoa.|a city planner
+messenger|n|s|người đưa tin|A messenger delivered the documents.|Người đưa tin đã giao tài liệu.|by messenger
+recruiter|n|k|người tuyển dụng|The recruiter called me this morning.|Sáng nay người tuyển dụng gọi cho tôi.|a job recruiter
+remainder|n|g|phần còn lại|Pay the remainder on delivery.|Trả phần còn lại khi nhận hàng.|the remainder of
+steadily|adv|g|đều đặn|Sales have grown steadily.|Doanh số tăng đều.|rise steadily
+certification|n|k|chứng chỉ|She has a certification in first aid.|Cô ấy có chứng chỉ sơ cứu.|professional certification
+engagement|n|a|sự đính hôn; cuộc hẹn|They announced their engagement.|Họ thông báo đính hôn.|a prior engagement
+dislike|v|b|không thích|I dislike crowded places.|Tôi không thích nơi đông người.|likes and dislikes
+downstairs|adv|h|ở tầng dưới|The laundry room is downstairs.|Phòng giặt ở tầng dưới.|go downstairs
+modification|n|t|sự sửa đổi|The design needs a small modification.|Thiết kế cần sửa một chút.|make a modification
+jam|n|e|mứt; sự kẹt|She spread jam on her toast.|Cô ấy phết mứt lên bánh mì.|a traffic jam
+reproduce|v|p|sao chép; sinh sản|Do not reproduce this photo without permission.|Không sao chép ảnh này khi chưa được phép.|reproduce a document
+nail|n|d|cái đinh; móng tay|Hang the picture on that nail.|Treo bức tranh lên cái đinh kia.|nail polish
+sleeve|n|f|tay áo|There is a stain on your sleeve.|Tay áo của bạn có vết bẩn.|a long sleeve
+unsure|adj|b|không chắc|I am unsure about the size.|Tôi không chắc về cỡ.|unsure of
+upstairs|adv|h|ở tầng trên|The bedrooms are upstairs.|Phòng ngủ ở tầng trên.|go upstairs
+verbal|adj|s|bằng lời nói|We had only a verbal agreement.|Chúng tôi chỉ có thỏa thuận miệng.|verbal skills
+wildlife|n|i|động vật hoang dã|The park protects local wildlife.|Công viên bảo vệ động vật hoang dã địa phương.|a wildlife park
+absent|adj|k|vắng mặt|Two students were absent today.|Hôm nay hai học sinh vắng mặt.|absent from
+oblige|v|n|bắt buộc; giúp đỡ|The contract does not oblige you to buy.|Hợp đồng không bắt buộc bạn mua.|be obliged to
+apprentice|n|k|người học việc|He began as an apprentice in a bakery.|Anh ấy khởi đầu là thợ học việc ở tiệm bánh.|an apprentice chef
+colorful|adj|u|nhiều màu sắc|The market is full of colorful fruit.|Khu chợ đầy trái cây nhiều màu.|a colorful dress
+costume|n|p|trang phục (biểu diễn)|Each dancer wears a bright costume.|Mỗi vũ công mặc trang phục rực rỡ.|a national costume
+neat|adj|u|gọn gàng|Her desk is always neat.|Bàn của cô ấy luôn gọn gàng.|neat and clean
+editorial|adj|p|thuộc biên tập|She joined the editorial team.|Cô ấy vào nhóm biên tập.|an editorial assistant
+gasoline|n|h|xăng|Gasoline prices rose again.|Giá xăng lại tăng.|a gallon of gasoline
+inappropriate|adj|n|không phù hợp|Shorts are inappropriate for the office.|Quần soóc không phù hợp ở văn phòng.|inappropriate behavior
+subsidize|v|m|trợ cấp|The city will subsidize bus tickets.|Thành phố sẽ trợ giá vé xe buýt.|subsidize the cost
+lunchtime|n|g|giờ ăn trưa|The bank is busy at lunchtime.|Ngân hàng đông vào giờ ăn trưa.|at lunchtime
+plausible|adj|s|hợp lý, đáng tin|His story sounds plausible.|Câu chuyện của anh ấy nghe hợp lý.|a plausible reason
+transmission|n|o|sự truyền; hộp số|The storm stopped the radio transmission.|Cơn bão làm gián đoạn truyền sóng.|data transmission
+adhere|v|n|tuân thủ; dính|All guests must adhere to the rules.|Mọi khách phải tuân thủ quy định.|adhere to
+timely|adj|g|kịp thời|Thank you for your timely reply.|Cảm ơn bạn đã trả lời kịp thời.|in a timely manner
+occurrence|n|t|sự việc xảy ra|Snow is a rare occurrence here.|Ở đây tuyết hiếm khi rơi.|a common occurrence
+fasten|v|r|thắt, buộc chặt|Please fasten your seat belt.|Vui lòng thắt dây an toàn.|fasten to
+harmful|adj|c|có hại|Too much sun is harmful to the skin.|Nắng quá nhiều có hại cho da.|harmful to
+documentation|n|k|tài liệu, giấy tờ|Please send us the required documentation.|Vui lòng gửi cho chúng tôi giấy tờ cần thiết.|supporting documentation
+institute|n|j|viện, học viện|She studies at a language institute.|Cô ấy học ở một viện ngôn ngữ.|a research institute
+poorly|adv|u|kém|The event was poorly organized.|Sự kiện được tổ chức kém.|poorly paid
+kit|n|d|bộ dụng cụ|There is a first-aid kit in the kitchen.|Có bộ sơ cứu trong bếp.|a tool kit
+recreational|adj|q|để giải trí|The lake is popular for recreational fishing.|Hồ này được ưa chuộng để câu cá giải trí.|recreational activities
+rehearse|v|p|diễn tập|Rehearse your speech before the big day.|Tập bài phát biểu trước ngày quan trọng.|rehearse a play
+removal|n|r|sự loại bỏ|Snow removal began at dawn.|Việc dọn tuyết bắt đầu từ sáng sớm.|stain removal
+satisfactory|adj|u|đạt yêu cầu|The test results were satisfactory.|Kết quả kiểm tra đạt yêu cầu.|a satisfactory answer
+unnecessary|adj|u|không cần thiết|Avoid unnecessary travel in the storm.|Tránh đi lại không cần thiết khi có bão.|an unnecessary expense
+accordingly|adv|v|theo đó, cho phù hợp|The weather may change, so dress accordingly.|Thời tiết có thể đổi, hãy ăn mặc phù hợp.|act accordingly
+subtract|v|m|trừ đi|Subtract the discount from the total.|Trừ tiền giảm giá khỏi tổng.|subtract from
+beforehand|adv|g|trước|Please call beforehand to book a table.|Vui lòng gọi trước để đặt bàn.|pay beforehand
+partially|adv|g|một phần|The road is partially open.|Con đường mở một phần.|partially completed
+documentary|n|p|phim tài liệu|We watched a documentary about whales.|Chúng tôi xem phim tài liệu về cá voi.|a television documentary
+earthquake|n|i|động đất|The building can survive an earthquake.|Tòa nhà chịu được động đất.|a strong earthquake
+generic|adj|l|chung; không có thương hiệu|The generic medicine is cheaper.|Thuốc không thương hiệu rẻ hơn.|a generic brand
+periodically|adv|g|định kỳ|The filter should be changed periodically.|Bộ lọc nên được thay định kỳ.|check periodically
+pie|n|e|bánh nướng nhân|She made an apple pie.|Cô ấy làm bánh táo.|a pie chart
+plug|n|o|phích cắm|Pull out the plug before you clean the machine.|Rút phích cắm trước khi lau máy.|plug in
+recruitment|n|k|sự tuyển dụng|Recruitment begins in January.|Việc tuyển dụng bắt đầu vào tháng 1.|a recruitment agency
+referee|n|q|trọng tài; người giới thiệu|The referee stopped the game.|Trọng tài dừng trận đấu.|a football referee
+physics|n|w|vật lý|He has a degree in physics.|Anh ấy có bằng vật lý.|a physics teacher
+referral|n|k|sự giới thiệu|You need a referral from your doctor.|Bạn cần giấy giới thiệu của bác sĩ.|a customer referral
+runner|n|q|người chạy bộ|The first runner finished in two hours.|Người chạy đầu tiên về đích sau hai giờ.|a marathon runner
+sock|n|f|chiếc tất|I cannot find my other sock.|Tôi không tìm thấy chiếc tất kia.|a pair of socks
+spam|n|o|thư rác|The message went to my spam folder.|Tin nhắn vào thư mục thư rác.|a spam filter
+surf|v|q|lướt sóng; lướt mạng|They surf at this beach every morning.|Sáng nào họ cũng lướt sóng ở bãi này.|surf the Internet
+vase|n|d|bình hoa|Put the flowers in a vase.|Cắm hoa vào bình.|a glass vase
+aboard|adv|h|trên tàu, máy bay|All passengers are now aboard.|Mọi hành khách đã lên tàu.|welcome aboard
+pole|n|h|cái cột|The flag flies from a tall pole.|Lá cờ bay trên cột cao.|a flag pole
+advertiser|n|l|nhà quảng cáo|The advertiser paid for a full page.|Nhà quảng cáo mua nguyên một trang.|a major advertiser
+alternatively|adv|v|hoặc, cách khác|Take the bus; alternatively, you can walk.|Đi xe buýt, hoặc bạn có thể đi bộ.|or alternatively
+amuse|v|b|làm vui|The clown tried to amuse the children.|Chú hề cố làm bọn trẻ vui.|amuse oneself
+authorization|n|n|sự cho phép|You need authorization to enter this room.|Bạn cần được phép mới vào phòng này.|without authorization
+candy|n|e|kẹo|The child wanted some candy.|Đứa trẻ muốn ăn kẹo.|a candy bar
+certify|v|n|chứng nhận|An expert will certify that the ring is real.|Chuyên gia sẽ chứng nhận chiếc nhẫn là thật.|a certified copy
+foster|v|x|nuôi dưỡng, thúc đẩy|The event helps foster friendship.|Sự kiện giúp vun đắp tình bạn.|foster growth
+cookie|n|e|bánh quy|Would you like a cookie with your tea?|Bạn dùng bánh quy với trà nhé?|a chocolate cookie
