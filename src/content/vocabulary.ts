@@ -9,6 +9,7 @@
  * Không đổi `slug` hoặc từ đã phát hành: tiến độ ôn tập của người học được lưu theo "slug/từ".
  * Bộ từ mở rộng nằm ở vocabulary-extra.ts, có nguồn và giấy phép riêng.
  */
+import { COMMON_TOPICS } from "./vocabulary-common";
 import { details } from "./vocabulary-details";
 import { EXTRA_TOPICS } from "./vocabulary-extra";
 import { wordQuestions } from "./vocabulary-questions";
@@ -41,6 +42,9 @@ function topic(level: Topic["level"], slug: string, title: string, summary: stri
 /** Phân biệt với chủ đề trọng tâm cùng tên. */
 export const EXTENDED_SUFFIX = " (mở rộng)";
 
+/** Tiền tố riêng, vì nhiều chủ đề thông dụng trùng tên với chủ đề trọng tâm. */
+const COMMON_PREFIX = "thong-dung-";
+
 /** Chủ đề mở rộng. Mã chủ đề có tiền tố riêng để không trùng với chủ đề trọng tâm. */
 function extraTopic([slug, title, summary, lines]: (typeof EXTRA_TOPICS)[number]): Topic {
   const words = lines.trim().split("\n").map((line): Word => {
@@ -57,6 +61,20 @@ function extraTopic([slug, title, summary, lines]: (typeof EXTRA_TOPICS)[number]
     };
   });
   return { slug: `mo-rong-${slug}`, title: `${title}${EXTENDED_SUFFIX}`, summary, level: "extended", words };
+}
+
+/** Từ thông dụng: một câu ví dụ, không có định nghĩa tiếng Anh. */
+function commonTopic([slug, title, summary, lines]: (typeof COMMON_TOPICS)[number]): Topic {
+  const words = lines.trim().split("\n").map((line): Word => {
+    const cells = line.split(" | ");
+    if (cells.length !== 7 || cells.some((c) => !c) || !POS[cells[1]]) throw new Error(`Dòng từ vựng sai: ${line}`);
+    const [word, pos, ipa, meaning, en, vi, collocations] = cells;
+    return {
+      id: `${COMMON_PREFIX}${slug}/${word}`, word, pos: POS[pos], ipa: `/${ipa}/`, meaning, definition: "",
+      examples: [{ en, vi }], collocations: collocations.split("; "), family: [], confusedWith: [],
+    };
+  });
+  return { slug: `${COMMON_PREFIX}${slug}`, title, summary, level: "common", words };
 }
 
 export const TOPICS: Topic[] = [
@@ -501,6 +519,8 @@ crowd | n | kraʊd | đám đông | A crowd is gathering near the stage. | Một
 festival | n | ˈfestɪvl | lễ hội | The food festival lasts all weekend. | Lễ hội ẩm thực kéo dài suốt cuối tuần.
 `),
   ...EXTRA_TOPICS.map(extraTopic),
+  // Đặt cuối: giọng đọc câu ví dụ chọn theo thứ tự từ, nên chèn vào giữa sẽ làm lệch các từ đã có audio.
+  ...COMMON_TOPICS.map(commonTopic),
 ];
 
 export const WORDS = TOPICS.flatMap((t) => t.words);

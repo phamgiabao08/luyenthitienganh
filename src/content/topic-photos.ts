@@ -9,6 +9,8 @@ const PHOTO: Record<string, string> = {
   "mo-rong-van-phong": "van-phong-2", "mo-rong-nhan-su": "nhan-su-2", "mo-rong-tai-chinh": "tai-chinh-2", "mo-rong-mua-hang": "mua-hang-2",
   "mo-rong-di-lai": "du-lich-2", "mo-rong-co-so-vat-chat": "co-so-vat-chat", "mo-rong-tiep-thi": "tiep-thi", "mo-rong-cham-soc-khach-hang": "khach-hang",
   "mo-rong-cong-nghe": "cong-nghe", "mo-rong-nha-hang-khach-san": "khach-san", "mo-rong-suc-khoe": "suc-khoe-2", "mo-rong-nha-o-cong-dong": "cong-dong",
+  // Bộ thông dụng dùng chung ảnh với các chủ đề gần nghĩa.
+  "thong-dung-con-nguoi": "nhan-su", "thong-dung-cam-xuc": "tinh-tu", "thong-dung-co-the": "suc-khoe", "thong-dung-do-vat": "nha-o", "thong-dung-an-uong": "an-uong", "thong-dung-quan-ao": "mua-hang", "thong-dung-so-luong": "thoi-gian", "thong-dung-vi-tri": "noi-chon", "thong-dung-thien-nhien": "cong-dong", "thong-dung-hoc-tap": "hang-ngay", "thong-dung-cong-viec": "van-phong", "thong-dung-thuong-mai": "kinh-doanh", "thong-dung-tien-bac": "tai-chinh", "thong-dung-luat-chinh-quyen": "van-phong-2", "thong-dung-may-moc": "cong-nghe", "thong-dung-van-hoa": "su-kien", "thong-dung-giai-tri": "du-lich", "thong-dung-hanh-dong": "hang-ngay", "thong-dung-suy-nghi": "nhan-su-2", "thong-dung-thay-doi": "co-so-vat-chat", "thong-dung-tinh-chat": "tinh-tu", "thong-dung-tu-noi": "tiep-thi", "thong-dung-san-xuat": "san-xuat", "thong-dung-xa-hoi": "cong-dong", "thong-dung-khai-niem": "khach-hang",
 };
 
 export const topicPhoto = (slug: string) => `/images/chu-de/${PHOTO[slug] ?? "hang-ngay"}.webp`;

@@ -43,6 +43,7 @@ export default async function VocabularyPage() {
     </ul>
   );
 
+  const common = TOPICS.filter((t) => t.level === "common");
   const extended = TOPICS.filter((t) => t.level === "extended");
   return (
     <>
@@ -66,7 +67,7 @@ export default async function VocabularyPage() {
         </dl>
       )}
       <nav aria-label="Nhóm từ" className="mt-8 flex flex-wrap gap-2">
-        <a href="#co-ban" className="chip">Cơ bản</a><a href="#trong-tam" className="chip">Trọng tâm TOEIC</a><a href="#mo-rong" className="chip">Mở rộng</a>
+        <a href="#co-ban" className="chip">Cơ bản</a><a href="#trong-tam" className="chip">Trọng tâm TOEIC</a><a href="#thong-dung" className="chip">Thông dụng</a><a href="#mo-rong" className="chip">Mở rộng</a>
       </nav>
       <section id="co-ban" className="mt-10 scroll-mt-4">
         <h2 className="text-2xl font-bold">Cơ bản</h2>
@@ -78,6 +79,11 @@ export default async function VocabularyPage() {
         <p className="mt-1 mb-4 text-muted">Những chủ đề hay gặp nhất trong đề, có đủ tám dạng bài.</p>
         {topicList(TOPICS.filter((t) => t.level === "toeic"))}
       </section>
+      <section id="thong-dung" className="mt-12 scroll-mt-4">
+        <h2 className="text-2xl font-bold">Thông dụng</h2>
+        <p className="mt-1 mb-4 max-w-prose text-muted">{common.reduce((n, t) => n + t.words.length, 0).toLocaleString("vi-VN")} từ hay gặp nhất trong tiếng Anh hằng ngày và công việc. Mỗi từ có một câu ví dụ, chưa có câu kiểu Part 5.</p>
+        {topicList(common)}
+      </section>
       <section id="mo-rong" className="mt-12 scroll-mt-4">
         <h2 className="text-2xl font-bold">Mở rộng</h2>
         <p className="mt-1 mb-4 max-w-prose text-muted">Thêm {extended.reduce((n, t) => n + t.words.length, 0).toLocaleString("vi-VN")} từ để học sau khi xong các chủ đề trên. Phần này chưa có câu kiểu Part 5.</p>
@@ -85,10 +91,10 @@ export default async function VocabularyPage() {
       </section>
           <p className="mt-10 max-w-prose text-sm text-muted">
             Từ được chọn dựa trên{" "}
-            <a href="https://www.newgeneralservicelist.com" className="underline underline-offset-2">New General Service List và TOEIC Service List</a>{" "}
+            <a href="https://www.newgeneralservicelist.com" className="underline underline-offset-2">New General Service List, TOEIC Service List, Business Service List và New Academic Word List</a>{" "}
             của Browne, Culligan và Phillips, giấy phép{" "}
             <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" className="underline underline-offset-2">CC BY-SA 4.0</a>.
-            Nghĩa và ví dụ do chúng tôi tự soạn; hai nhóm từ này cũng được chia sẻ theo giấy phép đó. Mọi bộ từ trên trang chưa qua giáo viên duyệt.
+            Nghĩa và ví dụ do chúng tôi tự soạn; các nhóm từ này, trừ nhóm mở rộng, cũng được chia sẻ theo giấy phép đó. Mọi bộ từ trên trang chưa qua giáo viên duyệt.
           </p>
     </>
   );

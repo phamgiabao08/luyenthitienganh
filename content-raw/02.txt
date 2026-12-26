@@ -107,7 +107,7 @@ red|adj|u|màu đỏ|The light turned red.|Đèn chuyển sang đỏ.|red wine
 husband|n|a|chồng|Her husband is a good cook.|Chồng cô ấy nấu ăn giỏi.|husband and wife
 movement|n|r|sự di chuyển; phong trào|The camera records any movement in the room.|Máy quay ghi lại mọi chuyển động trong phòng.|free movement
 loss|n|m|sự mất mát; khoản lỗ|The company reported a loss last year.|Năm ngoái công ty báo lỗ.|weight loss
-shall|v|v|sẽ, nên (đề nghị)|Shall we go now, or shall we wait?|Mình đi bây giờ hay nên đợi?|shall we
+shall|v|v|sẽ, nên (đề nghị)|Shall we start the meeting?|Chúng ta bắt đầu họp nhé?|shall we
 bus|n|h|xe buýt|The bus stops near my house.|Xe buýt dừng gần nhà tôi.|by bus
 yourself|n|v|chính bạn|Please help yourself to some coffee.|Mời bạn tự lấy cà phê.|by yourself
 worth|adj|m|đáng, trị giá|The museum is worth a visit.|Bảo tàng đáng để ghé thăm.|worth the money

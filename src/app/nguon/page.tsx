@@ -29,7 +29,7 @@ export default function SourcesPage() {
       </section>
       <section>
         <h2>Danh sách từ</h2>
-        <p>Từ cơ bản và trọng tâm chọn theo New General Service List và TOEIC Service List của Browne, Culligan và Phillips, giấy phép <a className={link} href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>. Bộ từ mở rộng do chủ website cung cấp.</p>
+        <p>Từ cơ bản, trọng tâm và thông dụng chọn theo New General Service List, TOEIC Service List, Business Service List và New Academic Word List của Browne, Culligan và Phillips, giấy phép <a className={link} href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>. Phiên âm của bộ thông dụng chuyển từ từ điển <a className={link} href="https://github.com/hexgrad/misaki">Misaki</a>, giấy phép Apache 2.0. Bộ từ mở rộng do chủ website cung cấp.</p>
       </section>
       <p className="text-muted">TOEIC là nhãn hiệu đã đăng ký của ETS. Website không liên kết với ETS và không dùng câu hỏi, audio hay hình ảnh của ETS.</p>
     </div>

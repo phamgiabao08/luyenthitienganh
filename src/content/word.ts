@@ -4,9 +4,9 @@ import type { WordQuestion } from "./vocabulary-questions";
 
 export type Word = {
   id: string; word: string; pos: string; ipa: string; meaning: string;
-  /** Định nghĩa ngắn bằng tiếng Anh. */
+  /** Định nghĩa ngắn bằng tiếng Anh. Trống ở bộ thông dụng. */
   definition: string;
-  /** Hai câu ví dụ trở lên. */
+  /** Hai câu ví dụ trở lên; bộ thông dụng chỉ có một. */
   examples: { en: string; vi: string }[];
   /** Cụm từ hay đi cùng. */
   collocations: string[];
@@ -16,8 +16,8 @@ export type Word = {
   /** Câu kiểu Part 5; đáp án đúng đứng đầu. Chỉ có ở chủ đề TOEIC trọng tâm. */
   question?: WordQuestion;
 };
-/** basic: cho người mới; toeic: trọng tâm, có đủ tám dạng bài; extended: mở rộng, chưa có câu kiểu Part 5. */
-export type Level = "basic" | "toeic" | "extended";
+/** basic: cho người mới; toeic: trọng tâm, có đủ tám dạng bài; common: từ thông dụng; extended: mở rộng. Hai bộ sau chưa có câu kiểu Part 5. */
+export type Level = "basic" | "toeic" | "common" | "extended";
 export type TopicInfo = { slug: string; title: string; summary: string; level: Level };
 export type Topic = TopicInfo & { words: Word[] };
 

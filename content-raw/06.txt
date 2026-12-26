@@ -245,7 +245,7 @@ bite|v|e|cắn|Does your dog bite?|Chó của bạn có cắn không?|a bite to 
 firstly|adv|v|trước hết|Firstly, check that the machine is off.|Trước hết, kiểm tra máy đã tắt chưa.|firstly and most importantly
 anxious|adj|b|lo lắng|She is anxious about the interview.|Cô ấy lo lắng về buổi phỏng vấn.|anxious about
 ocean|n|i|đại dương|Their house looks out over the ocean.|Nhà họ nhìn ra đại dương.|the Pacific Ocean
-quietly|adv|v|lặng lẽ, khẽ|Please close the door quietly.|Vui lòng đóng cửa khẽ.|sit quietly
+quietly|adv|v|lặng lẽ, khẽ|The baby is sleeping, so speak quietly.|Em bé đang ngủ, nên hãy nói khẽ.|sit quietly
 castle|n|h|lâu đài|The castle was built in 1350.|Lâu đài được xây năm 1350.|an old castle
 veteran|n|k|cựu binh; người kỳ cựu|She is a veteran of the hotel industry.|Cô ấy là người kỳ cựu trong ngành khách sạn.|a war veteran
 reflection|n|i|hình phản chiếu; sự suy ngẫm|He saw his reflection in the window.|Anh ấy thấy bóng mình trên cửa sổ.|on reflection

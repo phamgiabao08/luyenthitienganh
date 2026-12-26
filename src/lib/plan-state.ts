@@ -3,7 +3,7 @@ import { and, countDistinct, eq, gte, isNotNull, lt, sql } from "drizzle-orm";
 import { cache } from "react";
 import { DICTATION_SETS } from "@/content/dictation";
 import { BEGINNER_LESSONS, LESSONS } from "@/content/grammar";
-import { WORDS } from "@/content/vocabulary";
+import { TOPICS } from "@/content/vocabulary";
 import { db } from "@/db";
 import { attemptItems, attempts, dictationResults, lessonProgress, profiles, questions, vocabAttempts } from "@/db/schema";
 import { listMistakes } from "./attempts";
@@ -21,8 +21,8 @@ const RECENT_DAYS = 45;
 /** Đánh dấu xong một phần khi hôm nay đã nộp ít nhất chừng này câu. */
 const MIN_ANSWERS = 5;
 
-/** Từ nên biết trước ngày thi: cơ bản và trọng tâm. Bộ mở rộng để học thêm. */
-const CORE_WORDS = WORDS.filter((w) => !w.id.startsWith("mo-rong"));
+/** Từ nên biết trước ngày thi: cơ bản và trọng tâm. Các bộ còn lại để học thêm. */
+const CORE_WORDS = TOPICS.filter((t) => t.level === "basic" || t.level === "toeic").flatMap((t) => t.words);
 
 const correct = sql`coalesce(${attemptItems.chosenIndex} = ${questions.correctIndex}, false)`;
 const partTotals = (userId: string, when: ReturnType<typeof and>) => db.select({

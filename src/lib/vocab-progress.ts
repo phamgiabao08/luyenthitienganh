@@ -59,7 +59,7 @@ function freshWords(progress: Progress, topicSlug?: string) {
   // Ai đã nhớ phần lớn từ cơ bản từng gặp thì học chủ đề TOEIC trước.
   const basics = TOPICS.filter((t) => t.level === "basic").flatMap((t) => t.words).map((w) => statusOf(progress, w.id)).filter((s) => s !== "new");
   const knowsBasics = basics.length >= 3 && basics.filter((s) => s !== "learning").length / basics.length >= 0.7;
-  const levels: Level[] = knowsBasics ? ["toeic", "basic", "extended"] : ["basic", "toeic", "extended"];
+  const levels: Level[] = knowsBasics ? ["toeic", "basic", "common", "extended"] : ["basic", "toeic", "common", "extended"];
   const order = levels.flatMap((level) => TOPICS.filter((t) => t.level === level));
   const words = [...(TOPICS.find((t) => t.slug === topicSlug)?.words ?? []), ...order.flatMap((t) => t.words)];
   return [...new Set(words)].filter((w) => statusOf(progress, w.id) === "new");
@@ -72,13 +72,13 @@ export async function dailySession(userId: string | null, topicSlug?: string) {
 
 export const PLACEMENT_SIZE = 20;
 
-/** Một lượt kiểm tra đầu vào, chỉ gồm từ chưa học. Hết từ cơ bản và trọng tâm thì mới hỏi từ mở rộng. */
+/** Một lượt kiểm tra đầu vào, chỉ gồm từ chưa học. Hết từ cơ bản và trọng tâm thì mới hỏi các bộ còn lại. */
 export async function placementTest(userId: string | null) {
   const progress = await vocabProgress(userId);
-  const fresh = (extended: boolean) => TOPICS.filter((t) => (t.level === "extended") === extended)
+  const fresh = (core: boolean) => TOPICS.filter((t) => (t.level === "basic" || t.level === "toeic") === core)
     .map((t) => t.words.filter((w) => statusOf(progress, w.id) === "new"));
-  const core = fresh(false);
-  return buildPlacement(core.some((words) => words.length) ? core : fresh(true), PLACEMENT_SIZE, WORDS, Math.random);
+  const core = fresh(true);
+  return buildPlacement(core.some((words) => words.length) ? core : fresh(false), PLACEMENT_SIZE, WORDS, Math.random);
 }
 
 export type Answer = { wordId: string; mode: Mode; result: AnswerResult; typed?: string; ms: number };

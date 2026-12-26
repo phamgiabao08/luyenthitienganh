@@ -197,7 +197,7 @@ transmission|n|o|sự truyền; hộp số|The storm stopped the radio transmiss
 adhere|v|n|tuân thủ; dính|All guests must adhere to the rules.|Mọi khách phải tuân thủ quy định.|adhere to
 timely|adj|g|kịp thời|Thank you for your timely reply.|Cảm ơn bạn đã trả lời kịp thời.|in a timely manner
 occurrence|n|t|sự việc xảy ra|Snow is a rare occurrence here.|Ở đây tuyết hiếm khi rơi.|a common occurrence
-fasten|v|r|thắt, buộc chặt|Please fasten your seat belt.|Vui lòng thắt dây an toàn.|fasten to
+fasten|v|r|thắt, buộc chặt|Fasten the rope to the tree.|Buộc sợi dây vào cái cây.|fasten to
 harmful|adj|c|có hại|Too much sun is harmful to the skin.|Nắng quá nhiều có hại cho da.|harmful to
 documentation|n|k|tài liệu, giấy tờ|Please send us the required documentation.|Vui lòng gửi cho chúng tôi giấy tờ cần thiết.|supporting documentation
 institute|n|j|viện, học viện|She studies at a language institute.|Cô ấy học ở một viện ngôn ngữ.|a research institute

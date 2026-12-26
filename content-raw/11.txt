@@ -314,5 +314,4 @@ constructive|adj|s|mang tính xây dựng|She gave me constructive advice.|Cô �
 bounce|v|r|nảy lên|The ball did not bounce very high.|Quả bóng không nảy cao lắm.|bounce back
 unwilling|adj|b|không sẵn lòng|He was unwilling to lower the price.|Anh ấy không muốn giảm giá.|unwilling to
 cheaply|adv|m|rẻ|You can eat cheaply at the market.|Bạn có thể ăn rẻ ở chợ.|buy cheaply
-enhance|v|t|nâng cao|Fresh herbs enhance the flavor.|Rau thơm tươi làm tăng hương vị.|enhance the quality
 conspiracy|n|n|âm mưu|The film is about a conspiracy.|Bộ phim nói về một âm mưu.|a conspiracy theory

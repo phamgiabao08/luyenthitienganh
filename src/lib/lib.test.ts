@@ -224,7 +224,7 @@ describe("ôn từ vựng", { timeout: 60_000 }, () => {
       expect(sameWord(cloze.target, word.word), word.word).toBe(true);
       expect(word.examples.map((e) => e.en)).toContain(cloze.before + cloze.target + cloze.after);
       expect(word.definition.toLowerCase().split(/\W+/), word.word).not.toContain(word.word);
-      expect(word.examples.length).toBeGreaterThanOrEqual(2);
+      expect(word.examples.length).toBeGreaterThanOrEqual(word.id.startsWith("thong-dung") ? 1 : 2);
     }
   });
   it("so câu trả lời gõ tay", () => {
@@ -293,7 +293,7 @@ describe("ôn từ vựng", { timeout: 60_000 }, () => {
   it("bộ mở rộng không lặp từ đã có, câu đầu chứa đúng từ, dịch đủ", () => {
     const names = WORDS.map((w) => w.word.toLowerCase());
     expect(new Set(names).size).toBe(names.length);
-    for (const w of WORDS.filter((w) => w.id.startsWith("mo-rong"))) {
+    for (const w of WORDS.filter((w) => /^(mo-rong|thong-dung)/.test(w.id))) {
       expect(` ${w.examples[0].en.toLowerCase().replace(/[^a-z' -]/g, " ")} `, w.id).toContain(` ${w.word.toLowerCase()} `);
       for (const e of w.examples) expect(e.vi, w.id).toBeTruthy();
       expect(w.ipa, w.id).toMatch(/^\/[a-zæɑɔəɛɪʊʌɜʃʒɡŋθðː ˈˌ]+\/$/);
@@ -302,6 +302,8 @@ describe("ôn từ vựng", { timeout: 60_000 }, () => {
   it("chủ đề cơ bản không có dạng Part 5, chủ đề TOEIC có đủ", () => {
     for (const t of TOPICS) for (const w of t.words) expect(supports("part5", w), w.id).toBe(t.level === "toeic");
     expect(TOPICS.filter((t) => t.level === "extended").flatMap((t) => t.words)).toHaveLength(1672);
+    expect(TOPICS.filter((t) => t.level === "common").flatMap((t) => t.words)).toHaveLength(2918);
+    expect(WORDS).toHaveLength(5000);
     expect(buildPractice("part5", TOPICS[0].words, WORDS, random)).toEqual([]);
   });
   it("từ gần giống không trùng và không có mặt trong câu", () => {
@@ -312,7 +314,7 @@ describe("ôn từ vựng", { timeout: 60_000 }, () => {
     }
   });
   it("kiểm tra đầu vào phủ đều các chủ đề và không lặp từ", () => {
-    const core = TOPICS.filter((t) => t.level !== "extended");
+    const core = TOPICS.filter((t) => t.level === "basic" || t.level === "toeic");
     const items = buildPlacement(core.map((t) => t.words), 20, WORDS, random);
     expect(items).toHaveLength(20);
     expect(new Set(items.map((i) => i.word.id)).size).toBe(20);

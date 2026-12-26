@@ -6,7 +6,7 @@ export function WordDetails({ word: w, showMeaning = true }: { word: Word; showM
   return (
     <>
       {showMeaning && <p className="text-lg font-semibold">{w.meaning}</p>}
-      <p lang="en" className="text-muted">{w.definition}</p>
+      {w.definition && <p lang="en" className="text-muted">{w.definition}</p>}
       <ul className="mt-2 space-y-1.5">
         {w.examples.map((e) => (
           <li key={e.en}><span lang="en" className="block">{e.en}</span><span className="block text-sm text-muted">{e.vi}</span></li>

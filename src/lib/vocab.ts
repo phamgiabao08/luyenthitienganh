@@ -71,7 +71,7 @@ export function pickDistractors(word: Word, pool: readonly Word[], count: number
   for (const candidate of baskets.flat()) {
     if (picked.length === count) break;
     const own = senses(candidate);
-    if (candidate.id === word.id || defined.has(candidate.definition) || own.some((s) => taken.has(s))) continue;
+    if (candidate.id === word.id || (candidate.definition && defined.has(candidate.definition)) || own.some((s) => taken.has(s))) continue;
     own.forEach((s) => taken.add(s));
     defined.add(candidate.definition);
     picked.push(candidate);

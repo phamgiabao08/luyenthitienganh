@@ -221,7 +221,7 @@ export function ClozeCard({ exercise, onAnswer, onNext }: Shared & { exercise: E
           {cloze.after}
         </p>
         <p className="mt-1 text-muted">{cloze.translation}</p>
-        <p lang="en" className="mt-3 text-sm">{word.definition}</p>
+        {word.definition && <p lang="en" className="mt-3 text-sm">{word.definition}</p>}
         <input {...inputProps} ref={input} id="dien-tu" className="field mt-4 max-w-sm" value={typed} readOnly={checked} onChange={(e) => setTyped(e.target.value)} />
         <p role="status" className="mt-2 min-h-6 text-muted">{!checked && clozeHint(word, cloze.target, hint)}</p>
         {!checked && (

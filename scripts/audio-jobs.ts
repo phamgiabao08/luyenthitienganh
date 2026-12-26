@@ -20,6 +20,9 @@ const MISREAD = new Set([
   "frustrated", "gratuity", "culinary", "duplicate", "capsule", "coordinate", "live", "niche", "tear down", "drowsy", "outgoing",
 ]);
 
+/** Tương tự với bộ thông dụng: từ vừa là danh từ vừa là động từ, máy hay chọn nhầm cách đọc. */
+const COMMON_MISREAD = new Set(["alternate", "outright", "exploit", "outsource", "affiliate", "suspect", "advocate", "close", "tear", "construct", "extract"]);
+
 /** Gần giới hạn độ dài, mô hình đọc dồn và nuốt chữ, nên bài nói dài được chia thành từng cụm câu. */
 function chunks(text: string, limit = 200): string[] {
   const out: string[] = [];
@@ -84,7 +87,8 @@ groups.filter((g) => g.audio).forEach((g, i) => {
 });
 
 WORDS.forEach((word, i) => {
-  const misread = word.id.startsWith("mo-rong") && MISREAD.has(word.word) ? { word: word.word, ipa: word.ipa } : undefined;
+  const wrong = word.id.startsWith("mo-rong") ? MISREAD : word.id.startsWith("thong-dung") ? COMMON_MISREAD : null;
+  const misread = wrong?.has(word.word) ? { word: word.word, ipa: word.ipa } : undefined;
   jobs.push({ file: audioPath(word, "us"), segments: [{ text: word.word, voice: "af_heart", pause: 0.1, misread }] });
   jobs.push({ file: audioPath(word, "uk"), segments: [{ text: word.word, voice: "bf_emma", pause: 0.1, misread }] });
   // Câu ví dụ luân phiên tám giọng, để quen với nhiều người nói như trong đề thi.
