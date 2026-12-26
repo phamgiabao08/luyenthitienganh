@@ -4,6 +4,8 @@ import { exam2Reading } from "./exam2-reading";
 import { exam2Part1, exam2Part2 } from "./exam2-short";
 import { exam3Listening, exam3Part1, exam3Part2 } from "./exam3-listening";
 import { exam3Part5, exam3Reading } from "./exam3-reading";
+import { exam4Listening, exam4Part1, exam4Part2 } from "./exam4-listening";
+import { exam4Part5, exam4Reading } from "./exam4-reading";
 import { firstGroups } from "./groups";
 import { listeningGroups } from "./groups-listening";
 import { readingGroups } from "./groups-reading";
@@ -15,5 +17,5 @@ import { speakingMore } from "./speaking-more";
 import { writingMore } from "./writing-more";
 
 export type { Group } from "./groups";
-export const groups = [...firstGroups, ...listeningGroups, ...readingGroups, ...exam2Listening, ...exam2Reading, ...exam3Listening, ...exam3Reading];
-export const questions = [...part1Questions, ...firstQuestions, ...part5More, ...part2More, ...speakingQuestions, ...exam2Part1, ...exam2Part2, ...speakingMore, ...writingMore, ...exam3Part1, ...exam3Part2, ...exam3Part5];
+export const groups = [...firstGroups, ...listeningGroups, ...readingGroups, ...exam2Listening, ...exam2Reading, ...exam3Listening, ...exam3Reading, ...exam4Listening, ...exam4Reading];
+export const questions = [...part1Questions, ...firstQuestions, ...part5More, ...part2More, ...speakingQuestions, ...exam2Part1, ...exam2Part2, ...speakingMore, ...writingMore, ...exam3Part1, ...exam3Part2, ...exam3Part5, ...exam4Part1, ...exam4Part2, ...exam4Part5];
