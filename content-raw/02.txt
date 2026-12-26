@@ -78,7 +78,7 @@ argue|v|s|tranh luận, cãi nhau|They argue about money all the time.|Họ cãi
 mark|v|r|đánh dấu|Mark the date on your calendar.|Đánh dấu ngày đó trên lịch của bạn.|question mark
 church|n|h|nhà thờ|The old church is open to visitors.|Nhà thờ cổ mở cửa cho khách tham quan.|go to church
 prove|v|s|chứng minh|Can you prove that you paid?|Bạn chứng minh được là đã trả tiền không?|prove wrong
-cent|n|m|xu|The candy costs fifty cents, and one cent is missing.|Kẹo giá năm mươi xu, và còn thiếu một xu.|one cent
+cent|n|m|xu|I will not pay one more cent.|Tôi sẽ không trả thêm một xu nào.|fifty cents
 stuff|n|d|đồ đạc, thứ|Leave your stuff in the car.|Để đồ của bạn trong xe.|stuff like that
 wide|adj|u|rộng|The river is very wide here.|Ở đây con sông rất rộng.|a wide range
 anyone|n|v|bất cứ ai|Does anyone have a pen?|Có ai có bút không?|anyone else
