@@ -9,7 +9,7 @@ export default function SourcesPage() {
     <div className="mx-auto max-w-2xl space-y-8 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
       <header>
         <h1 className="text-3xl font-bold">Nguồn và giấy phép</h1>
-        <p className="mt-2 text-lg text-muted">Câu hỏi, lời giải và bài học do website tự soạn, chưa qua giáo viên duyệt. Dưới đây là những thứ do người khác làm và cho phép dùng.</p>
+        <p className="mt-2 text-lg text-muted">Câu hỏi, lời giải, bản dịch và bài học do website tự soạn, chưa qua giáo viên duyệt. Dưới đây là những thứ do người khác làm và cho phép dùng.</p>
       </header>
       <section>
         <h2>Giọng đọc</h2>

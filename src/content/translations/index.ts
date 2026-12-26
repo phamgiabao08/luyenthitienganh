@@ -1,0 +1,35 @@
+import { PART_3 } from "./part3";
+import { PART_4 } from "./part4";
+import { PART_6 } from "./part6";
+import { PART_7A } from "./part7a";
+import { PART_7B } from "./part7b";
+import { SENTENCES } from "./sentences";
+
+/** Bản dịch tra theo mã cố định của bài và câu trong ngân hàng, nên không cần thêm cột trong cơ sở dữ liệu. */
+export const PASSAGES = new Map(
+  [PART_3, PART_4, PART_6, PART_7A, PART_7B].flatMap((text) => text.trim().split(/^#/m).slice(1)).map((entry): [string, string] => {
+    const end = entry.indexOf("\n");
+    return [entry.slice(0, end), entry.slice(end + 1).trim()];
+  }),
+);
+
+export const LINES = new Map(
+  SENTENCES.trim().split("\n").map((line): [string, string[]] => {
+    const [key, ...rest] = line.split("|");
+    return [key, rest];
+  }),
+);
+
+/** Hội thoại chia theo lượt nói, các bài khác chia theo đoạn. */
+export const pieces = (key: string, text: string) => text.trim().split(key.startsWith("p3-") ? "\n" : /\n\n+/);
+
+export type Pair = { en: string; vi: string };
+
+/** Ghép từng đoạn với bản dịch. Bài đã bị sửa nên không còn khớp số đoạn thì để cả bản dịch ở cuối. */
+export function translatePassage(key: string | null, passage: string): Pair[] | null {
+  const translation = key && PASSAGES.get(key);
+  if (!translation) return null;
+  const en = pieces(key, passage);
+  const vi = pieces(key, translation);
+  return en.length === vi.length ? en.map((text, i) => ({ en: text, vi: vi[i] })) : [{ en: passage, vi: translation }];
+}

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { groups, questions as bank } from "../../scripts/bank";
 import { LESSONS } from "../content/grammar";
 import { CONFUSED_PAIRS } from "../content/confused-words";
+import { LINES, PASSAGES, pieces, translatePassage } from "../content/translations";
 import { accentOf, speakerVoice } from "../content/voices";
 import { DICTATION_SETS, lookUp } from "../content/dictation";
 import { audioPath, lessonsOf, sentencePath, TOPICS, WORDS } from "../content/vocabulary";
@@ -534,6 +535,24 @@ describe("lời báo khi triển khai lỗi", () => {
     expect(connectionProblem({ message: "timeout expired" })).toContain("tạm dừng");
     expect(connectionProblem({ code: "SELF_SIGNED_CERT_IN_CHAIN", message: "self-signed certificate in certificate chain" })).toContain("lỗi trong mã nguồn");
     expect(connectionProblem({ code: "42P01", message: "lạ" })).toBe("lạ (42P01)");
+  });
+});
+
+describe("bản dịch", () => {
+  it("mọi bài nghe, bài đọc đều có bản dịch khớp từng đoạn", () => {
+    expect([...PASSAGES.keys()].sort()).toEqual(groups.map((g) => g.key).sort());
+    for (const g of groups) expect(pieces(g.key, PASSAGES.get(g.key)!).length, g.key).toBe(pieces(g.key, g.passage).length);
+  });
+
+  it("mọi câu Part 1, 2, 5 đều có bản dịch đủ dòng", () => {
+    const wanted = bank.filter((q) => ["listening_1", "listening_2", "reading_5"].includes(q.part));
+    expect(LINES.size).toBe(wanted.length);
+    for (const q of wanted) expect(LINES.get(q.key)?.length, q.key).toBe(q.part === "listening_1" ? 4 : q.part === "listening_2" ? 4 : 1);
+  });
+
+  it("bài đã sửa nên lệch số đoạn thì vẫn hiện trọn bản dịch", () => {
+    expect(translatePassage("p3-01", "Man: Hello.")).toEqual([{ en: "Man: Hello.", vi: PASSAGES.get("p3-01") }]);
+    expect(translatePassage(null, "Hello.")).toBeNull();
   });
 });
 
