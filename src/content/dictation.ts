@@ -14,12 +14,22 @@ const TITLES: Record<string, string> = {
   "p3-27": "Trả sách trễ hạn", "p3-28": "Tìm thêm ghế", "p3-29": "Đổi chuyến bay", "p3-30": "Chai nước bị rò", "p3-31": "Cây xanh cho sảnh",
   "p3-32": "Đường đến bảo tàng", "p3-33": "Dã ngoại công ty", "p3-34": "Máy điều hòa kêu to", "p3-35": "Tài khoản bị khóa", "p3-36": "Bảng hiệu tiệm bánh",
   "p3-37": "Bài báo khen nhà hàng", "p3-38": "Cắt nước sáng thứ Năm", "p3-39": "Đi xem văn phòng",
+  "p3-40": "Quên khăn trên xe buýt", "p3-41": "Thiếu nấm cho thực đơn", "p3-42": "Hội trường mất tiếng", "p3-43": "Phỏng vấn ở phòng tập", "p3-44": "Công trường chờ cửa sổ",
+  "p3-45": "Bài báo quá dài", "p3-46": "Lấy kính mới", "p3-47": "Kiểm kê ngày thứ Bảy", "p3-48": "Đón đoàn khách Tanaka", "p3-49": "Tiền nước tăng gấp đôi",
+  "p3-50": "Gửi quà đi Lisbon", "p3-51": "Chọn buổi hội thảo", "p3-52": "Đổi vé hòa nhạc",
+  "p3-53": "Chờ bàn ở nhà hàng", "p3-54": "Tài liệu cho thực tập sinh", "p3-55": "Tàu không dừng ở Fulton", "p3-56": "Đổi màu biểu tượng", "p3-57": "Tiệm bánh sắp đóng cửa",
+  "p3-58": "Xe sửa xong sớm", "p3-59": "Kế hoạch nhà hát cộng đồng", "p3-60": "Giao nhầm hoa cưới", "p3-61": "Căn hộ trên trường nhạc", "p3-62": "Phòng cho câu lạc bộ cờ",
+  "p3-63": "Xe buýt đi dã ngoại", "p3-64": "Mua sơn tường", "p3-65": "Làm sạch tranh cũ",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
   "p4-16": "Chương trình về họp hành", "p4-17": "Hủy chuyến phà", "p4-18": "Bài nói chia tay công ty", "p4-19": "Văn phòng luật chuyển địa chỉ", "p4-20": "Ngày đầu đào tạo",
   "p4-21": "Dẫn khách qua cầu", "p4-22": "Hết loại giấy vàng", "p4-23": "Chương trình làm vườn", "p4-24": "Cách chấm công mới", "p4-25": "Tổng đài nhà hát",
   "p4-26": "Doanh số theo khu vực", "p4-27": "Rô-bốt lau cửa sổ", "p4-28": "Cơ trưởng thông báo", "p4-29": "Giải nhà thiết kế trẻ", "p4-30": "Sửa xe đạp",
+  "p4-31": "Khu vườn cây đóng cửa sớm", "p4-32": "Pin máy tính bị phồng", "p4-33": "Chuyến tàu ngược sông", "p4-34": "Thêm quầy an ninh", "p4-35": "Từ kế toán thành thợ bánh",
+  "p4-36": "Ngày đầu của tiếp viên", "p4-37": "Thời tiết ven biển", "p4-38": "Bản đồ trên điện thoại", "p4-39": "Nếm thử cà phê", "p4-40": "Lịch kiểm tra thang máy",
+  "p4-41": "Đổi phòng đào tạo", "p4-42": "Chuyến bay trễ vì tuyết", "p4-43": "Dịch vụ dán nhãn đồ", "p4-44": "Trồng cây bên sông", "p4-45": "Đổi người dẫn chương trình sáng",
+  "p4-46": "Có nên đặt thêm ô", "p4-47": "Phòng khám nghỉ lễ", "p4-48": "Nhà làm thủy tinh", "p4-49": "Khai trương cửa hàng", "p4-50": "Xe cam đổ trên cao tốc",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");

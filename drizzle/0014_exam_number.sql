@@ -1,0 +1,1 @@
+ALTER TABLE "attempts" ADD COLUMN "exam_number" smallint;

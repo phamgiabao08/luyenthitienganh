@@ -7,6 +7,7 @@ import { countTraps, trapHit } from "@/lib/traps";
 import { attemptResults } from "@/lib/attempts";
 import { formatDuration, scoreByTag } from "@/lib/attempt-input";
 import { addRanges, EXAM_INFO, isListening, scoreRange, type Section } from "@/lib/exam";
+import { examName } from "@/lib/exam-sets";
 import { getExam } from "@/lib/exams";
 import { partLevel } from "@/lib/part-level";
 import { requireUser } from "@/lib/session";
@@ -49,7 +50,7 @@ export default async function ExamResultPage({ params, searchParams }: PageProps
 
   return (
     <div className="mx-auto max-w-2xl">
-      <p className="font-medium text-muted">Thi thử: {EXAM_INFO[exam.examKind].label}</p>
+      <p className="font-medium text-muted">Thi thử: {examName(EXAM_INFO[exam.examKind].label, exam.examNumber)}</p>
       <h1 className="mt-1 text-3xl font-bold">Điểm ước lượng: <span className="whitespace-nowrap tabular-nums">{total.low} – {total.high}</span></h1>
       <p className="mt-2 max-w-prose text-muted">
         Thang điểm tối đa {sections.length * 495}.{exam.examKind === "mini" && " Mini Test ít câu nên khoảng điểm rộng, kém chắc hơn bài trọn bộ."} Đây là khoảng ước lượng để theo dõi tiến bộ: ETS dùng bảng quy đổi riêng cho từng đề và không công bố, nên điểm thật có thể khác.

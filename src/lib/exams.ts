@@ -2,9 +2,10 @@ import "server-only";
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { cache } from "react";
 import { db } from "@/db";
-import { attemptItems, attempts, questions } from "@/db/schema";
+import { attemptItems, attempts, questionGroups, questions } from "@/db/schema";
 import { getAttempt, groupSets, singleQuestions } from "./attempts";
 import { BLUEPRINT, type ExamKind, hasBothSections, isListening, PART_7, pickExact, READING_MINUTES, type Section } from "./exam";
+import { examKeys, textCount } from "./exam-sets";
 import { type PartId, PARTS } from "./taxonomy";
 
 /** Bù cho lúc mạng chậm khi hết giờ. */
@@ -21,9 +22,7 @@ async function composePart(part: PartId, size: number, userId: string): Promise<
   const sets = await groupSets(part, userId);
   // Đề đủ 54 câu mới có bài đôi và bài ba; đề ngắn chỉ dùng bài đơn.
   if (part !== "reading_7") return pickExact(sets, size)?.flatMap((s) => s.ids) ?? null;
-  // Bài nhiều văn bản được đánh dấu bằng dòng "[Text 1: ...]".
-  const texts = (passage: string) => passage.match(/^\[Text \d/gm)?.length ?? 1;
-  const byTexts = (n: number) => sets.filter((s) => texts(s.passage) === n);
+  const byTexts = (n: number) => sets.filter((s) => textCount(s.passage) === n);
   if (size < 54) return pickExact(byTexts(1), size)?.flatMap((s) => s.ids) ?? null;
   const singles = pickExact(byTexts(1), PART_7.singleQuestions);
   const doubles = byTexts(2).slice(0, PART_7.doubles);
@@ -32,18 +31,35 @@ async function composePart(part: PartId, size: number, userId: string): Promise<
   return singles && ids.length === size ? ids : null;
 }
 
+/** Câu của một phần trong đề đánh số. Trả về null nếu có câu bị ẩn hoặc chưa nạp. */
+async function numberedPart(part: PartId, size: number, number: number): Promise<string[] | null> {
+  const keys = examKeys(number, part);
+  const shown = eq(questions.status, "published");
+  if (!PARTS[part].grouped) {
+    const rows = await db.select({ id: questions.id, key: questions.key }).from(questions).where(and(inArray(questions.key, keys), shown));
+    return rows.length === size ? keys.map((key) => rows.find((r) => r.key === key)!.id) : null;
+  }
+  const rows = await db.select({ id: questions.id, key: questionGroups.key, passage: questionGroups.passage }).from(questions)
+    .innerJoin(questionGroups, eq(questionGroups.id, questions.groupId))
+    .where(and(inArray(questionGroups.key, keys), shown)).orderBy(asc(questions.position));
+  if (rows.length !== size) return null;
+  const sets = keys.map((key) => rows.filter((r) => r.key === key));
+  // Part 7 đi từ bài đơn đến bài đôi rồi bài ba.
+  return sets.sort((a, b) => textCount(a[0].passage) - textCount(b[0].passage)).flatMap((set) => set.map((r) => r.id));
+}
+
 /** Tạo bài thi mới và bỏ bài đang làm dở (nếu có). Trả về phần còn thiếu câu nếu chưa đủ đề. */
-export async function createExam(userId: string, kind: ExamKind): Promise<{ id: string } | { missing: PartId }> {
+export async function createExam(userId: string, kind: ExamKind, number: number | null = null): Promise<{ id: string } | { missing: PartId }> {
   const ids: string[] = [];
   for (const { part, count: size } of BLUEPRINT[kind]) {
-    const picked = await composePart(part, size, userId);
+    const picked = number ? await numberedPart(part, size, number) : await composePart(part, size, userId);
     if (!picked) return { missing: part };
     ids.push(...picked);
   }
   return db.transaction(async (tx) => {
     await tx.delete(attempts).where(and(eq(attempts.userId, userId), eq(attempts.mode, "exam"), isNull(attempts.submittedAt)));
     const [{ id }] = await tx.insert(attempts).values({
-      userId, mode: "exam", examKind: kind, readingStartedAt: kind === "reading" ? new Date() : null,
+      userId, mode: "exam", examKind: kind, examNumber: number, readingStartedAt: kind === "reading" ? new Date() : null,
     }).returning({ id: attempts.id });
     await tx.insert(attemptItems).values(ids.map((questionId, position) => ({ attemptId: id, questionId, position })));
     return { id };
@@ -129,19 +145,19 @@ export async function examTotals() {
 
 export type SectionScore = { section: Section; right: number; total: number };
 
-export const examHistory = cache(async (userId: string, limit = 20) => {
+export const examHistory = cache(async (userId: string) => {
   const correct = sql`coalesce(${attemptItems.chosenIndex} = ${questions.correctIndex}, false)`;
   const rows = await db.select({
-    id: attempts.id, kind: attempts.examKind, submittedAt: attempts.submittedAt, part: questions.part,
+    id: attempts.id, kind: attempts.examKind, number: attempts.examNumber, submittedAt: attempts.submittedAt, part: questions.part,
     total: count(), right: sql<number>`(count(*) filter (where ${correct}))::int`,
   }).from(attempts)
     .innerJoin(attemptItems, eq(attemptItems.attemptId, attempts.id))
     .innerJoin(questions, eq(questions.id, attemptItems.questionId))
     .where(and(eq(attempts.userId, userId), eq(attempts.mode, "exam"), isNotNull(attempts.submittedAt)))
     .groupBy(attempts.id, questions.part).orderBy(desc(attempts.submittedAt));
-  const exams = new Map<string, { id: string; kind: ExamKind; submittedAt: Date; scores: SectionScore[] }>();
+  const exams = new Map<string, { id: string; kind: ExamKind; number: number | null; submittedAt: Date; scores: SectionScore[] }>();
   for (const row of rows) {
-    const exam = exams.get(row.id) ?? { id: row.id, kind: row.kind ?? "full", submittedAt: row.submittedAt!, scores: [] };
+    const exam = exams.get(row.id) ?? { id: row.id, kind: row.kind ?? "full", number: row.number, submittedAt: row.submittedAt!, scores: [] };
     exams.set(row.id, exam);
     const section: Section = isListening(row.part) ? "listening" : "reading";
     const score = exam.scores.find((s) => s.section === section);
@@ -151,5 +167,5 @@ export const examHistory = cache(async (userId: string, limit = 20) => {
     } else exam.scores.push({ section, right: row.right, total: row.total });
   }
   for (const exam of exams.values()) exam.scores.sort((a, b) => a.section.localeCompare(b.section));
-  return [...exams.values()].slice(0, limit);
+  return [...exams.values()];
 });

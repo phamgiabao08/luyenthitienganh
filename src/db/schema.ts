@@ -201,6 +201,8 @@ export const attempts = pgTable("attempts", {
   part: partEnum("part"),
   mode: text("mode", { enum: ["practice", "review", "exam"] }).notNull().default("practice"),
   examKind: text("exam_kind", { enum: EXAM_KINDS }),
+  /** Số của đề có câu cố định (xem src/lib/exam-sets.ts). Trống khi đề được trộn ngẫu nhiên. */
+  examNumber: smallint("exam_number"),
   /** Bài nghe kế tiếp cần phát, để tải lại trang không phải nghe lại từ đầu. */
   listeningCursor: smallint("listening_cursor").notNull().default(0),
   /** Mốc bắt đầu tính giờ phần Reading. */

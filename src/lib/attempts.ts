@@ -185,7 +185,7 @@ export async function trapHistory(userId: string) {
 
 export async function recentAttempts(userId: string, limit = 10, offset = 0) {
   return db.select({
-    id: attempts.id, part: attempts.part, mode: attempts.mode, examKind: attempts.examKind, submittedAt: attempts.submittedAt,
+    id: attempts.id, part: attempts.part, mode: attempts.mode, examKind: attempts.examKind, examNumber: attempts.examNumber, submittedAt: attempts.submittedAt,
     total: count(), right: sql<number>`(count(*) filter (where ${isCorrect}))::int`,
   })
     .from(attempts)

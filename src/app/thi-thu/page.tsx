@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExamCards } from "@/components/exam-cards";
+import { ExamSetList } from "@/components/exam-set-list";
 import { addRanges, EXAM_INFO, scoreRange } from "@/lib/exam";
+import { examName } from "@/lib/exam-sets";
 import { examHistory, unfinishedExam } from "@/lib/exams";
 import { getUser } from "@/lib/session";
 import { PART_IDS, PARTS } from "@/lib/taxonomy";
@@ -17,6 +19,12 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
   const { thieu } = await searchParams;
   const missing = PART_IDS.find((p) => p === thieu);
   const [current, history] = user ? await Promise.all([unfinishedExam(user.id), examHistory(user.id)]) : [null, []];
+  const range = (e: (typeof history)[number]) => {
+    const { low, high } = addRanges(e.scores.map((s) => scoreRange(s.section, s.right, s.total)));
+    return `${low} – ${high}`;
+  };
+  // Lịch sử xếp từ mới đến cũ, nên đảo lại để lần gần nhất ghi đè.
+  const latest = new Map([...history].reverse().flatMap((e): [number, string][] => (e.number && e.kind === "full" ? [[e.number, range(e)]] : [])));
   return (
     <div className="mx-auto max-w-5xl">
       <h1 className="text-3xl font-bold">Thi thử TOEIC</h1>
@@ -26,7 +34,7 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
       )}
       {current && (
         <section className="mt-6 rounded-xl border-2 border-brand p-5">
-          <h2 className="text-lg font-bold">Bạn đang có một bài thi dở: {EXAM_INFO[current.examKind].label}</h2>
+          <h2 className="text-lg font-bold">Bạn đang có một bài thi dở: {examName(EXAM_INFO[current.examKind].label, current.examNumber)}</h2>
           <p className="mt-1 text-muted">
             {current.readingStartedAt ? "Đồng hồ Reading vẫn đang chạy." : "Bạn sẽ tiếp tục từ bài nghe kế tiếp."} Bắt đầu bài mới bên dưới sẽ bỏ bài này.
           </p>
@@ -53,22 +61,28 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
           <li>Lỡ mất mạng hoặc tắt trang, câu đã chọn vẫn được giữ, nhưng đồng hồ Reading vẫn chạy.</li>
         </ul>
       </section>
-      <section className="mt-8"><h2 className="mb-4 text-xl font-bold">{user ? "Chọn bài thi" : "Các bài thi"}</h2><ExamCards lobby /></section>
+      <section className="mt-8">
+        <h2 className="text-xl font-bold">Bộ đề đánh số</h2>
+        <p className="mt-1 mb-4 max-w-prose text-muted">Mỗi đề có câu cố định, không trùng giữa các đề. Làm lại một đề để so điểm với lần trước.</p>
+        <ExamSetList best={latest} />
+      </section>
+      <section className="mt-10">
+        <h2 className="text-xl font-bold">Đề trộn</h2>
+        <p className="mt-1 mb-4 max-w-prose text-muted">Website ghép câu từ mọi đề, ưu tiên câu bạn chưa làm.</p>
+        <ExamCards lobby />
+      </section>
       {history.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-3 text-xl font-bold">Các lần đã thi</h2>
           <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-paper">
-            {history.map((e) => {
-              const { low, high } = addRanges(e.scores.map((s) => scoreRange(s.section, s.right, s.total)));
-              return (
-                <li key={e.id}>
-                  <Link href={`/thi-thu/${e.id}/ket-qua`} className="flex flex-wrap items-baseline justify-between gap-x-6 px-5 py-3.5 hover:bg-wash">
-                    <span><span className="font-semibold">{EXAM_INFO[e.kind].label}</span> <span className="text-muted">{dateFormat.format(e.submittedAt)}</span></span>
-                    <span className="font-semibold tabular-nums">{low} – {high}</span>
-                  </Link>
-                </li>
-              );
-            })}
+            {history.slice(0, 20).map((e) => (
+              <li key={e.id}>
+                <Link href={`/thi-thu/${e.id}/ket-qua`} className="flex flex-wrap items-baseline justify-between gap-x-6 px-5 py-3.5 hover:bg-wash">
+                  <span><span className="font-semibold">{examName(EXAM_INFO[e.kind].label, e.number)}</span> <span className="text-muted">{dateFormat.format(e.submittedAt)}</span></span>
+                  <span className="font-semibold tabular-nums">{range(e)}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
           <p className="mt-2 text-sm text-muted">Điểm là khoảng ước lượng, không phải điểm thi chính thức.</p>
         </section>

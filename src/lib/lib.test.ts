@@ -20,6 +20,7 @@ import { countTraps, isTrap, trapHit } from "./traps";
 import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
 import { configuredUrl, connectionConfig } from "../db/url";
 import { addRanges, answerSeconds, BLUEPRINT, buildUnits, pickExact, scoreRange } from "./exam";
+import { EXAM_NUMBERS, examKeys, textCount } from "./exam-sets";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
 import { toPublicQuestion } from "./public-question";
 import { gradingRequest } from "./writing-prompt";
@@ -456,6 +457,19 @@ describe("thi thử", () => {
     expect(pickExact(sets.filter((s) => s.texts === 1), 29)).not.toBeNull();
     expect(sets.filter((s) => s.texts === 2).length).toBeGreaterThanOrEqual(2);
     expect(sets.filter((s) => s.texts === 3).length).toBeGreaterThanOrEqual(3);
+  });
+  it("mỗi đề đánh số đủ 200 câu, đúng cấu trúc và không dùng chung câu", () => {
+    const used = new Set<string>();
+    for (const n of EXAM_NUMBERS) for (const { part, count } of BLUEPRINT.full) {
+      const keys = examKeys(n, part);
+      const sets = groups.filter((g) => g.part === part && keys.includes(g.key));
+      const singles = bank.filter((q) => q.part === part && keys.includes(q.key));
+      expect(sets.length + singles.length, `đề ${n} ${part}`).toBe(keys.length);
+      expect(singles.length + sets.reduce((sum, g) => sum + g.questions.length, 0), `đề ${n} ${part}`).toBe(count);
+      if (part === "reading_7") expect(sets.map((g) => textCount(g.passage)).sort().join(""), `đề ${n}`).toBe("111111111122333");
+      for (const key of keys) expect(used.has(key), key).toBe(false);
+      for (const key of keys) used.add(key);
+    }
   });
   it("ghép được Mini Test từ ngân hàng hiện có", () => {
     for (const { part, count } of BLUEPRINT.mini) {

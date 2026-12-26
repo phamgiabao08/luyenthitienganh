@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { EXAM_KINDS } from "@/lib/exam";
+import { EXAM_COUNT } from "@/lib/exam-sets";
 import { createExam, saveExam, startReading, submitExam, unfinishedExam } from "@/lib/exams";
 import { getUser, requireUser } from "@/lib/session";
 
@@ -18,7 +19,8 @@ export async function beginExam(form: FormData) {
   if (!kind.success) redirect("/thi-thu");
   // Bấm từ trang khác khi còn bài dở: về phòng chờ để chọn thi tiếp hay bỏ, thay vì xóa mất bài đó.
   if (form.get("from") !== "lobby" && await unfinishedExam(user.id)) redirect("/thi-thu");
-  const result = await createExam(user.id, kind.data);
+  const number = z.coerce.number().int().min(1).max(EXAM_COUNT).safeParse(form.get("number"));
+  const result = await createExam(user.id, kind.data, number.success ? number.data : null);
   redirect("id" in result ? `/thi-thu/${result.id}` : `/thi-thu?thieu=${result.missing}`);
 }
 
