@@ -121,11 +121,11 @@ Woman: That's perfect. I'll make sure that the door is unlocked.`, [
     ["What does the woman say she will do?", "Leave a door open | Move a meeting | Buy some new bulbs | Call the man at noon", 0, "next_action", "-mnm", "\"I'll make sure that the door is unlocked.\""],
   ]),
   talk("p3-132", `
-Woman: Jerome, do you have a minute? I'm reading your article on the new tram line.
+Woman: Jerome, do you have a minute? I'm reading your article about the tram line.
 Man: Is there something wrong with it?
 Woman: No, it's very clear. But you say that the line will cost ninety million. The city's Web site says seventy.
 Man: Seventy is the old figure. The mayor gave the new one at the press conference yesterday.
-Woman: I see. Then could you add a sentence to explain that? Otherwise readers will think that we've made a mistake.
+Woman: Oh, I understand now. Then could you add a sentence to explain that? Otherwise readers will think that we've made a mistake.
 Man: Sure. I'll send you the new version in ten minutes.`, [
     ["Who most likely are the speakers?", "City planners | Bus drivers | Accountants | Journalists", 3, "place_role", "mmn-", "Họ bàn về bài báo và độc giả."],
     ["What is the woman concerned about?", "Two numbers do not match. | An article is too long. | A press conference was canceled. | A photograph is missing.", 0, "detail", "-nmn", "Bài viết ghi chín mươi triệu, trang web thành phố ghi bảy mươi."],
@@ -219,7 +219,7 @@ Man: That's a lot, but I'd rather pay it than have everybody go home. Go ahead a
   ]),
   talk("p3-140", `
 Woman: Good morning. My printer has stopped working, and I'd like to have it repaired. It's an Orix 300.
-Man: How old is it?
+Man: How old is the machine?
 Woman: About three years. I bought it here.
 Man: Then it's not under guarantee anymore, I'm afraid. Here's our price list. What exactly does it do?
 Woman: It pulls the paper in, but the page comes out empty.
@@ -282,7 +282,7 @@ Man: Welcome back to the program. My next guest runs one of the oldest hotels in
     ["What will listeners hear next?", "An interview | A piece of music | An advertisement | Information about traffic", 3, "next_action", "mnn-", "\"But first, let's hear the traffic report.\""],
   ]),
   talk("p4-103", `
-Woman: Thank you for calling Northern Rail's lost property office. We're open from Monday to Friday, between ten and four. If you've left something on one of our trains, please wait for twenty-four hours before you call us, as it takes a day for items to reach our office. After the tone, please leave your name, your number and a description of the item. Tell us also which train you were on and, if you can remember, where you were sitting. If we find your property, we'll call you. There's a fee of five dollars for each item that you collect.`, [
+Woman: Thank you for calling Northern Rail's lost property office. We're open from Monday to Friday, between ten and four. If you've forgotten something on one of our trains, please wait for twenty-four hours before you call us, as it takes a day for items to reach our office. After the tone, please leave your name, your number and a description of the item. Tell us also which train you were on and, if you can remember, where you were sitting. If we find your property, we'll call you. There's a fee of five dollars for each item that you collect.`, [
     ["Why are callers asked to wait for a day?", "The office is closed. | Items need time to arrive. | The telephone lines are busy. | A form must be checked.", 1, "detail", "m-nn", "\"It takes a day for items to reach our office.\""],
     ["What information should callers leave?", "What the item looks like | How much the item cost | When they bought the item | Who gave them the item", 0, "detail", "-nnn", "\"A description of the item.\""],
     ["What does the speaker say about the fee?", "It is paid by the railway. | It depends on the train. | It is charged for every item. | It must be paid in advance.", 2, "detail", "mm-n", "\"There's a fee of five dollars for each item.\""],
@@ -306,7 +306,7 @@ Man: Attention, all staff. This is a reminder that the fire alarm will be tested
     ["What does the speaker hope for?", "A faster result than last time | A larger number of participants | A shorter meeting | A quieter alarm", 0, "inference", "-nnn", "\"Last time, it took us nine minutes. Let's try to do it in six.\""],
   ]),
   talk("p4-107", `
-Woman: Are your shelves full of files that you're not allowed to throw away? By law, companies must keep many documents for ten years. But the law doesn't say that you have to keep them in your office. At Safe Pages, we store them for you in a dry, guarded building outside the city. Every box gets a code. If you need a document, tell us before noon, and it'll be on your desk the next morning, or in your e-mail within two hours. The first fifty boxes are free for three months. Call us, and we'll come and count your boxes.`, [
+Woman: Are your shelves full of files that you're not allowed to throw away? By law, companies must keep many documents for ten years. But the law doesn't say that you have to keep them in your office. At Safe Pages, we store them for you in a dry, guarded building outside the city. Every box gets a code. If you need a document, tell us before noon, and it'll be on your desk the next morning, or in your e-mail within two hours. The first fifty boxes are free for three months. Call us, and we'll visit your office and count the boxes.`, [
     ["What service is being advertised?", "Document storage | Office cleaning | Legal advice for companies | Book printing", 0, "main_idea", "-nmn", "Lưu giữ hồ sơ giấy cho công ty."],
     ["How quickly can a customer receive a digital copy?", "Before noon | Within two hours | The next morning | In three months", 1, "detail", "m-mm", "\"In your e-mail within two hours.\""],
     ["What is offered to new customers?", "A visit to the building | A lower price for ten years | Free boxes for the office | A free period for some boxes", 3, "detail", "mmm-", "\"The first fifty boxes are free for three months.\""],

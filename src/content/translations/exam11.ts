@@ -8,11 +8,11 @@ Nữ: Tôi e là chúng tôi họp với khách ở đó đến trưa.
 Nam: Vậy mười hai rưỡi tôi đến. Chắc mất khoảng hai mươi phút.
 Nữ: Hoàn hảo. Tôi sẽ nhớ để cửa không khóa.
 #p3-132
-Nữ: Jerome, anh rảnh một phút không? Tôi đang đọc bài của anh về tuyến xe điện mới.
+Nữ: Jerome, anh rảnh một phút không? Tôi đang đọc bài của anh về tuyến xe điện.
 Nam: Có gì sai à?
 Nữ: Không, bài rất rõ. Nhưng anh viết tuyến này tốn chín mươi triệu. Trang web của thành phố ghi bảy mươi.
 Nam: Bảy mươi là con số cũ. Hôm qua thị trưởng công bố số mới tại buổi họp báo.
-Nữ: Tôi hiểu rồi. Vậy anh thêm một câu giải thích nhé? Không thì độc giả sẽ nghĩ mình viết sai.
+Nữ: Ồ, giờ tôi hiểu rồi. Vậy anh thêm một câu giải thích nhé? Không thì độc giả sẽ nghĩ mình viết sai.
 Nam: Được chứ. Mười phút nữa tôi gửi chị bản mới.
 #p3-133
 Nam: Chào chị, tôi muốn đăng ký phòng tập. Công ty tôi có thỏa thuận với bên chị.
@@ -119,7 +119,7 @@ Chào ông Lang, tôi là Rebecca ở xưởng sửa xe. Chúng tôi đã thay d
 #p4-106
 Toàn thể nhân viên chú ý. Xin nhắc rằng sáng nay lúc mười giờ sẽ thử chuông báo cháy. Các bạn sẽ nghe ba tiếng chuông ngắn, và không cần rời tòa nhà. Tuy nhiên, lúc mười rưỡi chúng ta sẽ diễn tập đầy đủ. Khi chuông reo lần thứ hai, xin dừng việc đang làm, để túi lại và đi xuống cầu thang. Đừng dùng thang máy. Trưởng tầng mặc áo khoác cam, và sẽ đưa các bạn đến điểm tập trung phía sau bãi đỗ xe. Lần trước chúng ta mất chín phút. Lần này hãy cố làm trong sáu phút.
 #p4-107
-Kệ của bạn đầy hồ sơ mà bạn không được phép bỏ đi? Theo luật, công ty phải giữ nhiều loại tài liệu trong mười năm. Nhưng luật không bắt bạn phải giữ chúng trong văn phòng. Ở Safe Pages, chúng tôi lưu giữ giúp bạn trong một tòa nhà khô ráo, có người canh gác ở ngoài thành phố. Mỗi thùng có một mã riêng. Nếu cần một tài liệu, hãy báo trước trưa, sáng hôm sau nó sẽ ở trên bàn bạn, hoặc trong email của bạn trong vòng hai giờ. Năm mươi thùng đầu tiên được miễn phí ba tháng. Hãy gọi cho chúng tôi, chúng tôi sẽ đến đếm thùng cho bạn.
+Kệ của bạn đầy hồ sơ mà bạn không được phép bỏ đi? Theo luật, công ty phải giữ nhiều loại tài liệu trong mười năm. Nhưng luật không bắt bạn phải giữ chúng trong văn phòng. Ở Safe Pages, chúng tôi lưu giữ giúp bạn trong một tòa nhà khô ráo, có người canh gác ở ngoài thành phố. Mỗi thùng có một mã riêng. Nếu cần một tài liệu, hãy báo trước trưa, sáng hôm sau nó sẽ ở trên bàn bạn, hoặc trong email của bạn trong vòng hai giờ. Năm mươi thùng đầu tiên được miễn phí ba tháng. Hãy gọi cho chúng tôi, chúng tôi sẽ đến văn phòng bạn và đếm thùng.
 #p4-108
 Chào buổi tối. Rất vinh hạnh được khai mạc triển lãm ảnh của Ingrid Solheim. Phần lớn chúng ta đi ngang công trường mà không nhìn. Ingrid thì dừng lại. Suốt hai năm, tuần nào cô cũng đến thăm bệnh viện mới của thành phố, từ cái hố đầu tiên trên mặt đất đến ngày khai trương. Cô chụp hơn chín nghìn tấm, và bốn mươi tấm trong số đó có mặt trên những bức tường này. Điều tôi thích nhất là quý vị sẽ không tìm thấy tấm nào chụp tòa nhà hoàn thiện. Quý vị sẽ thấy những bàn tay, hộp cơm và những đôi ủng rất bẩn. Tối nay có nhiều công nhân ở đây. Nếu nhận ra ai, xin hãy đến chào họ.
 #p4-109
