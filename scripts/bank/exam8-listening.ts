@@ -67,8 +67,8 @@ export const exam8Part2 = [
     "Đề nghị thay máy mới. (B) lặp lại \"third\" và \"stop\" với ý khác."),
   p2("p2-199", "When can I expect a reply?", ["The supplies are in the closet.", "Within three working days.", "I didn't expect to win."], 1, ["wh_when"],
     "Hỏi khi nào có trả lời. (A) dùng \"supplies\" gần âm với \"reply\"."),
-  p2("p2-200", "Can Lucas join us on the call, or is he away?", ["He'll be there for the first half.", "Yes, it's a very long way from here.", "The caller didn't leave a name."], 0, ["choice_question"],
-    "Lucas tham gia được nửa đầu. (B) dùng \"way\" gần âm với \"away\"."),
+  p2("p2-200", "Is the director joining our call, or is he still away?", ["He'll be there for the first half.", "Yes, it's a very long way from here.", "The caller didn't leave a name."], 0, ["choice_question"],
+    "Giám đốc tham gia được nửa đầu. (B) dùng \"way\" gần âm với \"away\"."),
 ];
 
 export const exam8ShortTraps = `
@@ -271,9 +271,9 @@ Woman: Good evening, ladies and gentlemen. Before the film begins, I'd like to s
     ["What will happen after the film?", "A dog will be shown. | Food will be served. | Prizes will be given to volunteers. | The audience can ask questions.", 3, "next_action", "mnm-", "\"The director ... will answer your questions afterward.\""],
   ]),
   talk("p4-72", `
-Man: Hello, Ms. Farouk. This is Leonard from City Bank. We've noticed something unusual on your card. At four this morning, somebody tried to buy eleven coffee machines in Portugal. We didn't think that it was you, so we've stopped the payment. Your money is safe. However, your card no longer works. A new one is in the mail, and you should have it by Thursday. If it was you, please call us back, and we'll be happy to put the order through. My number is on the back of your card.`, [
-    ["Why was the payment stopped?", "The bank was closed. | It seemed suspicious. | There was not enough money. | The shop had made a mistake.", 1, "main_idea", "m-nn", "Lúc bốn giờ sáng có người mua mười một máy pha cà phê ở Bồ Đào Nha."],
-    ["What will Ms. Farouk receive by Thursday?", "A coffee machine | A bill | A new card | A letter of apology", 2, "detail", "mn-n", "\"A new one is in the mail.\""],
+Man: Hello, Ms. Farouk. This is Leonard from City Bank. Something strange happened with your card last night. At about four o'clock, somebody tried to buy eleven coffee machines in Portugal. We didn't think that it was you, so we've stopped the payment. Your money is safe. However, your card no longer works. We've already mailed you a new card, and you should have it by Thursday. If it was you, please call us back, and we'll be happy to put the order through. My number is on the back of your card.`, [
+    ["Why was the payment stopped?", "The bank was closed. | It seemed suspicious. | There was not enough money. | The shop had made a mistake.", 1, "main_idea", "m-nn", "Khoảng bốn giờ sáng có người mua mười một máy pha cà phê ở Bồ Đào Nha."],
+    ["What will Ms. Farouk receive by Thursday?", "A coffee machine | A bill | A new card | A letter of apology", 2, "detail", "mn-n", "\"We've already mailed you a new card.\""],
     ["When should Ms. Farouk call the speaker?", "If she made the order herself | If she loses her card | If she travels to Portugal | If the money does not arrive", 0, "detail", "-mmn", "\"If it was you, please call us back.\""],
   ]),
   talk("p4-73", `

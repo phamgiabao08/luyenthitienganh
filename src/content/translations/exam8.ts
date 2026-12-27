@@ -104,7 +104,7 @@ Nam: Qua email, trước cuối tháng.
 #p4-71
 Xin chào quý vị. Trước khi chiếu phim, tôi muốn nói vài lời. Đây là đêm cuối của liên hoan, và chúng ta có nhiều khách hơn bao giờ hết, trên chín nghìn người. Điều đó không thể có nếu thiếu các tình nguyện viên. Xin mời các bạn đứng lên. Cảm ơn các bạn. Bộ phim quý vị sắp xem được làm bằng một chiếc điện thoại, một chiếc xe đi mượn và bốn trăm đô la. Đạo diễn có mặt tối nay, và sau phim cô sẽ trả lời câu hỏi của quý vị. Cô nhờ tôi nhắn rằng con chó vẫn ổn. Lát nữa quý vị sẽ hiểu.
 #p4-72
-Chào cô Farouk. Tôi là Leonard ở City Bank. Chúng tôi thấy có điều bất thường trên thẻ của cô. Bốn giờ sáng nay, có người định mua mười một máy pha cà phê ở Bồ Đào Nha. Chúng tôi không nghĩ đó là cô, nên đã chặn khoản thanh toán. Tiền của cô vẫn an toàn. Tuy nhiên, thẻ của cô không còn dùng được. Thẻ mới đang gửi qua bưu điện, thứ Năm cô sẽ nhận được. Nếu đúng là cô mua, xin gọi lại, chúng tôi sẵn lòng thực hiện đơn đó. Số của tôi ở mặt sau thẻ.
+Chào cô Farouk. Tôi là Leonard ở City Bank. Đêm qua có chuyện lạ với thẻ của cô. Khoảng bốn giờ, có người định mua mười một máy pha cà phê ở Bồ Đào Nha. Chúng tôi không nghĩ đó là cô, nên đã chặn khoản thanh toán. Tiền của cô vẫn an toàn. Tuy nhiên, thẻ của cô không còn dùng được. Chúng tôi đã gửi thẻ mới qua bưu điện, thứ Năm cô sẽ nhận được. Nếu đúng là cô mua, xin gọi lại, chúng tôi sẵn lòng thực hiện đơn đó. Số của tôi ở mặt sau thẻ.
 #p4-73
 Trong nhà bạn có căn phòng nào chẳng ai muốn ngồi không? Với phần lớn mọi người, đó là phòng có ánh sáng không hợp. Ở Glow, chúng tôi không chỉ bán đèn. Chúng tôi cho bạn mượn. Hãy kể về căn phòng của bạn, chúng tôi sẽ gửi ba chiếc đèn mà chúng tôi nghĩ là hợp. Dùng thử hai tuần. Giữ chiếc bạn thích và gửi lại những chiếc kia trong chính chiếc hộp đó. Giao hàng miễn phí cả hai chiều. Chúng tôi làm việc này sáu năm rồi, và chỉ có một chiếc đèn bị trả về trong tình trạng vỡ. Do một con mèo.
 #p4-74
@@ -518,7 +518,7 @@ p2-196|Sao ủy ban vẫn chưa quyết định?|Nó ở phía bên kia.|Hai th�
 p2-197|Bạn có muốn ngồi ghế cạnh cửa sổ không?|Nếu bạn chắc là bạn không muốn.|Hôm nay cửa sổ được lau rồi.|Tôi muốn trả lại nó.
 p2-198|Đây là lần thứ ba máy in bị dừng.|Anh ấy viết tên mình ở đây.|Xe buýt dừng ở phố Số Ba.|Có lẽ mình nên thay nó.
 p2-199|Khi nào tôi nhận được trả lời?|Vật dụng ở trong tủ.|Trong vòng ba ngày làm việc.|Tôi không ngờ mình thắng.
-p2-200|Lucas tham gia cuộc gọi được không, hay anh ấy đi vắng?|Nửa đầu anh ấy sẽ tham gia.|Vâng, từ đây đi xa lắm.|Người gọi không để lại tên.
+p2-200|Giám đốc có tham gia cuộc gọi không, hay ông ấy vẫn đi vắng?|Nửa đầu ông ấy sẽ tham gia.|Vâng, từ đây đi xa lắm.|Người gọi không để lại tên.
 p5-211|Thị trưởng trả lời câu hỏi của phóng viên rất thành thật.
 p5-212|Thị trấn có truyền thống lâu đời đón tiếp các nghệ sĩ.
 p5-213|Xin nói to để mọi người phía sau đều nghe được.
