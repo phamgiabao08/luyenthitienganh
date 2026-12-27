@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExamCards } from "@/components/exam-cards";
 import { ExamSetList } from "@/components/exam-set-list";
-import { addRanges, EXAM_INFO, scoreRange } from "@/lib/exam";
+import { EXAM_INFO, scorePoint } from "@/lib/exam";
 import { examName } from "@/lib/exam-sets";
 import { examHistory, unfinishedExam } from "@/lib/exams";
 import { getUser } from "@/lib/session";
@@ -19,12 +19,9 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
   const { thieu } = await searchParams;
   const missing = PART_IDS.find((p) => p === thieu);
   const [current, history] = user ? await Promise.all([unfinishedExam(user.id), examHistory(user.id)]) : [null, []];
-  const range = (e: (typeof history)[number]) => {
-    const { low, high } = addRanges(e.scores.map((s) => scoreRange(s.section, s.right, s.total)));
-    return `${low} – ${high}`;
-  };
+  const score = (e: (typeof history)[number]) => `${e.scores.reduce((n, s) => n + scorePoint(s.section, s.right, s.total), 0)} / ${e.scores.length * 495}`;
   // Lịch sử xếp từ mới đến cũ, nên đảo lại để lần gần nhất ghi đè.
-  const latest = new Map([...history].reverse().flatMap((e): [number, string][] => (e.number && e.kind === "full" ? [[e.number, range(e)]] : [])));
+  const latest = new Map([...history].reverse().flatMap((e): [number, string][] => (e.number && e.kind === "full" ? [[e.number, score(e)]] : [])));
   return (
     <div className="mx-auto max-w-5xl">
       <h1 className="text-3xl font-bold">Thi thử TOEIC</h1>
@@ -79,12 +76,12 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
               <li key={e.id}>
                 <Link href={`/thi-thu/${e.id}/ket-qua`} className="flex flex-wrap items-baseline justify-between gap-x-6 px-5 py-3.5 hover:bg-wash">
                   <span><span className="font-semibold">{examName(EXAM_INFO[e.kind].label, e.number)}</span> <span className="text-muted">{dateFormat.format(e.submittedAt)}</span></span>
-                  <span className="font-semibold tabular-nums">{range(e)}</span>
+                  <span className="font-semibold tabular-nums">{score(e)}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-sm text-muted">Điểm là khoảng ước lượng, không phải điểm thi chính thức.</p>
+          <p className="mt-2 text-sm text-muted">Đây là điểm ước lượng, không phải điểm thi chính thức. Mở từng bài để xem khoảng dao động.</p>
         </section>
       )}
     </div>

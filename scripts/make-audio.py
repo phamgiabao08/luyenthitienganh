@@ -166,14 +166,14 @@ def clearest(text, speaker, misread):
     return best
 
 
-def speak(text, voice, misread=None):
+def speak(text, voice, misread=None, speed=0.95):
     """Trả về mẫu âm 24 kHz. Giọng Úc, Canada cần thư mục mô hình ở biến VCTK_DIR."""
     if voice.startswith("vctk:"):
         # Đọc từng câu: mô hình này học từ các câu ngắn.
         pieces = [y for s in SENTENCE.split(text) for y in (clearest(s, voice[5:], misread), np.zeros(3000, np.float32))][:-1]
         return even(np.concatenate(pieces), 22050)
     lang = "en-gb" if voice[0] == "b" else "en-us"
-    return kokoro.create(phonemes(text, lang, misread), voice=voice, speed=0.95, lang=lang, is_phonemes=True)[0]
+    return kokoro.create(phonemes(text, lang, misread), voice=voice, speed=speed, lang=lang, is_phonemes=True)[0]
 
 
 for job in json.load(sys.stdin):
@@ -183,7 +183,7 @@ for job in json.load(sys.stdin):
     target.parent.mkdir(parents=True, exist_ok=True)
     pieces, rate = [], 24000
     for part in job["segments"]:
-        samples = speak(part["text"], part["voice"], part.get("misread"))
+        samples = speak(part["text"], part["voice"], part.get("misread"), part.get("speed", 0.95))
         pieces += [samples, np.zeros(int(rate * part["pause"]), dtype=np.float32)]
     pcm = (np.clip(np.concatenate(pieces), -1, 1) * 32767).astype("<i2").tobytes()
     subprocess.run(

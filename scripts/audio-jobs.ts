@@ -13,7 +13,8 @@ import { EXAM_NUMBERS, examKeys } from "../src/lib/exam-sets";
 import { groups, questions } from "./bank";
 
 /** `misread`: từ mà máy đọc sai, kèm phiên âm đúng để sửa. */
-type Segment = { text: string; voice: string; pause: number; misread?: { word: string; ipa: string } };
+/** `speed`: chỉ ghi khi phải đọc chậm hơn bình thường (0,95) mới nghe rõ. */
+type Segment = { text: string; voice: string; pause: number; speed?: number; misread?: { word: string; ipa: string } };
 type Job = { file: string; segments: Segment[] };
 
 /** Bài nói mẫu và câu ví dụ chỉ dùng giọng Mỹ, Anh. */
@@ -39,6 +40,13 @@ function chunks(text: string, limit = 200): string[] {
   }
   return out;
 }
+
+/** Câu hỏi mà ở tốc độ thường máy đọc dính chữ. */
+const SLOWER: Record<string, number> = {
+  "p3-148-2": 0.76, "p3-181-2": 0.76, "p3-188-2": 0.76, "p3-217-2": 0.76, "p3-237-2": 0.76, "p3-254-2": 0.76, "p3-96-3": 0.76, "p4-116-3": 0.76, "p4-223-3": 0.76, "p4-39-3": 0.76, "p4-86-3": 0.76, "p4-92-3": 0.76,
+  "p4-104-3": 0.82, "p4-106-3": 0.82, "p4-153-2": 0.82, "p4-34-2": 0.82, "p4-67-1": 0.82,
+  "p3-52-1": 0.88, "p4-103-1": 0.88, "p4-108-1": 0.88, "p4-133-1": 0.88, "p4-146-2": 0.88, "p4-172-3": 0.88,
+};
 
 const jobs: Job[] = [];
 const numberJobs = new Set<string>();
@@ -87,7 +95,7 @@ groups.filter((g) => g.audio).forEach((g, i) => {
 });
 
 // Người dẫn trong phòng thi: hướng dẫn, số câu, lời giới thiệu và ba câu hỏi của mỗi bài nghe Part 3, 4.
-const narrate = (file: string, text: string, pause = 0.3) => jobs.push({ file, segments: [{ text, voice: NARRATOR, pause }] });
+const narrate = (file: string, text: string, pause = 0.3, speed?: number) => jobs.push({ file, segments: [{ text, voice: NARRATOR, pause, speed }] });
 for (const [part, { say }] of Object.entries(DIRECTION_SCRIPT)) {
   jobs.push({ file: directionAudio(part as DirectedPart), segments: say.map((s) => ({ text: s.text, voice: s.voice ?? NARRATOR, pause: s.pause })) });
 }
@@ -119,7 +127,7 @@ for (const exam of EXAM_NUMBERS) {
   examKeys(exam, "listening_3").forEach((key, i) => introduce(32 + 3 * i, passageKind(key)));
   examKeys(exam, "listening_4").forEach((key, i) => introduce(71 + 3 * i, passageKind(key)));
 }
-groups.filter((g) => g.audio).forEach((g) => g.questions.forEach((q, i) => narrate(spokenQuestionAudio(g.key, i), q.prompt, 0.2)));
+groups.filter((g) => g.audio).forEach((g) => g.questions.forEach((q, i) => narrate(spokenQuestionAudio(g.key, i), q.prompt, 0.2, SLOWER[`${g.key}-${i + 1}`])));
 
 // Chép chính tả: mỗi câu một file, cùng giọng với bài nghe gốc.
 groups.filter((g) => g.audio).forEach((g, i) => {
