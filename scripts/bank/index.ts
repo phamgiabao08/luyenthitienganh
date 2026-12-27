@@ -10,6 +10,8 @@ import { exam5Listening, exam5Part1, exam5Part2 } from "./exam5-listening";
 import { exam5Part5, exam5Reading } from "./exam5-reading";
 import { exam6Listening, exam6Part1, exam6Part2 } from "./exam6-listening";
 import { exam6Part5, exam6Reading } from "./exam6-reading";
+import { exam7Listening, exam7Part1, exam7Part2 } from "./exam7-listening";
+import { exam7Part5, exam7Reading } from "./exam7-reading";
 import { firstGroups } from "./groups";
 import { listeningGroups } from "./groups-listening";
 import { readingGroups } from "./groups-reading";
@@ -21,5 +23,5 @@ import { speakingMore } from "./speaking-more";
 import { writingMore } from "./writing-more";
 
 export type { Group } from "./groups";
-export const groups = [...firstGroups, ...listeningGroups, ...readingGroups, ...exam2Listening, ...exam2Reading, ...exam3Listening, ...exam3Reading, ...exam4Listening, ...exam4Reading, ...exam5Listening, ...exam5Reading, ...exam6Listening, ...exam6Reading];
-export const questions = [...part1Questions, ...firstQuestions, ...part5More, ...part2More, ...speakingQuestions, ...exam2Part1, ...exam2Part2, ...speakingMore, ...writingMore, ...exam3Part1, ...exam3Part2, ...exam3Part5, ...exam4Part1, ...exam4Part2, ...exam4Part5, ...exam5Part1, ...exam5Part2, ...exam5Part5, ...exam6Part1, ...exam6Part2, ...exam6Part5];
+export const groups = [...firstGroups, ...listeningGroups, ...readingGroups, ...exam2Listening, ...exam2Reading, ...exam3Listening, ...exam3Reading, ...exam4Listening, ...exam4Reading, ...exam5Listening, ...exam5Reading, ...exam6Listening, ...exam6Reading, ...exam7Listening, ...exam7Reading];
+export const questions = [...part1Questions, ...firstQuestions, ...part5More, ...part2More, ...speakingQuestions, ...exam2Part1, ...exam2Part2, ...speakingMore, ...writingMore, ...exam3Part1, ...exam3Part2, ...exam3Part5, ...exam4Part1, ...exam4Part2, ...exam4Part5, ...exam5Part1, ...exam5Part2, ...exam5Part5, ...exam6Part1, ...exam6Part2, ...exam6Part5, ...exam7Part1, ...exam7Part2, ...exam7Part5];

@@ -23,6 +23,9 @@ const TITLES: Record<string, string> = {
   "p3-66": "Đổi chiếc đèn hỏng", "p3-67": "Chốt số khách ăn trưa", "p3-68": "Đăng ký chạy bán marathon", "p3-69": "Chờ kết quả xét nghiệm", "p3-70": "Biển hiệu ghi sai giờ",
   "p3-71": "Đi nhờ xe đi làm", "p3-72": "Xem nhà cần sửa", "p3-73": "Quay phim ở hải đăng", "p3-74": "Ứng dụng tốn pin", "p3-75": "Đứng nhầm cổng lâu đài",
   "p3-76": "Chọn cây cho sân hẹp", "p3-77": "Chuyến tàu bị hủy", "p3-78": "Lịch sơn văn phòng",
+  "p3-79": "Hiệu thuốc hết hàng", "p3-80": "Xưởng làm đàn vĩ cầm", "p3-81": "Trần phòng tắm bị dột", "p3-82": "Họp trong nửa thời gian", "p3-83": "Túi ngủ quá mỏng",
+  "p3-84": "Lời mời đến Lisbon", "p3-85": "Bỏ phiếu cho bánh ngon nhất", "p3-86": "Ngày chuyển văn phòng", "p3-87": "Báo cáo về cây cầu", "p3-88": "Kỷ niệm bốn mươi năm",
+  "p3-89": "Tìm hành lý từ Zurich", "p3-90": "Kết quả khảo sát nhân viên", "p3-91": "Tấm thiệp nhầm lời chúc",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -35,6 +38,8 @@ const TITLES: Record<string, string> = {
   "p4-46": "Có nên đặt thêm ô", "p4-47": "Phòng khám nghỉ lễ", "p4-48": "Nhà làm thủy tinh", "p4-49": "Khai trương cửa hàng", "p4-50": "Xe cam đổ trên cao tốc",
   "p4-51": "Dặn dò trước chuyến sông băng", "p4-52": "Bức thư sau khung ảnh", "p4-53": "Bữa tối trong lọ thủy tinh", "p4-54": "Máy in lạc đường", "p4-55": "Chung kết nhà sáng chế trẻ",
   "p4-56": "Làm sạch đường ống nước", "p4-57": "Học nhạc lúc lớn tuổi", "p4-58": "Khi khách hàng tức giận", "p4-59": "Những cuốn sách bí ẩn", "p4-60": "Trình diễn nấu ăn đổi giờ",
+  "p4-61": "Đi chợ cùng Silvio", "p4-62": "Chiếc áo khoác để quên", "p4-63": "Thay cửa sổ cũ", "p4-64": "Tuần đầu của thực tập sinh", "p4-65": "Chú chó ở nhà ga",
+  "p4-66": "Vì sao bánh mì bán chậm", "p4-67": "Diễn viên kẹt thang máy", "p4-68": "Thiệp mời ghi sai thứ", "p4-69": "Hái dâu ở Sunny Acres", "p4-70": "Lời chào của cơ trưởng",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");
