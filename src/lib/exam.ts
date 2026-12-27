@@ -83,7 +83,7 @@ export const answerSeconds = (unit: ExamUnit) => (unit.questions[0].groupId ? 8 
 
 /**
  * Điểm ước lượng cho mỗi 10 câu đúng. ETS không công bố bảng quy đổi và mỗi đề có bảng riêng,
- * nên đây chỉ là đường cong gần đúng và luôn được hiển thị thành khoảng.
+ * nên đây chỉ là đường cong gần đúng: hiện số nào cũng phải kèm khoảng và ghi rõ là ước lượng.
  */
 const CURVE = {
   listening: [5, 30, 85, 130, 185, 245, 300, 350, 405, 455, 495],
@@ -93,16 +93,40 @@ const MARGIN = 25;
 export type Section = keyof typeof CURVE;
 export type Range = { low: number; high: number };
 
-export function scoreRange(section: Section, right: number, total: number): Range {
+const round = (n: number) => Math.min(495, Math.max(5, Math.round(n / 5) * 5));
+
+function onCurve(section: Section, right: number, total: number) {
   const step = total ? Math.min(Math.max(right / total, 0), 1) * 10 : 0;
   const base = Math.min(Math.floor(step), 9);
   const curve = CURVE[section];
-  const middle = curve[base] + (curve[base + 1] - curve[base]) * (step - base);
+  return curve[base] + (curve[base + 1] - curve[base]) * (step - base);
+}
+
+/** Một con số ở giữa khoảng ước lượng, từ 5 đến 495. */
+export const scorePoint = (section: Section, right: number, total: number) => round(onCurve(section, right, total));
+
+export function scoreRange(section: Section, right: number, total: number): Range {
+  const middle = onCurve(section, right, total);
   // Ít câu thì ước lượng kém chắc hơn, nên khoảng điểm phải rộng hơn.
   const margin = MARGIN * Math.sqrt(100 / (total || 100));
-  const round = (n: number) => Math.min(495, Math.max(5, Math.round(n / 5) * 5));
   return { low: round(middle - margin), high: round(middle + margin) };
 }
 export const addRanges = (ranges: Range[]): Range => ({
   low: ranges.reduce((n, r) => n + r.low, 0), high: ranges.reduce((n, r) => n + r.high, 0),
 });
+
+type SectionScore = { section: Section; right: number; total: number };
+
+/** Khoảng bao nhiêu câu đúng nữa thì tới mục tiêu, nếu luyện đều, phần yếu hơn trước. */
+export function moreRightNeeded(target: number, sections: SectionScore[]) {
+  const now = sections.map((s) => ({ ...s }));
+  const score = () => now.reduce((n, s) => n + scorePoint(s.section, s.right, s.total), 0);
+  let more = 0;
+  while (score() < target) {
+    const next = now.filter((s) => s.right < s.total).sort((a, b) => a.right / a.total - b.right / b.total)[0];
+    if (!next) break;
+    next.right++;
+    more++;
+  }
+  return more;
+}

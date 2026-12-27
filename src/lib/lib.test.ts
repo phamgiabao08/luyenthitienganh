@@ -19,7 +19,8 @@ import { trapsFor } from "../../scripts/bank/traps";
 import { countTraps, isTrap, trapHit } from "./traps";
 import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
 import { configuredUrl, connectionConfig } from "../db/url";
-import { addRanges, answerSeconds, BLUEPRINT, buildUnits, pickExact, scoreRange } from "./exam";
+import { addRanges, answerSeconds, BLUEPRINT, buildUnits, moreRightNeeded, pickExact, scorePoint, scoreRange } from "./exam";
+import { adviceFor, nextSteps } from "./advice";
 import { EXAM_NUMBERS, examKeys, textCount } from "./exam-sets";
 import { STAGES, topicStage } from "./stages";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
@@ -517,6 +518,44 @@ describe("thi thử", () => {
     }
     expect(addRanges([{ low: 300, high: 350 }, { low: 200, high: 250 }])).toEqual({ low: 500, high: 600 });
     expect(scoreRange("reading", 0, 0)).toEqual({ low: 5, high: 30 });
+  });
+  it("con số điểm nằm trong khoảng ước lượng, từ 10 đến 990 cho cả bài", () => {
+    for (const section of ["listening", "reading"] as const) for (let right = 0; right <= 100; right++) {
+      const [point, { low, high }] = [scorePoint(section, right, 100), scoreRange(section, right, 100)];
+      expect(point % 5).toBe(0);
+      expect(point >= low && point <= high).toBe(true);
+    }
+    expect(scorePoint("listening", 0, 100) + scorePoint("reading", 0, 100)).toBe(10);
+    expect(scorePoint("listening", 100, 100) + scorePoint("reading", 100, 100)).toBe(990);
+  });
+  it("tính số câu cần đúng thêm để tới mục tiêu", () => {
+    const now = [{ section: "listening" as const, right: 60, total: 100 }, { section: "reading" as const, right: 50, total: 100 }];
+    const more = moreRightNeeded(650, now);
+    expect(more).toBeGreaterThan(5);
+    expect(more).toBeLessThan(25);
+    expect(moreRightNeeded(500, now)).toBe(0);
+    expect(moreRightNeeded(990, now)).toBe(90);
+    expect(now[0].right).toBe(60);
+  });
+});
+
+describe("nhận xét sau bài thi", () => {
+  const exam = PART_IDS.filter((id) => PARTS[id].optionCount > 0);
+  it("dạng câu nào cũng có lời khuyên và bài học dẫn tới có thật", () => {
+    for (const part of exam) for (const tag of Object.keys(PARTS[part].tags)) {
+      const advice = adviceFor(part, tag);
+      expect(advice, `${part} ${tag}`).not.toBeNull();
+      for (const slug of advice!.lessons ?? []) expect(LESSONS.some((l) => l.slug === slug), slug).toBe(true);
+    }
+  });
+  it("chọn tối đa ba việc, câu bỏ trống được nhắc trước, đúng hết thì không nhắc gì", () => {
+    const lessonTitle = (slug: string) => LESSONS.find((l) => l.slug === slug)?.title;
+    const parts = [{ id: "listening_2" as const, right: 20, total: 25 }, { id: "reading_5" as const, right: 10, total: 30 }];
+    const weakest = [{ part: "reading_7" as const, tag: "detail", right: 0, total: 5 }, { part: "reading_5" as const, tag: "tense", right: 1, total: 5 }];
+    const hrefs = (blank: number, wrong: number) => nextSteps({ weakest, parts, blank, wrong, lessonTitle }).map((s) => s.href);
+    expect(hrefs(0, 25)).toEqual(["/ngu-phap/thi-qua-khu", "/luyen-tap/reading-part-5", "/so-loi-sai"]);
+    expect(hrefs(20, 25)).toEqual(["/chien-thuat#part-5", "/ngu-phap/thi-qua-khu", "/luyen-tap/reading-part-5"]);
+    expect(hrefs(0, 0)).toEqual([]);
   });
 });
 
