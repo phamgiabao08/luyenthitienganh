@@ -24,7 +24,7 @@ export const exam15Part5 = [
   p5(436, "After eight hours on the road, the drivers were -------.", "exhausting|exhausted|exhaust|exhaustingly", 1, "participle", 1, "Người có cảm giác nên dùng đuôi -ed."),
   p5(437, "The bakery is open every day ------- Sunday.", "without|beside|instead|except", 3, "preposition", 1, "\"Except\": trừ."),
   p5(438, "The keys are hanging ------- the wall next to the fridge.", "on|in|to|at", 0, "preposition", 1, "\"On the wall\": trên tường."),
-  p5(439, "The number of visitors rose ------- 400 to 650 in one year.", "between|by|from|at", 2, "preposition", 1, "\"From ... to ...\": từ bao nhiêu lên bao nhiêu."),
+  p5(439, "The number of visitors rose ------- 400 to 650 in one year.", "between|within|from|at", 2, "preposition", 1, "\"From ... to ...\": từ bao nhiêu lên bao nhiêu."),
   p5(440, "We can offer you either a refund ------- a new pair of shoes.", "and|or|but|nor", 1, "conjunction", 1, "\"Either ... or ...\"."),
   p5(441, "------- it is raining, the players will continue the match.", "Because of|Despite|During|Although", 3, "conjunction", 1, "Hai ý đối lập, theo sau là mệnh đề."),
   p5(442, "The shop will stay open ------- the last customer has left.", "until|by|since|within", 0, "conjunction", 1, "Mở đến khi khách cuối cùng về."),
@@ -56,7 +56,7 @@ Please do not order anything that has to be kept cold. The lockers are not refri
     ["Chỗ trống (1)", "opened | opening | open | to open", 2, "word_form", "", "Sau \"could hardly\" dùng động từ nguyên mẫu."],
     ["Chỗ trống (2)", "by | to | with | from", 0, "vocabulary", "", "\"By e-mail\": qua email."],
     ["Chỗ trống (3)", "The elevator was repaired in November. | Parcels are often sent by train. | Our front door is made of glass. | Please pick up your parcel within two days.", 3, "sentence_choice", "", "\"After that\" ở câu sau: sau hạn hai ngày."],
-    ["Chỗ trống (4)", "sound | smell | taste | color", 1, "vocabulary", "", "Phô mai để lâu: mùi."],
+    ["Chỗ trống (4)", "sound | smell | price | color", 1, "vocabulary", "", "Phô mai để lâu: mùi."],
   ]),
   text("p6-58", `
 Dear Ms. Petrakis,

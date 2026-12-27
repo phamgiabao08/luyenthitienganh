@@ -27,7 +27,7 @@ export const exam6Part2 = [
     "Có giá để ô cạnh cửa. (B) dùng \"leaving\" với nghĩa ra về."),
   p2("p2-129", "Why did Marcus take the day off?", ["Turn it off when you go, please.", "He's moving to a new apartment.", "The day after tomorrow, I think."], 1, ["wh_why"],
     "Nêu lý do nghỉ. (A) và (C) lặp lại \"off\" và \"day\" với ý khác."),
-  p2("p2-130", "Do you know how to use this coffee machine?", ["Just press the green button.", "No, I'll have tea instead, thank you.", "It was used by the whole team."], 0, ["yes_no", "indirect_answer"],
+  p2("p2-130", "Do you know how to use this coffee machine?", ["Just press the green button.", "Black, with two sugars, please.", "It was used by the whole team."], 0, ["yes_no", "indirect_answer"],
     "Chỉ luôn cách dùng. (B) nói về đồ uống, không phải cách dùng máy."),
   p2("p2-131", "What did you think of the guest speaker?", ["Two speakers and a microphone.", "I guess it's about eight dollars.", "I wish she had talked longer."], 2, ["wh_what"],
     "Khen bài nói. (A) dùng \"speakers\" với nghĩa cái loa, (B) dùng \"guess\" gần âm với \"guest\"."),

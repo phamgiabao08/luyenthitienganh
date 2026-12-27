@@ -65,7 +65,7 @@ export const exam17Part2 = [
     "Nhận lời giúp. (B) dùng \"filed\" với nghĩa nộp đơn."),
   p2("p2-423", "How was the turnout at the open house?", ["Turn left at the traffic light.", "Twice as high as last year.", "The house has four bedrooms."], 1, ["wh_how"],
     "Hỏi số người đến. (A) dùng \"turn\" lặp âm với \"turnout\"."),
-  p2("p2-424", "I don't think that the air conditioner is working.", ["He works at the airport.", "It's still in excellent condition.", "I'll call the maintenance team."], 2, ["statement"],
+  p2("p2-424", "I don't think that the air conditioner is working.", ["He works at the airport.", "The weather conditions were poor.", "I'll call the maintenance team."], 2, ["statement"],
     "Gọi đội bảo trì. (B) dùng \"condition\" gần âm với \"conditioner\"."),
   p2("p2-425", "Isn't the museum closed on Mondays?", ["Not during the summer.", "Please close the door quietly.", "His stories always amuse us."], 0, ["negative_question"],
     "Mùa hè thì thứ Hai vẫn mở. (C) dùng \"amuse\" gần âm với \"museum\"."),

@@ -59,7 +59,7 @@ export const exam21Part2 = [
     "Chắc chắn sẽ đến. (B) dùng \"receipt\" gần âm với \"reception\"."),
   p2("p2-520", "What did the doctor say about your back?", ["I'll be right back.", "That I should sit less.", "The docks are busy today."], 1, ["wh_what"],
     "Bác sĩ khuyên bớt ngồi. (A) dùng \"back\" với nghĩa quay lại."),
-  p2("p2-521", "Please remind me to call the landlord.", ["I don't mind at all.", "It's a very cold day.", "At what time?"], 2, ["request_offer", "indirect_answer"],
+  p2("p2-521", "Please remind me to call the landlord.", ["I've made up my mind.", "It's a very cold day.", "At what time?"], 2, ["request_offer", "indirect_answer"],
     "Hỏi lại nhắc lúc mấy giờ, tức là nhận lời. (A) dùng \"mind\" lặp âm với \"remind\"."),
   p2("p2-522", "Which folder contains the sales figures?", ["The red one on the shelf.", "Please fold it twice.", "The boat has two sails."], 0, ["wh_what"],
     "Chỉ tập hồ sơ màu đỏ. (B) dùng \"fold\" lặp âm với \"folder\", (C) dùng \"sails\" đồng âm với \"sales\"."),

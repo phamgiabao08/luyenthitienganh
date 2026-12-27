@@ -63,7 +63,7 @@ export const exam23Part2 = [
     "Không đủ giỏi tiếng Ý, tức là từ chối. (B) dùng \"later\" gần âm với \"letter\"."),
   p2("p2-572", "Which size box do we need for the lamp?", ["The medium one should do.", "The lamb was delicious.", "On both sides of the street."], 0, ["wh_what"],
     "Chọn cỡ vừa. (B) dùng \"lamb\" gần âm với \"lamp\", (C) dùng \"sides\" gần âm với \"size\"."),
-  p2("p2-573", "Haven't you received a confirmation e-mail?", ["The conference was canceled.", "It went to the wrong address.", "The mail usually comes at ten."], 1, ["negative_question", "indirect_answer"],
+  p2("p2-573", "Haven't you received a confirmation e-mail?", ["The conference lasted two days.", "It went to the wrong address.", "The mailbox is around the corner."], 1, ["negative_question", "indirect_answer"],
     "Thư gửi nhầm địa chỉ, tức là chưa nhận. (A) dùng \"conference\" gần âm với \"confirmation\"."),
   p2("p2-574", "This chair is really uncomfortable.", ["She chaired the last meeting.", "There are enough tables.", "Let me get you a cushion."], 2, ["statement"],
     "Đề nghị lấy đệm. (A) dùng \"chaired\" với nghĩa chủ trì."),

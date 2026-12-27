@@ -33,7 +33,7 @@ export const exam20Part5 = [
   p5(595, "This printer is just as ------- as the more expensive one.", "fast|faster|fastest|more fast", 0, "comparison", 1, "\"As\" + tính từ nguyên mẫu + \"as\"."),
   p5(596, "What would you do if you ------- your job?", "lose|lost|have lost|will lose", 1, "conditional", 2, "\"Would\" ở vế chính: vế \"if\" dùng quá khứ đơn."),
   p5(597, "Of the three candidates, ------- had all of the necessary qualifications.", "none|no|not|nothing", 0, "determiner", 2, "\"None\": không ai trong ba người."),
-  p5(598, "The meeting was very -------; we solved all of the problems.", "protective|probable|productive|profitable", 2, "vocabulary", 2, "Giải quyết xong mọi việc: cuộc họp hiệu quả."),
+  p5(598, "The meeting was very -------; we solved all of the problems.", "protective|probable|productive|perishable", 2, "vocabulary", 2, "Giải quyết xong mọi việc: cuộc họp hiệu quả."),
   p5(599, "Our technicians will ------- the cause of the problem.", "imitate|illustrate|invite|identify", 3, "vocabulary", 2, "\"Identify the cause\": tìm ra nguyên nhân."),
   p5(600, "The hotel has a ------- of 200 guests.", "capital|capacity|category|campaign", 1, "vocabulary", 1, "\"Capacity\": sức chứa."),
 ];

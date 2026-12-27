@@ -11,7 +11,7 @@ export const exam3Part5 = [
   p5(63, "The museum's latest exhibition is both educational and -------.", "entertain|entertainment|entertained|entertaining", 3, "word_form", 2, "\"Both A and B\" cần hai từ cùng loại: educational là tính từ nên chọn \"entertaining\"."),
   p5(64, "Please submit your ------- for the building's new name by May 12.", "suggest|suggestions|suggestive|suggesting", 1, "word_form", 1, "Sau \"your\" cần danh từ làm tân ngữ của \"submit\"."),
   p5(65, "The company's profits have increased ------- since the new factory opened.", "steadily|steady|steadiness|steadied", 0, "word_form", 1, "Bổ nghĩa cho \"have increased\" nên cần trạng từ."),
-  p5(66, "By the time the guests arrived, the caterers ------- all of the tables.", "set|have set|had set|will set", 2, "tense", 2, "Việc dọn bàn xong trước một việc trong quá khứ: quá khứ hoàn thành."),
+  p5(66, "By the time the guests arrived, the caterers ------- all of the tables.", "setting|have set|had set|will set", 2, "tense", 2, "Việc dọn bàn xong trước một việc trong quá khứ: quá khứ hoàn thành."),
   p5(67, "Ms. Bianchi ------- as the head of design since 2021.", "serves|has served|served|is serving", 1, "tense", 1, "\"Since 2021\" đi với hiện tại hoàn thành."),
   p5(68, "While the engineers ------- the bridge, traffic was sent through the tunnel.", "inspect|have inspected|were inspecting|will inspect", 2, "tense", 2, "\"While\" với một việc đang diễn ra trong quá khứ: quá khứ tiếp diễn."),
   p5(69, "All luggage must ------- at the front desk before noon.", "collect|be collected|collected|be collecting", 1, "voice", 1, "Hành lý được lấy, sau \"must\" dùng \"be\" + quá khứ phân từ."),

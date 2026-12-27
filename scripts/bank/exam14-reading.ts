@@ -34,7 +34,7 @@ export const exam14Part5 = [
   p5(416, "If you ------- your receipt, we can give you a refund.", "will have|have|had|having", 1, "conditional", 1, "Câu điều kiện loại một: vế \"if\" dùng hiện tại đơn."),
   p5(417, "Only a ------- seats are still available for tonight's show.", "little|much|few|many", 2, "determiner", 1, "\"Only a few\" + danh từ số nhiều."),
   p5(418, "The city plans to ------- the old factory into a museum.", "convert|convince|connect|consist", 0, "vocabulary", 2, "\"Convert ... into\": biến thành."),
-  p5(419, "The workshop will give participants the ------- to ask questions.", "advantage|experience|permission|opportunity", 3, "vocabulary", 1, "\"The opportunity to\": cơ hội để."),
+  p5(419, "The workshop will give participants the ------- to ask questions.", "advantage|experience|intention|opportunity", 3, "vocabulary", 1, "\"The opportunity to\": cơ hội để."),
   p5(420, "Please handle these glasses with -------; they break easily.", "strength|care|speed|interest", 1, "vocabulary", 1, "\"Handle with care\": cầm nhẹ tay."),
 ];
 
@@ -55,7 +55,7 @@ The evenings are getting lighter, so our Wednesday runs will move from the sport
 There will be two groups. The first one runs five kilometers at an easy pace. The second one is for people who ---(2)--- for the city race in May. ---(3)---
 
 Please wear something bright, as the last part of the path is not ---(4)---. If it rains, we will run anyway.`, [
-    ["Chỗ trống (1)", "at | by | on | in", 2, "vocabulary", "", "Trước ngày cụ thể dùng \"on\"."],
+    ["Chỗ trống (1)", "at | of | on | in", 2, "vocabulary", "", "Trước ngày cụ thể dùng \"on\"."],
     ["Chỗ trống (2)", "are training | trained | to train | trains", 0, "tense", "", "Đang tập cho cuộc đua tháng 5: hiện tại tiếp diễn."],
     ["Chỗ trống (3)", "The sports hall was built in 1988. | Running shoes can be expensive. | The mayor will open the race. | You can change from one to the other at any time.", 3, "sentence_choice", "", "Hai nhóm vừa nói ở câu trước: đổi nhóm lúc nào cũng được."],
     ["Chỗ trống (4)", "light | lit | lighten | lighting", 1, "voice", "", "Con đường không được chiếu sáng: \"is not lit\"."],

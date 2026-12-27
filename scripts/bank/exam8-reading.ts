@@ -13,7 +13,7 @@ export const exam8Part5 = [
   p5(215, "The ------- of the hotel depends mostly on its location.", "succeed|success|successful|successfully", 1, "word_form", 1, "Giữa \"the\" và \"of\" cần danh từ."),
   p5(216, "The chef ------- a new dessert every month since he joined the restaurant.", "creates|created|has created|is creating", 2, "tense", 2, "\"Since he joined\" đi với hiện tại hoàn thành."),
   p5(217, "When we arrived at the station, the last train -------.", "already left|has already left|already leaves|had already left", 3, "tense", 2, "Tàu đi trước lúc chúng tôi đến: quá khứ hoàn thành."),
-  p5(218, "The gallery ------- at noon on public holidays.", "opens|open|opening|is opened up", 0, "tense", 1, "Lịch cố định dùng hiện tại đơn, chủ ngữ số ít."),
+  p5(218, "The gallery ------- at noon on public holidays.", "opens|open|opening|to open", 0, "tense", 1, "Lịch cố định dùng hiện tại đơn, chủ ngữ số ít."),
   p5(219, "The letters ------- by hand to every house in the village last Friday.", "delivered|were delivered|are delivered|have delivered", 1, "voice", 1, "Thư được giao, mốc \"last Friday\": quá khứ đơn bị động."),
   p5(220, "A new playground is ------- behind the school this summer.", "building|built up by|being built|to building", 2, "voice", 2, "Đang được xây: \"is being built\"."),
   p5(221, "Every room in both hotels ------- a view of the mountains.", "have|having|are having|has", 3, "agreement", 2, "\"Every room\" là số ít."),
@@ -55,7 +55,7 @@ We suggest that you fill a few bottles the evening before. ---(2)--- When the wa
 If you are at home on Thursday and need help ---(4)--- water upstairs, call Milan at the front desk. He is stronger than he looks.`, [
     ["Chỗ trống (1)", "turns | was turned | has turned | will be turned", 3, "voice", "", "Nước sẽ bị khóa, ngày 10 còn ở phía trước."],
     ["Chỗ trống (2)", "Ferndale Road is popular with cyclists. | You will need them for cooking and for the bathroom. | Bottles can be recycled in the basement on Mondays and Fridays. | The building was finished in 1974.", 1, "sentence_choice", "", "\"Them\" là những chai nước ở câu trước."],
-    ["Chỗ trống (3)", "before | until | without | unless", 0, "linking", "", "Xả nước hai phút trước khi dùng."],
+    ["Chỗ trống (3)", "before | until | despite | unless", 0, "linking", "", "Xả nước hai phút trước khi dùng."],
     ["Chỗ trống (4)", "carry out | carries | carrying | carried", 2, "word_form", "", "\"Need help doing something\"."],
   ]),
   text("p6-30", `

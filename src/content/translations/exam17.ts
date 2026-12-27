@@ -531,7 +531,7 @@ p2-420|Ông Lindqvist đi công tác về chưa?|Anh ấy đang bận nghe đi�
 p2-421|Nhà cung cấp nào gửi cho mình các mẫu này?|Tôi cũng ngạc nhiên.|Ví dụ như cái màu đỏ.|Công ty ở Antwerp.
 p2-422|Bạn giúp tôi mang chồng hồ sơ này xuống lầu được không?|Được chứ, sau cuộc gọi này.|Hôm qua cô ấy đã nộp đơn khiếu nại.|Tôi nghĩ cầu thang vẫn còn ướt.
 p2-423|Buổi mở cửa tham quan có đông người đến không?|Rẽ trái ở đèn giao thông.|Đông gấp đôi năm ngoái.|Ngôi nhà có bốn phòng ngủ.
-p2-424|Tôi nghĩ máy điều hòa không chạy.|Anh ấy làm việc ở sân bay.|Nó vẫn còn rất tốt.|Tôi sẽ gọi đội bảo trì.
+p2-424|Tôi nghĩ máy điều hòa không chạy.|Anh ấy làm việc ở sân bay.|Điều kiện thời tiết khi đó rất xấu.|Tôi sẽ gọi đội bảo trì.
 p2-425|Bảo tàng không đóng cửa vào thứ Hai sao?|Mùa hè thì không.|Xin đóng cửa nhẹ nhàng.|Chuyện anh ấy kể luôn làm chúng tôi vui.
 p5-481|Khách sạn có dịch vụ đưa đón sân bay đáng tin cậy.
 p5-482|Bảo tàng sẽ tạm thời đóng cửa trong lúc sửa mái.

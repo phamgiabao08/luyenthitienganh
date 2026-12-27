@@ -552,7 +552,7 @@ p2-517|Bạn thường cắt tóc ở đâu?|Bánh mì chưa được cắt.|Ở
 p2-518|Khi nào bắt đầu giờ mùa đông?|Cửa sổ vẫn còn mở.|Kéo dài hai tiếng.|Ngày mùng một tháng Mười một.
 p2-519|Tối nay bạn đến buổi tiếp tân, phải không?|Tôi không bỏ lỡ đâu.|Tôi làm mất hóa đơn rồi.|Đêm đó rất yên tĩnh.
 p2-520|Bác sĩ nói gì về cái lưng của bạn?|Tôi quay lại ngay.|Rằng tôi nên bớt ngồi.|Hôm nay bến tàu đông đúc.
-p2-521|Nhớ nhắc tôi gọi cho chủ nhà nhé.|Tôi không phiền chút nào.|Hôm nay trời rất lạnh.|Lúc mấy giờ?
+p2-521|Nhớ nhắc tôi gọi cho chủ nhà nhé.|Tôi đã quyết định rồi.|Hôm nay trời rất lạnh.|Lúc mấy giờ?
 p2-522|Tập hồ sơ nào có số liệu bán hàng?|Tập màu đỏ trên kệ.|Xin gấp đôi nó hai lần.|Chiếc thuyền có hai cánh buồm.
 p2-523|Ông Grant không gọi món cá sao?|Ông ấy đang bán thuyền đánh cá.|Ông ấy đổi ý rồi.|Ngân hàng cho họ vay tiền.
 p2-524|Cà phê này có vị lạ quá.|Ở thị trấn này anh ấy là người lạ.|Cô ấy có gu rất tốt.|Máy vừa mới được rửa.

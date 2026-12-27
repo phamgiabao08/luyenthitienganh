@@ -14,7 +14,7 @@ import { combineSpeech } from "./speech-score";
 import { encodeWav, loudness, sliceWav, SAMPLE_RATE, SILENCE, wavSeconds } from "./wav";
 import { compareSentence } from "./dictation";
 import { addDays, dayPlan, minutesNeeded, neededRate, phases, type PlanState, weakParts, weekPlan } from "./plan";
-import { REVISED_OPTIONS } from "../../scripts/bank/revisions";
+import { REVISED_OPTIONS, REVISED_PASSAGES } from "../../scripts/bank/revisions";
 import { trapsFor } from "../../scripts/bank/traps";
 import { countTraps, isTrap, trapHit } from "./traps";
 import { connectionProblem, settingsProblem } from "../../scripts/deploy-problems";
@@ -590,11 +590,21 @@ describe("Part 2", () => {
   });
 
   it("câu viết lại giữ nguyên đáp án đúng ở đúng vị trí", () => {
+    const all = [
+      ...bank.map((q) => ({ key: q.key, options: q.options ?? [], right: q.correctIndex ?? -1 })),
+      ...groups.flatMap((g) => g.questions.map((q, i) => ({ key: `${g.key}-${i + 1}`, options: q.options, right: q.answer }))),
+    ];
     for (const [key, before] of Object.entries(REVISED_OPTIONS)) {
-      const q = list.find((x) => x.key === key)!;
+      const q = all.find((x) => x.key === key)!;
       expect(q.options, key).toHaveLength(before.length);
-      expect(q.options[q.right], key).toBe(before[q.right]);
+      // Câu này được viết lại cả câu hỏi, nên đáp án đúng cũng đổi lời.
+      if (key !== "p7-161-2") expect(q.options[q.right], key).toBe(before[q.right]);
       expect(q.options, key).not.toEqual(before);
+    }
+    for (const [key, [old, now]] of Object.entries(REVISED_PASSAGES)) {
+      const { passage } = groups.find((g) => g.key === key)!;
+      expect(passage, key).toContain(now);
+      expect(passage, key).not.toContain(old);
     }
   });
 });

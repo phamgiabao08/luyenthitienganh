@@ -11,7 +11,7 @@ export const exam9Part5 = [
   p5(243, "The company offers ------- prices on office supplies.", "competitive|competition|competitively|compete", 0, "word_form", 1, "Đứng trước danh từ \"prices\" nên cần tính từ."),
   p5(244, "Ms. Renner's ------- to the project team was announced on Monday.", "appoint|appointed|appointment|appointing", 2, "word_form", 1, "Sau sở hữu cách cần danh từ: việc bổ nhiệm."),
   p5(245, "Please check the figures ------- before you submit the report.", "thorough|more thorough|thoroughness|thoroughly", 3, "word_form", 2, "Bổ nghĩa cho động từ \"check\" nên cần trạng từ."),
-  p5(246, "The finance department ------- all expense claims on the last Friday of each month.", "process|processes|has processed|processing", 1, "tense", 1, "Việc lặp lại hằng tháng: hiện tại đơn, chủ ngữ số ít."),
+  p5(246, "The finance department ------- all expense claims on the last Friday of each month.", "process|processes|to process|processing", 1, "tense", 1, "Việc lặp lại hằng tháng: hiện tại đơn, chủ ngữ số ít."),
   p5(247, "By the time the auditors arrive, we ------- all of the documents.", "will have prepared|prepared|prepare|have prepared", 0, "tense", 3, "\"By the time\" + hiện tại đơn chỉ tương lai: vế chính dùng tương lai hoàn thành."),
   p5(248, "Mr. Sato ------- the Osaka branch for three years before he moved to Berlin.", "manages|has managed|had managed|is managing", 2, "tense", 2, "Việc xong trước một mốc quá khứ: quá khứ hoàn thành."),
   p5(249, "The contract must ------- by both parties before work can begin.", "sign|be signed|have signed|be signing", 1, "voice", 1, "Hợp đồng được ký, có \"by\"."),
@@ -30,8 +30,8 @@ export const exam9Part5 = [
   p5(262, "The consultant ------- we hired last year has written a book on leadership.", "whose|which|what|whom", 3, "relative_clause", 2, "Thay cho người, làm tân ngữ của \"hired\"."),
   p5(263, "The interns completed the survey entirely by -------.", "they|themselves|them|their", 1, "pronoun", 1, "\"By themselves\": tự mình làm."),
   p5(264, "Of all the candidates, Mr. Pereira has the ------- experience in logistics.", "much|more|most|very", 2, "comparison", 1, "\"Of all the candidates\" và có \"the\": so sánh nhất."),
-  p5(265, "If the supplier had warned us, we ------- another company.", "would have contacted|will contact|would contact|had contacted", 0, "conditional", 2, "Vế \"if\" dùng quá khứ hoàn thành, vế chính dùng \"would have\" + quá khứ phân từ."),
-  p5(266, "------- of the two proposals was accepted by the board.", "None|All|Both|Neither", 3, "determiner", 2, "Hai đề xuất, động từ số ít \"was\": \"neither\"."),
+  p5(265, "If the supplier had warned us, we ------- another company.", "would have contacted|will contact|contacted|had contacted", 0, "conditional", 2, "Vế \"if\" dùng quá khứ hoàn thành, vế chính dùng \"would have\" + quá khứ phân từ."),
+  p5(266, "------- of the two proposals was accepted by the board.", "Every|All|Both|Neither", 3, "determiner", 2, "Hai đề xuất, động từ số ít \"was\": \"neither\"."),
   p5(267, "The new policy will take ------- at the beginning of the fiscal year.", "affect|effect|effort|affair", 1, "vocabulary", 2, "Cụm cố định \"take effect\": có hiệu lực."),
   p5(268, "The hotel can ------- up to three hundred guests.", "accompany|accomplish|accommodate|accumulate", 2, "vocabulary", 2, "\"Accommodate\": có đủ chỗ cho."),
   p5(269, "Please ------- to page four for a list of our branch offices.", "refer|prefer|infer|defer", 0, "vocabulary", 1, "\"Refer to\": xem, tham khảo."),
@@ -73,7 +73,7 @@ Yours sincerely,
 Delia Marsh
 Customer Service, Brightway Office`, [
     ["Chỗ trống (1)", "temporary | temporarily | temporariness | temporal", 1, "word_form", "", "Bổ nghĩa cho \"out of stock\" nên cần trạng từ."],
-    ["Chỗ trống (2)", "can | must have | had to | should", 3, "tense", "", "Dự kiến hàng sẽ tới trong ba ngày: \"should\"."],
+    ["Chỗ trống (2)", "ought | must have | had to | should", 3, "tense", "", "Dự kiến hàng sẽ tới trong ba ngày: \"should\"."],
     ["Chỗ trống (3)", "You have been charged only for the items that were sent. | Our company was founded by two brothers. | Desk lamps use very little electricity compared with ceiling lights. | Working days are Monday to Friday.", 0, "sentence_choice", "", "Hàng mới gửi một phần nên khách chỉ trả tiền phần đã gửi."],
     ["Chỗ trống (4)", "enclosing | enclose | enclosed | to enclose", 2, "voice", "", "Hình được gửi kèm: \"is enclosed\"."],
   ]),
@@ -86,7 +86,7 @@ Events that were booked for the summer ---(4)--- to the university's lecture hal
     ["Chỗ trống (1)", "last | continue on | spend | remain", 0, "vocabulary", "", "\"Last eight months\": kéo dài tám tháng."],
     ["Chỗ trống (2)", "brought | brings | bringing | has brought", 2, "word_form", "", "Mệnh đề rút gọn chỉ kết quả: \"bringing the total to thirty\"."],
     ["Chỗ trống (3)", "\"The stage is made of wood.\" | \"The travel industry is growing slowly.\" | \"The university is not far from here.\" | \"We simply did not have enough space.\"", 3, "sentence_choice", "", "Giải thích vì sao phải từ chối hơn sáu mươi sự kiện."],
-    ["Chỗ trống (4)", "move | have been moved | are moving | had moved", 1, "voice", "", "Các sự kiện đã được chuyển đi: bị động hiện tại hoàn thành."],
+    ["Chỗ trống (4)", "to move | have been moved | moving | had moved", 1, "voice", "", "Các sự kiện đã được chuyển đi: bị động hiện tại hoàn thành."],
   ]),
   text("p6-36", `
 NOTICE TO CUSTOMERS
@@ -469,7 +469,7 @@ Subject: Thursday
 
 Dear Ms. Tan,
 
-We have a small problem, and I hope that you can help. Dr. Forsberg's flight has been changed, and she will not arrive until noon. Would you be willing to exchange times with her? You would speak at 9:15 in the main hall, and she would take your workshop time but give her speech after lunch, together with the panel.
+We have a small problem, and I hope that you can help. Dr. Forsberg's flight has been changed, and she will not arrive until noon. Would you be willing to take her place in the morning? You would speak at 9:15 in the main hall instead of giving your workshop, and she would give her speech after lunch, together with the panel.
 
 I know that a speech to three hundred people is different from a workshop with thirty. If you would rather not, I will ask Mr. Almeida.
 

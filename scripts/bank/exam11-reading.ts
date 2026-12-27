@@ -313,7 +313,7 @@ Sincerely,
 Tove Lindgren
 Nordbirk`, [
     ["What is the purpose of the event?", "To train new buyers | To find new products | To sell kitchens to customers | To open a factory", 1, "main_idea", "", "Mời nhà sản xuất giới thiệu sản phẩm cho bộ phận mua hàng."],
-    ["How many of the product groups in the announcement does Nordbirk match?", "None | One | Two | Three", 2, "cross_reference", "", "Dụng cụ bằng gỗ và bao bì không dùng nhựa: hai nhóm.", 3],
+    ["What does Nordbirk offer that Voltaire Kitchens is looking for?", "Steel pots | Appliances that save energy | Wooden kitchen tools | Large tables", 2, "cross_reference", "", "Thông báo tìm dụng cụ nhà bếp bằng gỗ hoặc thép; Nordbirk làm thớt và thìa bằng gỗ bạch dương.", 3],
     ["When will Ms. Lindgren learn whether she has been chosen?", "By September 12 | By September 5 | On September 2 | On September 25", 0, "cross_reference", "", "\"Companies that are chosen will be informed by September 12.\"", 2],
     ["What is indicated about Nordbirk's products?", "They are made in several countries. | They are painted by hand. | They are sold only in Sweden. | They are made from unused material.", 3, "detail", "", "Làm từ gỗ bạch dương còn thừa khi đóng đồ nội thất."],
     ["What does Ms. Lindgren ask for?", "A larger table | A later appointment | Help with transportation | A list of buyers", 1, "detail", "", "Tàu 10:20 mới tới nên xin hẹn cuối buổi sáng hoặc buổi chiều."],

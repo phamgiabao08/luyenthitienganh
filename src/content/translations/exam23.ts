@@ -583,7 +583,7 @@ p2-569|Bạn không có tiền lẻ đổi tờ hai mươi, phải không?|Tôi 
 p2-570|Bạn đã đặt gì cho tiệc văn phòng?|Thang máy bị hỏng.|Ba khay bánh mì kẹp.|Thiếu phần thứ ba.
 p2-571|Bạn dịch lá thư này sang tiếng Ý được không?|Chuyến tàu lúc nào cũng trễ.|Lát nữa gặp bạn nhé.|Tiếng Ý của tôi chưa đủ giỏi.
 p2-572|Mình cần thùng cỡ nào cho chiếc đèn?|Cỡ vừa chắc là được.|Thịt cừu ngon tuyệt.|Ở cả hai bên đường.
-p2-573|Bạn không nhận được email xác nhận à?|Hội nghị đã bị hủy.|Nó gửi nhầm địa chỉ.|Thư thường đến lúc mười giờ.
+p2-573|Bạn không nhận được email xác nhận à?|Hội nghị kéo dài hai ngày.|Nó gửi nhầm địa chỉ.|Hộp thư ở ngay góc phố.
 p2-574|Chiếc ghế này khó ngồi thật.|Cô ấy chủ trì cuộc họp trước.|Có đủ bàn rồi.|Để tôi lấy cho bạn cái đệm.
 p2-575|Sửa mất bao lâu?|Nhiều nhất một tiếng.|Tôi cần đôi găng tay mới.|Nó chiếm quá nhiều chỗ.
 p5-661|Khách sạn có phòng giá phải chăng, kể cả mùa hè.

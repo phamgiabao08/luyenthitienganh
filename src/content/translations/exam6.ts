@@ -504,7 +504,7 @@ p2-126|Ai dạy lớp gốm tối nay?|Ở tầng hai.|Cô Lindahl, như mọi k
 p2-127|Hạn chót cuộc thi ảnh là khi nào?|Cuối tháng Tư.|Một chiếc máy ảnh kỹ thuật số mới.|Hôm nay hàng người dài lắm.
 p2-128|Tôi để ô ở đâu được?|Chắc trời sắp tạnh.|Năm rưỡi tôi về.|Có giá để ô cạnh cửa.
 p2-129|Sao Marcus nghỉ làm hôm đó?|Khi về nhớ tắt nhé.|Anh ấy chuyển đến căn hộ mới.|Tôi nghĩ là ngày kia.
-p2-130|Bạn biết dùng máy pha cà phê này không?|Chỉ cần bấm nút màu xanh.|Không, tôi uống trà, cảm ơn.|Cả nhóm đã dùng nó.
+p2-130|Bạn biết dùng máy pha cà phê này không?|Chỉ cần bấm nút màu xanh.|Cà phê đen, hai đường nhé.|Cả nhóm đã dùng nó.
 p2-131|Bạn thấy diễn giả khách mời thế nào?|Hai cái loa và một micro.|Tôi đoán khoảng tám đô la.|Tôi ước gì cô ấy nói lâu hơn.
 p2-132|Tôi nên gửi gói hàng bằng máy bay hay tàu thủy?|Vâng, hôm nay lô hàng mới về.|Máy bay, nếu không quá đắt.|Nó đến nơi nguyên vẹn.
 p2-133|Họ vẫn chưa sửa thang máy à?|Chưa, mình phải đi thang bộ.|Tôi nghĩ là một đôi giày mới.|Vào ngày mười một trong tháng.

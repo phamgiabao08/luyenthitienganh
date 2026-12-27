@@ -22,7 +22,7 @@ export const exam10Part5 = [
   p5(284, "The consultant recommended ------- the number of weekly reports.", "reduce|reducing|to reduce|reduced", 1, "gerund_infinitive", 2, "\"Recommend\" đi với danh động từ."),
   p5(285, "Passengers ------- to London should proceed to Gate 14.", "traveled|travel|traveling|to be traveled", 2, "participle", 2, "Rút gọn của \"who are traveling\"."),
   p5(286, "The staff were ------- by the sudden change in the schedule.", "surprised|surprising|surprise|surprisingly", 0, "participle", 1, "Nhân viên bị bất ngờ nên dùng đuôi -ed."),
-  p5(287, "The application form can be downloaded ------- our Web site.", "of|by|at|from", 3, "preposition", 1, "\"Download from\": tải từ."),
+  p5(287, "The application form can be downloaded ------- our Web site.", "of|by|into|from", 3, "preposition", 1, "\"Download from\": tải từ."),
   p5(288, "Ms. Ito has worked in customer service ------- more than a decade.", "since|for|during|by", 1, "preposition", 1, "\"For\" + khoảng thời gian."),
   p5(289, "The seminar was canceled ------- low enrollment.", "because|although|due to|in spite", 2, "preposition", 1, "Theo sau là cụm danh từ, nêu lý do: \"due to\"."),
   p5(290, "------- the invoice has been approved, payment will be made within ten days.", "Once|Despite|During|Whereas", 0, "conjunction", 2, "\"Once\" + mệnh đề: ngay khi đã."),
@@ -86,7 +86,7 @@ The factory will produce frozen vegetables, a market that has grown ---(2)--- in
 "We considered four other towns," said chief executive Ruth Danso. "Bramford offered us the best connection to the railway, and we already know how good the people here are."
 
 The town council has welcomed the news. It plans to improve the road to the site ---(4)--- the first machines arrive.`, [
-    ["Chỗ trống (1)", "completed | to complete | will be completed | is completing", 2, "tense", "", "Sẽ hoàn thành trong tương lai, bị động."],
+    ["Chỗ trống (1)", "completed | completing | will be completed | is completing", 2, "tense", "", "Sẽ hoàn thành trong tương lai, bị động."],
     ["Chỗ trống (2)", "rapidly | rapid | rapidness | more rapid", 0, "word_form", "", "Bổ nghĩa cho \"has grown\" nên cần trạng từ."],
     ["Chỗ trống (3)", "Frozen food should always be kept below zero degrees. | Hiring will start in the summer of next year. | The railway was built in 1890. | Ms. Danso studied in another town.", 1, "sentence_choice", "", "Nói tiếp về việc làm: khi nào bắt đầu tuyển."],
     ["Chỗ trống (4)", "despite | that | during | before", 3, "linking", "", "Sửa đường trước khi máy móc tới; theo sau là mệnh đề."],

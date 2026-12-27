@@ -4,7 +4,7 @@ import { questionGroups, questions } from "../src/db/schema";
 import type { Status } from "../src/lib/taxonomy";
 import { groups, questions as bank } from "./bank";
 import { sourceNote } from "./bank/base";
-import { REVISED_OPTIONS } from "./bank/revisions";
+import { REVISED_OPTIONS, REVISED_PASSAGES, REVISED_PROMPTS, REVISED_WHY } from "./bank/revisions";
 import { trapsFor } from "./bank/traps";
 
 /**
@@ -49,17 +49,31 @@ export async function importContent(db: PgDatabase<PgQueryResultHKT>, ceiling: E
   });
 }
 
-/** Thay các lựa chọn đã viết lại, chỉ ở những câu còn đúng bản cũ. Xem bank/revisions.ts. */
+/** Thay những chỗ đã viết lại, chỉ ở các câu và bài đọc còn đúng bản cũ. Xem bank/revisions.ts. */
 async function reviseOptions(tx: Pick<PgDatabase<PgQueryResultHKT>, "execute">) {
-  const changes = bank.filter((q) => REVISED_OPTIONS[q.key]).map((q) => ({
-    key: q.key, before: REVISED_OPTIONS[q.key], after: q.options ?? [],
-    traps: trapsFor({ ...q, options: q.options ?? [], correctIndex: q.correctIndex ?? null }),
+  const changes = [
+    ...bank.map((q) => ({ ...q, options: q.options ?? [], correctIndex: q.correctIndex ?? null, tag: undefined, passage: undefined })),
+    ...groups.flatMap((g) => g.questions.map((q, i) => ({
+      key: `${g.key}-${i + 1}`, part: g.part, prompt: q.prompt, options: q.options, correctIndex: q.answer, explanation: q.why, tag: q.tag, passage: g.passage,
+    }))),
+  ].filter((q) => REVISED_OPTIONS[q.key]).map((q) => ({
+    key: q.key, before: REVISED_OPTIONS[q.key], after: q.options, traps: trapsFor(q),
+    old_why: REVISED_WHY[q.key] ?? null, why: q.explanation, old_prompt: REVISED_PROMPTS[q.key] ?? q.prompt, prompt: q.prompt,
   }));
   await tx.execute(sql`
     update questions q set updated_at = now(),
-      options = array(select jsonb_array_elements_text(d.after)), traps = array(select jsonb_array_elements_text(d.traps))
-    from jsonb_to_recordset(${JSON.stringify(changes)}::jsonb) as d(key text, before jsonb, after jsonb, traps jsonb)
-    where q.key = d.key and to_jsonb(q.options) = d.before`);
+      options = array(select jsonb_array_elements_text(d.after)), traps = array(select jsonb_array_elements_text(d.traps)),
+      explanation = case when q.explanation = d.old_why then d.why else q.explanation end, prompt = d.prompt
+    from jsonb_to_recordset(${JSON.stringify(changes)}::jsonb) as d(key text, before jsonb, after jsonb, traps jsonb, old_why text, why text, old_prompt text, prompt text)
+    where q.key = d.key and to_jsonb(q.options) = d.before and q.prompt = d.old_prompt`);
+  const passages = groups.filter((g) => REVISED_PASSAGES[g.key]).map((g) => {
+    const [old, now] = REVISED_PASSAGES[g.key];
+    return { key: g.key, before: g.passage.replace(now, () => old), after: g.passage };
+  });
+  await tx.execute(sql`
+    update question_groups g set passage = d.after
+    from jsonb_to_recordset(${JSON.stringify(passages)}::jsonb) as d(key text, before text, after text)
+    where g.key = d.key and g.passage = d.before`);
 }
 
 /** Gắn nhãn bẫy cho câu đã nạp từ trước. Bỏ qua câu mà quản trị viên đã sửa lựa chọn, vì nhãn sẽ lệch. */

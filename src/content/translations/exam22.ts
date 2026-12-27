@@ -551,7 +551,7 @@ p2-529|Sao trước cửa hàng có người xếp hàng vậy?|Đó là một �
 p2-530|Mình ra sân bay bằng gì?|Tôi đặt taxi rồi.|Mình sắp có máy in mới.|Báo cáo gần xong rồi.
 p2-531|Khi về bạn tắt máy chiếu giúp được không?|Lá đang chuyển sang màu đỏ.|Dự án diễn ra rất tốt.|Được chứ. Tôi sẽ không quên.
 p2-532|Sáng nay thợ điện có đến không?|Có, mọi thứ hoạt động lại rồi.|Cuộc bầu cử vào tháng Năm.|Tôi e là mình không giỏi dậy sớm.
-p2-533|Bạn thấy đồng phục mới thế nào?|Xin điền vào mẫu này.|Màu hơi chói quá.|Tối nay tôi sẽ nghĩ về việc đó.
+p2-533|Bạn thấy đồng phục mới thế nào?|Xin điền vào mẫu này.|Màu hơi chói quá.|Tôi tưởng hôm đó là thứ Ba.
 p2-534|Cuộc đình công đường sắt đã được hủy.|Đồng hồ vừa điểm mười hai giờ.|Tôi sẽ gọi cho bạn sau.|Nhẹ cả người.
 p2-535|Bạn muốn ghế cạnh cửa sổ hay lối đi?|Lối đi, nếu bạn không phiền.|Cửa sổ không mở được.|Vâng, như vậy là được.
 p2-536|Ai đọc bài phát biểu khai mạc?|Cửa hàng mở lúc mười giờ.|Thị trưởng đã nhận lời.|Nó kéo dài mười lăm phút.
@@ -562,11 +562,11 @@ p2-540|Tôi gặp trục trặc với bảng tính này.|Tin tức lan ra rất 
 p2-541|Tôi trả góp món này được không?|Được, trong mười hai tháng.|Hôm qua tôi trả tiền ăn trưa.|Cậu ấy cao so với tuổi.
 p2-542|Biên bản họp lưu ở đâu?|Khoảng năm phút nữa.|Trong thư mục chung.|Nó tiết kiệm cho chúng tôi nhiều tiền.
 p2-543|Lúc nào đi thăm nhà máy là tốt nhất?|Trong trường hợp này sự việc khá rõ ràng.|Đó là chỗ tốt nhất thành phố.|Sáng ngày thường là vắng nhất.
-p2-544|Hợp đồng chưa được ký, phải không?|Chưa, còn một điểm phải hỏi.|Từ đây khó đọc được tấm biển.|Tôi sẽ liên hệ với họ sau.
+p2-544|Hợp đồng chưa được ký, phải không?|Chưa, còn một điểm phải hỏi.|Từ đây khó đọc được tấm biển.|Chúng tôi mất liên lạc nhiều năm rồi.
 p2-545|Phòng pháp chế ở tầng mấy?|Căn hộ có hai phòng ngủ.|Vừa chuyển lên tầng năm.|Hôm qua sàn được đánh bóng.
 p2-546|Thứ Sáu bạn ở lại làm muộn được không?|Mỏ đã đóng cửa nhiều năm trước.|Đồng hồ chạy chậm mười phút.|Thật ra tôi có vé xem kịch rồi.
 p2-547|Khách chọn màu nào cho tường?|Màu xanh lá nhạt.|Tôi luôn đi đôi giày này.|Quả bóng lăn xuống gầm xe.
-p2-548|Bạn không thường đi xe buýt à?|Sếp đang họp.|Đi xe đạp nhanh hơn.|Mất khá nhiều thời gian.
+p2-548|Bạn không thường đi xe buýt à?|Sếp đang họp.|Đi xe đạp nhanh hơn.|Tôi lấy hai cái loại đó.
 p2-549|Văn phòng này lạnh cóng.|Tủ đông đầy cá.|Đó là thư chính thức.|Tôi mang cho bạn cái máy sưởi nhé.
 p2-550|Sao bạn biết đến nhà hàng của chúng tôi?|Một đồng nghiệp giới thiệu.|Tôi tìm chìa khóa xe mãi không thấy.|Những người còn lại sẽ đi bộ.
 p5-631|Phiên bản phần mềm mới có thêm vài tính năng.

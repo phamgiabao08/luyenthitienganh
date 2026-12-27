@@ -459,7 +459,7 @@ Chủ đề: Thứ Năm
 
 Kính gửi cô Tan,
 
-Chúng tôi có một vấn đề nhỏ và mong cô giúp. Chuyến bay của tiến sĩ Forsberg bị đổi, đến trưa bà mới tới. Cô có sẵn lòng đổi giờ với bà không? Cô sẽ nói lúc 9:15 ở hội trường chính, còn bà nhận giờ hội thảo của cô nhưng sẽ phát biểu sau bữa trưa, cùng với buổi tọa đàm.
+Chúng tôi có một vấn đề nhỏ và mong cô giúp. Chuyến bay của tiến sĩ Forsberg bị đổi, đến trưa bà mới tới. Cô có sẵn lòng thay bà vào buổi sáng không? Cô sẽ nói lúc 9:15 ở hội trường chính thay cho buổi hội thảo của cô, còn bà sẽ phát biểu sau bữa trưa, cùng với buổi tọa đàm.
 
 Tôi biết nói trước ba trăm người khác với một buổi hội thảo ba mươi người. Nếu cô không muốn, tôi sẽ hỏi ông Almeida.
 

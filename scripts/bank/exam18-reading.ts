@@ -34,7 +34,7 @@ export const exam18Part5 = [
   p5(536, "If the truck had arrived on time, we ------- the order that day.", "complete|will complete|had completed|would have completed", 3, "conditional", 3, "Câu điều kiện loại ba: \"would have\" + quá khứ phân từ."),
   p5(537, "Could I have ------- cup of coffee, please?", "other|another|others|one another", 1, "determiner", 1, "Trước danh từ số ít đếm được: \"another\"."),
   p5(538, "The company plans to ------- a new line of sports shoes in the spring.", "launch|lend|lecture|lift", 0, "vocabulary", 1, "\"Launch a new line\": ra mắt dòng sản phẩm mới."),
-  p5(539, "Please allow ten business days for -------.", "arrival|journey|departure|delivery", 3, "vocabulary", 2, "Thời gian giao hàng: \"delivery\"."),
+  p5(539, "Please allow ten business days for -------.", "discovery|journey|departure|delivery", 3, "vocabulary", 2, "Thời gian giao hàng: \"delivery\"."),
   p5(540, "Ms. Hale was ------- to head of the design department.", "promoted|produced|provided|prevented", 0, "vocabulary", 1, "\"Be promoted to\": được thăng chức lên."),
 ];
 
@@ -103,7 +103,7 @@ At the end, thank the caller, and ask ---(4)--- you can expect to hear from the 
     ["Chỗ trống (1)", "charge | charging | charger | charged", 3, "word_form", "", "\"Fully charged\": đã sạc đầy."],
     ["Chỗ trống (2)", "The telephone was invented in the nineteenth century. | A photograph is not necessary. | That way, you will not forget anything important. | Some companies have more than one number.", 2, "sentence_choice", "", "\"That way\" là để sẵn giấy tờ trước mặt."],
     ["Chỗ trống (3)", "politely | polite | politeness | more polite", 0, "word_form", "", "Bổ nghĩa cho động từ \"ask\" nên cần trạng từ."],
-    ["Chỗ trống (4)", "what | when | whose | which", 1, "linking", "", "Hỏi khi nào công ty sẽ trả lời."],
+    ["Chỗ trống (4)", "who | when | whose | which", 1, "linking", "", "Hỏi khi nào công ty sẽ trả lời."],
   ]),
   // ---------- Part 7: bài đơn ----------
   text("p7-256", `

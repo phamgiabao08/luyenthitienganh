@@ -20,7 +20,7 @@ export const exam6Part5 = [
   p5(162, "One of the windows in the storage rooms ------- broken.", "are|have been|is|were", 2, "agreement", 2, "Chủ ngữ là \"one\", số ít."),
   p5(163, "Ms. Reyes offered ------- the visitors around the city.", "showing|show|shown|to show", 3, "gerund_infinitive", 1, "\"Offer\" đi với \"to\" + động từ."),
   p5(164, "We look forward to ------- you at the opening next month.", "seeing|see|seen|saw", 0, "gerund_infinitive", 2, "\"To\" trong \"look forward to\" là giới từ nên dùng danh động từ."),
-  p5(165, "Fans had to wait for over an hour in the ------- rain.", "froze|freezing|frozen|freeze", 1, "participle", 2, "\"Freezing rain\": mưa lạnh cóng."),
+  p5(165, "Fans had to wait for over an hour in the ------- rain.", "froze|freezing|freezes|freeze", 1, "participle", 2, "\"Freezing rain\": mưa lạnh cóng."),
   p5(166, "The report ------- by Ms. Chandra will be discussed at the meeting.", "writing|writes|written|wrote", 2, "participle", 1, "Rút gọn của \"which was written by\"."),
   p5(167, "Mr. Boone has been ------- vacation since last Thursday.", "on|in|at|for", 0, "preposition", 1, "Cụm cố định \"on vacation\"."),
   p5(168, "The new road runs ------- the river for about six kilometers.", "between|among|until|along", 3, "preposition", 2, "Đường chạy dọc theo sông: \"along\"."),

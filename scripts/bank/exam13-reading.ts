@@ -12,7 +12,7 @@ export const exam13Part5 = [
   p5(364, "Please make ------- to the attached floor plan.", "refer|reference|referred|referring", 1, "word_form", 2, "Cụm \"make reference to\": tham khảo, cần danh từ."),
   p5(365, "The new software is far more ------- than the version we used before.", "effect|effectively|effective|effectiveness", 2, "word_form", 1, "Sau \"is far more\" cần tính từ."),
   p5(366, "Mr. Lund ------- for the company for twelve years when he became its president.", "had worked|has worked|works|will work", 0, "tense", 3, "Việc kéo dài đến một mốc trong quá khứ: quá khứ hoàn thành."),
-  p5(367, "The train to Bergen ------- at 6:45 every morning.", "leaving|leave|has left|leaves", 3, "tense", 1, "Lịch cố định, \"every morning\": hiện tại đơn, chủ ngữ số ít."),
+  p5(367, "The train to Bergen ------- at 6:45 every morning.", "leaving|leave|to leave|leaves", 3, "tense", 1, "Lịch cố định, \"every morning\": hiện tại đơn, chủ ngữ số ít."),
   p5(368, "By next Friday, the painters ------- all the offices on the third floor.", "finished|will have finished|have finished|are finishing", 1, "tense", 2, "\"By next Friday\": tương lai hoàn thành."),
   p5(369, "All visitors ------- to sign in at the front desk.", "require|are requiring|are required|have required", 2, "voice", 1, "Khách được yêu cầu: bị động."),
   p5(370, "The missing documents ------- in a cabinet yesterday afternoon.", "were found|found|have found|are found", 0, "voice", 1, "Tài liệu được tìm thấy, có \"yesterday\": quá khứ đơn bị động."),
