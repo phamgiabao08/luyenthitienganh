@@ -48,4 +48,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "78": ["Portal  Abras", "Fireway", "https://www.flickr.com/photos/abrasnet/5450707085"],
   "79": ["dierk schaefer", "Untitled", "https://www.flickr.com/photos/dierkschaefer/4738183271"],
   "80": ["duggar11", "Bad Kreuznach - 1954", "https://www.flickr.com/photos/charlesduggar/14209205187"],
+  "81": ["+ Telecentros", "CRAS Piraí - Piraí, RJ", "https://www.flickr.com/photos/maistelecentros/8879975105"],
+  "82": ["The Smiler (band)", "The Smiler - IMG_7828 - Fri Bruk", "https://www.flickr.com/photos/thesmiler/14249748354"],
+  "83": ["Rodrigo Paredes", "Algo clasico", "https://www.flickr.com/photos/rodrigoparedes/5106726351"],
+  "84": ["Jyri Engestrom", "Saul Griffith frying plantains", "https://www.flickr.com/photos/jyri/3208133658"],
+  "85": ["Erich Ferdinand", "Sofa Nr. 3", "https://www.flickr.com/photos/erix/2653797190"],
+  "86": ["Shever", "La Piccola Torre", "https://www.flickr.com/photos/mattandkim/8013107915"],
 };

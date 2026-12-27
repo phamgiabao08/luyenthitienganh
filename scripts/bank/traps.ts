@@ -12,6 +12,7 @@ import { exam10Listening, exam10ShortTraps } from "./exam10-listening";
 import { exam11Listening, exam11ShortTraps } from "./exam11-listening";
 import { exam12Listening, exam12ShortTraps } from "./exam12-listening";
 import { exam13Listening, exam13ShortTraps } from "./exam13-listening";
+import { exam14Listening, exam14ShortTraps } from "./exam14-listening";
 
 /**
  * Nhãn bẫy của từng lựa chọn, mỗi ký tự ứng với một lựa chọn, "-" là đáp án đúng.
@@ -84,11 +85,11 @@ p4-09 m-nm -nnm nnn-
 p4-10 nnm- mm-n -mnm
 `;
 
-const manual = new Map((LABELS.trim() + exam2ShortTraps.trimEnd() + exam3ShortTraps + exam4ShortTraps + exam5ShortTraps + exam6ShortTraps + exam7ShortTraps + exam8ShortTraps + exam9ShortTraps + exam10ShortTraps + exam11ShortTraps + exam12ShortTraps + exam13ShortTraps).trim().split("\n").flatMap((line) => {
+const manual = new Map((LABELS.trim() + exam2ShortTraps.trimEnd() + exam3ShortTraps + exam4ShortTraps + exam5ShortTraps + exam6ShortTraps + exam7ShortTraps + exam8ShortTraps + exam9ShortTraps + exam10ShortTraps + exam11ShortTraps + exam12ShortTraps + exam13ShortTraps + exam14ShortTraps).trim().split("\n").flatMap((line) => {
   const [key, ...codes] = line.split(" ");
   return codes.map((code, i): [string, string] => [/^p[12]-/.test(key) ? key : `${key}-${i + 1}`, code]);
 }));
-for (const g of [...exam2Listening, ...exam3Listening, ...exam4Listening, ...exam5Listening, ...exam6Listening, ...exam7Listening, ...exam8Listening, ...exam9Listening, ...exam10Listening, ...exam11Listening, ...exam12Listening, ...exam13Listening]) g.questions.forEach((q, i) => manual.set(`${g.key}-${i + 1}`, q.trap!));
+for (const g of [...exam2Listening, ...exam3Listening, ...exam4Listening, ...exam5Listening, ...exam6Listening, ...exam7Listening, ...exam8Listening, ...exam9Listening, ...exam10Listening, ...exam11Listening, ...exam12Listening, ...exam13Listening, ...exam14Listening]) g.questions.forEach((q, i) => manual.set(`${g.key}-${i + 1}`, q.trap!));
 
 const COMMON = new Set("this that with from they their will have been were what when where which about would could should there than then them more some your into only also other because after before under over company people".split(" "));
 const stems = (text: string) => (text.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !COMMON.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, "").slice(0, 6));
