@@ -42,4 +42,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "72": ["Chun-Hung Eric Cheng", "Fortunes Coffee Roastery", "https://www.flickr.com/photos/focusc/4258319067"],
   "73": ["DaiLuo", "China Fast Train approx. 315kph", "https://www.flickr.com/photos/dailuo/7676260538"],
   "74": ["David Berry", "Laurie Lewis", "https://www.flickr.com/photos/dberry/8544925973"],
+  "75": ["Centre for E-Government Danube University Krems", "IMG_8716", "https://www.flickr.com/photos/e-governance/11121818035"],
+  "76": ["Superior Tribunal de Justiça STJ", "Processos em arquivos temporários", "https://www.flickr.com/photos/stjnoticias/7929715744"],
+  "77": ["Mario Carvajal", "Maestra Ruth Marulanda", "https://www.flickr.com/photos/mario_carvajal/2798812417"],
+  "78": ["Portal  Abras", "Fireway", "https://www.flickr.com/photos/abrasnet/5450707085"],
+  "79": ["dierk schaefer", "Untitled", "https://www.flickr.com/photos/dierkschaefer/4738183271"],
+  "80": ["duggar11", "Bad Kreuznach - 1954", "https://www.flickr.com/photos/charlesduggar/14209205187"],
 };

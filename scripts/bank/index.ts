@@ -22,6 +22,8 @@ import { exam11Listening, exam11Part1, exam11Part2 } from "./exam11-listening";
 import { exam11Part5, exam11Reading } from "./exam11-reading";
 import { exam12Listening, exam12Part1, exam12Part2 } from "./exam12-listening";
 import { exam12Part5, exam12Reading } from "./exam12-reading";
+import { exam13Listening, exam13Part1, exam13Part2 } from "./exam13-listening";
+import { exam13Part5, exam13Reading } from "./exam13-reading";
 import { firstGroups } from "./groups";
 import { listeningGroups } from "./groups-listening";
 import { readingGroups } from "./groups-reading";
@@ -33,5 +35,5 @@ import { speakingMore } from "./speaking-more";
 import { writingMore } from "./writing-more";
 
 export type { Group } from "./groups";
-export const groups = [...firstGroups, ...listeningGroups, ...readingGroups, ...exam2Listening, ...exam2Reading, ...exam3Listening, ...exam3Reading, ...exam4Listening, ...exam4Reading, ...exam5Listening, ...exam5Reading, ...exam6Listening, ...exam6Reading, ...exam7Listening, ...exam7Reading, ...exam8Listening, ...exam8Reading, ...exam9Listening, ...exam9Reading, ...exam10Listening, ...exam10Reading, ...exam11Listening, ...exam11Reading, ...exam12Listening, ...exam12Reading];
-export const questions = [...part1Questions, ...firstQuestions, ...part5More, ...part2More, ...speakingQuestions, ...exam2Part1, ...exam2Part2, ...speakingMore, ...writingMore, ...exam3Part1, ...exam3Part2, ...exam3Part5, ...exam4Part1, ...exam4Part2, ...exam4Part5, ...exam5Part1, ...exam5Part2, ...exam5Part5, ...exam6Part1, ...exam6Part2, ...exam6Part5, ...exam7Part1, ...exam7Part2, ...exam7Part5, ...exam8Part1, ...exam8Part2, ...exam8Part5, ...exam9Part1, ...exam9Part2, ...exam9Part5, ...exam10Part1, ...exam10Part2, ...exam10Part5, ...exam11Part1, ...exam11Part2, ...exam11Part5, ...exam12Part1, ...exam12Part2, ...exam12Part5];
+export const groups = [...firstGroups, ...listeningGroups, ...readingGroups, ...exam2Listening, ...exam2Reading, ...exam3Listening, ...exam3Reading, ...exam4Listening, ...exam4Reading, ...exam5Listening, ...exam5Reading, ...exam6Listening, ...exam6Reading, ...exam7Listening, ...exam7Reading, ...exam8Listening, ...exam8Reading, ...exam9Listening, ...exam9Reading, ...exam10Listening, ...exam10Reading, ...exam11Listening, ...exam11Reading, ...exam12Listening, ...exam12Reading, ...exam13Listening, ...exam13Reading];
+export const questions = [...part1Questions, ...firstQuestions, ...part5More, ...part2More, ...speakingQuestions, ...exam2Part1, ...exam2Part2, ...speakingMore, ...writingMore, ...exam3Part1, ...exam3Part2, ...exam3Part5, ...exam4Part1, ...exam4Part2, ...exam4Part5, ...exam5Part1, ...exam5Part2, ...exam5Part5, ...exam6Part1, ...exam6Part2, ...exam6Part5, ...exam7Part1, ...exam7Part2, ...exam7Part5, ...exam8Part1, ...exam8Part2, ...exam8Part5, ...exam9Part1, ...exam9Part2, ...exam9Part5, ...exam10Part1, ...exam10Part2, ...exam10Part5, ...exam11Part1, ...exam11Part2, ...exam11Part5, ...exam12Part1, ...exam12Part2, ...exam12Part5, ...exam13Part1, ...exam13Part2, ...exam13Part5];
