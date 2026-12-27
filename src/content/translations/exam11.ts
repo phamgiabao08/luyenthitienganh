@@ -495,7 +495,7 @@ p1-61|Họ đang khiêng thuyền ra nước.|Họ đang chèo thuyền.|Họ đ
 p1-62|Anh ấy đang sơn tường nhà để xe.|Anh ấy đang chơi đàn ghi-ta.|Anh ấy đang ngồi trên xe máy.|Anh ấy đang với lấy dụng cụ trên kệ.
 p1-63|Vài người đang làm việc ở một chiếc bàn.|Hoa đang được cắm vào bình.|Một người phụ nữ đang quét sân.|Những chiếc cốc đang được rót cà phê.
 p1-64|Người bán hàng đang gập ô.|Khách hàng đang đẩy xe mua sắm.|Các giỏ đều trống.|Rau củ được bày bán ở chợ.
-p1-65|Một máy tính xách tay ở trên bàn.|Rèm cửa đang được giặt.|Điện thoại đang reo ngoài hành lang.|Các ngăn kéo bị để mở.
+p1-65|Một máy tính xách tay ở trên bàn.|Rèm cửa đang được giặt.|Điện thoại đang reo ngoài hành lang.|Máy tính xách tay đã được cất vào ngăn kéo.
 p1-66|Xe tải đang chuyển những tảng đá.|Mọi người đang qua cây cầu gỗ.|Nước đang phun lên không trung.|Lá cây đang nổi trong hồ bơi.
 p2-251|Tài liệu đào tạo để ở đâu?|Trong tủ phía sau bạn.|Đó là một chuyến tàu dài.|Nhân viên mới nào cũng cần một cuốn.
 p2-252|Kiểm toán viên về lúc nào?|Ở phía bên trái.|Khoảng bốn rưỡi.|Một đơn đặt đồ văn phòng.

@@ -13,7 +13,7 @@ export const exam22Part1 = [
   creditedPhoto("130", "132", ["A camera is being packed into a box.", "A photographer is changing a lens.", "Some video equipment has been set up.", "Some cables are being cut."], 2, "things", 1,
     "Máy quay phim đã gắn sẵn trên chân máy. Trong ảnh không có người."),
   creditedPhoto("131", "133", ["Some liquid is being poured into a container.", "A barrel is being rolled across a floor.", "A brick wall is being painted.", "A bucket is hanging from a rope."], 0, "things", 2,
-    "Chất lỏng màu nâu được đổ vào chiếc chậu kim loại đặt trên thùng gỗ. Thùng nằm yên, không ai lăn."),
+    "Chất lỏng màu nâu được đổ qua chiếc phễu vào thùng gỗ. Thùng nằm yên, không ai lăn."),
   creditedPhoto("132", "134", ["Laundry is hanging from the balconies.", "The balconies have railings.", "Some people are climbing down a ladder.", "A roof is being repaired."], 1, "things", 1,
     "Các ban công đều có lan can. Có chiếc thang sắt nhưng không ai leo."),
 ];

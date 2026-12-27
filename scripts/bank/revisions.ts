@@ -68,11 +68,14 @@ export const REVISED_OPTIONS: Record<string, string[]> = {
   "p6-53-1": ["at", "by", "on", "in"],
   "p6-57-4": ["sound", "smell", "taste", "color"],
   "p6-72-4": ["what", "when", "whose", "which"],
+  "p1-65": ["A laptop computer is on a desk.", "The curtains are being washed.", "A telephone is ringing in a hallway.", "The drawers have been left open."],
   "p7-161-2": ["None", "One", "Two", "Three"],
 };
 
 /** Lời giải thích CŨ của những câu phải sửa cả lời giải thích. */
 export const REVISED_WHY: Record<string, string> = {
+  "p1-65": "Máy tính xách tay đặt trên bàn, cạnh bàn phím và điện thoại. Các ngăn kéo đều đóng.",
+  "p1-131": "Chất lỏng màu nâu được đổ vào chiếc chậu kim loại đặt trên thùng gỗ. Thùng nằm yên, không ai lăn.",
   "p5-148": "\"Ensure\": bảo đảm. \"Insure\" là mua bảo hiểm.",
   "p7-161-2": "Dụng cụ bằng gỗ và bao bì không dùng nhựa: hai nhóm.",
 };

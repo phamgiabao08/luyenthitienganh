@@ -12,8 +12,8 @@ export const exam11Part1 = [
     "Nhiều người đứng quanh bàn, đang cho đất vào chậu nhỏ. Trong cốc là đất chứ không phải cà phê."),
   creditedPhoto("64", "66", ["A vendor is closing an umbrella.", "Customers are pushing shopping carts.", "The baskets are empty.", "Vegetables are on display at a market."], 3, "people_things", 1,
     "Cà chua, dưa chuột, xà lách bày trên quầy ở chợ. Các khay đều đầy và không có xe đẩy."),
-  creditedPhoto("65", "67", ["A laptop computer is on a desk.", "The curtains are being washed.", "A telephone is ringing in a hallway.", "The drawers have been left open."], 0, "things", 1,
-    "Máy tính xách tay đặt trên bàn, cạnh bàn phím và điện thoại. Các ngăn kéo đều đóng."),
+  creditedPhoto("65", "67", ["A laptop computer is on a desk.", "The curtains are being washed.", "A telephone is ringing in a hallway.", "The laptop has been put in a drawer."], 0, "things", 1,
+    "Máy tính xách tay đặt trên bàn, cạnh bàn phím và điện thoại. Ngăn giữa bàn đang mở, nhưng bên trong chỉ có dây cáp."),
   creditedPhoto("66", "68", ["Some rocks are being moved by a truck.", "People are crossing a wooden bridge.", "Water is spraying into the air.", "Leaves are floating in a swimming pool."], 2, "things", 2,
     "Vòi phun giữa hồ đang phun nước lên. Cây cầu gỗ phía sau không có người."),
 ];
