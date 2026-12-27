@@ -167,7 +167,7 @@ Man: I'll write to them this evening. Could you call the factory, and warn them 
   ]),
   talk("p3-188", `
 Man: Have you two tried the new time sheets yet? I can't make sense of them.
-Woman: Me neither. I spent twenty minutes on it yesterday, and then it told me that I'd worked for minus three hours.
+Woman: I can't, either. I spent twenty minutes on it yesterday, and then it told me that I'd worked for minus three hours.
 Woman 2: I had the same trouble, until Farid showed me a trick. You have to enter the break first, and then the times.
 Man: The break first? Why doesn't it say so anywhere?
 Woman 2: That's what I asked him. He's going to write a short guide, but he's on vacation until Monday.
@@ -264,7 +264,7 @@ Woman: Exactly. I'll take the light ones, if you don't mind.`, [
 
   // ---------- Part 4 ----------
   talk("p4-141", `
-Man: Good morning, this is Anselm from the Blue Door Hotel, with a message for Mrs. Lindgren. You stayed with us from Friday to Sunday, in room eleven. Our housekeeper has found a gold earring behind the bed. It's quite small, and it has a green stone in it. If it's yours, please give us a call, so that we can send it to you. We'd do that by registered mail, and there's no charge, of course. If we don't hear from you within three months, we'll give it to a charity shop. Oh, and thank you for your kind words in our guest book. The cook has framed them.`, [
+Man: Good morning, this is Anselm from the Blue Door Hotel, with a message for Mrs. Lindgren. You stayed with us from Friday to Sunday, in room eleven. The cleaning team has found an earring behind the bed. It's made of gold, and it has a small green stone in it. If it's yours, please give us a call, so that we can send it to you. We'd do that by registered mail, and there's no charge, of course. If we don't hear from you within three months, we'll give it to a charity shop. Oh, and thank you for your kind words in our guest book. The cook has framed them.`, [
     ["Why is the man calling?", "To confirm a reservation | To ask about a missing key | To report something that was found | To apologize for noise in the room next door", 2, "main_idea", "nn-n", "Tìm thấy chiếc bông tai sau giường."],
     ["What does the man offer to do?", "Return an item for free | Give a discount on the next stay | Repair an earring | Send a guest book", 0, "detail", "-nmm", "Gửi thư bảo đảm, không tính tiền."],
     ["What did Mrs. Lindgren do at the hotel?", "She left a bill unpaid. | She bought some jewelry. | She cooked a meal. | She wrote a comment.", 3, "inference", "nmm-", "\"Thank you for your kind words in our guest book.\""],
@@ -288,9 +288,9 @@ Woman: Before we begin, a word about the interpreters. They're sitting in the gl
     ["What does the speaker say about the receivers?", "They cost thirty dollars. | They have only one channel. | They should be taken to Vienna. | They must not be taken away.", 3, "detail", "mmm-", "\"The receivers must stay in the room.\""],
   ]),
   talk("p4-145", `
-Man: Do you remember the last time you wrote a letter by hand? Your customers do. They remember every single one, because they get so few. At Ink and Paper, twelve people with beautiful handwriting write your thank-you notes for you. You send us the text and the addresses, and we do the rest, with a real pen and a real stamp. A hotel in Bath sent out five hundred of our letters in January. By April, one in four of those guests had booked again. An e-mail costs nothing, and that's exactly what it's worth. Order fifty letters this month, and we'll write the first ten for free.`, [
+Man: Do you remember the last time you wrote a letter by hand? Your customers do. They remember every single one, because they get so few. At Ink and Paper, twelve people with beautiful handwriting write your thank-you notes for you. You send us the text and the addresses, and we do the rest, with a real pen and a real stamp. A hotel in Brighton sent out five hundred of our letters in January. By April, one in four of those guests had booked again. An e-mail costs nothing, and that's exactly what it's worth. Order fifty letters this month, and we'll write the first ten for free.`, [
     ["What does the company do?", "It sells pens and paper. | It teaches handwriting. | It writes letters for businesses. | It designs Web sites for small hotels.", 2, "main_idea", "mm-m", "Viết tay thư cảm ơn giúp doanh nghiệp."],
-    ["Why does the speaker mention a hotel in Bath?", "To give an example of success | To recommend a quiet place to stay | To explain a mistake | To compare two companies", 0, "inference", "-mnn", "Cứ bốn khách nhận thư thì một người đặt phòng lại.", 2],
+    ["Why does the speaker mention a hotel in Brighton?", "To give an example of success | To recommend a quiet place to stay | To explain a mistake | To compare two companies", 0, "inference", "-mnn", "Cứ bốn khách nhận thư thì một người đặt phòng lại.", 2],
     ["What is offered this month?", "Free stamps | A discount for hotels | A visit to the company | Some free letters", 3, "detail", "mmn-", "\"We'll write the first ten for free.\""],
   ]),
   talk("p4-146", `

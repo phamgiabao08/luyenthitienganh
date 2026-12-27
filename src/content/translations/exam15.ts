@@ -38,7 +38,7 @@ Nữ: Còn ai báo cho phụ huynh? Họ cứ nghĩ các em khởi hành từ tr
 Nam: Tối nay tôi sẽ viết cho họ. Cô gọi nhà máy báo trước là mình có thể đến hơi trễ nhé?
 #p3-188
 Nam: Hai người dùng thử bảng chấm công mới chưa? Tôi chẳng hiểu gì cả.
-Nữ: Tôi cũng vậy. Hôm qua tôi mất hai mươi phút, rồi nó báo tôi làm âm ba tiếng.
+Nữ: Tôi cũng không hiểu. Hôm qua tôi mất hai mươi phút, rồi nó báo tôi làm âm ba tiếng.
 Nữ 2: Tôi cũng bị thế, cho đến khi Farid chỉ một mẹo. Phải nhập giờ nghỉ trước, rồi mới nhập giờ làm.
 Nam: Giờ nghỉ trước à? Sao không thấy ghi ở đâu cả?
 Nữ 2: Tôi cũng hỏi anh ấy vậy. Anh ấy sẽ viết một hướng dẫn ngắn, nhưng đến thứ Hai mới hết phép.
@@ -101,7 +101,7 @@ Nữ: Ghi nhầm đấy. Số bốn và số hai phải đổi cho nhau.
 Nam: Tôi hiểu rồi. Vậy màn hình vào đó, còn máy pha cà phê vào chỗ có bồn rửa.
 Nữ: Đúng thế. Tôi lấy mấy thùng nhẹ nhé, nếu anh không phiền.
 #p4-141
-Chào buổi sáng, tôi là Anselm ở khách sạn Blue Door, xin gửi lời nhắn cho bà Lindgren. Bà đã ở chỗ chúng tôi từ thứ Sáu đến Chủ nhật, phòng mười một. Nhân viên dọn phòng tìm thấy một chiếc bông tai vàng sau giường. Nó khá nhỏ, và có một viên đá xanh lá. Nếu là của bà, xin gọi cho chúng tôi để chúng tôi gửi lại. Chúng tôi sẽ gửi thư bảo đảm, và dĩ nhiên không tính tiền. Nếu ba tháng nữa không có tin, chúng tôi sẽ tặng cho một cửa hàng từ thiện. À, và cảm ơn những lời tốt đẹp của bà trong sổ lưu bút. Đầu bếp đã đóng khung chúng rồi.
+Chào buổi sáng, tôi là Anselm ở khách sạn Blue Door, xin gửi lời nhắn cho bà Lindgren. Bà đã ở chỗ chúng tôi từ thứ Sáu đến Chủ nhật, phòng mười một. Đội dọn phòng tìm thấy một chiếc bông tai sau giường. Nó bằng vàng, và có một viên đá nhỏ màu xanh lá. Nếu là của bà, xin gọi cho chúng tôi để chúng tôi gửi lại. Chúng tôi sẽ gửi thư bảo đảm, và dĩ nhiên không tính tiền. Nếu ba tháng nữa không có tin, chúng tôi sẽ tặng cho một cửa hàng từ thiện. À, và cảm ơn những lời tốt đẹp của bà trong sổ lưu bút. Đầu bếp đã đóng khung chúng rồi.
 #p4-142
 Chào mừng đến với City Voices. Năm năm trước, Hamza Yilmaz không đọc nổi đồng hồ, vì mắt anh quá yếu. Ngày nay, anh sửa đồng hồ. Sau khi một ca phẫu thuật trả lại thị lực, ngày nào anh cũng đi ngang cửa kính của một tiệm kim hoàn và không rời mắt được khỏi những bánh răng tí hon. Cuối cùng, chủ tiệm mở cửa và hỏi anh có muốn việc làm không. Hamza giờ là thợ đồng hồ trẻ nhất nước, và tháng trước anh được mời chăm sóc chiếc đồng hồ lớn trên tòa thị chính. Chúng tôi đã đến thăm anh trên đó, cao bốn mươi mét so với mặt đường. Nếu quý vị nghe tiếng động lớn trong phóng sự này, thì lúc đó đúng giữa trưa.
 #p4-143
@@ -109,7 +109,7 @@ Chào buổi chiều quý khách. Nếu quý khách là chủ chiếc xe màu x�
 #p4-144
 Trước khi bắt đầu, tôi xin nói vài lời về các phiên dịch viên. Họ ngồi trong buồng kính ở phía sau, và hôm nay sẽ dịch tiếng Tây Ban Nha, tiếng Ả Rập và tiếng Hàn. Quý vị sẽ thấy một máy thu nhỏ trên ghế. Kênh một luôn là bản gốc. Khi đến lượt mình, xin nói chậm, và đừng đọc từ giấy, vì không ai theo kịp, kể cả bằng tiếng Anh. Nếu muốn kể chuyện cười thì được, nhưng hãy báo trước cho phiên dịch vào giờ nghỉ. Năm ngoái, một chuyện cười về con lạc đà đã gây ra chút bối rối. Máy thu phải để lại trong phòng. Ở Vienna chúng tôi mất ba mươi cái, và mỗi cái giá hai trăm đô la.
 #p4-145
-Bạn có nhớ lần cuối mình viết thư tay không? Khách hàng của bạn thì nhớ. Họ nhớ từng lá, vì họ nhận được rất ít. Ở Ink and Paper, mười hai người có nét chữ đẹp viết thư cảm ơn giúp bạn. Bạn gửi nội dung và địa chỉ, chúng tôi lo phần còn lại, bằng bút thật và tem thật. Hồi tháng Một, một khách sạn ở Bath đã gửi đi năm trăm lá thư của chúng tôi. Đến tháng Tư, cứ bốn vị khách ấy thì một người đã đặt phòng lại. Một email không tốn gì, và giá trị của nó cũng đúng bằng thế. Đặt năm mươi lá trong tháng này, chúng tôi viết miễn phí mười lá đầu.
+Bạn có nhớ lần cuối mình viết thư tay không? Khách hàng của bạn thì nhớ. Họ nhớ từng lá, vì họ nhận được rất ít. Ở Ink and Paper, mười hai người có nét chữ đẹp viết thư cảm ơn giúp bạn. Bạn gửi nội dung và địa chỉ, chúng tôi lo phần còn lại, bằng bút thật và tem thật. Hồi tháng Một, một khách sạn ở Brighton đã gửi đi năm trăm lá thư của chúng tôi. Đến tháng Tư, cứ bốn vị khách ấy thì một người đã đặt phòng lại. Một email không tốn gì, và giá trị của nó cũng đúng bằng thế. Đặt năm mươi lá trong tháng này, chúng tôi viết miễn phí mười lá đầu.
 #p4-146
 Chào buổi tối bà con. Cảm ơn mọi người đã đến dù trời mưa. Như bà con biết, thành phố muốn chặt sáu cây cổ thụ ở quảng trường Linden, vì rễ cây làm vỡ vỉa hè. Tôi đã nói chuyện với một chuyên gia cây xanh, và anh ấy nói còn cách khác. Có thể nâng vỉa hè lên hai mươi phân, trên những chân thép nhỏ, và rễ cây vẫn ở nguyên chỗ. Cách này tốn hơn, nhưng anh ấy đã làm ở hai thị trấn khác, và có mang ảnh đến. Ngày mùng chín hội đồng sẽ bỏ phiếu. Từ giờ đến lúc đó, chúng ta cần một nghìn chữ ký. Trên bàn cạnh cửa có sẵn danh sách. Xin mỗi người mang về một tờ.
 #p4-147
