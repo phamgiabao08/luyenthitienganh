@@ -59,6 +59,9 @@ const TITLES: Record<string, string> = {
   "p3-222": "Thư giới thiệu cho Dennis", "p3-223": "Chứng chỉ sơ cứu hết hạn", "p3-224": "Tiệm trang sức vỡ kính", "p3-225": "Tàu chở xe đạp gặp bão", "p3-226": "Gia hạn thuê tầng hai",
   "p3-227": "Tiền bản quyền bài hát", "p3-228": "Quỹ hưu trí của công ty", "p3-229": "Chọn hộp cho trà xanh", "p3-230": "Dầu ô liu tăng giá", "p3-231": "Xin thêm người cho nhóm",
   "p3-232": "Lắp Internet văn phòng mới", "p3-233": "Gửi hợp đồng đi Madrid", "p3-234": "Mượn xe chở cửa mẫu",
+  "p3-235": "Mua hay thuê xe nâng", "p3-236": "Xe giao hàng làm ồn", "p3-237": "Người làm hộp quà nghỉ hưu", "p3-238": "Khách sạn hết phòng", "p3-239": "Biểu tượng giống tiệm bánh",
+  "p3-240": "Nhãn giá sai loại tiền", "p3-241": "Mưa đúng ngày đi thuyền", "p3-242": "Quán cà phê vắng vì sửa đường", "p3-243": "Cúp khắc sai tên", "p3-244": "Phần mềm khai chi phí",
+  "p3-245": "Vay tiền mua xe bán đồ ăn", "p3-246": "Ngày đầu làm ở kho", "p3-247": "Thuê xe cho dàn hợp xướng",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -95,6 +98,8 @@ const TITLES: Record<string, string> = {
   "p4-166": "Tự chọn giờ bắt đầu", "p4-167": "Khánh thành trung tâm nghiên cứu", "p4-168": "Tham quan khu điện gió", "p4-169": "Ngày tập huấn đổi phòng", "p4-170": "So sánh hãng giao hàng",
   "p4-171": "Tìm lễ tân tạm thời", "p4-172": "Bốc thăm ở hội chợ", "p4-173": "Hủy giấy tờ cũ", "p4-174": "Mặc gì khi trời nóng", "p4-175": "Nhà in báo lúc mười giờ đêm",
   "p4-176": "Đào cảng sâu thêm", "p4-177": "Dùng phòng họp video", "p4-178": "Sai lầm năm nghìn chiếc ô", "p4-179": "Đổi lịch công trường vì mưa", "p4-180": "Một tuần của nhóm bán hàng",
+  "p4-181": "Chưa có trang chiếu", "p4-182": "Cửa hàng sắp đóng cửa", "p4-183": "Bàn ghế văn phòng cũ", "p4-184": "Không ai có bàn riêng", "p4-185": "Xưởng đúc chuông",
+  "p4-186": "Bay thẳng đến Copenhagen", "p4-187": "Nhận ra tiền giả", "p4-188": "Cảm ơn ca đêm", "p4-189": "Chia lại giờ nghỉ trưa", "p4-190": "Bỏ cốc cà phê vào thùng nào",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");

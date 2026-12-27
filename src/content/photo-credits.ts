@@ -78,4 +78,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "108": ["Selena N. B. H.", "Shrimp LT at the Junction", "https://www.flickr.com/photos/moonlightbulb/6936457314"],
   "109": ["USFWS Mountain-Prairie", "Go on a Nature Program", "https://www.flickr.com/photos/usfwsmtnprairie/14836639479"],
   "110": ["Cliff", "RCA Studio B", "https://www.flickr.com/photos/nostri-imago/2885608751"],
+  "111": ["零時 政府", "IMG_3667", "https://www.flickr.com/photos/g0v/17031718088"],
+  "112": ["Lenore Edman", "Vintage Street car on the Embarcadero", "https://www.flickr.com/photos/lenore-m/8607314907"],
+  "113": ["Martin Pettitt", "Street Life Lincoln", "https://www.flickr.com/photos/mdpettitt/8084263791"],
+  "114": ["Luis Pérez", "Chocó, mañana les caigo!", "https://www.flickr.com/photos/pe5pe/8332893057"],
+  "115": ["ephidryn", "IMG_5994.JPG", "https://www.flickr.com/photos/ephidryn/341924780"],
+  "116": ["Simon", "DSC07769", "https://www.flickr.com/photos/zeerood/8633406471"],
 };
