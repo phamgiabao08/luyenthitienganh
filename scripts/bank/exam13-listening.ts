@@ -211,7 +211,7 @@ Man: On a Saturday evening! All right. You seat the couple, and I'll do the drin
 Woman: And the phone?
 Man: Let it ring. We're full tonight, anyway.
 Woman: I could ask my sister to help out. She lives around the corner, and she used to work here.
-Man: Would she? Call her, please. I'll pay her double.`, [
+Man: Would she? Call her, please. Of course, I'd pay her double.`, [
     ["Where most likely do the speakers work?", "At a bus station | At a repair shop | At a restaurant | At a call center", 2, "place_role", "mm-m", "Bàn sáu chờ đồ uống, khách ở cửa."],
     ["What does the man mean when he says, \"I've only got two hands\"?", "He has hurt himself. | He is already very busy. | He needs a cart for the drinks. | He would like to go home.", 1, "speaker_intent", "n-mn", "Anh không làm kịp nhiều việc cùng lúc.", 2],
     ["What does the woman suggest?", "Closing the doors early | Answering the telephone | Picking up a colleague | Getting help from a relative", 3, "next_action", "nmm-", "\"I could ask my sister to help out.\""],
@@ -219,11 +219,11 @@ Man: Would she? Call her, please. I'll pay her double.`, [
   talk("p3-166", `
 Man: Good morning. I'd like to go to the harbor, but I'm not sure which bus to take.
 Woman: Here's a map with the four lines. Do you have to be there at a certain time?
-Man: My ferry leaves at noon. And I've got this big suitcase, so I'd rather not change.
+Man: I'm taking the ferry at twelve o'clock. And I've got this big suitcase, so I'd rather not change.
 Woman: Two of our lines go to the harbor without a change. But one of them only runs in the evening.
 Man: Then that makes it easy. Where does it leave from?
 Woman: From the stop across the street. You can buy the ticket from the driver, but he only takes coins.`, [
-    ["What will the man do at noon?", "Meet a friend at the harbor | Buy a map | Return a suitcase | Take a ship", 3, "detail", "mmm-", "\"My ferry leaves at noon.\""],
+    ["What will the man do at noon?", "Meet a friend at the harbor | Buy a map | Return a suitcase | Take a ship", 3, "detail", "mmm-", "\"I'm taking the ferry at twelve o'clock.\""],
     ["Look at the graphic. Which bus will the man most likely take?", "Bus 12 | Bus 27 | Bus 40 | Bus 55", 1, "graphic", "m-mm", "Đi thẳng tới bến cảng và chạy cả ngày: tuyến 27.", 2],
     ["What does the woman say about the ticket?", "It must be paid for in coins. | It is cheaper at the counter. | It is valid for two lines. | It has to be bought in advance.", 0, "detail", "-nmn", "\"He only takes coins.\""],
   ], "Bus Lines\nBus 12: Station to Zoo, all day\nBus 27: Station to Harbor, all day\nBus 40: Station to Market (change for Harbor), all day\nBus 55: Station to Harbor, after 6 P.M."),
@@ -241,7 +241,7 @@ Man: Any time. The door opens with a code.`, [
     ["What will the woman receive?", "Help from a driver | A free week | A key to the building | A discount on furniture", 1, "detail", "n-nm", "Trả ba tháng một lần thì tuần đầu miễn phí."],
   ], "Storage Rooms (per month)\n5 square meters: $60\n10 square meters: $95\n15 square meters: $140\n25 square meters: $190"),
   talk("p3-168", `
-Man: Two tickets for the aquarium, please.
+Man: Hello, I need two tickets for the aquarium, please.
 Woman: Are you both adults?
 Man: Yes, but I'm a student. Here's my card. And my grandmother is seventy-one.
 Woman: Then you both pay less. Would you like to see the dolphin show as well? It's included in the day ticket, but not in the short visit.
@@ -292,7 +292,7 @@ Woman: Good morning, everybody. I have some news about our sports day in June. L
     ["What will the winners receive?", "A pair of shoes | A week of vacation | A special breakfast | A sum of money", 2, "detail", "mm-m", "Giám đốc phục vụ bữa sáng tại bàn trong một tuần."],
   ]),
   talk("p4-125", `
-Man: Moving to a new office? Most companies lose three working days when they move. With Overnight Movers, you lose none. We arrive on Friday at six, when your last employee has left. Every desk gets a color, and every box gets a number. On Monday morning, your people sit down in the new building, and even their coffee cups are where they left them. We've moved banks, schools and once a small zoo. We'll visit you, count your desks and give you a fixed price, with no surprises on the bill. Call us before the first of March, and we'll provide all the boxes for free.`, [
+Man: Moving to a new office? Most companies lose three working days when they move. With Overnight Movers, you lose none. We arrive on Friday at six, after your last employee has gone home. Every desk gets a color, and every box gets a number. On Monday morning, your people sit down in the new building, and even their coffee cups are where they left them. Our customers include two banks, a school and a small zoo. We'll visit you, count your desks and give you a fixed price, with no surprises on the bill. Call us before the first of March, and we'll provide all the boxes for free.`, [
     ["What is the advantage of the service?", "It is the cheapest in the city. | It repairs old furniture. | It does not interrupt work. | It employs people from many countries.", 2, "main_idea", "nn-n", "Chuyển cuối tuần nên không mất ngày làm nào."],
     ["What does the speaker say about the price?", "It is agreed on in advance. | It depends on the weather that day. | It is lower on Fridays. | It must be paid in cash.", 0, "detail", "-nmn", "\"Give you a fixed price, with no surprises on the bill.\""],
     ["What can customers get if they call before March?", "A set of coffee cups | A free day of work | A visit to a zoo | Free packing materials", 3, "detail", "mmm-", "\"We'll provide all the boxes for free.\""],
@@ -316,8 +316,8 @@ Woman: I promised Albert that I wouldn't make a long speech, so I'll tell you ju
     ["What does the speaker imply about Albert?", "He has helped many people. | He often made mistakes. | He does not like his gift. | He will continue to train people.", 0, "inference", "-mnm", "Ông đã đào tạo ba mươi hai người trẻ, ai cũng có câu chuyện như vậy."],
   ]),
   talk("p4-129", `
-Man: Good morning, and welcome to the Craft Weekend. You should all have a program in your hands. I'm afraid that I have to announce a change. Our glass teacher has burned her hand. It isn't serious, but she can't work today, so her workshop will take place tomorrow at the same time. If you've signed up for it and you're only here today, you can join the pottery group instead. They have a few places left. All the workshops start on the hour. Please leave your bags in the lockers, because some of the rooms are very small.`, [
-    ["Why has a workshop been moved?", "A room is too small. | A teacher is injured. | Some material has not arrived. | Few people have signed up.", 1, "detail", "m-nm", "\"Our glass teacher has burned her hand.\""],
+Man: Good morning, and welcome to the Craft Weekend. You should all have a program in your hands. I'm afraid that I have to announce a change. The woman who teaches the glass workshop has burned her hand. It isn't serious, but she can't work today, so her workshop will take place tomorrow at the same time. If you've signed up for it and you're only here today, you can join the pottery group instead. They have a few places left. All the workshops start on the hour. Please leave your bags in the lockers, because some of the rooms are very small.`, [
+    ["Why has a workshop been moved?", "A room is too small. | A teacher is injured. | Some material has not arrived. | Few people have signed up.", 1, "detail", "m-nm", "Cô giáo dạy làm thủy tinh bị bỏng tay."],
     ["Look at the graphic. When will the glass workshop take place tomorrow?", "At 9:00 | At 11:00 | At 2:00 | At 4:00", 2, "graphic", "mm-m", "Cùng giờ như lịch hôm nay: 2:00.", 2],
     ["What are the listeners asked to do with their bags?", "Put them in a locker | Carry them with them | Leave them in a workshop | Write their names on them", 0, "next_action", "-nmn", "\"Please leave your bags in the lockers.\""],
   ], "Craft Weekend: Saturday\n9:00 Basket making\n11:00 Pottery\n2:00 Glass\n4:00 Bookbinding"),

@@ -70,11 +70,11 @@ Nam: Vào tối thứ Bảy! Thôi được. Chị xếp chỗ cho hai người 
 Nữ: Còn điện thoại?
 Nam: Cứ để nó reo. Đằng nào tối nay mình cũng kín chỗ.
 Nữ: Tôi có thể nhờ em gái đến giúp. Nó ở ngay gần đây, và từng làm ở quán.
-Nam: Được à? Gọi cô ấy đi. Tôi trả gấp đôi.
+Nam: Được à? Gọi cô ấy đi. Dĩ nhiên tôi sẽ trả gấp đôi.
 #p3-166
 Nam: Chào chị. Tôi muốn đến bến cảng, nhưng không chắc đi xe buýt nào.
 Nữ: Đây là bản đồ có bốn tuyến. Anh có phải đến đó đúng giờ nào không?
-Nam: Trưa phà của tôi chạy. Mà tôi có chiếc vali to này, nên tôi không muốn đổi xe.
+Nam: Mười hai giờ tôi đi phà. Mà tôi có chiếc vali to này, nên tôi không muốn đổi xe.
 Nữ: Có hai tuyến đến bến cảng mà không phải đổi. Nhưng một tuyến chỉ chạy buổi tối.
 Nam: Vậy thì dễ rồi. Xe đi từ đâu?
 Nữ: Từ trạm bên kia đường. Anh mua vé của tài xế, nhưng anh ấy chỉ nhận tiền xu.
@@ -88,7 +88,7 @@ Nam: Vâng, nhưng nếu trả ba tháng một lần, chị được miễn phí
 Nữ: Được. Tôi chọn vậy. Chủ nhật tôi mang đồ đến được không?
 Nam: Lúc nào cũng được. Cửa mở bằng mã số.
 #p3-168
-Nam: Cho tôi hai vé thủy cung.
+Nam: Xin chào, cho tôi hai vé thủy cung.
 Nữ: Cả hai đều là người lớn ạ?
 Nam: Vâng, nhưng tôi là sinh viên. Thẻ của tôi đây. Còn bà tôi bảy mươi mốt tuổi.
 Nữ: Vậy cả hai được giảm giá. Anh có muốn xem biểu diễn cá heo không? Vé cả ngày đã gồm, còn vé ngắn thì không.
@@ -113,7 +113,7 @@ Chúng ta đang đứng trong nhà bếp của lâu đài. Hai trăm năm trư�
 #p4-124
 Chào buổi sáng mọi người. Tôi có tin về ngày hội thể thao tháng Sáu. Năm ngoái phần lớn các bạn ngồi xem, chỉ vài người chơi. Nên năm nay sẽ không có trận bóng đá. Thay vào đó, chúng ta có mười trò chơi ngắn mà ai cũng chơi được với giày đi làm. Mỗi phòng cử một đội năm người, và ít nhất một người phải là quản lý. Đội thắng sẽ nhận thứ mà tiền không mua được. Các giám đốc sẽ phục vụ bữa sáng tận bàn cho họ suốt một tuần. Các đội đăng ký trên bảng ngoài căng tin đến hết tháng này.
 #p4-125
-Bạn sắp chuyển văn phòng? Phần lớn công ty mất ba ngày làm việc khi chuyển chỗ. Với Overnight Movers, bạn không mất ngày nào. Chúng tôi đến lúc sáu giờ thứ Sáu, khi nhân viên cuối cùng đã về. Mỗi bàn có một màu, mỗi thùng có một số. Sáng thứ Hai, mọi người ngồi vào chỗ ở tòa nhà mới, và cả tách cà phê cũng ở đúng nơi họ đã để. Chúng tôi từng chuyển ngân hàng, trường học và có lần cả một sở thú nhỏ. Chúng tôi sẽ đến gặp bạn, đếm bàn và báo giá cố định, không có gì bất ngờ trên hóa đơn. Gọi cho chúng tôi trước ngày mùng một tháng Ba, chúng tôi sẽ cung cấp miễn phí toàn bộ thùng.
+Bạn sắp chuyển văn phòng? Phần lớn công ty mất ba ngày làm việc khi chuyển chỗ. Với Overnight Movers, bạn không mất ngày nào. Chúng tôi đến lúc sáu giờ thứ Sáu, sau khi nhân viên cuối cùng đã về nhà. Mỗi bàn có một màu, mỗi thùng có một số. Sáng thứ Hai, mọi người ngồi vào chỗ ở tòa nhà mới, và cả tách cà phê cũng ở đúng nơi họ đã để. Khách hàng của chúng tôi có hai ngân hàng, một trường học và một sở thú nhỏ. Chúng tôi sẽ đến gặp bạn, đếm bàn và báo giá cố định, không có gì bất ngờ trên hóa đơn. Gọi cho chúng tôi trước ngày mùng một tháng Ba, chúng tôi sẽ cung cấp miễn phí toàn bộ thùng.
 #p4-126
 Trước khi vào ca, để tôi giới thiệu các đồng nghiệp mới. Như các bạn thấy, họ nhỏ, màu cam và rất im lặng. Những con robot này sẽ chở thùng từ kệ đến bàn đóng gói, nên các bạn không còn phải đi bộ mười lăm ki-lô-mét mỗi ngày nữa. Nếu bạn đứng trước mặt, chúng sẽ dừng, nên không cần sợ. Nhưng xin đừng đặt cà phê lên trên. Tuần trước ở kho Lyon của chúng ta, hai con phải đem sửa. Nếu một con bị kẹt, hãy nhấn nút xanh trên lưng nó. Nếu không được, hãy gọi Mathis, đừng gọi tôi.
 #p4-127
