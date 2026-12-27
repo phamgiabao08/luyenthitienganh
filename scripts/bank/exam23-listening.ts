@@ -63,7 +63,7 @@ export const exam23Part2 = [
     "Không đủ giỏi tiếng Ý, tức là từ chối. (B) dùng \"later\" gần âm với \"letter\"."),
   p2("p2-572", "Which size box do we need for the lamp?", ["The medium one should do.", "The lamb was delicious.", "On both sides of the street."], 0, ["wh_what"],
     "Chọn cỡ vừa. (B) dùng \"lamb\" gần âm với \"lamp\", (C) dùng \"sides\" gần âm với \"size\"."),
-  p2("p2-573", "Didn't you get a confirmation e-mail?", ["The conference was canceled.", "It went to the wrong address.", "The mail usually comes at ten."], 1, ["negative_question", "indirect_answer"],
+  p2("p2-573", "Haven't you received a confirmation e-mail?", ["The conference was canceled.", "It went to the wrong address.", "The mail usually comes at ten."], 1, ["negative_question", "indirect_answer"],
     "Thư gửi nhầm địa chỉ, tức là chưa nhận. (A) dùng \"conference\" gần âm với \"confirmation\"."),
   p2("p2-574", "This chair is really uncomfortable.", ["She chaired the last meeting.", "There are enough tables.", "Let me get you a cushion."], 2, ["statement"],
     "Đề nghị lấy đệm. (A) dùng \"chaired\" với nghĩa chủ trì."),
@@ -128,11 +128,11 @@ Man: The doors won't open. The clocks were changed on Sunday, but nobody told th
 Woman: So we'd have to wait for an hour? The first customers are coming at half past eight.
 Man: I've called the company that takes care of the system. They can change the time from their office, but they need the code word, and Mr. Lambert's the only one who knows it.
 Woman: He's on a plane to Madrid right now.
-Man: I know. But his assistant might have it. She's parking her car over there.
+Man: I know. But maybe his secretary has it. She's parking her car over there.
 Woman: I'll run and ask her. Could you get some hot coffee for everybody in the meantime?`, [
     ["Why are people waiting outside?", "They cannot enter the building. | They have just heard a fire alarm. | They are expecting a customer. | They are waiting for a bus.", 0, "main_idea", "-nmn", "Cửa không mở vì hệ thống tưởng mới bảy giờ."],
     ["What caused the problem?", "A key was lost. | A flight was delayed. | A code word was changed on Sunday. | A system shows the wrong time.", 3, "detail", "nmm-", "Chủ nhật đổi giờ mà hệ thống an ninh chưa đổi theo."],
-    ["What will the woman do next?", "Call Mr. Lambert | Speak to an assistant | Buy some coffee for everybody | Park her car", 1, "next_action", "m-mm", "Hỏi trợ lý của ông Lambert xem có mật khẩu không."],
+    ["What will the woman do next?", "Call Mr. Lambert | Speak to a secretary | Buy some coffee for everybody | Park her car", 1, "next_action", "m-mm", "Hỏi thư ký của ông Lambert xem có mật khẩu không."],
   ]),
   talk("p3-289", `
 Man: That was the fifth customer this morning who tried on shoes for half an hour, took a photograph of the box, and left.
@@ -160,7 +160,7 @@ Woman: That makes sense. I'll get a price from the security company.`, [
   ]),
   talk("p3-291", `
 Man: The wall facing the train station is gray and ugly, and thousands of people see it every day. I think that we should have it painted.
-Woman: Painted? You mean white?
+Woman: Do you want to have it painted white?
 Man: No, with a picture. There's an artist who painted the wall of the swimming pool. Have you seen it?
 Woman: The one with the whales? My children love it. But wouldn't people expect to see our products?
 Man: That would just be a big advertisement. I'd rather let the artist decide. The newspaper would probably write about it.
@@ -203,7 +203,7 @@ Woman: Oh, poor you. A café without coffee! Do you want to use mine?
 Man: That's very kind, but you need it yourself. I was hoping to buy a few bags of ground coffee from you.
 Woman: Take my old grinder. It's in the basement. It's slow, and it sounds like a motorcycle, but it works.
 Man: You're saving my life! The technician can't come until Thursday.
-Woman: Keep it until then. You helped me out with milk at Christmas, remember?
+Woman: You can keep it until then. You helped me out with milk at Christmas, remember?
 Man: That's right, I'd forgotten. Which door leads to the basement?
 Woman: The one behind the counter. Be careful, the light's out.`, [
     ["What is the man's problem?", "He has run out of milk. | A machine has stopped working. | A delivery did not arrive. | He cannot find the basement door.", 1, "main_idea", "m-nm", "Máy xay cà phê hỏng ngay trước giờ mở cửa."],
@@ -255,12 +255,12 @@ Man: Let me look that up. Where's your stand?
 Woman: We're in the hall for furniture, stand forty-two.
 Man: Here it is. Six boxes. They were delivered yesterday evening. But the driver took them to the hall for machines. There's a stand forty-two over there, too.
 Woman: Thank goodness they're here. How do we get them across? They weigh fifty kilos each.
-Man: I'll call two colleagues with a cart. Go straight over there, and show them which boxes are yours.
+Man: I'll ask two colleagues to help you carry them. Go straight over there, and show them which boxes are yours.
 Woman: Thank you so much. Is there a shorter way than through the main entrance?
 Man: Yes, take the glass bridge on the left.`, [
     ["What is the woman's problem?", "She has lost her ticket. | Some chairs are broken. | Some boxes are missing. | Her stand is too small.", 2, "main_idea", "nm-m", "Sáu thùng ghế chưa tới gian hàng."],
     ["Look at the graphic. Where are the woman's boxes?", "In Hall 1 | In Hall 2 | In Hall 3 | In Hall 4", 1, "graphic", "m-mm", "Tài xế giao nhầm sang khu máy móc: nhà số 2.", 2],
-    ["What does the man offer to do?", "Open the fair later | Call the driver | Carry the boxes himself | Send some helpers", 3, "next_action", "mmm-", "Gọi hai đồng nghiệp mang xe đẩy đến."],
+    ["What does the man offer to do?", "Open the fair later | Call the driver | Carry the boxes himself | Send some helpers", 3, "next_action", "mmm-", "Nhờ hai đồng nghiệp đến khiêng giúp."],
   ], "Trade Fair Halls\nHall 1: Food and drinks\nHall 2: Machines\nHall 3: Furniture\nHall 4: Travel"),
   talk("p3-299", `
 Man: I'm looking for an electric heater for our waiting room. The patients are complaining that it's cold.
@@ -268,7 +268,7 @@ Woman: How big is the room?
 Man: Twenty-two square meters. So this one should do, shouldn't it?
 Woman: Normally, yes. But are the ceilings high? In an old building, the warm air goes straight up.
 Man: They're almost four meters high.
-Woman: Then I'd take the next larger one. Otherwise, it'll run all day, and the room will never get warm.
+Woman: Then you should take the next larger one. Otherwise, it'll run all day, and the room will never get warm.
 Man: I see. Is it noisy? People like to read there.
 Woman: You'll hardly hear it. And it switches itself off if somebody knocks it over.
 Man: Good, there are always children around. I'll take it. Do you have one in white?`, [
@@ -309,7 +309,7 @@ Woman: Welcome to the Adler pencil factory. Please take one of the yellow pencil
     ["What can the listeners win?", "A trip to Brazil | A portrait of the speaker | A yellow pencil | A set of colored pencils", 3, "next_action", "mmm-", "Hộp bảy mươi hai màu cho người vẽ đẹp nhất."],
   ]),
   talk("p4-226", `
-Man: And now for something unusual. In Maplewood, a house is being built by a printer. The machine's as big as a garage, and it puts down one layer of concrete after another, like toothpaste. The walls took only four days. Of course, windows, doors and the roof still have to be put in by hand. The building company says that a house like this costs about a fifth less than a normal one. If everything goes well, twenty more will be built on the same street next year. The first family will move in at the end of August. This Sunday from eleven to three, everybody's welcome to come and watch the machine at work. Please don't touch the walls, though. They're still wet.`, [
+Man: And now for something unusual. In Greenville, a house is being built by a printer. The machine's as big as a garage, and it puts down one layer of concrete after another, like toothpaste. The walls took only four days. Of course, windows, doors and the roof still have to be put in by hand. The building company says that a house like this costs about a fifth less than a normal one. If everything goes well, twenty more will be built on the same street next year. The first family will move in at the end of August. This Sunday from eleven to three, everybody's welcome to come and watch the machine at work. Please don't touch the walls, though. They're still wet.`, [
     ["What is the report about?", "A new way of building | A printing company | A shortage of garages | A family business", 0, "main_idea", "-mmm", "Ngôi nhà được máy in xây lên từng lớp bê tông."],
     ["What is an advantage of the house?", "It is warmer than others. | It has more rooms. | It is easy to move. | It is cheaper to build.", 3, "detail", "nnm-", "Rẻ hơn nhà thường khoảng một phần năm."],
     ["What can listeners do on Sunday?", "Buy a house | See a machine | Meet a family | Paint a wall", 1, "next_action", "m-mm", "Đến xem máy làm việc từ mười một giờ đến ba giờ."],
@@ -321,9 +321,9 @@ Woman: Good morning, everyone. Last year, eleven people in this company fell off
     ["According to the speaker, what is the most common cause of accidents?", "People try to reach too far. | People work too quickly. | People wear the wrong shoes. | People carry too many tools.", 0, "detail", "-nnm", "Cố với thêm một chút thay vì xuống dời thang."],
   ]),
   talk("p4-228", `
-Man: Ladies and gentlemen, could I ask you all to stop shopping for just two minutes? When my mother opened this store thirty-one years ago, she had eleven customers on the first day, and four of them were my aunts. Since then, we've counted every person at the checkout. And I can tell you that the lady with the blue hat, who's just bought a bag of onions, is number one million! What's your name, please? Ms. Pruitt, congratulations! For the next twelve months, you won't have to pay for your groceries here. And so that nobody else goes home empty-handed, there's a piece of cake for everyone next to the flower stand. My mother baked it herself. She's eighty-four, and she'd love to meet you all.`, [
+Man: Ladies and gentlemen, could I ask you all to stop shopping for just two minutes? When my mother opened this store thirty-one years ago, she had eleven customers on the first day, and four of them were my aunts. Since then, we've counted every person at the checkout. And I can tell you that the lady with the blue hat, who's just bought a bag of onions, is number one million! What's your name, please? Ms. Baker, congratulations! For the next twelve months, you won't have to pay for your groceries here. And so that nobody else goes home empty-handed, there's a piece of cake for everyone next to the flower stand. My mother baked it herself. She's eighty-four, and she'd love to meet you all.`, [
     ["Where is the speech being given?", "At a bakery | At a hat shop | At a birthday party | At a grocery store", 3, "place_role", "mmm-", "Khách vừa mua túi hành tây ở quầy tính tiền."],
-    ["What has Ms. Pruitt won?", "A bunch of flowers | Free groceries for a year | A blue hat | A place in a cooking course", 1, "detail", "m-mn", "Khách thứ một triệu, mười hai tháng không phải trả tiền."],
+    ["What has Ms. Baker won?", "A bunch of flowers | Free groceries for a year | A blue hat | A place in a cooking course", 1, "detail", "m-mn", "Khách thứ một triệu, mười hai tháng không phải trả tiền."],
     ["What are the other listeners invited to do?", "Have some cake | Count the customers | Buy some onions | Take a photograph", 0, "next_action", "-mmn", "Mỗi người một miếng bánh cạnh quầy hoa."],
   ]),
   talk("p4-229", `
@@ -333,7 +333,7 @@ Woman: Good morning. Let's take a look at who came to the museum last year. Near
     ["What is Leo asked to do?", "Provide some paint | Guide some school groups | Talk to some parents | Work in the garden", 0, "next_action", "-mmm", "Lo phần màu vẽ cho trẻ em."],
   ], "Museum Visitors Last Year\nAdults: 47%\nSchool groups: 29%\nSeniors: 17%\nFamilies: 7%"),
   talk("p4-230", `
-Man: Good morning, and welcome to our city tour. My name's Martin, and your driver today is Carla. You all have a small map with our four stops. I have to tell you about one change. The castle opens two hours later than usual today, because a film's being made there. So we'll simply drive the route in the opposite direction, and we'll finish at the castle instead. You won't miss anything. At each stop, you'll have about forty minutes. Please remember the number of our bus. It's seventeen. Last week, two of my guests got on the wrong one and saw a completely different city. If you get hungry, I recommend the fish sandwiches at the harbor. There's a blue stand next to the lighthouse. And now, please fasten your seat belts.`, [
+Man: Good morning, and welcome to our city tour. My name's Martin, and your driver today is Carla. You all have a small map with our four stops. I have to tell you about one change. The castle opens two hours later than usual today, because somebody is making a film there. So we'll simply drive the route in the opposite direction, and we'll finish at the castle instead. You won't miss anything. At each stop, you'll have about forty minutes. Please remember the number of our bus. It's seventeen. Last week, two of my guests got on the wrong one and saw a completely different city. If you get hungry, I recommend the fish sandwiches at the harbor. There's a blue stand next to the lighthouse. And now, please fasten your seat belts.`, [
     ["Look at the graphic. Which place will the listeners visit first?", "The castle | The market square | The harbor | The botanical garden", 3, "graphic", "mmm-", "Đi ngược lộ trình nên bắt đầu từ trạm số 4.", 2],
     ["What does the speaker ask the listeners to remember?", "A name | A time | A number | A street", 2, "detail", "mm-n", "Xe buýt số mười bảy."],
     ["What does the speaker recommend?", "Buying something to eat | Watching a film | Climbing a lighthouse | Taking a different bus", 0, "detail", "-mmm", "Bánh mì kẹp cá ở bến cảng."],

@@ -15,7 +15,7 @@ Nam: Cửa không mở được. Chủ nhật vừa đổi giờ, nhưng chẳng
 Nữ: Vậy là mình phải chờ một tiếng à? Tám rưỡi những khách đầu tiên đến rồi.
 Nam: Tôi đã gọi công ty phụ trách hệ thống. Họ chỉnh giờ từ văn phòng được, nhưng cần mật khẩu, mà chỉ ông Lambert biết.
 Nữ: Lúc này ông ấy đang trên máy bay sang Madrid.
-Nam: Tôi biết. Nhưng có thể trợ lý của ông ấy có. Cô ấy đang đỗ xe đằng kia.
+Nam: Tôi biết. Nhưng có thể thư ký của ông ấy có. Cô ấy đang đỗ xe đằng kia.
 Nữ: Tôi chạy ra hỏi cô ấy. Trong lúc đó anh mua cà phê nóng cho mọi người nhé?
 #p3-289
 Nam: Sáng nay đó là người khách thứ năm thử giày nửa tiếng, chụp hình cái hộp rồi đi về.
@@ -35,7 +35,7 @@ Nam: Cô nói đúng. Nhưng tôi không muốn cấm họ ra ngoài. Hay mình 
 Nữ: Hợp lý đấy. Tôi sẽ hỏi giá bên công ty an ninh.
 #p3-291
 Nam: Bức tường quay ra nhà ga vừa xám vừa xấu, mà ngày nào cũng có hàng nghìn người nhìn thấy. Tôi nghĩ mình nên cho sơn lại.
-Nữ: Sơn lại? Ý anh là sơn trắng?
+Nữ: Anh muốn sơn trắng à?
 Nam: Không, vẽ tranh. Có một họa sĩ đã vẽ bức tường ở hồ bơi. Cô thấy chưa?
 Nữ: Bức có mấy con cá voi à? Con tôi mê lắm. Nhưng người ta không mong thấy sản phẩm của mình sao?
 Nam: Vậy thì chỉ là tấm quảng cáo lớn thôi. Tôi muốn để họa sĩ tự quyết hơn. Chắc báo sẽ viết về nó.
@@ -66,7 +66,7 @@ Nữ: Ôi, tội anh quá. Quán cà phê mà không có cà phê! Anh có muố
 Nam: Chị tốt quá, nhưng chị cũng cần nó mà. Tôi định mua của chị vài túi cà phê xay sẵn.
 Nữ: Anh lấy chiếc máy cũ của tôi đi. Nó ở dưới tầng hầm. Nó chậm, và kêu như xe máy, nhưng chạy được.
 Nam: Chị cứu tôi rồi! Đến thứ Năm thợ mới đến được.
-Nữ: Anh cứ giữ đến lúc đó. Hồi Giáng sinh anh giúp tôi chuyện sữa, nhớ không?
+Nữ: Anh có thể giữ đến lúc đó. Hồi Giáng sinh anh giúp tôi chuyện sữa, nhớ không?
 Nam: Đúng rồi, tôi quên mất. Cửa nào xuống tầng hầm vậy?
 Nữ: Cửa phía sau quầy. Cẩn thận nhé, đèn bị hỏng.
 #p3-295
@@ -102,7 +102,7 @@ Nam: Để tôi tra xem. Gian hàng của chị ở đâu?
 Nữ: Chúng tôi ở khu nội thất, gian bốn mươi hai.
 Nam: Đây rồi. Sáu thùng. Chiều tối qua đã giao. Nhưng tài xế chở vào khu máy móc. Bên đó cũng có gian bốn mươi hai.
 Nữ: May quá, vậy là đã đến. Làm sao đưa chúng sang đây được? Mỗi thùng nặng năm mươi ký.
-Nam: Tôi sẽ gọi hai đồng nghiệp mang xe đẩy đến. Chị cứ sang thẳng bên đó, chỉ cho họ thùng nào của chị.
+Nam: Tôi sẽ nhờ hai đồng nghiệp khiêng giúp chị. Chị cứ sang thẳng bên đó, chỉ cho họ thùng nào của chị.
 Nữ: Cảm ơn anh nhiều lắm. Có đường nào ngắn hơn là đi qua cổng chính không?
 Nam: Có, chị đi cầu kính bên trái nhé.
 #p3-299
@@ -111,7 +111,7 @@ Nữ: Phòng rộng bao nhiêu ạ?
 Nam: Hai mươi hai mét vuông. Vậy chiếc này là đủ, đúng không?
 Nữ: Bình thường thì đủ. Nhưng trần có cao không? Trong nhà cũ, hơi ấm bay thẳng lên trên.
 Nam: Cao gần bốn mét.
-Nữ: Vậy tôi sẽ lấy chiếc lớn hơn một bậc. Nếu không, nó chạy cả ngày mà phòng chẳng bao giờ ấm.
+Nữ: Vậy anh nên lấy chiếc lớn hơn một bậc. Nếu không, nó chạy cả ngày mà phòng chẳng bao giờ ấm.
 Nam: Tôi hiểu rồi. Nó có ồn không? Mọi người hay ngồi đọc ở đó.
 Nữ: Anh gần như không nghe thấy. Và nó tự tắt nếu bị ai làm đổ.
 Nam: Tốt, lúc nào cũng có trẻ con quanh đó. Tôi lấy chiếc này. Cô có màu trắng không?
@@ -126,15 +126,15 @@ Tôi muốn bắt đầu bằng một câu hỏi. Chúng ta bán bao nhiêu sả
 #p4-225
 Chào mừng quý vị đến nhà máy bút chì Adler. Xin mỗi người lấy một cây bút chì vàng trong hộp. Lát nữa quý vị sẽ cần đến. Phần lớn mọi người nghĩ bút chì có chì, nhưng không phải. Đó là hỗn hợp của một loại đá mềm và đất sét. Càng nhiều đất sét thì bút càng cứng. Ở đằng kia, quý vị có thể thấy gỗ được chở đến. Gỗ lấy từ những cây chúng tôi tự trồng ở miền nam Brazil. Cứ chặt một cây, chúng tôi trồng hai cây. Phòng tiếp theo thơm lắm, nhưng nhiều bụi, nên xin đeo khẩu trang này vào. Cuối tour, chúng tôi có một cuộc thi nhỏ. Ai vẽ tôi đẹp nhất sẽ được hộp bảy mươi hai màu. Và xin hãy nhẹ tay với tôi.
 #p4-226
-Và bây giờ là một chuyện lạ. Ở Maplewood, một ngôi nhà đang được xây bằng máy in. Chiếc máy to bằng nhà để xe, và nó phun hết lớp bê tông này đến lớp khác, như kem đánh răng. Tường chỉ mất bốn ngày. Tất nhiên cửa sổ, cửa ra vào và mái vẫn phải lắp bằng tay. Công ty xây dựng cho biết ngôi nhà như thế này rẻ hơn nhà thường khoảng một phần năm. Nếu mọi việc suôn sẻ, năm sau sẽ có thêm hai mươi ngôi nhà trên cùng con phố. Cuối tháng Tám gia đình đầu tiên sẽ dọn vào. Chủ nhật này, từ mười một giờ đến ba giờ, mời mọi người đến xem chiếc máy làm việc. Nhưng xin đừng chạm vào tường. Tường vẫn còn ướt.
+Và bây giờ là một chuyện lạ. Ở Greenville, một ngôi nhà đang được xây bằng máy in. Chiếc máy to bằng nhà để xe, và nó phun hết lớp bê tông này đến lớp khác, như kem đánh răng. Tường chỉ mất bốn ngày. Tất nhiên cửa sổ, cửa ra vào và mái vẫn phải lắp bằng tay. Công ty xây dựng cho biết ngôi nhà như thế này rẻ hơn nhà thường khoảng một phần năm. Nếu mọi việc suôn sẻ, năm sau sẽ có thêm hai mươi ngôi nhà trên cùng con phố. Cuối tháng Tám gia đình đầu tiên sẽ dọn vào. Chủ nhật này, từ mười một giờ đến ba giờ, mời mọi người đến xem chiếc máy làm việc. Nhưng xin đừng chạm vào tường. Tường vẫn còn ướt.
 #p4-227
 Chào buổi sáng mọi người. Năm ngoái, mười một người trong công ty này bị ngã thang, và không ai ở cao hơn hai mét. Vậy ta hãy dành mười phút cho một việc mà ai cũng nghĩ mình đã biết. Thứ nhất, hãy nhìn chiếc thang trước khi dùng. Nếu có bậc nào lỏng, đừng cố dán lại bằng băng keo. Hãy dán nhãn đỏ lên thang và mang xuống xưởng. Thứ hai, luôn giữ ít nhất ba điểm trên thang, hai chân và một tay, hoặc hai tay và một chân. Và thứ ba, hãy leo xuống rồi dời thang. Phần lớn tai nạn xảy ra vì có người cố với thêm một chút nữa. Bây giờ tôi cần một người xung phong. Ai muốn làm mẫu cách làm sai nào?
 #p4-228
-Thưa quý vị, tôi xin mọi người dừng mua sắm chỉ hai phút thôi được không? Ba mươi mốt năm trước, khi mẹ tôi mở cửa hàng này, ngày đầu tiên bà có mười một khách, và bốn người trong đó là các dì của tôi. Từ đó, chúng tôi đếm từng người ở quầy tính tiền. Và tôi xin báo rằng vị khách đội mũ xanh, người vừa mua một túi hành tây, là người thứ một triệu! Xin hỏi tên chị là gì ạ? Chị Pruitt, xin chúc mừng! Trong mười hai tháng tới, chị mua thực phẩm ở đây không phải trả tiền. Và để không ai khác phải về tay không, mỗi người có một miếng bánh cạnh quầy hoa. Chính mẹ tôi nướng. Bà tám mươi tư tuổi, và rất muốn gặp tất cả quý vị.
+Thưa quý vị, tôi xin mọi người dừng mua sắm chỉ hai phút thôi được không? Ba mươi mốt năm trước, khi mẹ tôi mở cửa hàng này, ngày đầu tiên bà có mười một khách, và bốn người trong đó là các dì của tôi. Từ đó, chúng tôi đếm từng người ở quầy tính tiền. Và tôi xin báo rằng vị khách đội mũ xanh, người vừa mua một túi hành tây, là người thứ một triệu! Xin hỏi tên chị là gì ạ? Chị Baker, xin chúc mừng! Trong mười hai tháng tới, chị mua thực phẩm ở đây không phải trả tiền. Và để không ai khác phải về tay không, mỗi người có một miếng bánh cạnh quầy hoa. Chính mẹ tôi nướng. Bà tám mươi tư tuổi, và rất muốn gặp tất cả quý vị.
 #p4-229
 Chào buổi sáng. Ta hãy xem năm ngoái ai đã đến bảo tàng. Gần một nửa số khách là người lớn đi một mình hoặc đi với bạn. Với nhóm này chúng ta làm tốt. Đoàn học sinh đứng thứ hai, và tôi muốn cảm ơn Leo về các buổi học mới. Bây giờ hãy nhìn con số nhỏ nhất. Thành phố này có mười một nghìn gia đình, mà hầu như chẳng ai đến với chúng ta. Tôi đã hỏi vài phụ huynh ở sân chơi, và họ đều nói giống nhau. Vé cho hai người lớn và hai trẻ em là bốn mươi bốn đô la, đắt hơn một chuyến đi sở thú. Vì vậy từ tháng Năm sẽ có vé gia đình giá hai mươi. Và Chủ nhật đầu tiên mỗi tháng, trẻ em được vẽ trong vườn. Leo, anh lo phần màu vẽ nhé?
 #p4-230
-Chào buổi sáng, chào mừng quý vị đến với tour thành phố. Tôi tên là Martin, và tài xế hôm nay là Carla. Mỗi người có một tấm bản đồ nhỏ ghi bốn trạm dừng. Tôi phải báo một thay đổi. Hôm nay lâu đài mở cửa trễ hơn thường lệ hai tiếng, vì có đoàn đang quay phim ở đó. Nên chúng ta đơn giản là đi ngược lộ trình, và sẽ kết thúc ở lâu đài. Quý vị không bỏ lỡ gì cả. Ở mỗi trạm, quý vị có khoảng bốn mươi phút. Xin nhớ số xe buýt của chúng ta. Đó là số mười bảy. Tuần trước, hai vị khách của tôi lên nhầm xe và đi xem một thành phố hoàn toàn khác. Nếu đói, tôi gợi ý bánh mì kẹp cá ở bến cảng. Có quầy màu xanh cạnh ngọn hải đăng. Và bây giờ, xin quý vị thắt dây an toàn.
+Chào buổi sáng, chào mừng quý vị đến với tour thành phố. Tôi tên là Martin, và tài xế hôm nay là Carla. Mỗi người có một tấm bản đồ nhỏ ghi bốn trạm dừng. Tôi phải báo một thay đổi. Hôm nay lâu đài mở cửa trễ hơn thường lệ hai tiếng, vì có người đang quay phim ở đó. Nên chúng ta đơn giản là đi ngược lộ trình, và sẽ kết thúc ở lâu đài. Quý vị không bỏ lỡ gì cả. Ở mỗi trạm, quý vị có khoảng bốn mươi phút. Xin nhớ số xe buýt của chúng ta. Đó là số mười bảy. Tuần trước, hai vị khách của tôi lên nhầm xe và đi xem một thành phố hoàn toàn khác. Nếu đói, tôi gợi ý bánh mì kẹp cá ở bến cảng. Có quầy màu xanh cạnh ngọn hải đăng. Và bây giờ, xin quý vị thắt dây an toàn.
 #p6-89
 Gửi: Toàn thể nhân viên
 Từ: Henrike Sand, Phòng Nhân sự
