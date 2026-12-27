@@ -47,6 +47,9 @@ const TITLES: Record<string, string> = {
   "p3-170": "Xe đạp chắn lối đi", "p3-171": "Cà chua chưa chín", "p3-172": "Con chó thành con mèo", "p3-173": "Hồ bơi khách sạn đóng cửa", "p3-174": "Gian hàng cạnh nhà vệ sinh",
   "p3-175": "Quà chia tay Gloria", "p3-176": "Ba múi giờ, một cuộc gọi", "p3-177": "May áo khoác cho khách sạn", "p3-178": "Khu vườn cho ong", "p3-179": "Chỗ sạc ô tô điện",
   "p3-180": "Đặt cà phê cho cuộc họp", "p3-181": "Nhiếp ảnh gia gãy tay", "p3-182": "Nhầm chỗ ở chợ thủ công",
+  "p3-183": "Lấy máy tính đã sửa", "p3-184": "Đặt hai người, đến bốn", "p3-185": "Lễ hội vào cửa miễn phí", "p3-186": "Trường dạy chó", "p3-187": "Xe chở học sinh bị hỏng",
+  "p3-188": "Bảng chấm công mới", "p3-189": "Ảnh cũ trong hộp giày", "p3-190": "Bản vẽ căn bếp", "p3-191": "Máy tính cập nhật giữa đêm", "p3-192": "Đau răng cần khám gấp",
+  "p3-193": "Hoa mừng em bé", "p3-194": "Tour đi bộ phố cổ", "p3-195": "Thùng đồ để nhầm chỗ",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -75,6 +78,8 @@ const TITLES: Record<string, string> = {
   "p4-126": "Robot trong nhà kho", "p4-127": "Cây cầu cũ bị nứt", "p4-128": "Chiếc áo khoác của Albert", "p4-129": "Lớp thủy tinh dời ngày", "p4-130": "Điểm thân thiện của cửa hàng",
   "p4-131": "Đọc đồng hồ nước", "p4-132": "Nuôi ong trên mái nhà", "p4-133": "Phòng tranh sắp đóng cửa", "p4-134": "Phòng yên tĩnh", "p4-135": "Bữa trưa cho cả nhóm",
   "p4-136": "Lời chào từ buồng lái", "p4-137": "Phân loại thực phẩm", "p4-138": "Ý tưởng hay nhất năm", "p4-139": "Bốn đường mòn núi Crow", "p4-140": "Chi phí hội nghị",
+  "p4-141": "Chiếc bông tai để quên", "p4-142": "Người thợ đồng hồ trẻ", "p4-143": "Nếm phô mai ở cửa hàng", "p4-144": "Phiên dịch ở hội nghị", "p4-145": "Thư cảm ơn viết tay",
+  "p4-146": "Sáu cây trên quảng trường", "p4-147": "Quầy tính tiền khó tìm", "p4-148": "Tìm nước dưới sa mạc", "p4-149": "Ngày đầu đi đưa thư", "p4-150": "Ngày nhiều cuộc gọi nhất",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");

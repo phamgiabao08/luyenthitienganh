@@ -54,4 +54,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "84": ["Jyri Engestrom", "Saul Griffith frying plantains", "https://www.flickr.com/photos/jyri/3208133658"],
   "85": ["Erich Ferdinand", "Sofa Nr. 3", "https://www.flickr.com/photos/erix/2653797190"],
   "86": ["Shever", "La Piccola Torre", "https://www.flickr.com/photos/mattandkim/8013107915"],
+  "87": ["Chris", "South Yorkshire Transport Museum.", "https://www.flickr.com/photos/chrisfp/9544375355/"],
+  "88": ["Paola Sucato", "Energia per una ricetta", "https://www.flickr.com/photos/ci_polla/21058848450"],
+  "89": ["Gustav Holmström", "Geocaching trip, Stenbäcken", "https://www.flickr.com/photos/hejgustav/3518626337"],
+  "90": ["Victoria Reay", "Valencia", "https://www.flickr.com/photos/vkreay/2384815267"],
+  "91": ["Yandle", "DSC_0207", "https://www.flickr.com/photos/yandle/3857009869"],
+  "92": ["Official GDC", "IGF/GDCA Awards", "https://www.flickr.com/photos/officialgdc/13283138543/"],
 };

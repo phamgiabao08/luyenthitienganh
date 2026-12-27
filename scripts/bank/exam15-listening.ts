@@ -8,13 +8,13 @@ export const exam15Part1 = [
     "Chiếc xe buýt hai tầng đỗ ngoài trời. Không có hành khách và không ai thay lốp."),
   creditedPhoto("86", "88", ["They're shaking hands across a counter.", "One of the women is closing a window.", "They're having a conversation.", "One of the women is putting on a badge."], 2, "people_things", 1,
     "Hai người phụ nữ đang trò chuyện bên máy tính. Thẻ tên đã đeo sẵn."),
-  creditedPhoto("87", "89", ["He's climbing over a fence.", "He's walking through a forest.", "He's taking off his backpack.", "He's cutting down a tree."], 1, "one_person", 1,
+  creditedPhoto("87", "89", ["He's climbing over a fence.", "He's walking through a forest.", "He's taking off his heavy backpack.", "He's cutting down a tree."], 1, "one_person", 1,
     "Người đàn ông đeo ba lô đi bộ trong rừng. Anh không cởi ba lô."),
   creditedPhoto("88", "90", ["Food is being cooked on a stove.", "The plates have been stacked.", "A waiter is taking an order.", "Some drinks have been placed on a table."], 3, "people_things", 1,
     "Trên bàn có hai ly đồ uống và hai đĩa bánh. Đĩa để riêng, không xếp chồng."),
   creditedPhoto("89", "91", ["He's standing beside a podium.", "He's looking out of a window.", "He's setting up some chairs.", "He's writing on a screen."], 0, "one_person", 1,
     "Người đàn ông đứng cạnh bục, gần màn chiếu. Anh không viết và không nhìn ra cửa sổ."),
-  creditedPhoto("90", "92", ["They're tuning a piano.", "They're moving a music stand.", "They're playing string instruments.", "They're applauding a performer."], 2, "people_things", 1,
+  creditedPhoto("90", "92", ["They're tuning a piano.", "They're moving a music stand.", "They're playing string instruments.", "They're applauding a performer on stage."], 2, "people_things", 1,
     "Hai người đang chơi vĩ cầm trước giá nhạc. Không ai di chuyển giá nhạc."),
 ];
 
@@ -67,8 +67,8 @@ export const exam15Part2 = [
     "Nêu cảm nhận. (C) dùng \"leave\" gần âm với \"living\"."),
   p2("p2-374", "What did you decide about the logo?", ["On both sides of the street.", "He has decided to go alone.", "We're going with the green one."], 2, ["wh_what"],
     "Chọn mẫu màu xanh lá. (A) dùng \"sides\" gần âm với \"decide\"."),
-  p2("p2-375", "Would you rather meet in person or online?", ["Your office is on my way home.", "He's a very interesting person.", "The line was busy all day."], 0, ["choice_question", "indirect_answer"],
-    "Tiện đường ghé văn phòng, tức là gặp trực tiếp. (C) dùng \"line\" gần âm với \"online\"."),
+  p2("p2-375", "Should we discuss this now or over lunch?", ["I'm free until eleven.", "The lunch special is soup today.", "Nobody disagreed with him."], 0, ["choice_question", "indirect_answer"],
+    "Rảnh đến mười một giờ, tức là nói luôn bây giờ. (B) lặp từ \"lunch\", (C) dùng \"disagreed\" gần âm với \"discuss\"."),
 ];
 
 export const exam15ShortTraps = `
@@ -140,7 +140,7 @@ Man: That was the plan in March. Then the bank agreed to pay for the stage, so w
 Woman: Oh, that's good news! So I can tell them to start printing?
 Man: Go ahead. Four hundred copies, please, and ask them to add the bank's name at the bottom.`, [
     ["What does the woman ask about?", "The date of an event | The price of the posters | The color of a stage | The cost of admission", 3, "main_idea", "mnm-", "Áp phích ghi vào cửa miễn phí, cô tưởng thu 5 đô la."],
-    ["Why was a plan changed?", "A company offered financial support. | A festival was not popular. | A poster contained a mistake. | A stage was too small.", 0, "detail", "-nnm", "Ngân hàng trả tiền sân khấu."],
+    ["Why was a plan changed?", "A company offered financial support. | A festival was not popular. | A poster contained several serious mistakes. | A stage was too small.", 0, "detail", "-nnm", "Ngân hàng trả tiền sân khấu."],
     ["What does the man want to have added?", "A new date | A telephone number | The name of a sponsor | A map of the festival", 2, "next_action", "mn-m", "\"Add the bank's name at the bottom.\""],
   ]),
   talk("p3-186", `
@@ -150,7 +150,7 @@ Man: This is Biscuit. He's two years old, and he's very sweet, but he jumps on e
 Woman: Oh dear. That's quite common with young dogs. I'd suggest the beginners' course. It's eight Saturdays, and you'd both have to come.
 Man: I work every other Saturday. Could my daughter take my place on those days? She's sixteen.
 Woman: Certainly. In fact, it's good for him to learn to listen to more than one person.`, [
-    ["What problem does the man describe?", "His dog is often ill. | His dog behaves badly with visitors. | His dog does not like the mailman. | His dog has run away twice.", 1, "main_idea", "n-mn", "Chó nhảy lên mọi người đến nhà."],
+    ["What problem does the man describe?", "His dog is often ill. | His dog behaves badly with visitors. | His dog does not like the new mailman. | His dog has run away twice.", 1, "main_idea", "n-mn", "Chó nhảy lên mọi người đến nhà."],
     ["Why can't the man come to every lesson?", "He has to work. | He lives too far away. | His daughter needs him at home. | The course is too expensive.", 0, "detail", "-nmn", "\"I work every other Saturday.\""],
     ["What does the woman think of the man's idea?", "It will cost extra. | It is against the rules. | It should be discussed later. | It is useful for the dog.", 3, "inference", "nnn-", "Tốt cho chó khi nghe lời hơn một người."],
   ]),
@@ -174,7 +174,7 @@ Woman 2: That's what I asked him. He's going to write a short guide, but he's on
 Woman: Could you show us on your computer in the meantime?
 Woman 2: Sure. Come over after lunch.`, [
     ["What are the speakers having difficulty with?", "A new form | A long lunch break | A broken clock | A vacation plan", 0, "main_idea", "-mnm", "Bảng chấm công mới."],
-    ["What did Farid do?", "He made a mistake in a program. | He worked for three extra hours. | He explained how something works. | He bought a new computer.", 2, "detail", "nm-m", "\"Farid showed me a trick.\""],
+    ["What did Farid do?", "He made a mistake in a computer program. | He worked for three extra hours. | He explained how something works. | He bought a new computer.", 2, "detail", "nm-m", "\"Farid showed me a trick.\""],
     ["What will the speakers do after lunch?", "Write a guide | Call Farid at home | Go on vacation | Meet at a colleague's desk", 3, "next_action", "mnm-", "\"Come over after lunch.\""],
   ]),
   talk("p3-189", `
@@ -196,7 +196,7 @@ Woman: I see. My husband wanted a table for six, though. This one looks rather s
 Man: It can be pulled out. When it's open, there's room for eight.
 Woman: You've thought of everything! What's the next step?
 Man: If you're happy with it, I'll order the cabinets. They take five weeks to arrive.`, [
-    ["What are the speakers looking at?", "A cookbook | A garden | A drawing of a room | A list of prices", 2, "main_idea", "mm-n", "Bản vẽ căn bếp mới."],
+    ["What are the speakers looking at?", "A cookbook | A garden | A drawing of a room | A list of furniture prices", 2, "main_idea", "mm-n", "Bản vẽ căn bếp mới."],
     ["What does the man say about the table?", "It is too big for the kitchen. | It can be made larger. | It will stand in the garden. | It was chosen by the woman's husband.", 1, "detail", "m-mm", "\"It can be pulled out.\""],
     ["What will probably happen next?", "Some furniture will be ordered. | A door will be painted. | The refrigerator will be moved. | The plan will be sent to a client.", 0, "next_action", "-mmn", "\"I'll order the cabinets.\""],
   ]),
@@ -265,7 +265,7 @@ Woman: Exactly. I'll take the light ones, if you don't mind.`, [
   // ---------- Part 4 ----------
   talk("p4-141", `
 Man: Good morning, this is Anselm from the Blue Door Hotel, with a message for Mrs. Lindgren. You stayed with us from Friday to Sunday, in room eleven. Our housekeeper has found a gold earring behind the bed. It's quite small, and it has a green stone in it. If it's yours, please give us a call, so that we can send it to you. We'd do that by registered mail, and there's no charge, of course. If we don't hear from you within three months, we'll give it to a charity shop. Oh, and thank you for your kind words in our guest book. The cook has framed them.`, [
-    ["Why is the man calling?", "To confirm a reservation | To ask about a missing key | To report something that was found | To apologize for a noisy room", 2, "main_idea", "nn-n", "Tìm thấy chiếc bông tai sau giường."],
+    ["Why is the man calling?", "To confirm a reservation | To ask about a missing key | To report something that was found | To apologize for noise in the room next door", 2, "main_idea", "nn-n", "Tìm thấy chiếc bông tai sau giường."],
     ["What does the man offer to do?", "Return an item for free | Give a discount on the next stay | Repair an earring | Send a guest book", 0, "detail", "-nmm", "Gửi thư bảo đảm, không tính tiền."],
     ["What did Mrs. Lindgren do at the hotel?", "She left a bill unpaid. | She bought some jewelry. | She cooked a meal. | She wrote a comment.", 3, "inference", "nmm-", "\"Thank you for your kind words in our guest book.\""],
   ]),
@@ -279,18 +279,18 @@ Woman: Welcome to City Voices. Five years ago, Hamza Yilmaz couldn't read a cloc
 Man: Good afternoon, shoppers. If you're the owner of a gray station wagon with a canoe on the roof, please return to the parking lot. Your lights are on. Everybody else, please stay, because in five minutes our cheese tasting begins at the back of the store, next to the wine. We have eleven kinds from the mountains, and the farmer who makes them will answer your questions. If you find one that you like, you'll get a quarter off the price until we close at eight. And don't forget: tomorrow is a public holiday, so our doors will stay shut. The bakery opens from seven to ten, for fresh rolls only.`, [
     ["What should the owner of a car do?", "Move a canoe | Turn off some lights | Pay for parking | Leave before eight", 1, "next_action", "m-nm", "\"Your lights are on.\""],
     ["What will take place at the back of the store?", "A cooking class | A wine sale | A meeting of farmers | A food tasting", 3, "detail", "nmm-", "\"Our cheese tasting begins at the back of the store.\""],
-    ["What does the speaker say about tomorrow?", "Most of the store will be closed. | All the cheese will be cheaper. | The bakery will be closed. | The store will open at eight.", 0, "detail", "-mmm", "Ngày lễ nên cửa hàng đóng, chỉ quầy bánh mở 7 đến 10 giờ."],
+    ["What does the speaker say about tomorrow?", "Most of the store will be closed. | All the cheese will be cheaper. | The bakery will be closed. | The store will open two hours later.", 0, "detail", "-mmm", "Ngày lễ nên cửa hàng đóng, chỉ quầy bánh mở 7 đến 10 giờ."],
   ]),
   talk("p4-144", `
 Woman: Before we begin, a word about the interpreters. They're sitting in the glass box at the back, and today they'll be working in Spanish, Arabic and Korean. You'll find a small receiver on your seat. Channel one is always the original. Please speak slowly when it's your turn, and don't read from a paper, because nobody can follow that, not even in English. If you'd like to tell a joke, that's fine, but warn the interpreters in the break. Last year, a joke about a camel caused some confusion. The receivers must stay in the room. We lost thirty of them in Vienna, and each one costs two hundred dollars.`, [
-    ["Where is the talk most likely being given?", "At a language school | At an international conference | At an electronics store | At a theater", 1, "place_role", "m-mn", "Có phiên dịch tiếng Tây Ban Nha, Ả Rập, Hàn."],
+    ["Where is the talk most likely being given?", "At a language school | At an international conference | At the opening of an electronics store | At a theater", 1, "place_role", "m-mn", "Có phiên dịch tiếng Tây Ban Nha, Ả Rập, Hàn."],
     ["What are speakers asked to do?", "Speak without reading | Use three languages | Sit at the back | Avoid telling jokes", 0, "detail", "-mmm", "\"Don't read from a paper.\""],
     ["What does the speaker say about the receivers?", "They cost thirty dollars. | They have only one channel. | They should be taken to Vienna. | They must not be taken away.", 3, "detail", "mmm-", "\"The receivers must stay in the room.\""],
   ]),
   talk("p4-145", `
 Man: Do you remember the last time you wrote a letter by hand? Your customers do. They remember every single one, because they get so few. At Ink and Paper, twelve people with beautiful handwriting write your thank-you notes for you. You send us the text and the addresses, and we do the rest, with a real pen and a real stamp. A hotel in Bath sent out five hundred of our letters in January. By April, one in four of those guests had booked again. An e-mail costs nothing, and that's exactly what it's worth. Order fifty letters this month, and we'll write the first ten for free.`, [
-    ["What does the company do?", "It sells pens and paper. | It teaches handwriting. | It writes letters for businesses. | It designs Web sites for hotels.", 2, "main_idea", "mm-m", "Viết tay thư cảm ơn giúp doanh nghiệp."],
-    ["Why does the speaker mention a hotel in Bath?", "To give an example of success | To recommend a place to stay | To explain a mistake | To compare two companies", 0, "inference", "-mnn", "Cứ bốn khách nhận thư thì một người đặt phòng lại.", 2],
+    ["What does the company do?", "It sells pens and paper. | It teaches handwriting. | It writes letters for businesses. | It designs Web sites for small hotels.", 2, "main_idea", "mm-m", "Viết tay thư cảm ơn giúp doanh nghiệp."],
+    ["Why does the speaker mention a hotel in Bath?", "To give an example of success | To recommend a quiet place to stay | To explain a mistake | To compare two companies", 0, "inference", "-mnn", "Cứ bốn khách nhận thư thì một người đặt phòng lại.", 2],
     ["What is offered this month?", "Free stamps | A discount for hotels | A visit to the company | Some free letters", 3, "detail", "mmn-", "\"We'll write the first ten for free.\""],
   ]),
   talk("p4-146", `
@@ -309,7 +309,7 @@ Man: Hello, team. The first month of our new store in Porto is behind us, and I'
 Woman: Thank you, Mr. President, and good evening. When my team and I started to look for water under the desert, people told us that we were wasting our time, and other people's money. For six years, they were right. We drilled forty-one holes, and we found sand. The forty-second was meant to be the last one, and our cook had already packed the kitchen. I'd like to accept this medal in his name, because he unpacked it again without a word. Today, nine villages drink from that well. The prize money will be used to train young people from those villages, so that they can look after it without us.`, [
     ["What is the speaker doing?", "Accepting an award | Asking for money | Opening a school | Introducing a cook", 0, "main_idea", "-nmm", "\"I'd like to accept this medal.\""],
     ["What did the speaker's team do?", "It built nine villages. | It opened a restaurant in the desert. | It found water after many attempts. | It trained young engineers.", 2, "detail", "mm-m", "Bốn mươi mốt lỗ khoan không có nước, lỗ thứ bốn mươi hai thì có."],
-    ["How will the money be used?", "To drill more wells | To pay the team | To repair a kitchen | To teach local people", 3, "detail", "mnm-", "Đào tạo người trẻ ở các làng tự chăm sóc giếng."],
+    ["How will the money be used?", "To drill more wells | To pay the team | To repair the kitchen at the well | To teach local people", 3, "detail", "mnm-", "Đào tạo người trẻ ở các làng tự chăm sóc giếng."],
   ]),
   talk("p4-149", `
 Man: Good morning, everyone, and welcome to your first day at the post office. My name's Barnaby, and I've been carrying letters for twenty-eight years. Today, each of you will go out with an experienced colleague. You'll find your partner's name on this list. There's one change. Winifred called in sick this morning, so whoever was going with her will come with me instead. I walk fast, so I hope you've got good shoes. Three rules. Never open a gate if there's a dog behind it. Never read the postcards, or at least don't talk about them. And always say good morning. We'll meet here again at one.`, [
@@ -319,7 +319,7 @@ Man: Good morning, everyone, and welcome to your first day at the post office. M
   ], "Partners for Today\nAmir: Mr. Dunne\nCeleste: Winifred\nJonas: Mrs. Petrova\nOona: Santiago"),
   talk("p4-150", `
 Woman: Let's look at the chart with last week's calls. On most days, we get about four hundred, and that's fine with the team that we have. But there's one day when we get almost twice as many, and it's the same every week. People buy something on the weekend, they try it out, and then they call us. On that day, callers wait for eleven minutes on average, and I wouldn't wait that long myself. So here's my proposal. The training sessions, which used to be on that day, will move to the quietest day of the week. That gives us six more people on the telephone. We'll start with this in May.`, [
-    ["What is the speaker's main concern?", "The number of new products | The cost of training | The time that callers have to wait | The size of the office", 2, "main_idea", "nm-n", "Người gọi chờ trung bình mười một phút."],
+    ["What is the speaker's main concern?", "The number of new products | The cost of training | The time that callers have to wait | The size of the office in which the team works", 2, "main_idea", "nm-n", "Người gọi chờ trung bình mười một phút."],
     ["Look at the graphic. To which day will the training sessions be moved?", "Monday | Tuesday | Wednesday | Thursday", 3, "graphic", "mmm-", "Ngày ít cuộc gọi nhất: thứ Năm, 340.", 2],
     ["What will be different in May?", "More employees will answer calls on busy days. | The team will work on weekends. | The products will be tested first. | Six new people will be hired.", 0, "detail", "-nnm", "\"That gives us six more people on the telephone.\""],
   ], "Calls Last Week\nMonday: 780\nTuesday: 430\nWednesday: 410\nThursday: 340\nFriday: 390"),
