@@ -144,7 +144,7 @@ Woman: I have to give two months' notice, so the middle of March would be the ea
   ]),
   talk("p3-108", `
 Woman: Excuse me. I'm trying to print my boarding pass, but the machine isn't accepting my booking code.
-Man: May I see it? Ah, this is for the ferry company, not for us. Your flight code should have six letters.
+Man: May I see it? Ah, this is for the ferry company, not for us. Our booking codes always have six letters.
 Woman: Oh, how silly of me. It must be in the other e-mail. Here it is.
 Man: That one will work. Are you checking any luggage?
 Woman: Just this suitcase. It's twenty-four kilos. Is that a problem?
@@ -168,7 +168,7 @@ Man: Do it. And send me a short report when you've finished.`, [
   talk("p3-110", `
 Woman: Hello, this is Annette from Rowan Dental. I'm calling to confirm your appointment for tomorrow at three.
 Man: Oh, I'm glad you called. Something's come up at work. Is there anything on Thursday?
-Woman: Dr. Ellis is fully booked until the twentieth, I'm afraid. But Dr. Moreno could see you on Thursday at eleven.
+Woman: Dr. Ellis is fully booked until the twentieth, I'm afraid. But Dr. Martin could see you on Thursday at eleven.
 Man: I'd prefer to stay with Dr. Ellis. She knows my history.
 Woman: Of course. Shall I put you down for the twentieth, then, at nine fifteen?
 Man: That works. And could you send me a reminder by text message? I don't always check my voice mail.`, [
@@ -214,7 +214,7 @@ Man: Great. Let me know what she says.`, [
   ]),
   talk("p3-114", `
 Woman: Good afternoon. I'm interested in renting a car for three days, from Friday to Sunday.
-Man: Certainly. What size do you need? This chart shows what's available this weekend.
+Man: Certainly. What size do you need? This list shows what's available this weekend.
 Woman: There are five of us, and we'll have camping equipment. So nothing too small.
 Man: Then I'd suggest one of these two. The bigger one has nine seats, though, and it uses a lot of fuel.
 Woman: Seven seats will be plenty. Does the price include insurance?

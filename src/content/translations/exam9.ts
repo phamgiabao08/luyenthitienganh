@@ -23,7 +23,7 @@ Nam: Tuyệt vời. Cô bắt đầu trước tháng Ba được không?
 Nữ: Tôi phải báo nghỉ trước hai tháng, nên sớm nhất là giữa tháng Ba.
 #p3-108
 Nữ: Xin lỗi anh. Tôi đang thử in thẻ lên máy bay, nhưng máy không nhận mã đặt chỗ của tôi.
-Nam: Cho tôi xem nhé? À, đây là mã của hãng phà, không phải của chúng tôi. Mã chuyến bay của chị phải có sáu chữ cái.
+Nam: Cho tôi xem nhé? À, đây là mã của hãng phà, không phải của chúng tôi. Mã đặt chỗ của chúng tôi luôn có sáu chữ cái.
 Nữ: Ôi, tôi ngớ ngẩn quá. Chắc nó ở email kia. Đây rồi.
 Nam: Mã này thì được. Chị có gửi hành lý không?
 Nữ: Chỉ chiếc vali này. Nó nặng hai mươi bốn ký. Có sao không ạ?
@@ -39,7 +39,7 @@ Nam: Chị làm đi. Xong thì gửi tôi một báo cáo ngắn.
 #p3-110
 Nữ: Xin chào, tôi là Annette ở nha khoa Rowan. Tôi gọi để xác nhận lịch hẹn của anh lúc ba giờ ngày mai.
 Nam: Ồ, may mà chị gọi. Tôi có việc đột xuất ở chỗ làm. Thứ Năm còn giờ nào không?
-Nữ: Tôi e là bác sĩ Ellis kín lịch đến ngày hai mươi. Nhưng bác sĩ Moreno có thể khám cho anh lúc mười một giờ thứ Năm.
+Nữ: Tôi e là bác sĩ Ellis kín lịch đến ngày hai mươi. Nhưng bác sĩ Martin có thể khám cho anh lúc mười một giờ thứ Năm.
 Nam: Tôi muốn tiếp tục với bác sĩ Ellis hơn. Bác ấy biết hồ sơ của tôi.
 Nữ: Dĩ nhiên ạ. Vậy tôi ghi cho anh ngày hai mươi, lúc chín giờ mười lăm nhé?
 Nam: Được. Chị nhắn tin nhắc tôi được không? Không phải lúc nào tôi cũng nghe hộp thư thoại.
