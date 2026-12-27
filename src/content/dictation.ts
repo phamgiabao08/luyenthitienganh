@@ -50,6 +50,9 @@ const TITLES: Record<string, string> = {
   "p3-183": "Lấy máy tính đã sửa", "p3-184": "Đặt hai người, đến bốn", "p3-185": "Lễ hội vào cửa miễn phí", "p3-186": "Trường dạy chó", "p3-187": "Xe chở học sinh bị hỏng",
   "p3-188": "Bảng chấm công mới", "p3-189": "Ảnh cũ trong hộp giày", "p3-190": "Bản vẽ căn bếp", "p3-191": "Máy tính cập nhật giữa đêm", "p3-192": "Đau răng cần khám gấp",
   "p3-193": "Hoa mừng em bé", "p3-194": "Tour đi bộ phố cổ", "p3-195": "Thùng đồ để nhầm chỗ",
+  "p3-196": "Có nên gia hạn hợp đồng vệ sinh", "p3-197": "Hàng kẹt ở hải quan", "p3-198": "Hạn đăng ký bảo hiểm", "p3-199": "Hai bảng số liệu không khớp", "p3-200": "Gia hạn thuê xe ở Denver",
+  "p3-201": "Đổi giờ diễn giả hội nghị", "p3-202": "Chọn phần mềm tính lương", "p3-203": "Biển hiệu chờ duyệt", "p3-204": "Bảo hiểm cho xe giao hàng", "p3-205": "Khách đòi đổi điều khoản",
+  "p3-206": "Tìm việc làm kho", "p3-207": "Đổi lịch bảo trì dây chuyền", "p3-208": "Đơn nội thất thiếu một món",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -80,6 +83,8 @@ const TITLES: Record<string, string> = {
   "p4-136": "Lời chào từ buồng lái", "p4-137": "Phân loại thực phẩm", "p4-138": "Ý tưởng hay nhất năm", "p4-139": "Bốn đường mòn núi Crow", "p4-140": "Chi phí hội nghị",
   "p4-141": "Chiếc bông tai để quên", "p4-142": "Người thợ đồng hồ trẻ", "p4-143": "Nếm phô mai ở cửa hàng", "p4-144": "Phiên dịch ở hội nghị", "p4-145": "Thư cảm ơn viết tay",
   "p4-146": "Sáu cây trên quảng trường", "p4-147": "Quầy tính tiền khó tìm", "p4-148": "Tìm nước dưới sa mạc", "p4-149": "Ngày đầu đi đưa thư", "p4-150": "Ngày nhiều cuộc gọi nhất",
+  "p4-151": "Mời phỏng vấn lần hai", "p4-152": "Chuyến bay kín chỗ", "p4-153": "Xây nhà máy ở Dunmore", "p4-154": "Bảo vệ dữ liệu khách hàng", "p4-155": "Hộp giày đầy hóa đơn",
+  "p4-156": "Thu hồi ấm đun nước", "p4-157": "Xem tầng văn phòng cho thuê", "p4-158": "Giới thiệu diễn giả Castellano", "p4-159": "Đổi thứ tự bài nói", "p4-160": "Vì sao áo khoác bị trả lại",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");

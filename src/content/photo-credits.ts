@@ -60,4 +60,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "90": ["Victoria Reay", "Valencia", "https://www.flickr.com/photos/vkreay/2384815267"],
   "91": ["Yandle", "DSC_0207", "https://www.flickr.com/photos/yandle/3857009869"],
   "92": ["Official GDC", "IGF/GDCA Awards", "https://www.flickr.com/photos/officialgdc/13283138543/"],
+  "93": ["Joseph Hunkins", "Full Sail Brewery, Hood River", "https://www.flickr.com/photos/joeduck/2868594074"],
+  "94": ["Peter Leonard", "Global Literary Networks Fall 2013 Workshop", "https://www.flickr.com/photos/peterl/10754291056"],
+  "95": ["Christian Heilmann", "Terminal 5 animated discs thingamabob *", "https://www.flickr.com/photos/codepo8/3141566868"],
+  "96": ["tajai", "French loaves!", "https://www.flickr.com/photos/cayce/91347770"],
+  "97": ["University of Michigan Library", "BoSchem Book Event.10.01[24]", "https://www.flickr.com/photos/mlibrary/7018521703"],
+  "98": ["Kaja Avberšek", "finska kava na pastelni terasi", "https://www.flickr.com/photos/kaja_a/5217382812"],
 };
