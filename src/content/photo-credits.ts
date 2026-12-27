@@ -72,4 +72,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "102": ["Linda N.", "Inspection begins", "https://www.flickr.com/photos/22748341@N00/3366645172/"],
   "103": ["Kazuhisa OTSUBO", "SANY0707", "https://www.flickr.com/photos/cytech/9097102"],
   "104": ["Elvert Barnes", "06.Demolition.WaterfrontMall.SW.WDC.7nov06", "https://www.flickr.com/photos/perspective/292112247/"],
+  "105": ["Greg Tee", "Fjordhorsegirl", "https://www.flickr.com/photos/mister_tee/5585245811"],
+  "106": ["Fund for the Arts", "020210_FFTAKickOff_207_FS", "https://www.flickr.com/photos/fftapics/4332864946"],
+  "107": ["US Department of Education", "ONPE 2013 4", "https://www.flickr.com/photos/departmentofed/9905146816"],
+  "108": ["Selena N. B. H.", "Shrimp LT at the Junction", "https://www.flickr.com/photos/moonlightbulb/6936457314"],
+  "109": ["USFWS Mountain-Prairie", "Go on a Nature Program", "https://www.flickr.com/photos/usfwsmtnprairie/14836639479"],
+  "110": ["Cliff", "RCA Studio B", "https://www.flickr.com/photos/nostri-imago/2885608751"],
 };

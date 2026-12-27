@@ -56,6 +56,9 @@ const TITLES: Record<string, string> = {
   "p3-209": "Ít đề cử giải thưởng nhân viên", "p3-210": "Hóa đơn trả hai lần", "p3-211": "Hai phương án thiết kế sảnh", "p3-212": "Thiếu người thử sữa chua", "p3-213": "Chuyến đi thưởng nhân viên giỏi",
   "p3-214": "Phần mềm vẽ hết bản quyền", "p3-215": "Tập dùng máy tính tiền mới", "p3-216": "Thông cáo về vụ sáp nhập", "p3-217": "Sinh viên thực tập mùa hè", "p3-218": "Lỡ gian hàng hội sách",
   "p3-219": "Hai phòng đổi số điện thoại", "p3-220": "Hóa đơn khăn ga khách sạn", "p3-221": "Giao hàng ở khu doanh nghiệp",
+  "p3-222": "Thư giới thiệu cho Dennis", "p3-223": "Chứng chỉ sơ cứu hết hạn", "p3-224": "Tiệm trang sức vỡ kính", "p3-225": "Tàu chở xe đạp gặp bão", "p3-226": "Gia hạn thuê tầng hai",
+  "p3-227": "Tiền bản quyền bài hát", "p3-228": "Quỹ hưu trí của công ty", "p3-229": "Chọn hộp cho trà xanh", "p3-230": "Dầu ô liu tăng giá", "p3-231": "Xin thêm người cho nhóm",
+  "p3-232": "Lắp Internet văn phòng mới", "p3-233": "Gửi hợp đồng đi Madrid", "p3-234": "Mượn xe chở cửa mẫu",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -90,6 +93,8 @@ const TITLES: Record<string, string> = {
   "p4-156": "Thu hồi ấm đun nước", "p4-157": "Xem tầng văn phòng cho thuê", "p4-158": "Giới thiệu diễn giả Castellano", "p4-159": "Đổi thứ tự bài nói", "p4-160": "Vì sao áo khoác bị trả lại",
   "p4-161": "Hết loại vải bọc ghế", "p4-162": "Tellum dời trụ sở", "p4-163": "Xe khách dừng nghỉ", "p4-164": "Tuần đầu ở trung tâm khách hàng", "p4-165": "Dạy ngoại ngữ tại công ty",
   "p4-166": "Tự chọn giờ bắt đầu", "p4-167": "Khánh thành trung tâm nghiên cứu", "p4-168": "Tham quan khu điện gió", "p4-169": "Ngày tập huấn đổi phòng", "p4-170": "So sánh hãng giao hàng",
+  "p4-171": "Tìm lễ tân tạm thời", "p4-172": "Bốc thăm ở hội chợ", "p4-173": "Hủy giấy tờ cũ", "p4-174": "Mặc gì khi trời nóng", "p4-175": "Nhà in báo lúc mười giờ đêm",
+  "p4-176": "Đào cảng sâu thêm", "p4-177": "Dùng phòng họp video", "p4-178": "Sai lầm năm nghìn chiếc ô", "p4-179": "Đổi lịch công trường vì mưa", "p4-180": "Một tuần của nhóm bán hàng",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");
