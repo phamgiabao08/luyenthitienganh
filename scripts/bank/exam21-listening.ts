@@ -31,8 +31,8 @@ export const exam21Part2 = [
     "Hỏi cách làm món trứng. (C) dùng \"legs\" gần âm với \"eggs\"."),
   p2("p2-506", "Can you recommend a good accountant?", ["I can't count on him anymore.", "My bank account is empty.", "The one we use is excellent."], 2, ["request_offer"],
     "Giới thiệu người đang làm cho mình. (B) dùng \"account\" gần âm với \"accountant\"."),
-  p2("p2-507", "Is this seat taken?", ["No, please sit down.", "He's taken a lot of pictures.", "The city is beautiful at night."], 0, ["yes_no"],
-    "Ghế chưa có ai ngồi. (B) dùng \"taken\" với nghĩa chụp ảnh."),
+  p2("p2-507", "Is anybody using this desk?", ["No, go ahead.", "He works at the help desk.", "The discs are in the drawer."], 0, ["yes_no"],
+    "Bàn chưa có ai dùng nên mời ngồi. (B) dùng \"desk\" với nghĩa bộ phận hỗ trợ, (C) dùng \"discs\" gần âm với \"desk\"."),
   p2("p2-508", "What's the best way to reach you?", ["She can't reach the top shelf.", "I always answer my cell phone.", "It weighs about ten kilos."], 1, ["wh_what"],
     "Nêu cách liên lạc. (A) dùng \"reach\" với nghĩa với tới."),
   p2("p2-509", "I've never been to this restaurant before.", ["I need to rest for a while.", "Before noon, if possible.", "You'll love the seafood."], 2, ["statement"],
@@ -51,8 +51,8 @@ export const exam21Part2 = [
     "Hứa thêm vào. (B) dùng \"slide\" với nghĩa cầu trượt."),
   p2("p2-516", "Have you finished reading the contract?", ["I'm on the last page.", "The finish line is near the park.", "She's wearing a red dress."], 0, ["yes_no", "indirect_answer"],
     "Đang đọc trang cuối, tức là gần xong. (C) dùng \"red\" gần âm với \"reading\"."),
-  p2("p2-517", "Where was this photograph taken?", ["It took almost two hours.", "On our trip to Lisbon.", "With a digital camera."], 1, ["wh_where"],
-    "Hỏi nơi chụp. (C) nói dùng máy gì để chụp."),
+  p2("p2-517", "Where do you usually get your hair cut?", ["The bread hasn't been cut yet.", "At a place near the station.", "Every four weeks or so."], 1, ["wh_where"],
+    "Hỏi nơi cắt tóc. (A) dùng \"cut\" với nghĩa cắt bánh mì, (C) trả lời bao lâu một lần."),
   p2("p2-518", "When do the winter hours begin?", ["The window is still open.", "It lasts for two hours.", "On the first of November."], 2, ["wh_when"],
     "Hỏi ngày bắt đầu. (A) dùng \"window\" gần âm với \"winter\"."),
   p2("p2-519", "You'll be at the reception tonight, won't you?", ["I wouldn't miss it.", "I've lost the receipt.", "It was a very quiet night."], 0, ["tag_question"],
@@ -94,7 +94,7 @@ p2-513 -ss
 p2-514 s-s
 p2-515 rr-
 p2-516 -rs
-p2-517 r-l
+p2-517 r-t
 p2-518 sr-
 p2-519 -sr
 p2-520 r-s
@@ -153,7 +153,7 @@ Woman: That's only two weeks' difference. And I've been a customer for six years
 Man: I understand. I'll refund the money. In return, would you answer a few questions about why you're leaving us?
 Woman: That's fair. Go ahead.`, [
     ["Why is the woman calling?", "To buy some software | To report a technical problem | To change her address | To complain about a charge", 3, "main_idea", "mnn-", "Đã hủy mà vẫn bị tính tiền thêm một năm."],
-    ["What mistake did the woman make?", "She gave a wrong number. | She sent her message too late. | She forgot her password. | She paid the bill twice.", 1, "detail", "m-nm", "Phải hủy trước một tháng mà cô gửi trước hai tuần."],
+    ["What mistake did the woman make?", "She gave a wrong number. | She sent her message too late. | She forgot the password for her account. | She paid the bill twice.", 1, "detail", "m-nm", "Phải hủy trước một tháng mà cô gửi trước hai tuần."],
     ["What will the woman most likely do next?", "Take part in a short survey | Renew her contract | Write another e-mail | Speak to a manager", 0, "next_action", "-mmn", "Trả lời vài câu hỏi vì sao ngừng dùng."],
   ]),
   talk("p3-265", `
@@ -176,7 +176,7 @@ Man: We could put a heavy stone on each lid, but then the kitchen staff would ha
 Woman: That's not practical. Aren't there containers with locks?
 Man: There are. They cost about ninety dollars each. We'd need four.
 Woman: Order them, please. And could I see those pictures? My children will love them.`, [
-    ["What problem are the speakers discussing?", "Some guests have not paid. | Some garbage has been scattered. | A camera is not working. | A neighbor has complained.", 1, "main_idea", "m-mm", "Thùng rác sau khách sạn bị mở ra bừa bãi."],
+    ["What problem are the speakers discussing?", "Some guests have not paid. | Some garbage has been scattered. | A camera is not working. | A neighbor has complained about the noise.", 1, "main_idea", "m-mm", "Thùng rác sau khách sạn bị mở ra bừa bãi."],
     ["How did the man find the cause of the problem?", "He spoke to the neighbors. | He stayed awake all night. | He looked at some pictures. | He followed an animal.", 2, "detail", "mn-m", "Xem hình từ máy quay an ninh."],
     ["What does the woman ask the man to do?", "Buy some containers | Put stones on the lids | Call her children | Move the camera", 0, "next_action", "-mmm", "Đặt bốn thùng rác có khóa."],
   ]),
@@ -236,7 +236,7 @@ Woman: You'll need a key for that floor. I'll give you mine.
 Man: Thank you. Is there anything else that I should know?
 Woman: The one in the kitchen on the first floor was used last month. One of our cooks had a small fire in a pan.
 Man: Then that one has to be refilled. I've got everything in my van.`, [
-    ["What is the purpose of the man's visit?", "To inspect some equipment | To repair a lock | To teach a cooking class | To deliver a package", 0, "main_idea", "-mmn", "Kiểm tra các bình chữa cháy."],
+    ["What is the purpose of the man's visit?", "To inspect some equipment | To repair a lock | To teach an evening cooking class | To deliver a package", 0, "main_idea", "-mmn", "Kiểm tra các bình chữa cháy."],
     ["Look at the graphic. Where will the man start?", "On the first floor | On the second floor | On the third floor | On the fourth floor", 2, "graphic", "mm-m", "Kiểm tra lần cuối hai năm trước vào mùa xuân: tầng ba.", 3],
     ["What does the woman say happened last month?", "A key was lost. | A cook was injured. | A van was stolen. | A fire broke out.", 3, "detail", "mmm-", "Chảo bốc cháy nhỏ trong bếp tầng một."],
   ], "Fire Extinguishers: Last Check\nFirst floor: June, last year\nSecond floor: March, last year\nThird floor: May, two years ago\nFourth floor: October, last year"),

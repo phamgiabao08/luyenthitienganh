@@ -16,7 +16,7 @@ export const exam21Part5 = [
   p5(608, "When Ms. Rossi joined the company in 2010, it ------- only twelve employees.", "has|had|has had|will have", 1, "tense", 1, "\"In 2010\" là quá khứ: quá khứ đơn."),
   p5(609, "Your luggage will be ------- to your room shortly.", "bring|bringing|brings|brought", 3, "voice", 1, "Hành lý được mang lên phòng: bị động."),
   p5(610, "The name of the winner ------- at the end of the evening.", "announced|has announced|was announced|was announcing", 2, "voice", 2, "Tên người thắng được công bố: bị động ở quá khứ."),
-  p5(611, "The cost of the repairs ------- higher than we had expected.", "were|was|are|have been", 1, "agreement", 2, "Chủ ngữ là \"the cost\", số ít."),
+  p5(611, "The sound of the machines ------- too loud for a conversation.", "were|was|are|have been", 1, "agreement", 2, "Chủ ngữ là \"the sound\", số ít."),
   p5(612, "Either the director or one of her assistants ------- always available.", "are|is|were|have been", 1, "agreement", 3, "\"Either ... or\": chia theo chủ ngữ gần nhất, \"one\"."),
   p5(613, "Would you mind ------- these boxes to the second floor?", "carry|to carry|carrying|carried", 2, "gerund_infinitive", 1, "\"Mind\" đi với danh động từ."),
   p5(614, "The company plans ------- three more stores next year.", "open|opening|opened|to open", 3, "gerund_infinitive", 1, "\"Plan\" đi với \"to\" + động từ."),
@@ -28,7 +28,7 @@ export const exam21Part5 = [
   p5(620, "------- our competitors raise their prices, we will not do so.", "Even if|As if|Such as|In case of", 0, "conjunction", 2, "\"Even if\": cho dù đối thủ tăng giá."),
   p5(621, "Ms. Tanaka speaks ------- only Japanese but also Korean.", "not|nor|neither|no", 0, "conjunction", 1, "\"Not only ... but also\"."),
   p5(622, "------- the meeting was over, everybody went to lunch.", "After|During|Despite|Unless", 0, "conjunction", 1, "Theo sau là mệnh đề chỉ thời gian; \"during\" chỉ đi với danh từ."),
-  p5(623, "The colleague with ------- I share an office is from Peru.", "whom|who|which|whose", 0, "relative_clause", 3, "Sau giới từ \"with\", thay cho người: \"whom\"."),
+  p5(623, "The customer to ------- I spoke this morning was very friendly.", "whom|who|which|whose", 0, "relative_clause", 3, "Sau giới từ \"to\", thay cho người: \"whom\"."),
   p5(624, "The chef cooks for the guests, but he never eats with -------.", "they|their|them|theirs", 2, "pronoun", 1, "Sau giới từ dùng tân ngữ \"them\"."),
   p5(625, "The more carefully you plan, the ------- mistakes you will make.", "few|fewer|fewest|less", 1, "comparison", 2, "\"The more ..., the fewer ...\"; \"mistakes\" đếm được nên không dùng \"less\"."),
   p5(626, "If I ------- more time, I would take a language course.", "have|had|will have|have had", 1, "conditional", 1, "Vế chính dùng \"would\": vế \"if\" dùng quá khứ đơn."),
@@ -198,7 +198,7 @@ A customer who complains is doing us a favor. For every person who tells us abou
 
 If a customer shouts at you or insults you, you do not have to put up with it. Call the manager on duty, and step aside.`, [
     ["Where do the readers most likely work?", "At a hospital | At a restaurant | At a taxi company | At a lamp store", 1, "inference", "", "Có món tráng miệng và khách không đọc được thực đơn.", 2],
-    ["What are employees allowed to do without permission?", "Change the menu | Leave work early | Spend a certain amount of money | Ask a customer to leave", 2, "detail", "", "Tối đa 50 đô la để giải quyết vấn đề."],
+    ["What are employees allowed to do without permission?", "Change the menu | Take home food that is left over | Spend a certain amount of money | Ask a customer to leave", 2, "detail", "", "Tối đa 50 đô la để giải quyết vấn đề."],
     ["What is suggested about many customers who do not complain?", "They are satisfied with the service. | They tell their friends about the problem. | They speak to a manager later. | They never return.", 3, "inference", "", "Họ im lặng rồi không quay lại nữa."],
   ]),
   text("p7-306", `
@@ -211,7 +211,7 @@ It stands next to the fire station, it is as tall as a door, and it is filled tw
 "I thought that the older people would hate it," says Mr. Mair. "They were the first to come. They meet there at seven, and they talk for half an hour." What he had not expected at all were the customers at night. Truck drivers, nurses and police officers now buy a quarter of all the bread. One of them left a note on the machine: "You saved my shift."
 
 Mr. Mair has since put up four more machines. He has also had to solve a small problem. In January, the doors froze. They are now warmed by the heat of the lamps.`, [
-    ["Why did Mr. Mair choose a machine?", "He had too much bread left over. | A second shop would have cost too much. | The fire station had asked for one. | He did not want to work at night.", 1, "detail", "", "\"He could not afford to open a second shop.\""],
+    ["Why did Mr. Mair choose a machine?", "He had too much bread left over every evening. | A second shop would have cost too much. | The fire station had asked for one. | He did not want to work at night.", 1, "detail", "", "\"He could not afford to open a second shop.\""],
     ["What surprised Mr. Mair?", "The number of customers at night | The price of the machine | The complaints of older people | The opinion of a farmer", 0, "detail", "", "Tài xế, y tá, cảnh sát mua một phần tư số bánh."],
     ["What happens to bread that is not sold?", "It is given to truck drivers. | It is sold at half price the next day. | It is fed to animals. | It is returned to the bakery.", 2, "detail", "", "Bác nông dân lấy cho lợn ăn."],
   ]),
@@ -245,9 +245,9 @@ Today, I ask only one question: "What would you like to know about us?" Then I w
 Somebody who asks such things has done some homework. More importantly, he or she will go on asking after we have signed the contract. Two years ago, a young woman wanted to know why our trucks came back empty from Lyon. Nobody had ever asked. She works for us now, and our trucks come back full.
 
 I have made mistakes with this method, of course. One man asked brilliant questions for an hour, and it turned out that he worked for a competitor.`, [
-    ["What is the text mainly about?", "Choosing new employees | Writing a good book | Finding new customers | Planning truck routes", 0, "main_idea", "", "Cách bà phỏng vấn người xin việc."],
+    ["What is the text mainly about?", "Choosing new employees | Writing a good book | Finding new customers | Planning better truck routes", 0, "main_idea", "", "Cách bà phỏng vấn người xin việc."],
     ["What does Ms. Holt say about the interviews in her first ten years?", "She asked only one question. | She spoke to very few people. | She heard answers that had been prepared. | She did not enjoy them at all.", 2, "detail", "", "Người ta nói lại điều vừa đọc trong sách tối hôm trước."],
-    ["What did the young woman help the company to do?", "Keep a difficult customer | Open an office in Lyon | Improve its contracts | Make better use of its trucks", 3, "inference", "", "Xe từ Lyon về trước kia trống, nay đầy hàng.", 2],
+    ["What did the young woman help the company to do?", "Keep its most difficult customer | Open an office in Lyon | Improve its contracts | Make better use of its trucks", 3, "inference", "", "Xe từ Lyon về trước kia trống, nay đầy hàng.", 2],
   ]),
   text("p7-309", `
 Imani Brooks (12:42 P.M.) Don't turn around, but the woman at table nine is Cordelia Webb from the Evening Post.
@@ -374,7 +374,7 @@ Roderick Vane`, [
     ["What part of the program will the Vanes miss?", "The tour | The coffee | The speech | The boat trip", 0, "cross_reference", "", "Tàu đến lúc 2:50 nên lỡ phần thăm nhà máy lúc 2 giờ.", 2],
     ["How much will the Vanes most likely pay for their hotel room?", "$95 | $120 | $190 | $240", 1, "cross_reference", "", "Hai vợ chồng, một đêm, phòng đôi: 120 đô la.", 2],
     ["What is indicated about Mr. Vane?", "He works for Castor Pumps. | He has sold an old pump. | He has never been to the factory. | He feels unwell on boats.", 3, "detail", "", "\"I get seasick very easily.\""],
-    ["Who can be seen in the photograph that Mr. Vane will bring?", "Ms. Castor and Mr. Vane | Two employees of the factory | The founder of the company and a customer | Mr. Vane and his wife", 2, "cross_reference", "", "Cha cô Castor là người sáng lập; cha ông Vane là khách mua máy bơm.", 3],
+    ["Who can be seen in the photograph that Mr. Vane will bring?", "Ms. Castor and Mr. Vane | Two employees standing in front of the factory | The founder of the company and a customer | Mr. Vane and his wife", 2, "cross_reference", "", "Cha cô Castor là người sáng lập; cha ông Vane là khách mua máy bơm.", 3],
   ]),
   // ---------- Part 7: bài ba ----------
   text("p7-313", `
@@ -430,7 +430,7 @@ Kind regards,
 Lowri Evans`, [
     ["Where did the driver try to deliver the parcel on May 16?", "At the parcel center | On Castle Street | On Mill Lane | At the airport", 1, "cross_reference", "", "Nhãn ghi địa chỉ cũ của cửa hàng.", 2],
     ["Why was the parcel held at customs?", "A document was missing. | It was too heavy. | The address was wrong. | A fee had not been paid.", 0, "detail", "", "\"Held at customs, invoice missing.\""],
-    ["Why does Ms. Blackwood need the parcel soon?", "She is getting married. | The paper must be kept dry. | She has to print some invitations. | Her shop is going to move.", 2, "detail", "", "Cặp đôi đến lấy thiệp cưới ngày 21 tháng 5."],
+    ["Why does Ms. Blackwood need the parcel soon?", "She is getting married. | The paper must be kept in a cool, dry place. | She has to print some invitations. | Her shop is going to move.", 2, "detail", "", "Cặp đôi đến lấy thiệp cưới ngày 21 tháng 5."],
     ["What is stated about the second delivery?", "It will cost $9. | It will be made on May 21. | It will be made to a dentist. | It will be free of charge.", 3, "detail", "", "Lần này không tính 9 đô la."],
     ["What does Ms. Evans suggest about Kyoto Paper Arts?", "It forgot to attach an invoice. | It has moved to a new address. | It sent the wrong type of paper. | It used a slower service than usual.", 0, "cross_reference", "", "Thiếu giấy tờ nên bưu kiện nằm ở hải quan bốn ngày.", 3],
   ]),
