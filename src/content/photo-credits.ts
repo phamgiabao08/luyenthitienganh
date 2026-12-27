@@ -12,4 +12,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "42": ["Hans Põldoja", "Boat trip in Ohrid lake", "https://www.flickr.com/photos/hanspoldoja/2583837124"],
   "43": ["Anthony Quintano", "The Orchards Market", "https://www.flickr.com/photos/quintanomedia/2880586045"],
   "44": ["w00kie", "DSCN4626.JPG", "https://www.flickr.com/photos/w00kie/190799046"],
+  "45": ["Scott Lewis", "account manager", "https://www.flickr.com/photos/99781513@N04/16662111864"],
+  "46": ["Tamas", "Classical Pianist", "https://www.flickr.com/photos/travellingtamas/291190775"],
+  "47": ["Abi Porter", "tuesday", "https://www.flickr.com/photos/vanillaandlaceblog/5761127340"],
+  "48": ["Hunter Desportes", "Delta B-727 (1970's)", "https://www.flickr.com/photos/hdport/3535723579"],
+  "49": ["b r e n t", "23-IMG_6376", "https://www.flickr.com/photos/bmh4you/6784465667"],
+  "50": ["Archie", "Bernardo's day!", "https://www.flickr.com/photos/archier/14982487182"],
 };

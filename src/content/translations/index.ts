@@ -2,6 +2,7 @@ import { EXAM_4, EXAM_4_SENTENCES } from "./exam4";
 import { EXAM_5, EXAM_5_SENTENCES } from "./exam5";
 import { EXAM_6, EXAM_6_SENTENCES } from "./exam6";
 import { EXAM_7, EXAM_7_SENTENCES } from "./exam7";
+import { EXAM_8, EXAM_8_SENTENCES } from "./exam8";
 import { PART_3 } from "./part3";
 import { PART_4 } from "./part4";
 import { PART_6 } from "./part6";
@@ -11,14 +12,14 @@ import { SENTENCES } from "./sentences";
 
 /** Bản dịch tra theo mã cố định của bài và câu trong ngân hàng, nên không cần thêm cột trong cơ sở dữ liệu. */
 export const PASSAGES = new Map(
-  [PART_3, PART_4, PART_6, PART_7A, PART_7B, EXAM_4, EXAM_5, EXAM_6, EXAM_7].flatMap((text) => text.trim().split(/^#/m).slice(1)).map((entry): [string, string] => {
+  [PART_3, PART_4, PART_6, PART_7A, PART_7B, EXAM_4, EXAM_5, EXAM_6, EXAM_7, EXAM_8].flatMap((text) => text.trim().split(/^#/m).slice(1)).map((entry): [string, string] => {
     const end = entry.indexOf("\n");
     return [entry.slice(0, end), entry.slice(end + 1).trim()];
   }),
 );
 
 export const LINES = new Map(
-  (SENTENCES.trim() + EXAM_4_SENTENCES.trimEnd() + EXAM_5_SENTENCES.trimEnd() + EXAM_6_SENTENCES.trimEnd() + EXAM_7_SENTENCES.trimEnd()).split("\n").map((line): [string, string[]] => {
+  (SENTENCES.trim() + EXAM_4_SENTENCES.trimEnd() + EXAM_5_SENTENCES.trimEnd() + EXAM_6_SENTENCES.trimEnd() + EXAM_7_SENTENCES.trimEnd() + EXAM_8_SENTENCES.trimEnd()).split("\n").map((line): [string, string[]] => {
     const [key, ...rest] = line.split("|");
     return [key, rest];
   }),
