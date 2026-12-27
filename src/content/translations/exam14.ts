@@ -36,12 +36,12 @@ Nam: Tôi vừa đi xem gian hàng của mình ở hội chợ việc làm về.
 Nữ: Lại nữa à? Năm nay mình xin chỗ gần lối vào mà.
 Nam: Tôi đã nói chuyện với ban tổ chức. Cô ấy bảo những chỗ đó dành cho công ty trả tiền trước tháng Ba.
 Nữ: Còn mình trả vào tháng Tư. Lỗi của tôi.
-Nam: Cũng không hẳn là dở. Sớm muộn gì ai cũng đi ngang qua.
+Nam: Cũng không hẳn là dở. Lúc nào đó ai cũng sẽ đi ngang qua mình.
 Nữ: Nghĩ vậy cũng được. Vậy mình dựng một tấm biển to và mời cà phê. Đằng nào người ta cũng xếp hàng chờ, thì nói chuyện với mình luôn.
 #p3-175
 Nữ: Hai tuần nữa là ngày làm cuối của Gloria, mà mình vẫn chưa có quà cho chị ấy.
 Nam: Hoa và một cây bút đẹp thì sao?
-Nữ 2: Sau hai mươi sáu năm à? Mình làm được hơn thế chứ. Lúc nào chị ấy cũng nói muốn học lái thuyền buồm.
+Nữ 2: Sau hai mươi sáu năm à? Mình làm được hơn thế chứ. Từ trước đến giờ chị ấy vẫn muốn học lái thuyền buồm.
 Nữ: Đúng rồi! Ở hồ có trường dạy lái thuyền buồm. Khóa cho người mới khoảng ba trăm đô la.
 Nam: Mỗi người góp mười đô là dư. Mình có bốn mươi người.
 Nữ 2: Tôi sẽ chuyền một phong bì. Ai đó gọi cho trường nhé?
@@ -78,7 +78,7 @@ Nữ: Bốn đô la một giờ. Nhưng khi xe đầy điện xin anh dời xe �
 #p3-180
 Nữ: Chào anh, tôi muốn đặt cà phê cho cuộc họp chiều nay. Chúng tôi có hai mươi hai người.
 Nam: Hộp của chúng tôi kèm cốc, sữa và đường. Đây là các cỡ.
-Nữ: Để tôi nghĩ. Phần lớn mọi người uống hai tách, nên tôi cần đủ cho khoảng bốn mươi.
+Nữ: Để tôi nghĩ. Phần lớn mọi người uống hai tách, nên tôi cần khoảng bốn mươi tách.
 Nam: Vậy tôi chọn hộp này. Nó cũng lợi hơn hai hộp nhỏ.
 Nữ: Được. Nó có giữ nóng không? Hai giờ họp, nhưng ba rưỡi chúng tôi mới nghỉ.
 Nam: Nó giữ nóng ba tiếng. Chị có muốn thêm bánh quy không? Bánh nướng tại đây.
@@ -102,7 +102,7 @@ Xin chào, đây là lời nhắn cho người thuê căn hộ số chín. Tôi 
 #p4-132
 Chào buổi tối. Vị khách tối nay của tôi có ba trăm nghìn nhân viên, và chưa ai trong số họ từng xin nghỉ phép. Freya Lindholm nuôi ong trên mái của mười một tòa nhà văn phòng ở trung tâm thành phố. Mọi chuyện bắt đầu bằng một thùng ong trên nóc văn phòng của chính cô, vì cô nhớ khu vườn của ông. Giờ các công ty gọi cho cô, và cô có cả danh sách chờ. Mật ong được tặng cho những người làm việc trong các tòa nhà. Freya nói ong thành phố khỏe hơn họ hàng ở quê, và lát nữa cô sẽ giải thích vì sao. Nếu quý vị có câu hỏi cho cô, đường dây của chúng tôi đang mở.
 #p4-133
-Kính thưa quý khách, phòng tranh sẽ đóng cửa sau hai mươi phút nữa. Xin quý khách bắt đầu đi về phía lối ra ở tầng trệt. Nếu có để áo khoác hay túi ở phòng gửi đồ, xin nhớ lấy, vì đến chín giờ sáng mai chúng tôi mới mở lại phòng này. Cửa hàng quà tặng còn mở thêm nửa tiếng, và hôm nay mọi cuốn lịch đều giảm nửa giá. Nếu chưa xem hết, quý khách hãy giữ vé. Vé có giá trị cho lần thăm thứ hai trong vòng bảy ngày. Cảm ơn quý khách đã đến, và xin coi chừng bậc thềm bên ngoài. Tối nay bậc thềm đóng băng.
+Kính thưa quý khách, phòng tranh sẽ đóng cửa sau hai mươi phút nữa. Xin quý khách bắt đầu đi về phía lối ra ở tầng trệt. Nếu có để áo khoác hay túi ở phòng gửi đồ, xin nhớ lấy, vì đến chín giờ sáng mai chúng tôi mới mở lại phòng này. Cửa hàng quà tặng còn mở thêm nửa tiếng, và hôm nay mọi cuốn lịch đều giảm nửa giá. Nếu chưa xem hết, quý khách hãy giữ vé. Vé có giá trị cho lần thăm thứ hai trong vòng bảy ngày. Cảm ơn quý khách đã đến, và xin coi chừng bậc thềm bên ngoài. Tối nay trên đó có băng.
 #p4-134
 Còn một điều cuối trước khi kết thúc. Như các bạn biết, hai năm trước chúng ta dỡ các bức tường, vì muốn mọi người nói chuyện với nhau. Cách đó hiệu quả. Giờ ai cũng nói, và chẳng ai suy nghĩ được. Nên từ thứ Hai tới, phòng photo cũ sẽ thành phòng yên tĩnh. Sẽ có sáu bàn, không điện thoại và không trò chuyện. Các bạn không cần đặt chỗ. Cứ vào và ngồi xuống. Tôi chỉ xin một điều là đừng để áo khoác trên ghế rồi biến mất ba tiếng. Nếu phòng này tốt, chúng ta sẽ lập phòng thứ hai ở tầng bốn.
 #p4-135
@@ -110,7 +110,7 @@ Mười hai giờ kém năm, và có người trong văn phòng hỏi câu ấy.
 #p4-136
 Chào buổi sáng từ buồng lái. Tôi là cơ trưởng Leif Aronsen. Máy bay đã đạt độ cao hành trình, và tôi có tin vui. Hôm nay gió thuận, nên chúng ta sẽ hạ cánh ở Edinburgh sớm khoảng hai mươi lăm phút. Tin không vui lắm là có thể lúc đó chưa có cổng cho chúng ta, nên có thể phải chờ một chút dưới mặt đất. Ở phía bên trái máy bay, lát nữa quý khách sẽ có cảnh vịnh hẹp tuyệt đẹp. Nếu quý khách ngồi bên phải, có lẽ người ngồi cạnh sẽ cho quý khách ngắm nhờ. Bữa sáng sẽ được phục vụ sau mười phút nữa.
 #p4-137
-Cảm ơn mọi người đã dành buổi sáng thứ Bảy. Với những ai đến lần đầu, công việc ở đây như thế này. Các siêu thị mang đến thực phẩm mà họ không bán được nữa nhưng vẫn ăn tốt. Chúng ta phân loại, và trưa nay khoảng hai trăm gia đình đến nhận. Xin kiểm tra từng ngày hạn dùng. Nếu không chắc điều gì, hãy hỏi Winston, người đàn ông cao đeo tạp dề xanh lá. Ông ấy làm việc này mười lăm năm rồi. Chúng tôi cần bốn người khỏe để bê thùng, còn lại các bạn có thể bắt đầu với bánh mì. À, và xin rửa tay trước. Bồn rửa ở phía sau các bạn.
+Cảm ơn mọi người đã dành buổi sáng thứ Bảy. Với những ai đến lần đầu, công việc ở đây như thế này. Các siêu thị mang đến thực phẩm mà họ không bán được nữa nhưng vẫn ăn tốt. Chúng ta phân loại thực phẩm, và trưa nay khoảng hai trăm gia đình đến nhận. Xin kiểm tra từng ngày hạn dùng. Nếu không chắc điều gì, hãy hỏi Winston, người đàn ông cao đeo tạp dề xanh lá. Ông ấy làm việc này mười lăm năm rồi. Chúng tôi cần bốn người khỏe để bê thùng, còn lại các bạn có thể bắt đầu với bánh mì. À, và xin rửa tay trước. Bồn rửa ở phía sau các bạn.
 #p4-138
 Và giờ là giải thưởng tôi mong chờ nhất, giải cho ý tưởng hay nhất năm. Chúng ta nhận được một trăm lẻ sáu góp ý. Vài ý rất xuất sắc, và có một ý là tặng mỗi người một con ngựa. Người thắng giải thuộc ca đêm ở Leeds. Bernadette Okafor nhận thấy mỗi tuần hai lần, xe tải của chúng ta chạy không từ Scotland về. Cô gọi cho một xưởng làm đồ nội thất ở Glasgow, bằng điện thoại của mình, và hỏi ông chủ có cần chở hàng không. Ông có cần. Từ tháng Năm đến nay, việc đó đã tiết kiệm cho chúng ta chín mươi nghìn đô la. Bernadette, giải thưởng là một nghìn đô la. Nghe nói cô đã tiêu nó vào một con ngựa rồi.
 #p4-139

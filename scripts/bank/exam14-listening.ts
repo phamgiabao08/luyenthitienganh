@@ -161,7 +161,7 @@ Man: I've just come back from looking at our stand for the job fair. It's right 
 Woman: Again? We asked for a place near the entrance this year.
 Man: I spoke to the organizer. She said that those places had been given to the companies that paid before March.
 Woman: And we paid in April. That's my fault.
-Man: It isn't all bad. Sooner or later, everybody walks past.
+Man: It isn't all bad. At some point, everybody will walk past us.
 Woman: That's one way to see it. Let's put up a big sign, then, and offer coffee. If people are waiting in line anyway, they might as well talk to us.`, [
     ["What event are the speakers preparing for?", "A sale | A concert | A job fair | An office move", 2, "detail", "nn-m", "\"Our stand for the job fair.\""],
     ["Why did the company not get a better place?", "It paid too late. | It asked for a small stand. | It did not contact the organizer. | It is a new company.", 0, "detail", "-nmn", "Trả tiền tháng Tư, sau hạn tháng Ba."],
@@ -170,7 +170,7 @@ Woman: That's one way to see it. Let's put up a big sign, then, and offer coffee
   talk("p3-175", `
 Woman: Gloria's last day is in two weeks, and we still don't have a present for her.
 Man: What about flowers and a nice pen?
-Woman 2: After twenty-six years? We can do better than that. She's always talking about learning to sail.
+Woman 2: After twenty-six years? We can do better than that. She's always wanted to learn how to sail a boat.
 Woman: That's true! There's a sailing school at the lake. A course for beginners is about three hundred dollars.
 Man: If everybody gives ten, we'll have more than enough. There are forty of us.
 Woman 2: I'll pass an envelope around. Could somebody else call the school?
@@ -227,7 +227,7 @@ Woman: Four dollars an hour. Please move your car when it's full, though. Other 
   talk("p3-180", `
 Woman: Hi, I'd like to order some coffee for a meeting this afternoon. There'll be twenty-two of us.
 Man: Our boxes come with cups, milk and sugar. Here are the sizes.
-Woman: Let me think. Most people will have two cups, so I need enough for about forty.
+Woman: Let me think. Most people will have two coffees each, so I need about forty cups.
 Man: Then I'd take this one. It's better value than two of the smaller ones, too.
 Woman: All right. Will it stay hot? The meeting starts at two, but we won't have a break until half past three.
 Man: It stays hot for three hours. Would you like some cookies with it? They're baked here.
@@ -261,7 +261,7 @@ Man: Don't worry. He'll be next to the entrance, so he'll sell more there. Would
 
   // ---------- Part 4 ----------
   talk("p4-131", `
-Woman: Hello, this is a message for the tenant in apartment nine. My name is Dolores, and I work for the water company. I was in your building this morning to read the meters, but you weren't at home. There are three things that you can do. You can read the meter yourself and send us the number. You can leave a key with a neighbor and tell us who it is. Or you can call me and arrange a time, but only on weekdays. If we don't hear from you by the thirtieth, we'll have to estimate how much water you've used, and that's usually more expensive.`, [
+Woman: Hello, this is a message for the tenant in apartment nine. My name is Dolores, and I work for the water company. I was in your building this morning to read the meters, but you weren't at home. There are three things that you can do. You can read the meter yourself and send us the number. You can leave a key with a neighbor and tell us who it is. Or you can call me so that we can make an appointment, but only on weekdays. If we don't hear from you by the thirtieth, we'll have to estimate how much water you've used, and that's usually more expensive.`, [
     ["Why did the speaker visit the building?", "To read some meters | To repair a pipe | To deliver a water bill | To pick up a key", 0, "main_idea", "-nnm", "\"To read the meters.\""],
     ["What does the speaker offer the listener?", "A lower price | A free repair | Several choices | A new meter", 2, "detail", "mn-m", "Ba cách: tự đọc số, gửi chìa khóa, hoặc hẹn giờ."],
     ["What may happen after the thirtieth?", "The water will be turned off. | The bill may be higher. | The speaker will come back. | A neighbor will be asked for a key.", 1, "inference", "n-mm", "Ước tính thường đắt hơn."],
@@ -273,10 +273,10 @@ Man: Good evening. My guest tonight has three hundred thousand employees, and no
     ["What can listeners do?", "Visit a roof | Win a prize | Join a waiting list | Call the program", 3, "next_action", "mnm-", "\"If you have a question for her, our lines are open now.\""],
   ]),
   talk("p4-133", `
-Woman: Ladies and gentlemen, the gallery will be closing in twenty minutes. Please begin to make your way to the exit on the ground floor. If you've left a coat or a bag in the cloakroom, remember to collect it, because we can't open the room again before tomorrow morning at nine. The gift shop will stay open for another half hour, and all the calendars are half price today. If you didn't manage to see everything, keep your ticket. It's valid for a second visit within seven days. Thank you for coming, and please watch the steps outside. They're icy this evening.`, [
+Woman: Ladies and gentlemen, the gallery will be closing in twenty minutes. Please begin to make your way to the exit on the ground floor. If you've left a coat or a bag in the cloakroom, remember to collect it, because we can't open the room again before tomorrow morning at nine. The gift shop will stay open for another half hour, and all the calendars are half price today. If you didn't manage to see everything, keep your ticket. It's valid for a second visit within seven days. Thank you for coming, and please watch the steps outside. There's some ice on them this evening.`, [
     ["What are visitors reminded to do?", "Pick up their belongings | Turn off their telephones | Buy a ticket for tomorrow | Return an audio guide", 0, "detail", "-nmn", "Lấy áo khoác, túi ở phòng gửi đồ."],
     ["What does the speaker say about the ticket?", "It includes a calendar. | It can be used again. | It is half price this evening. | It must be shown at the exit.", 1, "detail", "m-mm", "\"It's valid for a second visit within seven days.\""],
-    ["What does the speaker warn visitors about?", "A closed exit | A crowded shop | A change in the opening hours | A slippery surface", 3, "detail", "mmm-", "\"They're icy this evening.\""],
+    ["What does the speaker warn visitors about?", "A closed exit | A crowded shop | A change in the opening hours | A slippery surface", 3, "detail", "mmm-", "\"There's some ice on them this evening.\""],
   ]),
   talk("p4-134", `
 Man: One last point before we finish. As you know, we took out the walls two years ago, because we wanted people to talk to each other. It worked. Now everybody talks, and nobody can think. So from next Monday, the old copy room will be a quiet room. There'll be six desks, no telephones and no conversations. You don't have to reserve a place. Just go in and sit down. The only thing that I ask is that you don't leave your jacket on a chair and disappear for three hours. If it works well, we'll set up a second one on the fourth floor.`, [
@@ -297,7 +297,7 @@ Man: Good morning from the flight deck. This is your captain, Leif Aronsen. We'v
     ["What does the speaker suggest to some passengers?", "Closing the window | Changing their flights | Sharing a view with others | Eating breakfast before the landing", 2, "next_action", "mn-m", "Người ngồi bên trái cho người bên phải ngắm cảnh cùng."],
   ]),
   talk("p4-137", `
-Woman: Thank you all for giving up your Saturday morning. For those who are here for the first time, this is how it works. The supermarkets bring us food that they can't sell anymore, but that's still good to eat. We sort it, and at noon, about two hundred families come to pick it up. Please check every single date. If you aren't sure about something, ask Winston, the tall man in the green apron. He's done this for fifteen years. We need four strong people for the boxes, and the rest of you can start with the bread. Oh, and please wash your hands first. The sink's behind you.`, [
+Woman: Thank you all for giving up your Saturday morning. For those who are here for the first time, this is how it works. The supermarkets bring us food that they can't sell anymore, but that's still good to eat. We sort the food, and at noon, about two hundred families come to pick it up. Please check every single date. If you aren't sure about something, ask Winston, the tall man in the green apron. He's done this for fifteen years. We need four strong people for the boxes, and the rest of you can start with the bread. Oh, and please wash your hands first. The sink's behind you.`, [
     ["Who most likely are the listeners?", "Supermarket employees | Volunteers | Cooking students | Customers", 1, "place_role", "m-nm", "\"Thank you all for giving up your Saturday morning.\""],
     ["What are the listeners told to look at?", "The prices of the food | The addresses of the families | The size of the boxes | The dates on the food", 3, "detail", "nmm-", "\"Please check every single date.\""],
     ["What should the listeners do first?", "Clean their hands | Carry some boxes | Speak to Winston | Put on an apron", 0, "next_action", "-mmm", "\"Please wash your hands first.\""],
