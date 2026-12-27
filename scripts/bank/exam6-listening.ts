@@ -31,8 +31,8 @@ export const exam6Part2 = [
     "Chỉ luôn cách dùng. (B) nói về đồ uống, không phải cách dùng máy."),
   p2("p2-131", "What did you think of the guest speaker?", ["Two speakers and a microphone.", "I guess it's about eight dollars.", "I wish she had talked longer."], 2, ["wh_what"],
     "Khen bài nói. (A) dùng \"speakers\" với nghĩa cái loa, (B) dùng \"guess\" gần âm với \"guest\"."),
-  p2("p2-132", "Should I send the package by air or by sea?", ["Yes, I can see it from here.", "Air, if it's not too expensive.", "It arrived in perfect condition."], 1, ["choice_question"],
-    "Chọn đường hàng không. (A) dùng \"see\" đồng âm với \"sea\"."),
+  p2("p2-132", "Should I send the package by plane or by ship?", ["Yes, the new shipment came today.", "By plane, if it's not too expensive.", "It arrived in perfect condition."], 1, ["choice_question"],
+    "Chọn máy bay. (A) dùng \"shipment\" cùng gốc với \"ship\" và trả lời \"Yes\" cho câu hỏi lựa chọn."),
   p2("p2-133", "Haven't they repaired the elevator yet?", ["No, we'll have to take the stairs.", "A pair of new shoes, I believe.", "It's on the eleventh of the month."], 0, ["negative_question"],
     "Chưa sửa xong nên phải đi thang bộ. (B) dùng \"pair\" gần âm với \"repaired\"."),
   p2("p2-134", "How do you like your new neighborhood?", ["My cousin's neighbor is a pilot.", "I'd like the soup of the day.", "It's quieter than I expected."], 2, ["wh_how"],
@@ -84,7 +84,7 @@ p2-128 lr-
 p2-129 r-r
 p2-130 -lr
 p2-131 rs-
-p2-132 s-l
+p2-132 r-l
 p2-133 -st
 p2-134 sr-
 p2-135 r-r

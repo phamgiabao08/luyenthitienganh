@@ -506,7 +506,7 @@ p2-128|Tôi để ô ở đâu được?|Chắc trời sắp tạnh.|Năm rưỡ
 p2-129|Sao Marcus nghỉ làm hôm đó?|Khi về nhớ tắt nhé.|Anh ấy chuyển đến căn hộ mới.|Tôi nghĩ là ngày kia.
 p2-130|Bạn biết dùng máy pha cà phê này không?|Chỉ cần bấm nút màu xanh.|Không, tôi uống trà, cảm ơn.|Cả nhóm đã dùng nó.
 p2-131|Bạn thấy diễn giả khách mời thế nào?|Hai cái loa và một micro.|Tôi đoán khoảng tám đô la.|Tôi ước gì cô ấy nói lâu hơn.
-p2-132|Tôi nên gửi gói hàng bằng đường hàng không hay đường biển?|Vâng, từ đây tôi nhìn thấy.|Hàng không, nếu không quá đắt.|Nó đến nơi nguyên vẹn.
+p2-132|Tôi nên gửi gói hàng bằng máy bay hay tàu thủy?|Vâng, hôm nay lô hàng mới về.|Máy bay, nếu không quá đắt.|Nó đến nơi nguyên vẹn.
 p2-133|Họ vẫn chưa sửa thang máy à?|Chưa, mình phải đi thang bộ.|Tôi nghĩ là một đôi giày mới.|Vào ngày mười một trong tháng.
 p2-134|Bạn thấy khu phố mới thế nào?|Hàng xóm của anh họ tôi là phi công.|Cho tôi món súp trong ngày.|Yên tĩnh hơn tôi tưởng.
 p2-135|Bạn tưới cây giúp tôi lúc tôi đi vắng được không?|Nhà máy mở cửa hồi mùa xuân.|Dĩ nhiên. Bao lâu tưới một lần?|Cho tôi một ly nước đá.
