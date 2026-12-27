@@ -1,10 +1,21 @@
 import { p2 } from "./base";
 import { type CompactQuestion, group } from "./compact";
-import { photo } from "./part1";
+import { creditedPhoto } from "./part1";
 
 /** Đề thứ sáu: phần Nghe. Tự soạn, chưa qua giáo viên duyệt. */
 export const exam6Part1 = [
-//PHOTOS
+  creditedPhoto("31", "33", ["A man is swimming in a river.", "Some boats are tied to a dock.", "A man is standing in a boat.", "Passengers are putting on life jackets."], 2, "one_person", 1,
+    "Người đàn ông đứng trên thuyền và hắt nước ra ngoài. Anh không bơi, và không có bến hay hành khách nào."),
+  creditedPhoto("32", "34", ["She is reaching for a book on a shelf.", "She is reading a newspaper at a table.", "She is packing some books into a cardboard box.", "She is wiping the shelves with a cloth."], 0, "one_person", 1,
+    "Tay cô đang với tới một cuốn sách trên kệ. Không có báo, thùng giấy hay khăn lau."),
+  creditedPhoto("33", "35", ["Passengers are lined up at a ticket window.", "Some people are on a train platform.", "A worker is washing the front of a train.", "A train is passing through a tunnel."], 1, "people_things", 1,
+    "Hai người ở trên sân ga, cạnh đoàn tàu đang dừng. Không có quầy vé, đường hầm, cũng không ai rửa tàu."),
+  creditedPhoto("34", "36", ["Chairs are being folded and put away.", "A tent is being set up in a field.", "The tables have been cleared of dishes.", "Many people are seated at round tables."], 3, "people_things", 2,
+    "Khách ngồi quanh các bàn tròn trong một lều lớn. Lều đã dựng xong và trên bàn vẫn còn bát đĩa."),
+  creditedPhoto("35", "37", ["A table is covered with a cloth.", "Candles are being lit by a waiter.", "Some benches are stacked against a wall.", "Plants are hanging from the ceiling."], 0, "things", 2,
+    "Bàn được phủ khăn kẻ ô, trên có ba cây nến. Không có người thắp nến, và băng ghế đặt cạnh bàn chứ không xếp chồng."),
+  creditedPhoto("36", "38", ["He is conducting an orchestra.", "He is turning the pages of a book.", "He is playing a musical instrument.", "He is moving a piano across a room."], 2, "one_person", 1,
+    "Ông đang chơi đàn phong cầm (accordion), trước mặt là giá để bản nhạc. Phím đàn dễ làm bạn nhầm với đàn piano."),
 ];
 
 export const exam6Part2 = [
@@ -60,7 +71,13 @@ export const exam6Part2 = [
     "Trấn an người nói. (A) dùng \"driver\" cùng gốc với \"driven\", (C) dùng \"Ivan\" gần âm với \"van\"."),
 ];
 
-export const exam6ShortTraps = `//P1TRAPS
+export const exam6ShortTraps = `
+p1-31 ao-o
+p1-32 -aoa
+p1-33 o-ao
+p1-34 aad-
+p1-35 -ada
+p1-36 aa-a
 p2-126 t-t
 p2-127 -ls
 p2-128 lr-

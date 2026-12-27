@@ -1,3 +1,4 @@
+import { PHOTO_CREDITS } from "../../src/content/photo-credits";
 import { type NewQuestion, sourceNote } from "./base";
 
 /** Bốn câu tả tranh chỉ được đọc lên. Đáp án và lời đọc hiện sau khi nộp bài. */
@@ -10,6 +11,15 @@ export const photo = (
   imageUrl: `/images/mo-ta-${image}.jpg`, audioUrl: `/audio/p1-${n}.mp3`,
   sourceNote: `${sourceNote}. Ảnh: ${by}, giấy phép CC0, https://commons.wikimedia.org/wiki/File:${file}. Audio: giọng máy, nguồn ghi ở trang /nguon`,
 });
+
+/** Ảnh CC BY 2.0: tác giả lấy từ src/content/photo-credits.ts. */
+export const creditedPhoto = (n: string, image: string, options: string[], correctIndex: number, tag: string, difficulty: number, explanation: string): NewQuestion => {
+  const [author, , url] = PHOTO_CREDITS[image];
+  return {
+    ...photo(n, image, author, "", options, correctIndex, tag, difficulty, explanation),
+    sourceNote: `${sourceNote}. Ảnh: ${author}, giấy phép CC BY 2.0, đã cắt và thu nhỏ, ${url}. Audio: giọng máy, nguồn ghi ở trang /nguon`,
+  };
+};
 
 export const part1Questions = [
   photo("01", "03", "Clem Onojeghuo", "Guy_at_the_Market_(Unsplash).jpg",

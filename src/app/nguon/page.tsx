@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PHOTO_CREDITS } from "@/content/photo-credits";
 
 export const metadata: Metadata = { title: "Nguồn và giấy phép", description: "Giọng đọc, ảnh và danh sách từ mà website sử dụng." };
 
@@ -26,6 +27,10 @@ export default function SourcesPage() {
       <section>
         <h2>Ảnh</h2>
         <p>Ảnh trong bài tập và chủ đề từ vựng lấy từ <a className={link} href="https://commons.wikimedia.org">Wikimedia Commons</a>, giấy phép CC0. Ảnh người ở trang chủ do chủ website cung cấp.</p>
+        <p className="mt-3 mb-2">Các ảnh Part 1 sau theo giấy phép <a className={link} href="https://creativecommons.org/licenses/by/2.0/deed.vi">CC BY 2.0</a>, đã cắt và thu nhỏ:</p>
+        <ul>
+          {Object.values(PHOTO_CREDITS).map(([author, title, url]) => <li key={url}><a className={link} href={url}>{title}</a>, {author}</li>)}
+        </ul>
       </section>
       <section>
         <h2>Danh sách từ</h2>

@@ -493,7 +493,13 @@ Bogdan nói với tôi anh sẽ dùng phần thưởng để về thăm mẹ ở
 Priscilla
 `;
 
-export const EXAM_6_SENTENCES = `//P1
+export const EXAM_6_SENTENCES = `
+p1-31|Một người đàn ông đang bơi dưới sông.|Vài chiếc thuyền buộc vào bến.|Một người đàn ông đang đứng trên thuyền.|Hành khách đang mặc áo phao.
+p1-32|Cô ấy đang với lấy một cuốn sách trên kệ.|Cô ấy đang đọc báo ở bàn.|Cô ấy đang xếp sách vào thùng giấy.|Cô ấy đang lau kệ bằng khăn.
+p1-33|Hành khách đang xếp hàng ở quầy vé.|Vài người đang ở trên sân ga.|Một công nhân đang rửa đầu tàu.|Một đoàn tàu đang đi qua đường hầm.
+p1-34|Ghế đang được gấp lại và cất đi.|Một chiếc lều đang được dựng trên cánh đồng.|Bát đĩa trên bàn đã được dọn hết.|Nhiều người đang ngồi ở các bàn tròn.
+p1-35|Một chiếc bàn được phủ khăn.|Người phục vụ đang thắp nến.|Vài băng ghế xếp chồng sát tường.|Cây treo từ trần nhà.
+p1-36|Ông ấy đang chỉ huy dàn nhạc.|Ông ấy đang lật trang sách.|Ông ấy đang chơi một nhạc cụ.|Ông ấy đang đẩy đàn piano qua phòng.
 p2-126|Ai dạy lớp gốm tối nay?|Ở tầng hai.|Cô Lindahl, như mọi khi.|Khoảng mười hai học viên.
 p2-127|Hạn chót cuộc thi ảnh là khi nào?|Cuối tháng Tư.|Một chiếc máy ảnh kỹ thuật số mới.|Hôm nay hàng người dài lắm.
 p2-128|Tôi để ô ở đâu được?|Chắc trời sắp tạnh.|Năm rưỡi tôi về.|Có giá để ô cạnh cửa.
