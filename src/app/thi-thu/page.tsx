@@ -55,7 +55,7 @@ export default async function ExamLobbyPage({ searchParams }: PageProps<"/thi-th
         <h2 className="text-xl font-bold">Trước khi thi</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
           <li>Đeo tai nghe và chọn nơi yên tĩnh. Mỗi bài nghe chỉ phát một lần, tự chuyển sang bài kế.</li>
-          <li>Listening ở đây ngắn hơn 45 phút của đề thật, vì bỏ phần đọc hướng dẫn. Số câu và thời gian trả lời vẫn như đề thật.</li>
+          <li>Phần nghe có hai cách làm. “Thi như thật” dài khoảng 45 phút, có lời hướng dẫn, giọng đọc từng câu hỏi và khoảng nghỉ như đề mẫu của ETS. “Luyện nhanh” dài khoảng 30 phút, chỉ có bài nghe, trả lời xong thì bấm sang bài kế.</li>
           <li>Khi đã sang Reading thì không quay lại Listening được.</li>
           <li>Hết giờ Reading, bài tự nộp. Câu bỏ trống tính là sai, nên hãy chọn đại nếu không kịp.</li>
           <li>Lỡ mất mạng hoặc tắt trang, câu đã chọn vẫn được giữ, nhưng đồng hồ Reading vẫn chạy.</li>

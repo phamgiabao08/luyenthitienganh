@@ -28,9 +28,9 @@ export const examSize = (kind: ExamKind) => BLUEPRINT[kind].reduce((n, b) => n +
 export const PART_7 = { doubles: 2, triples: 3, singleQuestions: 29 };
 
 export const EXAM_INFO: Record<ExamKind, { label: string; badge: string; minutes: number; detail: string }> = {
-  full: { label: "Trọn bộ", badge: "Full Test", minutes: 105, detail: "Đủ bảy phần như đề thật: Listening khoảng 30 phút, rồi Reading 75 phút." },
+  full: { label: "Trọn bộ", badge: "Full Test", minutes: 120, detail: "Đủ bảy phần như đề thật: Listening khoảng 45 phút, rồi Reading 75 phút." },
   mini: { label: "Mini Test", badge: "Mini Test", minutes: 30, detail: "Đủ bảy phần nhưng ngắn, hợp khi bạn chỉ có nửa tiếng." },
-  listening: { label: "Chỉ Listening", badge: "Listening", minutes: 30, detail: "Part 1 đến Part 4. Mỗi bài chỉ được nghe một lần." },
+  listening: { label: "Chỉ Listening", badge: "Listening", minutes: 45, detail: "Part 1 đến Part 4. Mỗi bài chỉ được nghe một lần." },
   reading: { label: "Chỉ Reading", badge: "Reading", minutes: 75, detail: "Part 5 đến Part 7, tự nộp khi hết giờ." },
 };
 
@@ -78,8 +78,10 @@ export function buildUnits(questions: readonly PublicQuestion[]): ExamUnit[] {
 
 export const isListening = (part: PartId) => part.startsWith("listening");
 
-/** Thời gian trả lời sau khi audio kết thúc, theo đề mẫu của ETS: 5 giây ở Part 1 và 2, 8 giây mỗi câu ở Part 3 và 4. */
-export const answerSeconds = (unit: ExamUnit) => (unit.questions[0].groupId ? 8 * unit.questions.length : 5);
+/** Thời gian trả lời một câu, theo đề mẫu của ETS: 5 giây ở Part 1 và 2, 8 giây ở Part 3 và 4, 12 giây với câu phải xem bảng. */
+export const answerTime = (q: Pick<PublicQuestion, "groupId" | "prompt">) => (!q.groupId ? 5 : q.prompt?.startsWith("Look at the graphic") ? 12 : 8);
+/** Tổng thời gian trả lời của cả bài. */
+export const answerSeconds = (unit: ExamUnit) => unit.questions.reduce((n, q) => n + answerTime(q), 0);
 
 /**
  * Điểm ước lượng cho mỗi 10 câu đúng. ETS không công bố bảng quy đổi và mỗi đề có bảng riêng,

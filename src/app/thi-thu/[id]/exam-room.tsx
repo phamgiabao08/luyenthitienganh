@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { buildUnits, type ExamKind, hasBothSections, isListening, READING_MINUTES } from "@/lib/exam";
+import type { Step } from "@/lib/listening-steps";
 import type { PublicQuestion } from "@/lib/public-question";
 import { beginReading, finishExam, saveProgress } from "../actions";
 import { ListeningRoom } from "./listening-room";
 import { ReadingRoom } from "./reading-room";
 
 type Props = {
-  id: string; kind: ExamKind; questions: PublicQuestion[]; saved: (number | null)[]; cursor: number; readingLeftMs: number | null;
+  id: string; kind: ExamKind; questions: PublicQuestion[]; saved: (number | null)[]; script: Step[][]; cursor: number; readingLeftMs: number | null;
 };
 export type Choices = (number | null)[];
 const SAVE_DELAY_MS = 3000;
@@ -16,7 +17,7 @@ const SAVE_DELAY_MS = 3000;
 const isRedirect = (e: unknown) => Boolean(e && typeof e === "object" && "digest" in e && String(e.digest).startsWith("NEXT_"));
 
 /** Giữ câu trả lời, lưu lên máy chủ và trên thiết bị, rồi chuyển giữa hai phần thi. */
-export function ExamRoom({ id, kind, questions, saved, cursor, readingLeftMs }: Props) {
+export function ExamRoom({ id, kind, questions, saved, script, cursor, readingLeftMs }: Props) {
   const storageKey = `thi-thu:${id}`;
   const [choices, setChoices] = useState<Choices>(saved);
   const [offline, setOffline] = useState(false);
@@ -109,7 +110,7 @@ export function ExamRoom({ id, kind, questions, saved, cursor, readingLeftMs }: 
     <>
       {reading
         ? <ReadingRoom {...common} units={units.filter((u) => !isListening(u.part))} leftMs={readingLeftMs} onFinish={finish} />
-        : <ListeningRoom {...common} units={listeningUnits} startAt={cursor} onMove={move} onDone={hasBothSections(kind) ? toReading : finish} last={!hasBothSections(kind)} readingMinutes={READING_MINUTES[kind]} />}
+        : <ListeningRoom {...common} units={listeningUnits} script={script} startAt={cursor} onMove={move} onDone={hasBothSections(kind) ? toReading : finish} last={!hasBothSections(kind)} readingMinutes={READING_MINUTES[kind]} />}
       <div role="status" className="mx-auto mt-4 max-w-2xl">
         {offline && <p className="text-danger">Đang mất kết nối. Câu trả lời được giữ trên thiết bị này và sẽ được lưu khi có mạng lại.</p>}
         {error && <p className="text-danger">{error}</p>}

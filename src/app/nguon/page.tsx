@@ -25,6 +25,10 @@ export default function SourcesPage() {
         </ul>
       </section>
       <section>
+        <h2>Nhịp của phần nghe</h2>
+        <p>“Thi như thật” theo trình tự và khoảng nghỉ 5, 8, 12 giây trong <a className={link} href="https://www.ets.org/pdfs/toeic/toeic-listening-reading-sample-test.pdf">đề mẫu của ETS</a>, cùng <a className={link} href="https://iigvietnam.com/cms-media/aeaec5d0-huong-dan-du-thi-toeic-tren-may-update-2026.pdf">hướng dẫn thi trên máy 2026 của IIG Việt Nam</a>. IIG không nêu số giây đọc trước câu hỏi, nên khoảng này do website tự chọn. Lời dẫn tiếng Anh do website tự viết.</p>
+      </section>
+      <section>
         <h2>Ảnh</h2>
         <p>Ảnh trong bài tập và chủ đề từ vựng lấy từ <a className={link} href="https://commons.wikimedia.org">Wikimedia Commons</a>, giấy phép CC0. Ảnh người ở trang chủ do chủ website cung cấp.</p>
         <p className="mt-3 mb-2">Các ảnh Part 1 sau theo giấy phép <a className={link} href="https://creativecommons.org/licenses/by/2.0/deed.vi">CC BY 2.0</a>, đã cắt và thu nhỏ:</p>

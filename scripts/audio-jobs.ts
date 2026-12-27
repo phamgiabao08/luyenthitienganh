@@ -4,6 +4,12 @@ import { dictationAudio } from "../src/content/dictation";
 import { splitSentences } from "../src/lib/dictation";
 import { questionAudio } from "../src/lib/speaking-rubric";
 import { KOKORO_PAIRS, listeningPair, pictureVoice, speakerVoice } from "../src/content/voices";
+import {
+  DIRECTION_SCRIPT, directionAudio, type DirectedPart, END_SCRIPT, endAudio, introAudio, NARRATOR, numberAudio, passageKind, pictureNumberAudio,
+  SOUND_CHECK, soundCheckAudio, spokenQuestionAudio,
+} from "../src/content/listening-script";
+import { BLUEPRINT } from "../src/lib/exam";
+import { EXAM_NUMBERS, examKeys } from "../src/lib/exam-sets";
 import { groups, questions } from "./bank";
 
 /** `misread`: từ mà máy đọc sai, kèm phiên âm đúng để sửa. */
@@ -35,6 +41,7 @@ function chunks(text: string, limit = 200): string[] {
 }
 
 const jobs: Job[] = [];
+const numberJobs = new Set<string>();
 
 questions.filter((q) => q.part === "listening_1").forEach((q, i) => {
   const voice = pictureVoice(i);
@@ -78,6 +85,41 @@ groups.filter((g) => g.audio).forEach((g, i) => {
     }),
   });
 });
+
+// Người dẫn trong phòng thi: hướng dẫn, số câu, lời giới thiệu và ba câu hỏi của mỗi bài nghe Part 3, 4.
+const narrate = (file: string, text: string, pause = 0.3) => jobs.push({ file, segments: [{ text, voice: NARRATOR, pause }] });
+for (const [part, { say }] of Object.entries(DIRECTION_SCRIPT)) {
+  jobs.push({ file: directionAudio(part as DirectedPart), segments: say.map((s) => ({ text: s.text, voice: s.voice ?? NARRATOR, pause: s.pause })) });
+}
+narrate(endAudio, END_SCRIPT, 1);
+narrate(soundCheckAudio, SOUND_CHECK);
+const intros = new Set<string>();
+const introduce = (first: number, kind: string) => {
+  const file = introAudio(first, kind);
+  if (intros.has(file)) return;
+  intros.add(file);
+  narrate(file, `Questions ${first} through ${first + 2} refer to the following ${kind}.`, 0.5);
+};
+for (const blueprint of [BLUEPRINT.listening, BLUEPRINT.mini]) {
+  let number = 1;
+  for (const { part, count } of blueprint) {
+    const start = number;
+    number += count;
+    if (part === "listening_1") for (let n = start; n < number; n++) numberJobs.add(`anh ${n}`);
+    if (part === "listening_2" || part === "listening_3" || part === "listening_4") for (let n = start; n < number; n++) numberJobs.add(`so ${n}`);
+    if (part === "listening_3" || part === "listening_4") for (let n = start; n < number; n += 3) introduce(n, part === "listening_3" ? "conversation" : "talk");
+  }
+}
+numberJobs.forEach((job) => {
+  const [type, n] = job.split(" ");
+  if (type === "anh") narrate(pictureNumberAudio(Number(n)), `Number ${n}. Look at the picture marked number ${n} on your screen.`, 0.6);
+  else narrate(numberAudio(Number(n)), `Number ${n}.`, 0.35);
+});
+for (const exam of EXAM_NUMBERS) {
+  examKeys(exam, "listening_3").forEach((key, i) => introduce(32 + 3 * i, passageKind(key)));
+  examKeys(exam, "listening_4").forEach((key, i) => introduce(71 + 3 * i, passageKind(key)));
+}
+groups.filter((g) => g.audio).forEach((g) => g.questions.forEach((q, i) => narrate(spokenQuestionAudio(g.key, i), q.prompt, 0.2)));
 
 // Chép chính tả: mỗi câu một file, cùng giọng với bài nghe gốc.
 groups.filter((g) => g.audio).forEach((g, i) => {

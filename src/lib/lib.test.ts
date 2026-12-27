@@ -21,6 +21,8 @@ import { connectionProblem, settingsProblem } from "../../scripts/deploy-problem
 import { configuredUrl, connectionConfig } from "../db/url";
 import { addRanges, answerSeconds, BLUEPRINT, buildUnits, moreRightNeeded, pickExact, scorePoint, scoreRange } from "./exam";
 import { adviceFor, nextSteps } from "./advice";
+import { listeningSteps } from "./listening-steps";
+import { passageKind, soundCheckAudio } from "../content/listening-script";
 import { EXAM_NUMBERS, examKeys, textCount } from "./exam-sets";
 import { STAGES, topicStage } from "./stages";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
@@ -536,6 +538,43 @@ describe("thi thử", () => {
     expect(moreRightNeeded(500, now)).toBe(0);
     expect(moreRightNeeded(990, now)).toBe(90);
     expect(now[0].right).toBe(60);
+  });
+});
+
+describe("Thi như thật", () => {
+  type Q = ReturnType<typeof toPublicQuestion>;
+  const exam = (n: number) => buildUnits(BLUEPRINT.listening.flatMap(({ part }) => examKeys(n, part).flatMap((key): Q[] => {
+    const single = bank.find((q) => q.key === key);
+    if (single) return [{ part, groupId: null, prompt: null, audioUrl: single.audioUrl } as Q];
+    const g = groups.find((x) => x.key === key)!;
+    return g.questions.map((q) => ({ part, groupId: key, prompt: q.prompt, audioUrl: `/audio/${g.audio}.mp3` }) as Q);
+  })));
+  it("đề nào cũng đủ file: hướng dẫn, số câu, lời giới thiệu, câu hỏi", () => {
+    for (const n of EXAM_NUMBERS) for (const steps of listeningSteps(exam(n), { kind: "listening", numbered: true })) {
+      for (const s of steps) if ("play" in s) expect(publicFile(s.play), s.play).toBe(true);
+    }
+    for (const kind of ["mini", "full"] as const) for (const steps of listeningSteps(exam(1), { kind, numbered: false })) {
+      for (const s of steps) if ("play" in s) expect(publicFile(s.play), s.play).toBe(true);
+    }
+    expect(publicFile(soundCheckAudio)).toBe(true);
+  });
+  it("đúng trình tự: hướng dẫn đầu mỗi Part, đọc trước, bài nghe, rồi từng câu hỏi và khoảng nghỉ", () => {
+    const script = listeningSteps(exam(1), { kind: "listening", numbered: true });
+    expect(script.filter((s) => s.some((x) => x.show === "directions"))).toHaveLength(4);
+    expect(script[0].map((s) => s.show)).toEqual(["directions", "narrator", "passage", "answer"]);
+    expect(script[32].map((s) => s.show)).toEqual(["narrator", "preview", "passage", "question", "question", "answer", "question", "question", "answer", "question", "question", "answer"]);
+    expect(script.at(-1)!.at(-1)!.show).toBe("end");
+    // Bài thứ 9 của Part 3 có bảng: câu xem bảng được 12 giây, các câu khác 8 giây.
+    const waits = script[39].flatMap((s) => ("wait" in s && s.show === "answer" ? [s.wait] : []));
+    expect(waits.toSorted((a, b) => a - b)).toEqual([8, 8, 12]);
+    expect(listeningSteps(exam(1), { kind: "mini", numbered: false }).flat().some((s) => s.show === "directions" || s.show === "end")).toBe(false);
+  });
+  it("bài nào cũng có tên gọi; bài có bảng thì lời giới thiệu nhắc tới bảng", () => {
+    for (const g of groups) if (g.audio) {
+      const kind = passageKind(g.key);
+      expect(kind.includes(" and "), g.key).toBe(Boolean(g.graphic));
+      if (g.part === "listening_3" && !g.graphic) expect(kind.endsWith("three speakers"), g.key).toBe(/^(Man|Woman) 2: /m.test(g.passage));
+    }
   });
 });
 
