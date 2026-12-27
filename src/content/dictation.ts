@@ -65,6 +65,12 @@ const TITLES: Record<string, string> = {
   "p3-248": "Tài trợ giải marathon", "p3-249": "Báo cáo in nhầm bản cũ", "p3-250": "Hóa đơn điện thoại từ Thụy Sĩ", "p3-251": "Tặng máy tính cũ cho trường", "p3-252": "Đến nhầm ngày hẹn",
   "p3-253": "Tiền phạt đỗ xe giao hàng", "p3-254": "Còn lại hai ứng viên", "p3-255": "Thực đơn dịch sai", "p3-256": "Mất điện ở tiệm kem", "p3-257": "Chờ chương cuối cuốn sách",
   "p3-258": "Gói tập huấn ở khách sạn", "p3-259": "Hẹn phỏng vấn cho tạp chí", "p3-260": "Sinh viên thăm xưởng thuyền",
+  "p3-261": "Lắp pin mặt trời trên mái kho", "p3-262": "Hồ sơ bị ngập nước", "p3-263": "Cho thuê bếp căng tin", "p3-264": "Hủy phần mềm trễ hạn", "p3-265": "Tác giả kẹt trên tàu",
+  "p3-266": "Ai mở thùng rác khách sạn", "p3-267": "Chọn nhạc cho tiệc mùa hè", "p3-268": "Phí ngân hàng quá cao", "p3-269": "Xe đưa nhân viên về đêm", "p3-270": "Tòa nhà đóng cửa thứ Sáu",
+  "p3-271": "Kiểm tra bình chữa cháy", "p3-272": "Khóa xe đạp đứng thứ ba", "p3-273": "Thùng gỗ cho bức tượng",
+  "p3-274": "Tên sản phẩm gây cười", "p3-275": "Phòng tiệc đặt trùng ngày", "p3-276": "Ảnh bìa đã có người dùng", "p3-277": "Bán xe tải cũ trên mạng", "p3-278": "Gối cho bệnh viện",
+  "p3-279": "Họp cổ đông trùng chung kết", "p3-280": "Trò chơi cho trẻ em", "p3-281": "Thực tập sinh sợ điện thoại", "p3-282": "Dầu ô liu không có nhãn", "p3-283": "Robot lau nhà dùng thử",
+  "p3-284": "Giá phòng tập cho công ty", "p3-285": "Bàn đứng cho người cao", "p3-286": "Chọn ngày chụp ngoài trời",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -105,6 +111,10 @@ const TITLES: Record<string, string> = {
   "p4-186": "Bay thẳng đến Copenhagen", "p4-187": "Nhận ra tiền giả", "p4-188": "Cảm ơn ca đêm", "p4-189": "Chia lại giờ nghỉ trưa", "p4-190": "Bỏ cốc cà phê vào thùng nào",
   "p4-191": "Hai câu khó trong hợp đồng", "p4-192": "Báo cháy vì bánh mì nướng", "p4-193": "Dịch vụ nghe điện thoại thay", "p4-194": "Bớt bay, họp qua video", "p4-195": "Xưởng ép dầu ô liu",
   "p4-196": "Cấm xe tải ban ngày", "p4-197": "Tập gặp khách hàng mới", "p4-198": "Lễ tốt nghiệp thợ trẻ", "p4-199": "Màu ba lô bán chậm nhất", "p4-200": "Diễn tập chữa cháy",
+  "p4-201": "Bản vẽ xưởng được duyệt", "p4-202": "Đổi máy bay, đổi chỗ ngồi", "p4-203": "Sửa xe đạp tại công ty", "p4-204": "Khách chờ máy chín phút", "p4-205": "Nhà máy tái chế thủy tinh",
+  "p4-206": "Đơn hàng tàu gỗ từ Nhật", "p4-207": "Vệ sinh ở xưởng mì", "p4-208": "Bữa tối đấu giá từ thiện", "p4-209": "Mọi người đi làm bằng gì", "p4-210": "Thang máy lên buổi tiếp tân",
+  "p4-211": "Chuyển bể cá thế nào", "p4-212": "Dã ngoại của công ty", "p4-213": "Phòng họp trên tàu điện", "p4-214": "Khách chậm trả tiền", "p4-215": "Tham quan đài phát thanh",
+  "p4-216": "Xe buýt chạy lại", "p4-217": "Cách nhớ tên khách", "p4-218": "Giám đốc nhà máy mới", "p4-219": "Khách chê Internet", "p4-220": "Toa tàu hỏng máy sưởi",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");
