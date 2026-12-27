@@ -30,9 +30,9 @@ Nữ: Chín người thì hơi ít. Khách hàng muốn có ít nhất mười n
 Nam: Tôi có thể gọi những người trong danh sách dự bị. Có bảy cái tên trong đó.
 Nữ: Anh gọi đi. Và đề nghị trả họ bảy mươi đô la thay vì năm mươi, vì mình báo gấp quá.
 Nam: Được. Còn các hộp sữa chua mẫu thì sao? Chúng vẫn ở trên xe.
-Nữ: Tôi cất vào tủ lạnh ngay đây. Phải lạnh mới được, không thì buổi thử chẳng có giá trị mấy.
+Nữ: Tôi cất vào tủ lạnh ngay đây. Để ấm lên thì buổi thử chẳng còn giá trị mấy.
 #p3-213
-Nam: Chào chị, tôi gọi từ Berwick Pharmaceuticals. Chúng tôi muốn thưởng cho những nhân viên bán hàng giỏi nhất một chuyến đi vào tháng Mười. Khoảng hai mươi lăm người.
+Nam: Chào chị, tôi gọi từ Northgate Pharmaceuticals. Chúng tôi muốn thưởng cho những nhân viên bán hàng giỏi nhất một chuyến đi vào tháng Mười. Khoảng hai mươi lăm người.
 Nữ: Hay quá. Các anh quyết định đi đâu chưa?
 Nam: Chỗ nào ấm áp, bay ngắn thôi. Năm ngoái mọi người mất gần hai ngày đi lại, và họ không vui.
 Nữ: Vậy tôi khuyên đi Malta. Bay khoảng ba tiếng, và tháng Mười trời vẫn dịu. Tôi có thể lấy giá đoàn ở một khách sạn cạnh cảng.
@@ -55,10 +55,10 @@ Nữ 2: Được chứ. Tôi cần ba nhóm, mỗi nhóm sáu người, và mộ
 Nữ: Trong kho có một máy. Mình có thể đặt nó trong phòng nghỉ.
 Nam: Tuyệt. Hai chị chia nhóm giúp tôi nhé? Tôi muốn xem danh sách tên trước trưa.
 #p3-216
-Nữ: Marek, thông cáo báo chí về vụ sáp nhập xong rồi. Chiều nay tôi gửi cho các báo được chưa?
+Nữ: Oliver, thông cáo báo chí về vụ sáp nhập xong rồi. Chiều nay tôi gửi cho các báo được chưa?
 Nam: Chưa được. Phòng pháp chế phải đọc trước. Bất cứ gì có nhắc đến số liệu đều cần họ duyệt.
-Nữ: Thường mất bao lâu? Lịch công bố là chín giờ sáng mai.
-Nam: Bình thường là hai ngày. Nhưng tôi khá thân với Judith ở phòng pháp chế. Tôi sẽ nhờ cô ấy xem trước khi về nhà.
+Nữ: Thường mất bao lâu? Mình muốn công bố lúc chín giờ sáng mai.
+Nam: Bình thường là hai ngày. Nhưng tôi khá thân với một luật sư bên đó. Tôi sẽ nhờ cô ấy xem trước khi về nhà.
 Nữ: Vậy thì cứu tôi rồi. Tôi có cần sửa gì nữa không?
 Nam: Nội dung ổn. Nhưng tôi sẽ dùng ảnh mới hơn của chủ tịch. Trong ảnh này ông ấy vẫn còn để râu.
 #p3-217
@@ -109,7 +109,7 @@ Kính thưa quý khách, tôi là tài xế của quý khách. Khoảng năm ph�
 #p4-164
 Chào buổi sáng, chào mừng các bạn đến trung tâm chăm sóc khách hàng. Tôi là Philippa, và tôi sẽ hướng dẫn các bạn trong hai tuần tới. Tuần này các bạn chưa tự nghe cuộc gọi nào. Các bạn sẽ ngồi cạnh một đồng nghiệp có kinh nghiệm và lắng nghe. Tuần sau các bạn sẽ bắt đầu trả lời những câu hỏi đơn giản. Trên bàn các bạn có một tập tài liệu. Bên trong là năm mươi câu hỏi chúng ta nghe nhiều nhất. Tối nay các bạn hãy đọc, nhưng đừng học thuộc lòng câu trả lời. Người gọi nhận ra ngay khi ai đó đang đọc theo kịch bản. Mười hai giờ chúng ta cùng ăn trưa, và chiều nay tôi sẽ chỉ các bạn cách dùng hệ thống điện thoại.
 #p4-165
-Nhóm của bạn có làm ăn bằng tiếng Tây Ban Nha, tiếng Đức hay tiếng Nhật không? Vậy thì nhóm của bạn nên nói được tiếng Tây Ban Nha, tiếng Đức hay tiếng Nhật. Ở Fluent Office, chúng tôi đưa giáo viên đến công ty bạn. Mỗi buổi dài bốn mươi lăm phút, và chúng tôi xếp theo giờ làm việc của bạn, kể cả bảy giờ sáng. Điều khác biệt của chúng tôi là nội dung. Nhân viên bán hàng học cách chào giá, còn kỹ sư học cách giải thích một chiếc máy. Trước khi bắt đầu, chúng tôi kiểm tra trình độ từng người, và bài kiểm tra đó miễn phí. Mỗi nhóm không quá sáu người. Hãy gọi cho chúng tôi trong tuần này, bạn sẽ được học tháng đầu với giá của hai tuần.
+Nhóm của bạn có làm ăn bằng tiếng Tây Ban Nha, tiếng Đức hay tiếng Nhật không? Vậy thì nhóm của bạn nên nói được tiếng Tây Ban Nha, tiếng Đức hay tiếng Nhật. Ở Office Languages, chúng tôi đưa giáo viên đến công ty bạn. Mỗi buổi dài bốn mươi lăm phút, và chúng tôi xếp theo giờ làm việc của bạn, kể cả bảy giờ sáng. Điều khác biệt của chúng tôi là nội dung. Nhân viên bán hàng học cách chào giá, còn kỹ sư học cách giải thích một chiếc máy. Trước khi bắt đầu, chúng tôi kiểm tra trình độ từng người, và bài kiểm tra đó miễn phí. Mỗi nhóm không quá sáu người. Hãy gọi cho chúng tôi trong tuần này, bạn sẽ được học tháng đầu với giá của hai tuần.
 #p4-166
 Tôi còn một mục nữa, và tôi nghĩ các bạn sẽ thích. Từ mùng một tháng sau, các bạn được tự quyết định giờ bắt đầu ngày làm việc. Các bạn có thể bắt đầu bất cứ lúc nào từ bảy đến mười giờ sáng, miễn là có mặt từ mười giờ đến ba giờ. Đó là khoảng giờ chúng ta tổ chức mọi cuộc họp. Ý tưởng này đến từ khảo sát nhân viên. Hơn một nửa các bạn nói giao thông buổi sáng là vấn đề lớn nhất. Chúng ta sẽ thử trong sáu tháng. Ai nói chuyện với khách qua điện thoại, xin trao đổi với quản lý của mình trước, vì lúc tám giờ luôn phải có người trực.
 #p4-167

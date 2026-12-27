@@ -226,8 +226,8 @@ Man: That's reasonable. Write it down for me, and I'll call their director mysel
 Man: Good morning. I saw on your Web site that you're looking for people with warehouse experience.
 Woman: We are. Our clients have four openings at the moment. Here's the list. Do you have any preferences?
 Man: I'd rather not work at night. I have two small children.
-Woman: I understand. That leaves us with the day shifts. Do you have a car?
-Man: I don't, so it would have to be somewhere near a bus line.
+Woman: I understand. That leaves us with the day shifts. Would you be coming by car?
+Man: No, so it would have to be somewhere near a bus line.
 Woman: Then there's one that would be perfect for you. They'd like somebody to start on Monday.
 Man: That's fine with me. Should I send them my résumé?
 Woman: No, we'll do that for you. Just sign this form, please.`, [
@@ -236,7 +236,7 @@ Woman: No, we'll do that for you. Just sign this form, please.`, [
     ["What does the woman ask the man to do?", "Send his résumé to a client | Buy a car | Come back on Monday | Sign a document", 3, "next_action", "mmm-", "\"Just sign this form, please.\""],
   ], "Warehouse Openings\nHarbor Road: night shift, car required\nAirport Park: day shift, car required\nMill Street: day shift, near bus line\nLakeside: night shift, near bus line"),
   talk("p3-207", `
-Woman: Rafael, I need to change the maintenance plan for this week. The big order for Kessler has to be finished by Wednesday evening, so we can't stop line three that day.
+Woman: Martin, I need to change the maintenance plan for this week. The big order for Kessler has to be finished by Wednesday evening, so we can't stop line three that day.
 Man: That's going to be tricky. The technicians from Ansbach are only here until Thursday.
 Woman: Could they do line three on Thursday instead, and move the one that's planned for Thursday to Wednesday?
 Man: That should work. Both of them take about four hours. Somebody will have to tell the night shift, though.
@@ -303,13 +303,13 @@ Woman: So, this is the fifth floor. As you can see, it gets light from three sid
     ["What is included in the rent?", "Electricity | Office furniture | Parking spaces | Heating", 3, "detail", "mmn-", "\"The rent includes heating, but not electricity.\""],
   ]),
   talk("p4-158", `
-Man: Good afternoon, and welcome back after lunch. Our next speaker started out as a salesperson in a shoe shop. There, Yasmin Castellano noticed something interesting. Customers who were allowed to look around without being asked any questions bought twice as much. She wrote that down, and over the years, she wrote down a lot of other things. Those notes became the book that many of you have in front of you. Today, she advises some of the largest stores in Europe. She'll speak for forty minutes, and then she'd like to do a short exercise with ten people from the audience. Please give her a warm welcome.`, [
+Man: Good afternoon, and welcome back after lunch. Our next speaker started out as a salesperson in a shoe shop. There, Yasmin Castellano noticed something interesting. Customers bought twice as much when nobody asked them any questions. She wrote that down, and over the years, she wrote down a lot of other things. Those notes became the book that many of you have in front of you. Today, she advises some of the largest stores in Europe. She'll speak for forty minutes, and then she'd like to do a short exercise with ten people from the audience. Please give her a warm welcome.`, [
     ["What is the purpose of the talk?", "To introduce a guest | To advertise a shoe shop | To explain an exercise | To thank the audience", 0, "main_idea", "-mmm", "Giới thiệu diễn giả Yasmin Castellano."],
     ["What did Ms. Castellano notice in the shop?", "Customers wanted lower prices. | Customers bought more when they were left alone. | Customers seldom came back. | Customers asked too many questions about the shoes.", 1, "detail", "n-nm", "Không bị hỏi han thì khách mua gấp đôi."],
     ["What will happen after forty minutes?", "Lunch will be served. | Some books will be signed. | The seminar will end. | Some people will join an activity.", 3, "next_action", "mmn-", "Làm bài thực hành ngắn với mười người trong khán phòng."],
   ]),
   talk("p4-159", `
-Woman: Good morning, everyone. Before we start, I have two announcements about today's program. Mr. Okonjo's train has been delayed, so he won't be here before noon. Ms. Reuter has kindly agreed to speak in his place this morning, and he'll take over her time in the afternoon. The second announcement concerns the lunch. Because of the rain, it won't be served on the terrace, but in the lobby. If you haven't picked up your name tag yet, please do so in the first break. You'll need it to get your meal. Thank you, and enjoy the day.`, [
+Woman: Good morning, everyone. Before we start, I have two announcements about today's program. Mr. Okonjo's train has been delayed, so he won't be here before noon. Ms. Reuter has kindly agreed to speak in his place this morning, and he'll take over her time in the afternoon. The second announcement is about your lunch break. Because of the rain, your meal won't be served on the terrace, but in the lobby. If you haven't picked up your name tag yet, please do so in the first break. You'll need it to get your meal. Thank you, and enjoy the day.`, [
     ["Look at the graphic. What will the first talk be about?", "Selling to schools | Packaging | Setting prices | Customer complaints", 2, "graphic", "mm-m", "Bà Reuter nói lúc 9:30 thay ông Okonjo: cách đặt giá.", 2],
     ["Why has the location of the lunch been changed?", "The weather is bad. | The terrace is being repaired. | Too many people have come. | The kitchen is closed.", 0, "detail", "-mnn", "\"Because of the rain ...\""],
     ["What do the participants need in order to get lunch?", "A meal ticket | A copy of the program | Some change | A name tag", 3, "detail", "nmn-", "\"You'll need it to get your meal.\""],

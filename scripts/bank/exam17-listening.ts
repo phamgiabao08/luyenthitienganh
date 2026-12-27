@@ -151,13 +151,13 @@ Woman: Nine's a bit low. The client expects at least ten people around the table
 Man: I could call the people on the reserve list. There are seven names on it.
 Woman: Please do. And offer them seventy dollars instead of fifty, since it's such short notice.
 Man: All right. What about the yogurt samples? They're still in the van.
-Woman: I'll put them in the refrigerator right now. They have to be cold, or the test won't be worth much.`, [
+Woman: I'll put them in the refrigerator right now. If they get warm, the test won't be worth much.`, [
     ["What will take place tomorrow?", "A job interview | A product test | A company dinner | A doctor's examination", 1, "main_idea", "n-mm", "Nhóm người dùng thử sữa chua cho khách hàng."],
     ["What will the man do?", "Buy more samples | Clean a refrigerator | Contact some people | Cancel an event", 2, "next_action", "mm-m", "Gọi những người trong danh sách dự bị."],
     ["Why does the woman mention seventy dollars?", "It is the price of a product. | It is the amount that the client paid. | It is the cost of renting a van. | It is a payment for participants.", 3, "inference", "mmm-", "Trả cao hơn vì báo gấp."],
   ]),
   talk("p3-213", `
-Man: Hello, I'm calling from Berwick Pharmaceuticals. We'd like to reward our best salespeople with a trip in October. There'll be about twenty-five of them.
+Man: Hello, I'm calling from Northgate Pharmaceuticals. We'd like to reward our best salespeople with a trip in October. There'll be about twenty-five of them.
 Woman: How nice. Have you decided where you'd like to go?
 Man: Somewhere warm, with a short flight. Last year, people spent nearly two days traveling, and they weren't happy about it.
 Woman: Then I'd recommend Malta. It's about three hours away, and October is still mild. I can get you a group rate at a hotel by the harbor.
@@ -192,10 +192,10 @@ Man: Excellent. Could you two put the groups together? I'd like to see the names
     ["What does the man ask for?", "A new cash register | A key to the storeroom | A report on sales | A list of names", 3, "next_action", "mmn-", "\"I'd like to see the names by noon.\""],
   ]),
   talk("p3-216", `
-Woman: Marek, the press release about the merger is ready. Can I send it to the newspapers this afternoon?
+Woman: Oliver, the press release about the merger is ready. Can I send it to the newspapers this afternoon?
 Man: Not yet. The legal department has to read it first. Anything that mentions figures needs their approval.
-Woman: How long does that usually take? The announcement's planned for tomorrow at nine.
-Man: Normally two days. But I know Judith in legal quite well. I'll ask her to look at it before she goes home.
+Woman: How long does that usually take? We'd like to announce it tomorrow at nine.
+Man: Normally two days. But I know one of the lawyers quite well. I'll ask her to look at it before she goes home.
 Woman: That would save my day. Is there anything else that I should change?
 Man: The text is fine. But I'd use a more recent photo of the president. In this one, he still has a beard.`, [
     ["What does the woman want to do?", "Buy a newspaper | Meet the president | Send out an announcement | Apply for a job in the legal department", 2, "main_idea", "mm-m", "Gửi thông cáo báo chí về vụ sáp nhập."],
@@ -288,7 +288,7 @@ Woman: Good morning, and welcome to the customer service center. I'm Philippa, a
     ["What will happen this afternoon?", "The listeners will take a test. | A customer will visit the center. | A system will be explained. | The training will end early.", 2, "next_action", "nm-n", "\"I'll show you how the telephone system works.\""],
   ]),
   talk("p4-165", `
-Man: Does your team do business in Spanish, German or Japanese? Then your team should speak Spanish, German or Japanese. At Fluent Office, we bring the teacher to your company. Lessons last forty-five minutes, and we plan them around your working day, even at seven in the morning. What makes us different is the content. Your salespeople learn how to make an offer, and your engineers learn how to explain a machine. Before we start, we check everybody's level, and that test is free. Groups have no more than six people. Call us this week, and you'll get the first month for the price of two weeks.`, [
+Man: Does your team do business in Spanish, German or Japanese? Then your team should speak Spanish, German or Japanese. At Office Languages, we bring the teacher to your company. Each lesson takes three quarters of an hour, and we plan them around your working day, even at seven in the morning. What makes us different is the content. Your salespeople learn how to make an offer, and your engineers learn how to explain a machine. Before we start, we check everybody's level, and that test is free. There are never more than six people in a group. Call us this week, and you'll get the first month for the price of two weeks.`, [
     ["What type of service is being advertised?", "Business travel | Language training | Staff recruitment | Machine repair", 1, "main_idea", "n-nm", "Dạy tiếng Tây Ban Nha, Đức, Nhật tại công ty."],
     ["What is special about the lessons?", "They are adapted to the participants' jobs. | They take place on weekends. | They are given over the Internet. | They are taught by salespeople and engineers.", 0, "detail", "-nnm", "Nhân viên bán hàng học cách chào giá, kỹ sư học cách giải thích máy."],
     ["What does the company offer free of charge?", "A textbook | A month of lessons | A visit to a school | A test", 3, "detail", "nmn-", "\"That test is free.\""],

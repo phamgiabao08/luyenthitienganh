@@ -77,13 +77,13 @@ Nam: Hợp lý đấy. Chị ghi lại cho tôi, tôi sẽ tự gọi cho giám 
 Nam: Chào chị. Tôi thấy trên trang web chị đang tìm người có kinh nghiệm làm kho.
 Nữ: Đúng vậy. Hiện khách hàng của chúng tôi có bốn vị trí. Đây là danh sách. Anh có yêu cầu gì không?
 Nam: Tôi không muốn làm đêm. Tôi có hai con nhỏ.
-Nữ: Tôi hiểu. Vậy còn lại các ca ngày. Anh có ô tô không?
+Nữ: Tôi hiểu. Vậy còn lại các ca ngày. Anh có đi làm bằng ô tô không?
 Nam: Không, nên phải là chỗ nào gần tuyến xe buýt.
 Nữ: Vậy có một chỗ rất hợp với anh. Họ muốn người bắt đầu từ thứ Hai.
 Nam: Tôi thấy được. Tôi có nên gửi hồ sơ cho họ không?
 Nữ: Không cần, chúng tôi làm giúp anh. Anh chỉ cần ký vào mẫu này.
 #p3-207
-Nữ: Rafael, tôi phải đổi lịch bảo trì tuần này. Đơn hàng lớn của Kessler phải xong tối thứ Tư, nên hôm đó mình không dừng dây chuyền ba được.
+Nữ: Martin, tôi phải đổi lịch bảo trì tuần này. Đơn hàng lớn của Kessler phải xong tối thứ Tư, nên hôm đó mình không dừng dây chuyền ba được.
 Nam: Khó đấy. Các kỹ thuật viên từ Ansbach chỉ ở đây đến thứ Năm.
 Nữ: Họ làm dây chuyền ba vào thứ Năm, còn dây chuyền dự kiến thứ Năm thì chuyển sang thứ Tư được không?
 Nam: Chắc được. Cả hai đều mất khoảng bốn tiếng. Nhưng phải có người báo cho ca đêm.
@@ -112,9 +112,9 @@ Cảm ơn mọi người đã đến dù báo gấp. Như vài bạn đã nghe, 
 #p4-157
 Đây là tầng năm. Như quý vị thấy, tầng này có ánh sáng từ ba phía. Người thuê trước là một công ty luật, và họ cần nhiều phòng nhỏ. Nhưng những bức tường này có thể dỡ trong vòng một tuần, nếu quý vị thích một không gian lớn. Căn bếp đằng kia mới lắp hai năm trước, và sẽ để lại. Điều phần lớn mọi người không để ý là sàn nhà. Dưới mỗi tấm sàn đều có chỗ đi dây, nên quý vị muốn đặt bàn ở đâu cũng được. Tiền thuê đã gồm sưởi nhưng chưa gồm điện. Nếu có câu hỏi về hợp đồng, chủ nhà đang ở dưới lầu và rất vui được gặp quý vị.
 #p4-158
-Chào buổi chiều, chào mừng quý vị trở lại sau bữa trưa. Diễn giả tiếp theo của chúng ta khởi nghiệp là nhân viên bán hàng ở một tiệm giày. Ở đó, Yasmin Castellano nhận ra một điều thú vị. Những khách được xem quanh mà không bị hỏi gì mua nhiều gấp đôi. Cô ghi lại, và qua nhiều năm, cô ghi thêm rất nhiều điều khác. Những ghi chép đó trở thành cuốn sách mà nhiều quý vị đang có trước mặt. Ngày nay, cô tư vấn cho vài cửa hàng lớn nhất châu Âu. Cô sẽ nói bốn mươi phút, rồi làm một bài thực hành ngắn với mười người trong khán phòng. Xin nồng nhiệt chào đón cô.
+Chào buổi chiều, chào mừng quý vị trở lại sau bữa trưa. Diễn giả tiếp theo của chúng ta khởi nghiệp là nhân viên bán hàng ở một tiệm giày. Ở đó, Yasmin Castellano nhận ra một điều thú vị. Khách mua nhiều gấp đôi khi không ai hỏi han gì họ. Cô ghi lại, và qua nhiều năm, cô ghi thêm rất nhiều điều khác. Những ghi chép đó trở thành cuốn sách mà nhiều quý vị đang có trước mặt. Ngày nay, cô tư vấn cho vài cửa hàng lớn nhất châu Âu. Cô sẽ nói bốn mươi phút, rồi làm một bài thực hành ngắn với mười người trong khán phòng. Xin nồng nhiệt chào đón cô.
 #p4-159
-Chào buổi sáng mọi người. Trước khi bắt đầu, tôi có hai thông báo về chương trình hôm nay. Tàu của ông Okonjo bị trễ, nên trước trưa ông chưa tới. Bà Reuter đã vui lòng nói thay ông sáng nay, còn ông sẽ nói vào giờ của bà buổi chiều. Thông báo thứ hai là về bữa trưa. Vì trời mưa, bữa trưa sẽ không phục vụ ở sân hiên mà ở sảnh. Nếu chưa nhận bảng tên, xin nhận vào giờ nghỉ đầu tiên. Quý vị cần bảng tên để lấy suất ăn. Cảm ơn quý vị, và chúc một ngày vui vẻ.
+Chào buổi sáng mọi người. Trước khi bắt đầu, tôi có hai thông báo về chương trình hôm nay. Tàu của ông Okonjo bị trễ, nên trước trưa ông chưa tới. Bà Reuter đã vui lòng nói thay ông sáng nay, còn ông sẽ nói vào giờ của bà buổi chiều. Thông báo thứ hai là về giờ nghỉ trưa. Vì trời mưa, bữa ăn sẽ không phục vụ ở sân hiên mà ở sảnh. Nếu chưa nhận bảng tên, xin nhận vào giờ nghỉ đầu tiên. Quý vị cần bảng tên để lấy suất ăn. Cảm ơn quý vị, và chúc một ngày vui vẻ.
 #p4-160
 Bây giờ nói về hàng trả lại. Năm ngoái, khách gửi trả khoảng mười hai nghìn chiếc áo khoác, và mỗi chiếc khiến chúng ta tốn chín đô la tiền bưu phí và xử lý. Nay chúng ta đã phân tích lý do, các bạn có thể xem trên trang chiếu này. Với những người chỉ đơn giản là đổi ý thì chúng ta không làm được gì nhiều. Nhưng hãy nhìn nhóm lớn nhất. Tôi đã so cỡ của chúng ta với ba đối thủ, và cỡ của mình nhỏ hơn. Nên từ bộ sưu tập mùa thu, chúng ta sẽ dùng cùng bảng cỡ như mọi người. Tôi cũng muốn thêm vào trang web một đoạn phim ngắn chỉ cách tự đo. Dana, cô lo việc đó nhé?
 #p6-61
