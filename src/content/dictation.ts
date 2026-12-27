@@ -29,6 +29,9 @@ const TITLES: Record<string, string> = {
   "p3-92": "Vết cà phê trên áo vest", "p3-93": "Đặt tên cho nhà hàng", "p3-94": "Mượn xe đạp thành phố", "p3-95": "Ảnh túi bị sai màu", "p3-96": "Mời giáo sư lên radio",
   "p3-97": "Quà cho hội chợ việc làm", "p3-98": "Khu vườn của trường", "p3-99": "Sofa không vừa thang máy", "p3-100": "Bài phát biểu nghỉ hưu", "p3-101": "Chèo thuyền xem hải cẩu",
   "p3-102": "Phòng thiết kế đổi tầng", "p3-103": "Gửi tiền mừng tốt nghiệp", "p3-104": "Việc buổi tối ở bảo tàng",
+  "p3-105": "Giao thiếu tám chiếc ghế", "p3-106": "Tài liệu đào tạo chờ sơ đồ", "p3-107": "Phỏng vấn quản lý nhà hàng", "p3-108": "Nhập nhầm mã đặt chỗ", "p3-109": "Máy đóng gói lãng phí bìa",
+  "p3-110": "Đổi lịch bác sĩ Ellis", "p3-111": "Giá tiệc trao giải tăng", "p3-112": "Cập nhật phần mềm tối Chủ nhật", "p3-113": "Khách thiếu chỗ đỗ xe", "p3-114": "Thuê xe đi cắm trại",
+  "p3-115": "Diễn giả đổi phòng", "p3-116": "Chọn nơi nghỉ dưỡng công ty", "p3-117": "Hóa đơn thợ điện tính nhầm",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -45,6 +48,8 @@ const TITLES: Record<string, string> = {
   "p4-66": "Vì sao bánh mì bán chậm", "p4-67": "Diễn viên kẹt thang máy", "p4-68": "Thiệp mời ghi sai thứ", "p4-69": "Hái dâu ở Sunny Acres", "p4-70": "Lời chào của cơ trưởng",
   "p4-71": "Đêm cuối liên hoan phim", "p4-72": "Khoản mua đáng ngờ", "p4-73": "Cho mượn đèn dùng thử", "p4-74": "Thực đơn trưa tám phút", "p4-75": "Món quà đáng nhớ nhất",
   "p4-76": "Giữ lại vườn táo", "p4-77": "Buổi học vẽ đầu tiên", "p4-78": "Cuộc thi bơi đổi chỗ", "p4-79": "Phân loại quần áo cũ", "p4-80": "Thử nghiệm giấy gói sô-cô-la",
+  "p4-81": "Tổng đài ngân hàng ngày lễ", "p4-82": "Tiết kiệm điện ở công ty", "p4-83": "Tham quan nhà máy nội thất", "p4-84": "Vé máy bay đi Singapore", "p4-85": "Công ty quần áo đóng cửa hàng",
+  "p4-86": "Đổi người hướng dẫn hội thảo", "p4-87": "Phần mềm xử lý biên lai", "p4-88": "Vinh danh quản lý khách sạn", "p4-89": "Đổi thứ tự giao hàng", "p4-90": "Doanh số quý một theo khu vực",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");

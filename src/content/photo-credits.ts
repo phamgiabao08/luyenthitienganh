@@ -18,4 +18,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "48": ["Hunter Desportes", "Delta B-727 (1970's)", "https://www.flickr.com/photos/hdport/3535723579"],
   "49": ["b r e n t", "23-IMG_6376", "https://www.flickr.com/photos/bmh4you/6784465667"],
   "50": ["Archie", "Bernardo's day!", "https://www.flickr.com/photos/archier/14982487182"],
+  "51": ["PADOVAFIERE", "IMG_7234", "https://www.flickr.com/photos/padovafiere/8223770863"],
+  "52": ["Scott Rubin", "P1020572.jpg", "https://www.flickr.com/photos/apreche/7172331523"],
+  "53": ["Xavier Vergés", "Practice Creativity Techniques", "https://www.flickr.com/photos/xverges/7214345898"],
+  "54": ["Linus Henning", "New York Taxi 4", "https://www.flickr.com/photos/23323418@N03/3354389294"],
+  "55": ["Rob Chandler", "Alison Mathers Shoe Shop", "https://www.flickr.com/photos/96147639@N00/375165950"],
+  "56": ["Jefferson National Expansion Memorial, NPS", "Clayton Strings", "https://www.flickr.com/photos/jeffnps/11174519874"],
 };
