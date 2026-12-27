@@ -68,7 +68,7 @@ export default async function TopicPage({ params, searchParams }: Props) {
       )}
       {lessons.map((words, i) => (!paged || i === open) && (
         <section key={i} className="mt-10">
-          <h2 className="text-xl font-bold">{lessons.length > 1 ? `Bài ${i + 1}` : "Luyện tập"}<span className="ml-2 text-base font-normal text-muted">{words.length} từ</span></h2>
+          <h2 className="text-xl font-bold">{lessons.length > 1 ? `Bài ${i + 1}` : "Luyện tập"}<span className="ml-2 text-base font-normal text-muted">{words.length} {topic.level === "collocation" ? "cụm" : "từ"}</span></h2>
           <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {MODES.filter((mode) => words.some((w) => supports(mode, w))).map((mode) => (
               <li key={mode}>

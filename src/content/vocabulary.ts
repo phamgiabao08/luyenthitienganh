@@ -9,6 +9,7 @@
  * Không đổi `slug` hoặc từ đã phát hành: tiến độ ôn tập của người học được lưu theo "slug/từ".
  * Bộ từ mở rộng nằm ở vocabulary-extra.ts, có nguồn và giấy phép riêng.
  */
+import { COLLOCATION_TOPICS } from "./vocabulary-collocations";
 import { COMMON_TOPICS } from "./vocabulary-common";
 import { details } from "./vocabulary-details";
 import { EXTRA_TOPICS } from "./vocabulary-extra";
@@ -44,6 +45,7 @@ export const EXTENDED_SUFFIX = " (mở rộng)";
 
 /** Tiền tố riêng, vì nhiều chủ đề thông dụng trùng tên với chủ đề trọng tâm. */
 const COMMON_PREFIX = "thong-dung-";
+const COLLOCATION_PREFIX = "cum-tu-";
 
 /** Chủ đề mở rộng. Mã chủ đề có tiền tố riêng để không trùng với chủ đề trọng tâm. */
 function extraTopic([slug, title, summary, lines]: (typeof EXTRA_TOPICS)[number]): Topic {
@@ -75,6 +77,31 @@ function commonTopic([slug, title, summary, lines]: (typeof COMMON_TOPICS)[numbe
     };
   });
   return { slug: `${COMMON_PREFIX}${slug}`, title, summary, level: "common", words };
+}
+
+/** Collocation: cụm từ có một chỗ hay sai (đặt trong dấu sao), nên cụm nào cũng có câu kiểu Part 5 hỏi đúng chỗ đó. */
+function collocationTopic([slug, title, summary, lines]: (typeof COLLOCATION_TOPICS)[number]): Topic {
+  const words = lines.trim().split("\n").map((line): Word => {
+    const cells = line.split(" | ");
+    const key = cells[0].match(/\*(.+)\*/)?.[1];
+    const word = cells[0].replaceAll("*", "");
+    const at = cells[2]?.toLowerCase().indexOf(word.toLowerCase()) ?? -1;
+    if (cells.length !== 5 || cells.some((c) => !c) || !key || at < 0) throw new Error(`Dòng collocation sai: ${line}`);
+    const [marked, , en, vi, wrong] = cells;
+    const from = at + marked.indexOf("*");
+    // Đầu câu thì mọi lựa chọn cùng viết hoa, để không lộ đáp án.
+    const cased = (text: string) => (from === 0 ? text[0].toUpperCase() + text.slice(1) : text);
+    return {
+      id: `${COLLOCATION_PREFIX}${slug}/${word.toLowerCase().replace(/[^a-z]+/g, "-")}`, word, pos: POS.phr, ipa: "", meaning: cells[1], definition: "",
+      examples: [{ en, vi }], collocations: [], family: [], confusedWith: [], key,
+      question: {
+        sentence: `${en.slice(0, from)}___${en.slice(from + key.length)}`,
+        options: [key, ...wrong.split(", ")].map(cased),
+        why: `Cụm hay đi cùng nhau: "${word}", nghĩa là ${cells[1]}.`,
+      },
+    };
+  });
+  return { slug: `${COLLOCATION_PREFIX}${slug}`, title, summary, level: "collocation", words };
 }
 
 export const TOPICS: Topic[] = [
@@ -521,6 +548,7 @@ festival | n | ˈfestɪvl | lễ hội | The food festival lasts all weekend. | 
   ...EXTRA_TOPICS.map(extraTopic),
   // Đặt cuối: giọng đọc câu ví dụ chọn theo thứ tự từ, nên chèn vào giữa sẽ làm lệch các từ đã có audio.
   ...COMMON_TOPICS.map(commonTopic),
+  ...COLLOCATION_TOPICS.map(collocationTopic),
 ];
 
 export const WORDS = TOPICS.flatMap((t) => t.words);

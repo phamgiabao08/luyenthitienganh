@@ -59,7 +59,7 @@ function freshWords(progress: Progress, topicSlug?: string) {
   // Ai đã nhớ phần lớn từ cơ bản từng gặp thì học chủ đề TOEIC trước.
   const basics = TOPICS.filter((t) => t.level === "basic").flatMap((t) => t.words).map((w) => statusOf(progress, w.id)).filter((s) => s !== "new");
   const knowsBasics = basics.length >= 3 && basics.filter((s) => s !== "learning").length / basics.length >= 0.7;
-  const levels: Level[] = knowsBasics ? ["toeic", "basic", "common", "extended"] : ["basic", "toeic", "common", "extended"];
+  const levels: Level[] = knowsBasics ? ["toeic", "collocation", "basic", "common", "extended"] : ["basic", "toeic", "collocation", "common", "extended"];
   const order = levels.flatMap((level) => TOPICS.filter((t) => t.level === level));
   const words = [...(TOPICS.find((t) => t.slug === topicSlug)?.words ?? []), ...order.flatMap((t) => t.words)];
   return [...new Set(words)].filter((w) => statusOf(progress, w.id) === "new");

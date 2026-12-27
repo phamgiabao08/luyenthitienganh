@@ -222,10 +222,10 @@ describe("ôn từ vựng", { timeout: 60_000 }, () => {
   it("mọi từ đều tạo được câu điền từ, định nghĩa không lộ đáp án", () => {
     for (const word of WORDS) {
       const cloze = makeCloze(word, random);
-      expect(sameWord(cloze.target, word.word), word.word).toBe(true);
+      expect(sameWord(cloze.target, word.key ?? word.word), word.word).toBe(true);
       expect(word.examples.map((e) => e.en)).toContain(cloze.before + cloze.target + cloze.after);
       expect(word.definition.toLowerCase().split(/\W+/), word.word).not.toContain(word.word);
-      expect(word.examples.length).toBeGreaterThanOrEqual(word.id.startsWith("thong-dung") ? 1 : 2);
+      expect(word.examples.length).toBeGreaterThanOrEqual(/^(thong-dung|cum-tu)/.test(word.id) ? 1 : 2);
     }
   });
   it("so câu trả lời gõ tay", () => {
@@ -301,10 +301,19 @@ describe("ôn từ vựng", { timeout: 60_000 }, () => {
     }
   });
   it("chủ đề cơ bản không có dạng Part 5, chủ đề TOEIC có đủ", () => {
-    for (const t of TOPICS) for (const w of t.words) expect(supports("part5", w), w.id).toBe(t.level === "toeic");
+    for (const t of TOPICS) for (const w of t.words) expect(supports("part5", w), w.id).toBe(t.level === "toeic" || t.level === "collocation");
     expect(TOPICS.filter((t) => t.level === "extended").flatMap((t) => t.words)).toHaveLength(1672);
     expect(TOPICS.filter((t) => t.level === "common").flatMap((t) => t.words)).toHaveLength(2918);
-    expect(WORDS).toHaveLength(5000);
+    const collocations = TOPICS.filter((t) => t.level === "collocation").flatMap((t) => t.words);
+    expect(collocations).toHaveLength(400);
+    for (const { id, word, key, examples, question } of collocations) {
+      expect(new Set(question!.options.map((o) => o.toLowerCase())).size, id).toBe(4);
+      expect(question!.sentence.replace("___", question!.options[0]), id).toBe(examples[0].en);
+      expect(`${examples[0].en.toLowerCase()} `, id).toContain(word.toLowerCase());
+      expect(word, id).toContain(key);
+      expect(id, id).toMatch(/^cum-tu-[a-z-]+\/[a-z][a-z-]*[a-z]$/);
+    }
+    expect(WORDS).toHaveLength(5400);
     expect(buildPractice("part5", TOPICS[0].words, WORDS, random)).toEqual([]);
   });
   it("từ gần giống không trùng và không có mặt trong câu", () => {

@@ -95,7 +95,8 @@ function editDistance(a: string, b: string) {
 /** Từ viết gần giống, để người học phải nghe kỹ. Bỏ những từ cũng có mặt trong câu. */
 export function similarWords(word: Word, pool: readonly Word[], count: number): Word[] {
   const sentence = word.examples[0].en.toLowerCase();
-  return pool.filter((w) => w.id !== word.id && !sentence.includes(w.word.slice(0, 4).toLowerCase()))
+  // Collocation chỉ so với collocation: từ đơn không gây nhầm được với cả cụm.
+  return pool.filter((w) => w.id !== word.id && !w.key === !word.key && !sentence.includes(w.word.slice(0, 4).toLowerCase()))
     .map((w) => ({ w, distance: editDistance(w.word, word.word) / Math.max(w.word.length, word.word.length) }))
     .sort((a, b) => a.distance - b.distance).slice(0, count).map(({ w }) => w);
 }
@@ -104,6 +105,12 @@ export type Cloze = { before: string; target: string; after: string; translation
 
 /** Tạo câu điền từ từ câu ví dụ có chứa đúng dạng gốc của từ. */
 export function makeCloze(word: Word, random: Random): Cloze {
+  // Collocation chỉ che phần hay sai, phần còn lại của cụm là gợi ý.
+  if (word.key && word.question) {
+    const [before, after] = word.question.sentence.split("___");
+    const { en, vi } = word.examples[0];
+    return { before, target: en.slice(before.length, en.length - after.length), after, translation: vi };
+  }
   const pattern = new RegExp(`(?<!\\p{L})${word.word}(?!\\p{L})`, "iu");
   for (const { en, vi } of shuffle(word.examples, random)) {
     const found = pattern.exec(en);

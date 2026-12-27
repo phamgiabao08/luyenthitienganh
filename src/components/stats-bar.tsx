@@ -13,7 +13,7 @@ const number = (n: number) => n.toLocaleString("vi-VN");
 export async function StatsBar() {
   const questions = Object.values(await publishedCounts()).reduce((sum, n) => sum + (n ?? 0), 0);
   const stats: { value: string; icon: IconName; label: string }[] = [
-    { value: number(WORDS.length), icon: "cards", label: "từ vựng có phát âm Mỹ và Anh" },
+    { value: number(WORDS.length), icon: "cards", label: "từ và cụm từ có phát âm Mỹ và Anh" },
     { value: number(questions), icon: "choose", label: "câu và đề luyện, có lời giải hoặc bài mẫu" },
     { value: number(LESSONS.length), icon: "book", label: "bài ngữ pháp bằng tiếng Việt" },
   ];

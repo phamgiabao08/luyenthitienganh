@@ -4,20 +4,22 @@ import type { WordQuestion } from "./vocabulary-questions";
 
 export type Word = {
   id: string; word: string; pos: string; ipa: string; meaning: string;
-  /** Định nghĩa ngắn bằng tiếng Anh. Trống ở bộ thông dụng. */
+  /** Định nghĩa ngắn bằng tiếng Anh. Trống ở bộ thông dụng và collocation. */
   definition: string;
-  /** Hai câu ví dụ trở lên; bộ thông dụng chỉ có một. */
+  /** Hai câu ví dụ trở lên; bộ thông dụng và collocation chỉ có một. */
   examples: { en: string; vi: string }[];
   /** Cụm từ hay đi cùng. */
   collocations: string[];
   /** Họ từ, phục vụ câu hỏi từ loại ở Part 5. Bộ mở rộng chưa có. */
   family: string[];
   confusedWith: string[];
-  /** Câu kiểu Part 5; đáp án đúng đứng đầu. Chỉ có ở chủ đề TOEIC trọng tâm. */
+  /** Collocation: phần hay sai trong cụm, bài điền từ chỉ che phần này. */
+  key?: string;
+  /** Câu kiểu Part 5; đáp án đúng đứng đầu. Có ở chủ đề TOEIC trọng tâm và collocation. */
   question?: WordQuestion;
 };
-/** basic: cho người mới; toeic: trọng tâm, có đủ tám dạng bài; common: từ thông dụng; extended: mở rộng. Hai bộ sau chưa có câu kiểu Part 5. */
-export type Level = "basic" | "toeic" | "common" | "extended";
+/** basic: cho người mới; toeic: trọng tâm, có đủ tám dạng bài; collocation: cụm từ hay đi cùng; common: từ thông dụng; extended: mở rộng. Hai bộ cuối chưa có câu kiểu Part 5. */
+export type Level = "basic" | "toeic" | "collocation" | "common" | "extended";
 export type TopicInfo = { slug: string; title: string; summary: string; level: Level };
 export type Topic = TopicInfo & { words: Word[] };
 
