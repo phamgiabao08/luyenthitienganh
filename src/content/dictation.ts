@@ -38,6 +38,9 @@ const TITLES: Record<string, string> = {
   "p3-131": "Đèn tầng ba bị hỏng", "p3-132": "Con số trong bài báo", "p3-133": "Đăng ký phòng tập", "p3-134": "Chọn người cho nhà kho", "p3-135": "Xe đến trung tâm triển lãm",
   "p3-136": "Giao gạch sai kích thước", "p3-137": "Khách bỏ giỏ hàng", "p3-138": "Đổi cổng ra máy bay", "p3-139": "Thuê lều cho ngày hội", "p3-140": "Sửa máy in",
   "p3-141": "Tặng vợ khóa làm bánh", "p3-142": "Đổi thứ tự tham quan nhà máy", "p3-143": "Căn hộ gần trường đại học",
+  "p3-144": "Chỗ để xe ngày đầu đi làm", "p3-145": "Bản dịch sách hướng dẫn", "p3-146": "Hết hạn dùng thử máy cà phê", "p3-147": "Chiếc bánh giao nhầm chỗ", "p3-148": "Chụp ảnh trong nhà kính",
+  "p3-149": "Gửi xà phòng đi Canada", "p3-150": "Chọn biểu tượng công ty", "p3-151": "Hóa đơn tiền điện tăng", "p3-152": "Căn bếp mới xong trễ", "p3-153": "Chuyến tàu đi Brighton",
+  "p3-154": "Chọn cỡ quảng cáo", "p3-155": "Hai phòng đổi tầng", "p3-156": "Thiếu mười hộp bút",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -60,6 +63,8 @@ const TITLES: Record<string, string> = {
   "p4-96": "Tin về văn phòng mới", "p4-97": "Gửi hóa đơn qua mạng", "p4-98": "Quỹ học bổng chín năm", "p4-99": "Xếp phòng ở khách sạn", "p4-100": "Khách tìm đến trang web",
   "p4-101": "Đổi lịch thu gom rác", "p4-102": "Khách sạn thành xưởng học", "p4-103": "Phòng đồ thất lạc", "p4-104": "Người liên hệ cho khách ở Turin", "p4-105": "Xe có chỗ bị gỉ",
   "p4-106": "Thử chuông và diễn tập", "p4-107": "Lưu giữ hồ sơ giấy", "p4-108": "Triển lãm ảnh công trường", "p4-109": "Quy định từng tầng thư viện", "p4-110": "Vì sao khách bỏ đi",
+  "p4-111": "Bữa tối trên tàu Silver Star", "p4-112": "Bốn bậc lên sân khấu", "p4-113": "Tập lắng nghe khách", "p4-114": "Dự báo mưa đêm", "p4-115": "Ứng dụng cần chữ to hơn",
+  "p4-116": "Loa ghi lại cuộc họp", "p4-117": "Thăm nhà máy sô-cô-la", "p4-118": "Hai công ty sáp nhập", "p4-119": "Dọn sạch bờ biển", "p4-120": "Đặt vé nhà hát cho nhóm",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");

@@ -36,4 +36,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "66": ["Aleksi Pihkanen", "Riga market", "https://www.flickr.com/photos/aleksipihkanen/4703962956"],
   "67": ["Jakob Montrasio", "HDR 01 - My Desktop. Gotta clean it sometime...", "https://www.flickr.com/photos/yakobusan/141738938"],
   "68": ["Doug Wertman", "Azalea Festival - Series 5 005", "https://www.flickr.com/photos/nanoprobe67/7054476313"],
+  "69": ["Barbara L. Hanson", "Rain & Steam, Sixth Avenue", "https://www.flickr.com/photos/baha1210/3656817383"],
+  "70": ["HarvardEthics", "10.11.12", "https://www.flickr.com/photos/harvardethics/8205745547/"],
+  "71": ["Jeff Dlouhy", "Our Resident World of Warcraft Player", "https://www.flickr.com/photos/jdlouhy/238943489"],
+  "72": ["Chun-Hung Eric Cheng", "Fortunes Coffee Roastery", "https://www.flickr.com/photos/focusc/4258319067"],
+  "73": ["DaiLuo", "China Fast Train approx. 315kph", "https://www.flickr.com/photos/dailuo/7676260538"],
+  "74": ["David Berry", "Laurie Lewis", "https://www.flickr.com/photos/dberry/8544925973"],
 };
