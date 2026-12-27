@@ -24,4 +24,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "54": ["Linus Henning", "New York Taxi 4", "https://www.flickr.com/photos/23323418@N03/3354389294"],
   "55": ["Rob Chandler", "Alison Mathers Shoe Shop", "https://www.flickr.com/photos/96147639@N00/375165950"],
   "56": ["Jefferson National Expansion Memorial, NPS", "Clayton Strings", "https://www.flickr.com/photos/jeffnps/11174519874"],
+  "57": ["Eva Blue", "spice corps montreal 2", "https://www.flickr.com/photos/evablue/5738800135"],
+  "58": ["Matthew McCullough", "2013-07-30 _MG_2544 _MG_25442544-16254.jpg", "https://www.flickr.com/photos/matthewandmadelaine/13134322474/in/album-72157642312601234/"],
+  "59": ["Kathy", "Sony Shooter", "https://www.flickr.com/photos/rittysdigiez/3300269400"],
+  "60": ["Design Build Love", "IMG_2003", "https://www.flickr.com/photos/59265321@N03/5701698231"],
+  "61": ["Joe Goldberg", "DSC_0635", "https://www.flickr.com/photos/goldberg/8307826004/"],
+  "62": ["KARL-SEBASTIAN SCHULTE", "Tea for one", "https://www.flickr.com/photos/karlsebastianschulte/15833536048"],
 };

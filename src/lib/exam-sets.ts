@@ -2,7 +2,7 @@ import { BLUEPRINT, type ExamKind } from "./exam";
 import type { PartId } from "./taxonomy";
 
 /** Số đề có câu cố định. Tăng lên khi ngân hàng có thêm trọn một đề; lib.test.ts kiểm tra từng đề đủ 200 câu. */
-export const EXAM_COUNT = 9;
+export const EXAM_COUNT = 10;
 export const EXAM_NUMBERS = Array.from({ length: EXAM_COUNT }, (_, i) => i + 1);
 
 /** Mỗi đề lấy một dãy mã liền nhau trong ngân hàng: số câu lẻ, hoặc số bài với phần có bài dùng chung. */
