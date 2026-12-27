@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ExamCards } from "@/components/exam-cards";
 import { FeatureHighlights } from "@/components/feature-highlights";
-import { HeroPreview } from "@/components/hero-preview";
+import { HeroMindmap } from "@/components/hero-mindmap";
 import { Photo } from "@/components/photo";
 import { Roadmap } from "@/components/roadmap";
 import { SKILL, SKILL_NAMES, SkillIcon } from "@/components/skill";
@@ -11,7 +11,6 @@ export default function Home() {
   return (
     <>
       <section className="relative mb-5 overflow-hidden rounded-3xl bg-hero text-white">
-        <HeroPreview className="absolute inset-y-0 right-10 hidden w-[38%] lg:flex" />
         <div className="relative px-6 py-9 sm:px-10 sm:py-14 lg:w-[56%]">
           <p className="mb-3 inline-block rounded-md bg-accent px-2.5 py-1 text-sm font-bold text-navy">Miễn phí</p>
           <h1 className="text-white text-3xl leading-tight font-bold text-balance sm:text-5xl sm:leading-tight">Luyện TOEIC đủ Nghe, Nói, Đọc, Viết</h1>
@@ -23,6 +22,7 @@ export default function Home() {
             <Link href="/on-tu" className="inline-flex min-h-12 items-center rounded-lg border border-white/50 px-5 font-semibold hover:bg-white/10">Học 10 từ đầu tiên</Link>
           </div>
         </div>
+        <HeroMindmap className="mx-auto h-72 w-full max-w-lg px-4 pb-8 sm:h-80 lg:absolute lg:inset-y-0 lg:right-6 lg:h-full lg:w-[41%] lg:px-0 lg:py-12" />
       </section>
       <StatsBar />
       <section className="py-14">
