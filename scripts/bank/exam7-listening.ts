@@ -193,7 +193,7 @@ Woman: What a nice idea. I'd better start tasting, then.`, [
     ["What will happen in October?", "A cake will be sold for charity. | A new contest will begin. | A hospital will open. | A cookbook will be published.", 0, "detail", "-nmn", "Bánh theo công thức thắng cuộc được bán, một phần tiền tặng bệnh viện nhi."],
   ]),
   talk("p3-86", `
-Man: OK, let's go over the moving day one more time. The truck comes at seven.
+Man: OK, let's go over the moving day one more time. The moving company gets here at seven.
 Woman: I've labeled all the boxes in our department. Blue is for the second floor, and yellow is for the third.
 Woman 2: What about the plants? They won't survive in the truck.
 Man: Good point. Could anybody take them by car?
@@ -291,7 +291,7 @@ Woman: I'd like to welcome our summer interns. There are eleven of you, and we h
     ["What will the interns tell the speaker at the end of the week?", "How they liked the food | Which department they prefer | When they can start | What they would like to change", 1, "next_action", "m-nn", "\"You'll tell me which department you'd like to join.\""],
   ]),
   talk("p4-65", `
-Man: Our next story is about a very patient dog. Every evening for the past three years, Milo has walked alone to Fernley Station to meet the five forty train. His owner, Greta Holm, works in the city. But last month, Ms. Holm changed jobs, and now she works from home. Milo still goes. "I've tried to explain it to him," she told us. So now they walk to the station together, wait for the train, and go home again. The conductor waves to them both. If you'd like to see a picture of Milo, visit our Web site.`, [
+Man: Our next story is about a very patient dog. Every evening for the past three years, a dog called Milo has walked alone to Fernley Station to meet the five forty train. His owner, Greta Holm, works in the city. But last month, Ms. Holm changed jobs, and now she works from home. Milo still goes. "I've tried to explain it to him," she told us. So now they walk to the station together, wait for the train, and go home again. Every time, the driver smiles and says hello. If you'd like to see a picture of Milo, visit our Web site.`, [
     ["What is the report mainly about?", "A lost pet | A new train service to the city | An animal's unusual habit | A job in the city", 2, "main_idea", "nm-m", "Chú chó tối nào cũng ra ga đón chuyến tàu 5:40."],
     ["What changed last month?", "Ms. Holm stopped taking the train. | The train began to arrive earlier. | Milo became too old to walk. | The conductor retired.", 0, "detail", "-nnm", "Cô đổi việc và giờ làm ở nhà."],
     ["What can people find on the Web site?", "A train schedule | An interview | A map of the station | A photograph", 3, "detail", "mnm-", "\"If you'd like to see a picture of Milo, visit our Web site.\""],

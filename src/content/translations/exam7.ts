@@ -56,7 +56,7 @@ Nữ: Cũng phải. Có đúng là công thức thắng cuộc sẽ được bá
 Nam: Đúng vậy, suốt tháng Mười, và một phần tiền sẽ tặng bệnh viện nhi.
 Nữ: Ý tưởng hay quá. Vậy tôi phải bắt đầu nếm thôi.
 #p3-86
-Nam: Rồi, mình rà lại ngày chuyển văn phòng lần nữa nhé. Bảy giờ xe tải đến.
+Nam: Rồi, mình rà lại ngày chuyển văn phòng lần nữa nhé. Bảy giờ công ty chuyển đồ đến.
 Nữ: Tôi đã dán nhãn hết các thùng của phòng mình. Xanh là tầng hai, vàng là tầng ba.
 Nữ 2: Còn mấy chậu cây thì sao? Để trên xe tải chúng không sống nổi đâu.
 Nam: Đúng đấy. Có ai chở bằng xe riêng được không?
@@ -112,7 +112,7 @@ Cửa sổ nhà bạn có rung mỗi khi xe tải chạy qua? Phòng khách có 
 #p4-64
 Tôi xin chào mừng các thực tập sinh mùa hè. Các bạn có mười một người, mà chúng tôi nhận được hơn sáu trăm đơn, nên các bạn hãy tự hào. Tuần đầu tiên, các bạn sẽ không làm việc gì cả. Mỗi ngày các bạn chỉ đi theo một người khác nhau, từ nhà bếp đến phòng giám đốc. Đúng, cả nhà bếp. Nếu không biết món súp được nấu thế nào thì bạn chưa hiểu công ty này. Cuối tuần, các bạn sẽ cho tôi biết muốn vào phòng nào. Tôi không hứa ai cũng được nguyện vọng đầu, nhưng tôi sẽ cố.
 #p4-65
-Câu chuyện tiếp theo là về một chú chó rất kiên nhẫn. Suốt ba năm qua, tối nào Milo cũng tự đi bộ đến ga Fernley để đón chuyến tàu năm giờ bốn mươi. Chủ của nó, Greta Holm, làm việc trong thành phố. Nhưng tháng trước cô Holm đổi việc, và nay cô làm ở nhà. Milo vẫn đi. "Tôi đã thử giải thích cho nó," cô kể với chúng tôi. Vậy là giờ họ cùng đi bộ ra ga, chờ tàu, rồi về nhà. Người soát vé vẫy tay chào cả hai. Nếu bạn muốn xem ảnh Milo, hãy vào trang web của chúng tôi.
+Câu chuyện tiếp theo là về một chú chó rất kiên nhẫn. Suốt ba năm qua, tối nào chú chó tên Milo cũng tự đi bộ đến ga Fernley để đón chuyến tàu năm giờ bốn mươi. Chủ của nó, Greta Holm, làm việc trong thành phố. Nhưng tháng trước cô Holm đổi việc, và nay cô làm ở nhà. Milo vẫn đi. "Tôi đã thử giải thích cho nó," cô kể với chúng tôi. Vậy là giờ họ cùng đi bộ ra ga, chờ tàu, rồi về nhà. Lần nào người lái tàu cũng mỉm cười chào. Nếu bạn muốn xem ảnh Milo, hãy vào trang web của chúng tôi.
 #p4-66
 Mình xem số liệu của món bánh mì kẹp mới nhé. Tuần đầu, mình bán chín trăm cái. Tuần thứ hai, hai nghìn. Tuần thứ ba, hơn ba trăm một chút. Vậy chuyện gì đã xảy ra? Mọi người đột nhiên hết thích phô mai à? Tôi không nghĩ vậy. Thứ Hai của tuần thứ ba, siêu thị bên cạnh bắt đầu phát miễn phí mẫu thử của họ. Mình không cạnh tranh được với đồ miễn phí. Nhưng bánh của mình làm tươi mỗi sáng, còn của họ lấy từ tủ đông ra. Mình cần nói cho mọi người biết điều đó. Diego có vài ý tưởng cho một tấm áp phích.
 #p4-67
