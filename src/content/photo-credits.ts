@@ -30,4 +30,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "60": ["Design Build Love", "IMG_2003", "https://www.flickr.com/photos/59265321@N03/5701698231"],
   "61": ["Joe Goldberg", "DSC_0635", "https://www.flickr.com/photos/goldberg/8307826004/"],
   "62": ["KARL-SEBASTIAN SCHULTE", "Tea for one", "https://www.flickr.com/photos/karlsebastianschulte/15833536048"],
+  "63": ["Andy / Andrew Fogg", "Christina", "https://www.flickr.com/photos/ndrwfgg/4394325489"],
+  "64": ["Travis Isaacs", "Chris's Garage", "https://www.flickr.com/photos/tbisaacs/2641052226"],
+  "65": ["SQY en transition", "atelier 25 mars Regain Nature", "https://www.flickr.com/photos/64152765@N04/6892062016"],
+  "66": ["Aleksi Pihkanen", "Riga market", "https://www.flickr.com/photos/aleksipihkanen/4703962956"],
+  "67": ["Jakob Montrasio", "HDR 01 - My Desktop. Gotta clean it sometime...", "https://www.flickr.com/photos/yakobusan/141738938"],
+  "68": ["Doug Wertman", "Azalea Festival - Series 5 005", "https://www.flickr.com/photos/nanoprobe67/7054476313"],
 };
