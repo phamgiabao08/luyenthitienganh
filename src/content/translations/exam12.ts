@@ -4,7 +4,7 @@ export const EXAM_12 = `
 Nữ: Chào anh. Hôm nay tôi bắt đầu làm ở đây, và tôi không biết để xe ở đâu.
 Nam: Chào mừng chị! Chị tên gì ạ?
 Nữ: Renata Kowalski. Tôi vào phòng thiết kế.
-Nam: Để tôi xem. Vâng, chị có trong danh sách. Tháng đầu, nhân viên mới dùng bãi xe phía sau tòa nhà.
+Nam: Để tôi xem. Vâng, chị có trong danh sách. Tháng đầu, nhân viên mới đỗ xe phía sau tòa nhà.
 Nữ: Tôi có cần giấy phép không?
 Nam: Có. Đây là giấy tạm. Chị đặt sau kính trước để bảo vệ đọc được ngày.
 Nữ: Cảm ơn anh. Từ đó tôi vào bằng lối nào?
@@ -79,7 +79,7 @@ Nam: Xin chào, tôi phải có mặt ở Brighton trước giữa trưa. Tôi n
 Nữ: Đây là bảng giờ tàu. Anh có cuộc họp ở đó ạ?
 Nam: Vâng, lúc mười hai giờ mười lăm, gần nhà ga.
 Nữ: Chuyến tám giờ bốn mươi vừa chạy, nên anh có hai lựa chọn. Nhưng tôi e chuyến sớm hơn đã kín chỗ. Hôm nay có trận bóng đá.
-Nam: Vậy tôi phải đi chuyến còn lại. Tôi có phải đổi tàu không?
+Nam: Vậy tôi phải đi chuyến còn lại. Tôi có phải xuống rồi đi tàu khác không?
 Nữ: Không, tàu đi thẳng. Hai mươi hai đô la ạ.
 Nam: Cho tôi xin luôn hóa đơn nhé?
 #p3-154
@@ -103,7 +103,7 @@ Nam: Miguel, ở Copytech.
 Nữ: Chào Dev. Tôi đang kiểm hàng từ cửa hàng văn phòng phẩm. Thiếu gì đó.
 Nam: Phong bì à? Họ bảo phong bì đến sau.
 Nữ: Không, phong bì có rồi. Mình đặt mười hai hộp bút mà chỉ có hai.
-Nam: Để tôi xem đơn hàng. Ôi trời. Lỗi của tôi. Tôi gõ số hai thay vì mười hai.
+Nam: Để tôi xem đơn hàng. Ôi trời. Lỗi của tôi. Chắc tôi đã ghi hai thay vì mười hai.
 Nữ: Không sao. Hai hộp đủ dùng đến cuối tháng.
 Nam: Hôm nay tôi đặt phần còn lại. Mình cần gì nữa không?
 Nữ: Cho thêm ít bìa hồ sơ. Loại màu đỏ được chuộng nhất.
@@ -116,9 +116,9 @@ Cảm ơn mọi người đã đến ngày thứ hai của khóa đào tạo bá
 #p4-114
 Và bây giờ là thời tiết. Sau một tuần khô ráo, tối nay mưa sẽ từ phía tây kéo vào, và trong đêm có lúc mưa to. Nếu sáng mai lái xe đi làm, xin tính thêm thời gian, vì vài con đường nhỏ gần sông có thể bị ngập. Mưa sẽ tạnh trước trưa, và buổi chiều nhiều mây nhưng dễ chịu. Cuối tuần có vẻ tốt hơn nhiều, cả hai ngày đều nắng. Vậy nên nếu bạn định đi hội hoa ở Ashby, hãy chọn thứ Bảy hoặc Chủ nhật, và để ô ở nhà. Lát nữa là tin thể thao với Ken Abara.
 #p4-115
-Chào mọi người. Tôi sẽ nói ngắn thôi, vì biết các bạn phải kịp chuyến tàu. Tháng trước, bản thử của ứng dụng mới được gửi cho năm trăm khách hàng. Bốn trăm mười người trong số họ vẫn dùng mỗi ngày, nhiều hơn hẳn mức chúng ta mong. Có một lời phàn nàn chúng ta nghe đi nghe lại. Mọi người không phóng to chữ được. Nhiều khách của chúng ta trên sáu mươi tuổi, nên đó phải là việc đầu tiên. Nhóm của Sunita sẽ làm xong trước ngày mười lăm. Sau đó chúng ta gửi bản mới cho chính những người đó và hỏi họ nghĩ gì.
+Chào mọi người. Tôi sẽ nói ngắn thôi, vì biết các bạn phải kịp chuyến tàu. Tháng trước, bản thử của ứng dụng mới được gửi cho năm trăm khách hàng. Bốn trăm mười người trong số họ vẫn dùng mỗi ngày, nhiều hơn hẳn mức chúng ta mong. Có một lời phàn nàn chúng ta nghe đi nghe lại. Mọi người không phóng to chữ được. Nhiều khách của chúng ta trên sáu mươi tuổi, nên đó phải là việc đầu tiên. Sunita và nhóm sẽ làm xong trước ngày mười lăm. Sau đó chúng ta gửi bản mới cho chính những người đó và hỏi họ nghĩ gì.
 #p4-116
-Nhóm của bạn trải khắp ba thành phố, hay thậm chí ba nước? Vậy thì bạn biết vấn đề rồi. Ai cũng nói cùng lúc, lúc nào cũng có người tắt micro, và chẳng ai nhớ đã quyết định gì. Clearroom là chiếc loa nhỏ đặt giữa bàn. Nó nhận ra từng giọng nói, và ghi lại ai nói gì. Mười phút sau cuộc họp, mọi người nhận được bản tóm tắt ngắn kèm danh sách việc cần làm. Hơn hai nghìn công ty đang dùng. Hãy thử Clearroom sáu mươi ngày. Nếu cuộc họp của bạn không ngắn lại, cứ gửi trả, chúng tôi trả cả tiền bưu phí.
+Nhóm của bạn trải khắp ba thành phố, hay thậm chí ba nước? Vậy thì bạn biết vấn đề rồi. Ai cũng nói cùng lúc, lúc nào cũng có người tắt micro, và chẳng ai nhớ đã quyết định gì. Clearroom là chiếc loa nhỏ đặt giữa bàn. Nó nhận ra từng giọng nói, và ghi lại ai nói gì. Mười phút sau cuộc họp, mọi người nhận được bản tóm tắt ngắn kèm danh sách việc cần làm. Hơn hai nghìn công ty đang dùng. Hãy thử chiếc loa của chúng tôi trong sáu mươi ngày. Nếu cuộc họp của bạn không ngắn lại, cứ gửi trả, chúng tôi trả cả tiền bưu phí.
 #p4-117
 Chào mừng quý khách đến nhà máy sô-cô-la Garrity. Trước khi vào, xin mặc áo choàng trắng này và che tóc lại. Quý khách được chụp ảnh mọi nơi, trừ phòng cuối cùng, nơi chúng tôi đang thử một sản phẩm mới. Chuyến tham quan dài khoảng một tiếng. Giữa chừng, chúng ta sẽ dừng lại, và quý khách sẽ tự nhồi nhân một viên sô-cô-la. Xin ghi tên lên cốc giấy, vì cái nào trông cũng giống nhau, và tuần trước đã có một cuộc cãi nhau. Tôi cũng xin nói rằng mọi thứ ở đây đều có thể chứa các loại hạt. Nếu điều đó gây khó cho quý khách, xin báo tôi ngay, tôi sẽ đưa găng tay.
 #p4-118
@@ -126,7 +126,7 @@ Chào các đồng nghiệp. Chắc các bạn đã nghe rằng chúng ta sẽ s
 #p4-119
 Chào buổi sáng các tình nguyện viên, và cảm ơn các bạn đã giúp dọn sạch bờ biển. Có bốn khu, mỗi nhóm nhận một khu. Các bạn có thể xem trên bản đồ. Tôi phải thay đổi một chỗ. Đêm qua có vụ sạt lở nhỏ gần ngọn hải đăng, nên khu đó đóng cửa. Nhóm định đến đó sẽ nhập với nhóm ở bến cảng, vì chỗ ấy lúc nào cũng nhiều nhựa nhất. Xin đeo găng tay, và đừng nhặt thứ gì bằng kim loại. Hãy để nguyên chỗ đó và gọi cho tôi. Giữa trưa chúng ta gặp lại ở đây để ăn súp.
 #p4-120
-Cảm ơn ông Osei đã gọi lại. Tôi là Helena ở nhà hát Grant Park. Ông hỏi vé cho nhóm hai mươi người vào tối ngày sáu. Tôi có tin vui và tin buồn. Tin buồn là ban công mà ông muốn đã bán hết. Tin vui là vẫn còn hai mươi ghế liền nhau ở bên hông. Giá cũng rẻ hơn một chút. Với ưu đãi cho nhóm, ông được giảm mười phần trăm so với giá trên trang web. Tôi có thể giữ chỗ cho ông đến năm giờ thứ Năm. Sau đó vé sẽ được bán lại.
+Cảm ơn ông Osei đã gọi lại. Tôi là Helena ở nhà hát Grant Park. Ông hỏi vé cho nhóm hai mươi người vào tối ngày sáu tháng Năm. Tôi có tin vui và tin buồn. Tin buồn là ban công mà ông muốn đã bán hết. Tin vui là vẫn còn hai mươi ghế liền nhau ở bên hông. Giá cũng rẻ hơn một chút. Với ưu đãi cho nhóm, ông được giảm mười phần trăm so với giá trên trang web. Tôi có thể giữ chỗ cho ông đến năm giờ thứ Năm. Sau đó vé sẽ được bán lại.
 #p6-45
 Gửi: Toàn thể khách thuê, tòa nhà Harborview
 Từ: Lena Fischer, Ban quản lý tòa nhà

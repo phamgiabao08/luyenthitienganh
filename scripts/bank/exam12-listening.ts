@@ -113,7 +113,7 @@ export const exam12Listening = [
 Woman: Good morning. I start work here today, and I'm not sure where I can leave my car.
 Man: Welcome! What's your name?
 Woman: Renata Kowalski. I'm joining the design department.
-Man: Let me see. Yes, you're on my list. New employees use the lot behind the building for the first month.
+Man: Let me see. Yes, you're on my list. New employees park behind the building for the first month.
 Woman: Do I need a permit?
 Man: You do. Here's a temporary one. Put it behind your front window, so that the guard can read the date.
 Woman: Thanks. And how do I get in from there?
@@ -224,7 +224,7 @@ Man: Hello, I need to be in Brighton by noon. Which train should I take?
 Woman: Here's the timetable. Do you have a meeting there?
 Man: Yes, at a quarter past twelve, close to the station.
 Woman: The eight-forty has just left, so you have two choices. But the earlier one is full, I'm afraid. There's a football match today.
-Man: So I'll have to take the other one. Do I need to change trains?
+Man: So I'll have to take the other one. Do I have to get off and take another train?
 Woman: No, it goes straight there. That's twenty-two dollars, please.
 Man: Could I have a receipt as well?`, [
     ["Why is the man traveling to Brighton?", "To watch a football match | To visit a friend | To look for a job | To attend a meeting", 3, "detail", "mnn-", "\"Do you have a meeting there?\" - \"Yes.\""],
@@ -260,7 +260,7 @@ Man: Miguel, from Copytech.`, [
 Woman: Hi, Dev. I'm checking the delivery from the office supply store. Something's missing.
 Man: Is it the envelopes? They told me that those would come later.
 Woman: No, the envelopes are here. We ordered twelve boxes of pens, and there are only two.
-Man: Let me look at the order. Oh dear. That was me. I typed a two instead of a twelve.
+Man: Let me look at the order. Oh dear. That was me. I must have written two instead of twelve.
 Woman: Never mind. Two boxes will last until the end of the month.
 Man: I'll order the rest today. Do we need anything else?
 Woman: Some more folders, please. The red ones are the most popular.`, [
@@ -295,13 +295,13 @@ Woman: And now for the weather. After a dry week, rain will move in from the wes
     ["What does the speaker recommend for the weekend?", "Buying an umbrella | Watching sports | Staying at home | Visiting an event", 3, "next_action", "mmn-", "Đến hội hoa ở Ashby vào thứ Bảy hoặc Chủ nhật."],
   ]),
   talk("p4-115", `
-Man: Hello, everyone. I'll keep this short, because I know that you have a train to catch. The test version of our new app went out to five hundred customers last month. Four hundred and ten of them are still using it every day, and that's far more than we'd hoped for. There's one complaint that we've heard again and again. People can't make the letters bigger. Many of our customers are over sixty, so that has to be our first job. Sunita's team will have it ready by the fifteenth. Then we'll send the new version to the same people, and ask them what they think.`, [
+Man: Hello, everyone. I'll keep this short, because I know that you have a train to catch. The test version of our new app went out to five hundred customers last month. Four hundred and ten of them are still using it every day, and that's far more than we'd hoped for. There's one complaint that we've heard again and again. People can't make the letters bigger. Many of our customers are over sixty, so that has to be our first job. Sunita and her team will finish it by the fifteenth. Then we'll send the new version to the same people, and ask them what they think.`, [
     ["What is the speaker pleased about?", "The low cost of an app | The number of users | The age of the customers | The speed of a team", 1, "detail", "n-mm", "410 trên 500 người vẫn dùng mỗi ngày."],
     ["What do customers complain about?", "The size of the text | The price | The colors | The number of messages", 0, "detail", "-nnn", "\"People can't make the letters bigger.\""],
     ["What will happen after the fifteenth?", "The app will be sold in shops. | Sunita will join another team. | Customers will be asked for their opinion. | The speaker will take a train.", 2, "next_action", "nm-m", "Gửi bản mới cho chính những người đó và hỏi ý kiến."],
   ]),
   talk("p4-116", `
-Woman: Is your team spread over three cities, or even three countries? Then you know the problem. Everybody talks at once, someone's microphone is always off, and nobody remembers what was decided. Clearroom is a small speaker that you put in the middle of the table. It recognizes each voice, and it writes down who said what. Ten minutes after your meeting, everyone gets a short summary with a list of tasks. More than two thousand companies are already using it. Try Clearroom for sixty days. If your meetings don't get shorter, send it back, and we'll even pay for the postage.`, [
+Woman: Is your team spread over three cities, or even three countries? Then you know the problem. Everybody talks at once, someone's microphone is always off, and nobody remembers what was decided. Clearroom is a small speaker that you put in the middle of the table. It recognizes each voice, and it writes down who said what. Ten minutes after your meeting, everyone gets a short summary with a list of tasks. More than two thousand companies are already using it. Try our speaker for sixty days. If your meetings don't get shorter, send it back, and we'll even pay for the postage.`, [
     ["What is being advertised?", "A meeting room | A language course for teams | A travel service | An electronic device", 3, "main_idea", "mnm-", "Chiếc loa nhỏ ghi lại ai nói gì trong cuộc họp."],
     ["What do people receive after a meeting?", "A recording | A photograph | A written summary | A bill", 2, "detail", "mn-n", "\"Everyone gets a short summary with a list of tasks.\""],
     ["What does the speaker promise?", "Free return of the product | A discount for large companies | A shorter delivery time | A visit from a technician", 0, "detail", "-nmn", "\"Send it back, and we'll even pay for the postage.\""],
@@ -325,7 +325,7 @@ Man: Good morning, volunteers, and thank you for helping us clean up the coast. 
     ["What should listeners do if they find metal?", "Put it in a bag | Bring it to the harbor | Contact the speaker | Cover it with sand", 2, "next_action", "mm-n", "\"Leave it where it is, and call me.\""],
   ], "Coast Cleanup\nSection A, Dunes: Group 1\nSection B, Harbor: Group 2\nSection C, Lighthouse: Group 3\nSection D, Campsite: Group 4"),
   talk("p4-120", `
-Woman: Thanks for calling back, Mr. Osei. This is Helena at Grant Park Theater. You asked about tickets for a group of twenty on the evening of the sixth. I have good news and bad news. The bad news is that the balcony, which you wanted, is already sold out. The good news is that there are still twenty seats together at the side. They cost a little less, too. With the group discount, that would be ten percent off the price on our Web site. I can hold them for you until Thursday at five. After that, they'll go back on sale.`, [
+Woman: Thanks for calling back, Mr. Osei. This is Helena at Grant Park Theater. You asked about tickets for a group of twenty on the evening of the sixth of May. I have good news and bad news. The bad news is that the balcony, which you wanted, is already sold out. The good news is that there are still twenty seats together at the side. They cost a little less, too. With the group discount, that would be ten percent off the price on our Web site. I can hold them for you until Thursday at five. After that, they'll go back on sale.`, [
     ["What is the speaker calling about?", "A job at a theater | Seats for a performance | A lost ticket | A change in a program", 1, "main_idea", "m-nn", "Vé cho nhóm hai mươi người tối ngày sáu."],
     ["Look at the graphic. What is the price of each seat before the discount?", "$60 | $45 | $40 | $25", 2, "graphic", "nm-n", "Ghế bên hông: 40 đô la.", 2],
     ["What must Mr. Osei do by Thursday?", "Return some tickets | Choose a play | Send a list of names | Confirm his booking", 3, "next_action", "nnn-", "Vé được giữ đến năm giờ thứ Năm rồi bán lại."],
