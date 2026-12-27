@@ -116,7 +116,7 @@ Man: About twenty-eight thousand dollars. But the dealer says that we could also
 Woman: That sounds reasonable. How long would we have to keep it?
 Man: At least two years. After that, we could buy it at a reduced price.
 Woman: I like that idea. Who knows how much space we'll need in two years? Ask them to send us the contract. And what do we do until then?
-Man: They'd lend us one from tomorrow on.`, [
+Man: They've offered to lend us one from tomorrow on.`, [
     ["What is the problem?", "A machine is no longer reliable. | A warehouse is too small. | A contract has expired. | A dealer has raised his prices again.", 0, "main_idea", "-mmm", "Xe nâng hỏng lần thứ tư kể từ tháng Giêng."],
     ["What do the speakers decide to do?", "Have a machine repaired | Buy a new machine | Rent a machine | Move to a larger building", 2, "detail", "mm-m", "\"Ask them to send us the contract\" để thuê xe nâng."],
     ["What has the dealer offered to do?", "Pay for the last repair | Reduce the monthly price | Buy the old forklift | Provide a temporary replacement", 3, "next_action", "mmm-", "Cho mượn một chiếc từ ngày mai."],
@@ -147,7 +147,7 @@ Woman: Let's ask him for some samples right away. I'd rather know now than next 
   talk("p3-238", `
 Woman: Good evening. My name's Caroline Stern. I have a reservation for three nights.
 Man: Good evening, Ms. Stern. I'm terribly sorry, but because of the medical conference, we have more guests than rooms tonight.
-Woman: But I booked two months ago!
+Woman: But I made my reservation two months ago!
 Man: I know, and it's our mistake. We've reserved a room for you at the Astoria, which is five minutes from here. It's a better hotel than ours, and of course, you won't pay anything for tonight.
 Woman: And what about the other two nights?
 Man: Tomorrow, there'll be a room for you here, with a view of the lake. A taxi's waiting outside. May I take your suitcase?`, [
@@ -159,7 +159,7 @@ Man: Tomorrow, there'll be a room for you here, with a view of the lake. A taxi'
 Man: We've got a letter from a law firm. It says that our new logo looks too much like the one of a bakery chain in Canada.
 Woman: A bakery? But we make garden tools. Nobody would confuse us.
 Man: That's what I thought. But they've drawn exactly the same leaf, and they want to sell their products in Europe next year.
-Woman: Let me see. Hmm, they do look alike. When did they register theirs?
+Woman: Let me see. You're right, they do look alike. When did they register theirs?
 Man: Eight months before us. Our lawyer thinks that we'd probably win, but it could take years.
 Woman: I don't want to spend years in court over a leaf. How much would it cost to change it?
 Man: We've only printed the catalog so far. If we act now, it won't be expensive.`, [
@@ -182,13 +182,13 @@ Woman: I'll call the printer right away. And then I'll come down and help, of co
   talk("p3-241", `
 Man: Have you seen the forecast for Friday? It's supposed to rain all day. We can't go boating in that.
 Woman: What a shame. The whole team was looking forward to it. Could we postpone it?
-Woman 2: The boat company would let us change the date for free. But we've told our customers that the office will be closed on Friday. We can't do that twice.
+Woman 2: The boat company would let us change the date for free. But we've told our customers that the office will be closed on Friday. We shouldn't close it a second time.
 Man: Then we need something indoors. My sister's team went to a cooking school last month. They made pasta together, and ate it afterward.
 Woman: I love that. Would they have space for twenty-two people at such short notice?
-Man: I've got the number here. Should I ask?
+Man: I've got the number here. Would you like me to call them?
 Woman 2: Please do, and I'll talk to the boat company in the meantime.`, [
     ["What are the speakers discussing?", "A company outing | A business lunch | A customer's visit | A vacation on a lake", 0, "main_idea", "-mmm", "Chuyến đi thuyền của cả nhóm vào thứ Sáu."],
-    ["Why do the speakers not want to choose a different day?", "The boats are already reserved. | The office can be closed only once. | The weather will not improve. | The school is open only on Fridays.", 1, "detail", "m-mm", "\"We can't do that twice.\""],
+    ["Why do the speakers not want to choose a different day?", "The boats are already reserved. | The office can be closed only once. | The weather will not improve. | The school is open only on Fridays.", 1, "detail", "m-mm", "\"We shouldn't close it a second time.\""],
     ["What will the man do next?", "Cook some pasta | Rent some boats | Check the forecast | Contact a cooking school", 3, "next_action", "mmm-", "Gọi hỏi trường dạy nấu ăn còn chỗ không."],
   ]),
   talk("p3-242", `
@@ -282,13 +282,13 @@ Woman: New desks for your office can cost a fortune. But when large companies mo
     ["What can customers receive free of charge this month?", "A longer guarantee | A faster delivery | Some lamps | An extra desk", 2, "detail", "mm-m", "Mua mười bàn tặng mười chiếc đèn."],
   ]),
   talk("p4-184", `
-Man: Let's move on to the new office layout. On an average day, a third of our desks are empty, because people are traveling or working at home. We're paying rent for furniture that nobody uses. So the idea is that nobody will have a desk of their own. You'd reserve one on your phone in the morning, and in the evening, you'd put your things in a locker. I know that some of you don't like that. You're worried about your family photos and coffee cups. That's why we'll try it out on the third floor first. Ms. Engel's team has volunteered. After eight weeks, they'll tell us what worked and what didn't, and then we'll decide.`, [
+Man: Let's move on to the new office layout. On an average day, a third of our desks are empty, because people are traveling or working at home. We're paying rent for furniture that nobody uses. So the idea is that nobody will have a desk of their own. You'd reserve one on your phone in the morning, and in the evening, you'd put your things in a locker. I know that some of you don't like that. You're worried about your family photos and coffee cups. That's why we'll try it out on the third floor first. Ms. Carter's team has volunteered. After eight weeks, they'll tell us what worked and what didn't, and then we'll decide.`, [
     ["What is the speaker mainly talking about?", "A plan to share desks | A rise in the rent | A new telephone system | A move to another building", 0, "main_idea", "-mmn", "Không ai có bàn riêng, mỗi sáng tự đặt chỗ."],
     ["Why is the change being considered?", "The furniture is too old. | Employees have asked for it. | Many desks are not used. | The third floor is too noisy.", 2, "detail", "mm-m", "Mỗi ngày một phần ba số bàn để trống."],
-    ["What will Ms. Engel's team do?", "Order some lockers | Test a new system | Take some photographs | Work at home for eight weeks", 1, "next_action", "m-mm", "Tầng ba làm thử tám tuần."],
+    ["What will Ms. Carter's team do?", "Order some lockers | Test a new system | Take some photographs | Work at home for eight weeks", 1, "next_action", "m-mm", "Tầng ba làm thử tám tuần."],
   ]),
   talk("p4-185", `
-Woman: Good afternoon, and welcome to the Hartwell bell foundry. We've been making bells here for more than two hundred years. In a moment, we'll go into the main hall. You're lucky, because today we're pouring metal, which happens only about twice a month. It's over a thousand degrees hot, so please stay behind the yellow line, even if you'd like to take a closer picture. After that, I'll show you the room where the bells are tuned. And if you'd like to try ringing one yourself, there's a small one in the gift shop. Please do it gently. My colleague has to listen to it all day.`, [
+Woman: Good afternoon, and welcome to the Hartwell bell foundry. We've been making church bells here for more than two hundred years. In a moment, we'll go into the main hall. You're lucky, because today we're pouring metal, which happens only about twice a month. It's over a thousand degrees hot, so please stay behind the yellow line, even if you'd like to take a closer picture. After that, I'll show you the room where the bells are tuned. And if you'd like to ring a bell yourself, there's a small one in the gift shop. Please do it gently. My colleague has to listen to it all day.`, [
     ["What is produced at the company?", "Clocks | Bells | Cameras | Jewelry", 1, "place_role", "n-mn", "Xưởng đúc chuông Hartwell."],
     ["What does the speaker say is special about today?", "Admission is free. | The company is celebrating an anniversary. | The main hall is closed. | Visitors can watch a rare process.", 3, "detail", "nmm-", "Mỗi tháng chỉ rót kim loại khoảng hai lần."],
     ["What can visitors do in the gift shop?", "Have their picture taken | Meet the owner | Try out a product | Buy tickets for a concert", 2, "detail", "mn-n", "Có một chiếc chuông nhỏ để tự rung thử."],

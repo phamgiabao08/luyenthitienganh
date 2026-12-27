@@ -7,7 +7,7 @@ Nam: Khoảng hai mươi tám nghìn đô la. Nhưng đại lý bảo mình cũn
 Nữ: Nghe hợp lý đấy. Mình phải giữ xe bao lâu?
 Nam: Ít nhất hai năm. Sau đó mình có thể mua lại với giá giảm.
 Nữ: Tôi thích ý đó. Ai biết hai năm nữa mình cần bao nhiêu chỗ? Anh bảo họ gửi hợp đồng đi. Còn từ giờ đến lúc đó thì làm sao?
-Nam: Họ sẽ cho mình mượn một chiếc từ ngày mai.
+Nam: Họ đề nghị cho mình mượn một chiếc từ ngày mai.
 #p3-236
 Nữ: Ông Petrov, chúng ta nhận được thư của những người sống sau cửa hàng. Họ nói xe tải giao hàng làm họ thức giấc lúc năm giờ sáng.
 Nam: Tôi lo đúng chuyện đó. Nhưng nếu xe đến muộn hơn, lúc mình mở cửa bánh mì sẽ chưa có trên kệ.
@@ -34,7 +34,7 @@ Nam: Ngày mai sẽ có phòng cho cô ở đây, nhìn ra hồ. Taxi đang đ�
 Nam: Mình nhận được thư của một văn phòng luật. Họ nói biểu tượng mới của mình quá giống biểu tượng của một chuỗi tiệm bánh ở Canada.
 Nữ: Tiệm bánh? Nhưng mình làm dụng cụ làm vườn mà. Chẳng ai nhầm đâu.
 Nam: Tôi cũng nghĩ vậy. Nhưng họ vẽ đúng chiếc lá đó, và năm sau họ muốn bán sản phẩm ở châu Âu.
-Nữ: Để tôi xem. Hừm, trông giống thật. Họ đăng ký khi nào?
+Nữ: Để tôi xem. Anh nói đúng, trông giống thật. Họ đăng ký khi nào?
 Nam: Trước mình tám tháng. Luật sư nghĩ chắc mình thắng, nhưng có thể mất nhiều năm.
 Nữ: Tôi không muốn ra tòa mấy năm trời chỉ vì một chiếc lá. Đổi biểu tượng tốn bao nhiêu?
 Nam: Đến giờ mình mới in cuốn danh mục thôi. Nếu làm ngay thì không tốn nhiều.
@@ -49,10 +49,10 @@ Nữ: Tôi gọi nhà in ngay đây. Rồi tất nhiên tôi sẽ xuống phụ 
 #p3-241
 Nam: Mọi người xem dự báo thứ Sáu chưa? Nghe nói mưa cả ngày. Mưa thế thì mình không đi thuyền được.
 Nữ: Tiếc quá. Cả nhóm đang mong chuyến này. Mình hoãn được không?
-Nữ 2: Công ty cho thuê thuyền cho đổi ngày miễn phí. Nhưng mình đã báo khách là thứ Sáu văn phòng đóng cửa. Không thể làm vậy hai lần.
+Nữ 2: Công ty cho thuê thuyền cho đổi ngày miễn phí. Nhưng mình đã báo khách là thứ Sáu văn phòng đóng cửa. Mình không nên đóng cửa thêm lần nữa.
 Nam: Vậy mình cần hoạt động gì đó trong nhà. Tháng trước nhóm của chị tôi đến một trường dạy nấu ăn. Họ cùng làm mì, rồi ăn luôn.
 Nữ: Tôi thích ý đó. Báo gấp thế này họ có chỗ cho hai mươi hai người không?
-Nam: Tôi có số điện thoại đây. Tôi hỏi nhé?
+Nam: Tôi có số điện thoại đây. Tôi gọi họ nhé?
 Nữ 2: Nhờ anh, còn tôi sẽ nói chuyện với công ty thuyền trong lúc đó.
 #p3-242
 Nam: Chào buổi sáng. Tôi là chủ quán cà phê trên phố Linden. Từ khi đường bị chặn, buổi trưa hầu như chẳng có ai vào.
@@ -107,9 +107,9 @@ Quý khách mua sắm xin chú ý. Bây giờ là tám giờ kém hai mươi, v�
 #p4-183
 Bàn mới cho văn phòng có thể tốn cả gia tài. Nhưng khi các công ty lớn chuyển đi, họ thường bỏ lại đồ nội thất mới dùng hai ba năm. Ở Second Desk, chúng tôi mua lại, lau sạch, sửa chữa và bán với giá bằng một phần ba giá ban đầu. Hãy đến phòng trưng bày của chúng tôi trên đường Dock, và ngồi thử hơn bốn trăm chiếc ghế. Chúng tôi giao hàng trong vòng một tuần, và nếu bạn yêu cầu, chúng tôi chở luôn đồ cũ của bạn đi. Mọi thứ đều được bảo hành hai năm. Và chỉ trong tháng này, mua mười chiếc bàn, bạn được tặng mười chiếc đèn. Second Desk. Với bạn thì nó là đồ mới.
 #p4-184
-Chúng ta chuyển sang cách bố trí văn phòng mới. Trung bình mỗi ngày, một phần ba số bàn của chúng ta để trống, vì mọi người đi công tác hoặc làm ở nhà. Chúng ta đang trả tiền thuê chỗ cho đồ đạc không ai dùng. Vì vậy ý tưởng là không ai có bàn riêng nữa. Buổi sáng các bạn đặt chỗ bằng điện thoại, và buổi tối cất đồ vào tủ khóa. Tôi biết vài bạn không thích điều này. Các bạn lo cho ảnh gia đình và cốc cà phê của mình. Đó là lý do chúng ta sẽ thử ở tầng ba trước. Nhóm của cô Engel đã tình nguyện. Sau tám tuần, họ sẽ cho biết điều gì ổn và điều gì không, rồi chúng ta mới quyết định.
+Chúng ta chuyển sang cách bố trí văn phòng mới. Trung bình mỗi ngày, một phần ba số bàn của chúng ta để trống, vì mọi người đi công tác hoặc làm ở nhà. Chúng ta đang trả tiền thuê chỗ cho đồ đạc không ai dùng. Vì vậy ý tưởng là không ai có bàn riêng nữa. Buổi sáng các bạn đặt chỗ bằng điện thoại, và buổi tối cất đồ vào tủ khóa. Tôi biết vài bạn không thích điều này. Các bạn lo cho ảnh gia đình và cốc cà phê của mình. Đó là lý do chúng ta sẽ thử ở tầng ba trước. Nhóm của cô Carter đã tình nguyện. Sau tám tuần, họ sẽ cho biết điều gì ổn và điều gì không, rồi chúng ta mới quyết định.
 #p4-185
-Chào buổi chiều, chào mừng quý vị đến xưởng đúc chuông Hartwell. Chúng tôi làm chuông ở đây hơn hai trăm năm nay. Lát nữa, chúng ta sẽ vào nhà xưởng chính. Quý vị may mắn đấy, vì hôm nay chúng tôi rót kim loại, việc này mỗi tháng chỉ có khoảng hai lần. Kim loại nóng hơn một nghìn độ, nên xin đứng sau vạch vàng, dù quý vị muốn chụp ảnh gần hơn. Sau đó, tôi sẽ đưa quý vị xem phòng chỉnh âm cho chuông. Và nếu muốn tự rung thử, trong cửa hàng quà tặng có một chiếc nhỏ. Xin rung nhẹ thôi. Đồng nghiệp của tôi phải nghe nó cả ngày.
+Chào buổi chiều, chào mừng quý vị đến xưởng đúc chuông Hartwell. Chúng tôi làm chuông nhà thờ ở đây hơn hai trăm năm nay. Lát nữa, chúng ta sẽ vào nhà xưởng chính. Quý vị may mắn đấy, vì hôm nay chúng tôi rót kim loại, việc này mỗi tháng chỉ có khoảng hai lần. Kim loại nóng hơn một nghìn độ, nên xin đứng sau vạch vàng, dù quý vị muốn chụp ảnh gần hơn. Sau đó, tôi sẽ đưa quý vị xem phòng chỉnh âm cho chuông. Và nếu muốn tự rung thử, trong cửa hàng quà tặng có một chiếc nhỏ. Xin rung nhẹ thôi. Đồng nghiệp của tôi phải nghe nó cả ngày.
 #p4-186
 Và bây giờ là tin kinh doanh. Từ ngày ba mươi tháng Ba, hành khách sẽ được bay thẳng từ Aberdeen đến Copenhagen. Hôm qua hãng hàng không thông báo sẽ có bốn chuyến mỗi tuần. Đến nay, hành khách phải đổi máy bay ở London, mất ít nhất bảy tiếng. Chuyến bay mới chưa đến hai tiếng. Ngành năng lượng địa phương vui mừng đón tin này, vì nhiều kỹ sư đi lại giữa hai thành phố. Các khách sạn ở Aberdeen cũng hy vọng có thêm du khách. Giá vé từ bảy mươi chín bảng, và một nghìn vé đầu tiên được bán với nửa giá đó. Có thể đặt chỗ từ sáu giờ sáng mai.
 #p4-187
