@@ -66,4 +66,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "96": ["tajai", "French loaves!", "https://www.flickr.com/photos/cayce/91347770"],
   "97": ["University of Michigan Library", "BoSchem Book Event.10.01[24]", "https://www.flickr.com/photos/mlibrary/7018521703"],
   "98": ["Kaja Avberšek", "finska kava na pastelni terasi", "https://www.flickr.com/photos/kaja_a/5217382812"],
+  "99": ["juan.aguere", "Julio Arvelo", "https://www.flickr.com/photos/aguere/4262063403"],
+  "100": ["Dipika Bhattacharya", "One of the Munis - At the junction of Castro St, Market St, 17th St (SF downtown)", "https://www.flickr.com/photos/dipika/15174974318"],
+  "101": ["Christian Reed", "Ian of Guidance Counselor ready to record the show", "https://www.flickr.com/photos/christianreed/3760398571"],
+  "102": ["Linda N.", "Inspection begins", "https://www.flickr.com/photos/22748341@N00/3366645172/"],
+  "103": ["Kazuhisa OTSUBO", "SANY0707", "https://www.flickr.com/photos/cytech/9097102"],
+  "104": ["Elvert Barnes", "06.Demolition.WaterfrontMall.SW.WDC.7nov06", "https://www.flickr.com/photos/perspective/292112247/"],
 };
