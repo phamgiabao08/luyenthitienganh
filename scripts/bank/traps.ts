@@ -108,7 +108,9 @@ type Labelled = { key: string; part: string; prompt: string; options: string[]; 
 export function trapsFor(q: Labelled): (Trap | "")[] {
   const code = manual.get(q.key);
   if (code) return [...code].map((c) => CODE[c]);
-  if (q.part !== "reading_7" || !q.passage || q.tag === "sentence_insertion") return [];
+  // Câu nghe thay sau này (mã có chữ b) không gắn nhãn tay, nên suy nhãn từ lời thoại như Part 7.
+  const renewed = q.part.startsWith("listening") && q.key.endsWith("b");
+  if ((q.part !== "reading_7" && !renewed) || !q.passage || q.tag === "sentence_insertion") return [];
   if (/closest in meaning/i.test(q.prompt)) return q.options.map((_, i) => (i === q.correctIndex ? "" : "common_meaning"));
   const passage = new Set(stems(q.passage));
   const asked = new Set(stems(q.prompt));

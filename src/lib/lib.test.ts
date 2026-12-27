@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { groups, questions as bank } from "../../scripts/bank";
+import { groups, questionKey, questions as bank } from "../../scripts/bank";
 import { LESSONS } from "../content/grammar";
 import { CONFUSED_PAIRS } from "../content/confused-words";
 import { nextPage } from "./next-page";
@@ -489,6 +489,25 @@ describe("thi thử", () => {
       for (const key of keys) used.add(key);
     }
   });
+  it("đề nào cũng có tỷ lệ dạng câu gần đề thật thường gặp", () => {
+    for (const n of EXAM_NUMBERS) {
+      const sets = (part: "listening_3" | "listening_4" | "reading_7") => examKeys(n, part).map((key) => groups.find((g) => g.key === key)!);
+      const tagged = (part: Parameters<typeof sets>[0], tag: string) => sets(part).flatMap((g) => g.questions).filter((q) => q.tag === tag).length;
+      const single = (tag: string) => examKeys(n, "reading_5").filter((key) => bank.find((q) => q.key === key)!.tags![0] === tag).length;
+      expect(single("vocabulary"), `đề ${n}`).toBe(9);
+      expect(single("word_form"), `đề ${n}`).toBeGreaterThanOrEqual(5);
+      expect(tagged("listening_3", "speaker_intent"), `đề ${n}`).toBeGreaterThanOrEqual(2);
+      expect(tagged("listening_4", "speaker_intent"), `đề ${n}`).toBeGreaterThanOrEqual(3);
+      expect(sets("reading_7").flatMap((g) => g.questions).filter((q) => /closest in meaning/.test(q.prompt)).length, `đề ${n}`).toBeGreaterThanOrEqual(2);
+      // Bài có bảng biểu nằm cuối Part 3 và cuối Part 4.
+      for (const [part, least] of [["listening_3", 3], ["listening_4", 2]] as const) {
+        const graphics = sets(part).map((g) => Boolean(g.graphic));
+        const count = graphics.filter(Boolean).length;
+        expect(count, `đề ${n} ${part}`).toBeGreaterThanOrEqual(least);
+        expect(graphics.slice(-count).every(Boolean), `đề ${n} ${part}`).toBe(true);
+      }
+    }
+  });
   it("ghép được Mini Test từ ngân hàng hiện có", () => {
     for (const { part, count } of BLUEPRINT.mini) {
       const sets = groups.filter((g) => g.part === part && !/^\[Text 2/m.test(g.passage)).map((g) => ({ ids: g.questions.map((q) => q.prompt) }));
@@ -564,8 +583,8 @@ describe("Thi như thật", () => {
     expect(script[0].map((s) => s.show)).toEqual(["directions", "narrator", "passage", "answer"]);
     expect(script[32].map((s) => s.show)).toEqual(["narrator", "preview", "passage", "question", "question", "answer", "question", "question", "answer", "question", "question", "answer"]);
     expect(script.at(-1)!.at(-1)!.show).toBe("end");
-    // Bài thứ 9 của Part 3 có bảng: câu xem bảng được 12 giây, các câu khác 8 giây.
-    const waits = script[39].flatMap((s) => ("wait" in s && s.show === "answer" ? [s.wait] : []));
+    // Bài cuối của Part 3 có bảng: câu xem bảng được 12 giây, các câu khác 8 giây.
+    const waits = script[43].flatMap((s) => ("wait" in s && s.show === "answer" ? [s.wait] : []));
     expect(waits.toSorted((a, b) => a - b)).toEqual([8, 8, 12]);
     expect(listeningSteps(exam(1), { kind: "mini", numbered: false }).flat().some((s) => s.show === "directions" || s.show === "end")).toBe(false);
   });
@@ -670,7 +689,7 @@ describe("Part 2", () => {
   it("câu viết lại giữ nguyên đáp án đúng ở đúng vị trí", () => {
     const all = [
       ...bank.map((q) => ({ key: q.key, options: q.options ?? [], right: q.correctIndex ?? -1 })),
-      ...groups.flatMap((g) => g.questions.map((q, i) => ({ key: `${g.key}-${i + 1}`, options: q.options, right: q.answer }))),
+      ...groups.flatMap((g) => g.questions.map((q, i) => ({ key: questionKey(g.key, i), options: q.options, right: q.answer }))),
     ];
     for (const [key, before] of Object.entries(REVISED_OPTIONS)) {
       const q = all.find((x) => x.key === key)!;
@@ -894,7 +913,7 @@ describe("lộ trình", () => {
 describe("nhãn bẫy", () => {
   const labelled = [
     ...bank.filter((q) => q.options?.length).map((q) => ({ key: q.key, part: q.part, prompt: q.prompt, options: q.options!, correctIndex: q.correctIndex ?? null, tag: q.tags?.[0], passage: undefined as string | undefined })),
-    ...groups.flatMap((g) => g.questions.map((q, i) => ({ key: `${g.key}-${i + 1}`, part: g.part as string, prompt: q.prompt, options: q.options, correctIndex: q.answer as number | null, tag: q.tag, passage: g.passage as string | undefined }))),
+    ...groups.flatMap((g) => g.questions.map((q, i) => ({ key: questionKey(g.key, i), part: g.part as string, prompt: q.prompt, options: q.options, correctIndex: q.answer as number | null, tag: q.tag, passage: g.passage as string | undefined }))),
   ];
   it("mọi câu nghe đều có nhãn, khớp số lựa chọn và chừa đáp án đúng", () => {
     for (const q of labelled) {

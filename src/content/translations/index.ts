@@ -20,6 +20,7 @@ import { EXAM_22, EXAM_22_SENTENCES } from "./exam22";
 import { EXAM_23, EXAM_23_SENTENCES } from "./exam23";
 import { PART_3 } from "./part3";
 import { PART_4 } from "./part4";
+import { PART_5_VOCABULARY } from "./part5-vocabulary";
 import { PART_6 } from "./part6";
 import { PART_7A } from "./part7a";
 import { PART_7B } from "./part7b";
@@ -34,7 +35,7 @@ export const PASSAGES = new Map(
 );
 
 export const LINES = new Map(
-  (SENTENCES.trim() + EXAM_4_SENTENCES.trimEnd() + EXAM_5_SENTENCES.trimEnd() + EXAM_6_SENTENCES.trimEnd() + EXAM_7_SENTENCES.trimEnd() + EXAM_8_SENTENCES.trimEnd() + EXAM_9_SENTENCES.trimEnd() + EXAM_10_SENTENCES.trimEnd() + EXAM_11_SENTENCES.trimEnd() + EXAM_12_SENTENCES.trimEnd() + EXAM_13_SENTENCES.trimEnd() + EXAM_14_SENTENCES.trimEnd() + EXAM_15_SENTENCES.trimEnd() + EXAM_16_SENTENCES.trimEnd() + EXAM_17_SENTENCES.trimEnd() + EXAM_18_SENTENCES.trimEnd() + EXAM_19_SENTENCES.trimEnd() + EXAM_20_SENTENCES.trimEnd() + EXAM_21_SENTENCES.trimEnd() + EXAM_22_SENTENCES.trimEnd() + EXAM_23_SENTENCES.trimEnd()).split("\n").map((line): [string, string[]] => {
+  (SENTENCES.trim() + EXAM_4_SENTENCES.trimEnd() + EXAM_5_SENTENCES.trimEnd() + EXAM_6_SENTENCES.trimEnd() + EXAM_7_SENTENCES.trimEnd() + EXAM_8_SENTENCES.trimEnd() + EXAM_9_SENTENCES.trimEnd() + EXAM_10_SENTENCES.trimEnd() + EXAM_11_SENTENCES.trimEnd() + EXAM_12_SENTENCES.trimEnd() + EXAM_13_SENTENCES.trimEnd() + EXAM_14_SENTENCES.trimEnd() + EXAM_15_SENTENCES.trimEnd() + EXAM_16_SENTENCES.trimEnd() + EXAM_17_SENTENCES.trimEnd() + EXAM_18_SENTENCES.trimEnd() + EXAM_19_SENTENCES.trimEnd() + EXAM_20_SENTENCES.trimEnd() + EXAM_21_SENTENCES.trimEnd() + EXAM_22_SENTENCES.trimEnd() + EXAM_23_SENTENCES.trimEnd() + PART_5_VOCABULARY.trimEnd()).split("\n").map((line): [string, string[]] => {
     const [key, ...rest] = line.split("|");
     return [key, rest];
   }),
