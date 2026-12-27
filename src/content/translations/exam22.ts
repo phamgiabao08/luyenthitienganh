@@ -4,7 +4,7 @@ export const EXAM_22 = `
 Nữ: Diego, anh lớn lên ở Mexico. Anh thấy tên keo xịt tóc mới của mình thế nào?
 Nam: Nói thật là tôi bật cười khi nhìn thấy. Trong tiếng Tây Ban Nha, nó nghe như từ chỉ đứa trẻ đang sổ mũi.
 Nữ: Ôi không! Mà mình đã in nhãn cho tám nghìn chai rồi.
-Nam: Cô có thể bán số đó ở đây, chẳng ai để ý đâu. Nhưng ở Mexico thì tôi sẽ chọn tên khác.
+Nam: Cô có thể bán số đó ở đây, chẳng ai để ý đâu. Nhưng ở Mexico thì cô nên chọn tên khác.
 Nữ: Anh gợi ý vài cái tên được không?
 Nam: Được chứ. Nhưng đừng chỉ dựa vào mình tôi. Em họ tôi làm ở một công ty quảng cáo bên đó. Cô ấy có thể hỏi vài người ngoài phố xem họ nghĩ gì.
 Nữ: Vậy thì giúp ích nhiều lắm. Cho tôi xin số của cô ấy nhé.
@@ -21,7 +21,7 @@ Nữ: Có, cà phê miễn phí cả ngày. Tôi sẽ tự gọi cho ban tổ ch
 Nữ: Xem này, Paul. Tôi thấy nó trong tạp chí ở phòng nha khoa.
 Nam: Đó là gia đình trong tập giới thiệu của mình mà! Vẫn những người đó, con chó đó, cả căn bếp đó. Nhưng đây là quảng cáo của một công ty súp!
 Nữ: Chính xác. Tôi mua tấm ảnh đó của một trang bán ảnh với giá ba mươi đô la. Tôi không biết là ai cũng dùng được.
-Nam: Thứ Sáu tập giới thiệu của mình gửi đi in rồi. Có kịp đổi bìa không?
+Nam: Thứ Sáu là phải đưa tập giới thiệu đi in rồi. Có kịp đổi bìa không?
 Nữ: Nếu mình làm nhanh. Tôi nghĩ mình có thể chụp nhân viên thật. Không ai khác có những tấm ảnh đó.
 Nam: Tôi thích ý đó. Sandra có hai con và một con chó.
 Nữ: Tôi hỏi cô ấy ngay. Anh gọi cho nhiếp ảnh gia nhé?
@@ -77,7 +77,7 @@ Nữ: Hai cái đi. Tôi gọi sang Sicily đây.
 #p3-283
 Nam: Cái gì trên sàn vậy? Nó suýt chạy qua chân tôi.
 Nữ: Robot lau nhà mới của mình đấy. Mình được dùng thử hai tuần. Bảy giờ nó bắt đầu, và tám giờ là cả tầng sạch bong.
-Nam: Không ồn, không dây nhợ, và không ai bắt tôi nhấc chân. Kiểu này thì tôi quen được đấy.
+Nam: Nó êm, không có dây nhợ, và không ai bắt tôi nhấc chân. Kiểu này thì tôi quen được đấy.
 Nữ: Có một vấn đề. Hôm qua nó cố lau phòng họp giữa lúc đang họp. Nó cứ đâm vào cặp của khách.
 Nam: Không bảo nó đừng vào đó được à?
 Nữ: Mình có thể vẽ đường trên bản đồ, và nó sẽ không vượt qua. Chỉ là tôi chưa biết cách làm.
@@ -88,7 +88,7 @@ Nam: Có ạ. Tùy vào số người đăng ký. Có bao nhiêu người quan t
 Nữ: Đến giờ là hai mươi hai.
 Nam: Vậy mỗi người trả ba mươi chín đô la một tháng. Nhưng nếu chị tìm thêm được ba người, các chị sẽ lên nhóm tiếp theo.
 Nữ: Chắc không khó đâu. Phòng thiết kế vẫn chưa trả lời. Hồ bơi có nằm trong giá không?
-Nam: Có, cả phòng xông hơi nữa. Chỉ các lớp học là tính thêm.
+Nam: Có, cả phòng xông hơi nữa. Anh chị chỉ trả thêm tiền các lớp học.
 Nữ: Tuyệt. Chiều nay tôi ghé lấy vài tập giới thiệu được không?
 Nam: Được chứ. Chúng tôi mở cửa đến mười giờ.
 #p3-285
@@ -117,13 +117,13 @@ Các cuộc họp của bạn có lúc nào cũng ở căn phòng xám xịt ấ
 #p4-214
 Điểm tiếp theo là một chuyện không vui. Hiện nay, khách hàng nợ chúng ta hai trăm mười nghìn đô la. Vài hóa đơn đã hơn ba tháng. Chúng ta đã gửi thư nhắc thân thiện, rồi gửi thư bớt thân thiện hơn. Cả hai đều không giúp được bao nhiêu. Vì vậy tôi muốn thử cách khác. Từ ngày mùng một tháng Ba, khách trả trong vòng mười ngày được giảm hai phần trăm. Tôi biết nghe thật lạ khi cho tiền người ta vì một việc đằng nào họ cũng phải làm. Nhưng một công ty in ở Leeds đã làm như vậy, và nay bảy trên mười hóa đơn được trả ngay tuần đầu. Xin thêm một dòng về khoản giảm giá vào mọi hóa đơn. Sau cuộc họp này tôi sẽ gửi nội dung cho các bạn.
 #p4-215
-Chào mừng quý vị đến Radio Nine. Có lẽ quý vị đã nghe giọng tôi rồi, nhưng giờ quý vị biết mặt tôi, và tôi xin lỗi về điều đó. Bên trái quý vị là phòng thu tin tức. Khi đèn đỏ sáng là có người đang lên sóng, nên xin đừng gõ vào kính. Năm ngoái, một vị khách vẫy tay chào phát thanh viên, và cô ấy bật cười giữa chương trình. Trên lầu, chúng ta sẽ thăm kho lưu trữ, nơi có sáu mươi nghìn đĩa nhạc. Không ai cần chúng nữa, vì mọi thứ đều có trong máy tính, nhưng chúng tôi không nỡ vứt đi. Cuối tour, quý vị có thể tự thu bản tin thời tiết của mình, và chúng tôi sẽ gửi qua email. Có ai hỏi gì trước khi chúng ta lên lầu không?
+Chào mừng quý vị đến Radio Nine. Có lẽ quý vị đã nghe giọng tôi rồi, nhưng giờ quý vị biết mặt tôi, và tôi xin lỗi về điều đó. Bên trái quý vị là phòng thu tin tức. Khi đèn đỏ sáng là có người đang lên sóng, nên xin đừng gõ vào kính. Năm ngoái, một vị khách vẫy tay chào phát thanh viên, và cô ấy bật cười giữa chương trình. Sau đó, chúng ta sẽ lên lầu thăm kho lưu trữ, nơi có sáu mươi nghìn đĩa nhạc. Không ai cần chúng nữa, vì mọi thứ đều có trong máy tính, nhưng chúng tôi không nỡ vứt đi. Cuối tour, quý vị có thể tự thu bản tin thời tiết của mình, và chúng tôi sẽ gửi qua email. Có ai hỏi gì trước khi chúng ta lên lầu không?
 #p4-216
 Chào buổi tối. Sau mười một ngày, cuộc đình công xe buýt ở Easton đã kết thúc. Chiều nay công ty vận tải và các tài xế đã đạt được thỏa thuận. Tài xế sẽ được thêm bốn phần trăm lương, và điều quan trọng hơn với nhiều người trong số họ là giờ nghỉ dài hơn ở cuối mỗi tuyến. Năm giờ sáng mai những chuyến xe đầu tiên sẽ chạy lại. Tuy nhiên, đến cuối tuần hành khách vẫn có thể gặp trễ giờ, vì nhiều xe phải được kiểm tra trước. Để xin lỗi khách hàng, công ty quyết định Chủ nhật mọi người được đi miễn phí. Vé tháng của tháng này sẽ có giá trị thêm hai tuần. Và bây giờ là tin thể thao tối nay.
 #p4-217
-Chào buổi sáng. Tôi tên là Howard, và một tiếng nữa các bạn sẽ chưa quên cái tên đó. Tôi làm lễ tân khách sạn ba mươi năm, và mọi người hay hỏi làm sao tôi nhớ được nhiều khách như vậy. Đó không phải là tài năng. Đó là thói quen. Thứ nhất, lắng nghe. Phần lớn chúng ta không quên tên. Ngay từ đầu chúng ta đã không nghe thấy, vì mải nghĩ xem mình sẽ nói gì tiếp. Thứ hai, nói to tên đó ngay. "Chào buổi tối, bà Appleton." Và thứ ba, vẽ một bức tranh trong đầu. Một quả táo trên đàn piano là được. Bây giờ xin mời đứng lên và tự giới thiệu với năm người mà bạn chưa quen. Sau đó tôi sẽ thu bảng tên lại, và xem các bạn còn nhớ gì.
+Chào buổi sáng. Tôi tên là Howard, và một tiếng nữa các bạn sẽ chưa quên cái tên đó. Tôi làm lễ tân khách sạn ba mươi năm, và mọi người hay hỏi làm sao tôi nhớ được nhiều khách như vậy. Đó không phải là tài năng. Đó là thói quen. Thứ nhất, lắng nghe. Phần lớn chúng ta không quên tên. Ngay từ đầu chúng ta đã không nghe thấy, vì mải nghĩ xem mình sẽ nói gì tiếp. Thứ hai, lặp lại cái tên ngay lập tức. "Chào buổi tối, bà Appleton." Và thứ ba, vẽ một bức tranh trong đầu. Một quả táo trên đàn piano là được. Bây giờ xin mời đứng lên và tự giới thiệu với năm người mà bạn chưa quen. Sau đó tôi sẽ thu bảng tên lại, và xem các bạn còn nhớ gì.
 #p4-218
-Chào buổi chiều mọi người. Như các bạn biết, tháng Tư ông Albrecht sẽ nghỉ hưu, và tôi chắc nhiều bạn đã tự hỏi ai sẽ tiếp quản nhà máy. Chúng tôi đã xem xét các ứng viên từ ba nước. Và cuối cùng, chúng tôi tìm được người giỏi nhất ngay tại đây, trên tầng hai. Hai mươi sáu năm trước, Milena Horvat đến với chúng ta khi là một học viên mười sáu tuổi. Cô đã sửa máy, xếp lịch ca đêm, và bốn năm qua phụ trách chất lượng. Không có cánh cửa nào trong tòa nhà này cô không mở được, và tôi nói theo nghĩa đen đấy. Cô có đủ mọi chìa khóa. Từ ngày mùng một tháng Tư, cô sẽ là giám đốc nhà máy mới của các bạn. Milena, cô nói vài lời nhé?
+Chào buổi chiều mọi người. Như các bạn biết, tháng Tư ông Albrecht sẽ nghỉ hưu, và tôi chắc nhiều bạn đã tự hỏi ai sẽ tiếp quản nhà máy. Chúng tôi đã xem xét các ứng viên từ ba nước. Và cuối cùng, chúng tôi tìm được người giỏi nhất ngay tại đây, trên tầng hai. Hai mươi sáu năm trước, Marina Horvat đến với chúng ta khi là một học viên mười sáu tuổi. Cô đã sửa máy, xếp lịch ca đêm, và bốn năm qua phụ trách chất lượng. Không có cánh cửa nào trong tòa nhà này cô không mở được, và tôi nói theo nghĩa đen đấy. Cô có đủ mọi chìa khóa. Từ ngày mùng một tháng Tư, cô sẽ là giám đốc nhà máy mới của các bạn. Marina, cô nói vài lời nhé?
 #p4-219
 Chào buổi sáng. Tôi có kết quả khảo sát khách cho các bạn đây. Tôi xin bắt đầu bằng lời cảm ơn thật lớn đến nhà bếp. Không ai khác trong thành phố được gần năm điểm cho bữa sáng. Phục vụ cũng xuất sắc. Điều làm tôi ngạc nhiên là khách hơi kém hài lòng về phòng hơn năm ngoái. Tôi nghĩ đó là vì công trường bên kia đường, và chúng ta không làm gì được. Nhưng có một con số chúng ta phải thay đổi, và phải thay đổi sớm. Khách công tác nói rằng buổi tối họ không gửi nổi một email. Vì vậy tuần sau, kỹ thuật viên sẽ lắp thiết bị mới ở mọi tầng. Xin báo với khách rằng họ có thể nghe tiếng khoan từ mười giờ đến bốn giờ.
 #p4-220
@@ -544,7 +544,7 @@ p1-129|Cà phê đang được rót vào tách.|Một chiếc tách được đ�
 p1-130|Máy quay đang được cất vào hộp.|Nhiếp ảnh gia đang thay ống kính.|Thiết bị quay phim đã được lắp sẵn.|Vài sợi cáp đang bị cắt.
 p1-131|Chất lỏng đang được đổ vào một vật chứa.|Một chiếc thùng đang được lăn trên sàn.|Tường gạch đang được sơn.|Một chiếc xô treo trên sợi dây.
 p1-132|Quần áo phơi trên các ban công.|Các ban công có lan can.|Vài người đang leo xuống thang.|Mái nhà đang được sửa.
-p2-526|Ai lo việc đi lại cho cô Osei?|Tay nắm cửa bị hỏng.|Trợ lý của cô ấy.|Chắc là đi tàu.
+p2-526|Ai lo việc đi lại cho giám đốc?|Tay nắm cửa bị hỏng.|Trợ lý của cô ấy.|Chắc là đi tàu.
 p2-527|Chỗ nào gần nhất để kiếm gì đó ăn?|Tầng hai có tiệm đồ ăn nhẹ.|Ngày thường đóng cửa lúc mười một giờ.|Cô ấy đặt túi xuống sàn.
 p2-528|Gói hàng từ Osaka đến khi nào?|Trong đó đầy sách.|Từ bưu điện chính.|Lúc bạn đang ăn trưa.
 p2-529|Sao trước cửa hàng có người xếp hàng vậy?|Đó là một đường hoàn toàn thẳng.|Hôm nay bắt đầu bán mẫu điện thoại mới.|Thường họ mở cửa đến chín giờ.

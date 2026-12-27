@@ -19,7 +19,7 @@ export const exam22Part1 = [
 ];
 
 export const exam22Part2 = [
-  p2("p2-526", "Who's handling the travel arrangements for Ms. Osei?", ["The door handle is broken.", "Her assistant is.", "By train, I suppose."], 1, ["wh_who"],
+  p2("p2-526", "Who's handling the travel arrangements for the director?", ["The door handle is broken.", "Her assistant is.", "By train, I suppose."], 1, ["wh_who"],
     "Hỏi người lo việc đi lại. (A) dùng \"handle\" với nghĩa tay nắm cửa."),
   p2("p2-527", "Where's the closest place to get something to eat?", ["There's a deli on the second floor.", "It closes at eleven on weekdays.", "She placed her bag on the floor."], 0, ["wh_where"],
     "Chỉ chỗ ăn gần nhất. (B) dùng \"closes\" gần âm với \"closest\"."),
@@ -113,7 +113,7 @@ export const exam22Listening = [
 Woman: Diego, you grew up in Mexico. What do you think of the name for our new hair spray?
 Man: To be honest, I had to laugh when I saw it. In Spanish, it sounds like a word for a child with a runny nose.
 Woman: Oh no! And we've already printed the labels for eight thousand bottles.
-Man: You could sell those here, where nobody will notice. But I'd choose a different name for Mexico.
+Man: You could sell those here, where nobody will notice. But you should choose a different name for Mexico.
 Woman: Could you suggest a few?
 Man: Sure. But don't rely on me alone. My cousin works for an advertising agency there. She could ask some people on the street what they think.
 Woman: That would be very helpful. Please give me her number.`, [
@@ -138,7 +138,7 @@ Woman: Yes, free coffee for the whole day. I'll call the organizer myself.`, [
 Woman: Have a look at this, Paul. I found it in a magazine at the dentist's.
 Man: That's the family from our brochure! The same people, the same dog, even the same kitchen. But this is an ad for a soup company!
 Woman: Exactly. I bought that picture from an online agency for thirty dollars. I didn't know that anybody could use it.
-Man: Our brochure goes to the printer on Friday. Is there enough time to change the cover?
+Man: On Friday, the brochure has to go to the printer. Is there enough time to change the cover?
 Woman: If we're quick. I thought that we could photograph real employees instead. Nobody else would have those pictures.
 Man: I like that. Sandra has two children and a dog.
 Woman: I'll ask her right away. Could you call the photographer?`, [
@@ -222,7 +222,7 @@ Woman: Make it two pizzas. I'll call Sicily.`, [
   talk("p3-283", `
 Man: What's that on the floor? It nearly ran over my foot.
 Woman: That's our new cleaning robot. We've got it for two weeks so that we can try it out. It starts at seven, and by eight, the whole floor's clean.
-Man: No noise, no cables, and nobody asks me to lift my feet. I could get used to this.
+Man: It's quiet, there are no cables, and nobody asks me to lift my feet. I could get used to this.
 Woman: There's one problem. Yesterday, it tried to clean the conference room during a meeting. It kept bumping into the client's briefcase.
 Man: Can't you tell it to stay out of there?
 Woman: You can draw lines on a map, and it won't cross them. I just haven't found out how it works yet.
@@ -237,7 +237,7 @@ Man: Yes, we do. It depends on how many people sign up. How many are interested?
 Woman: Twenty-two so far.
 Man: Then each of you would pay thirty-nine dollars a month. But if you could find three more, you'd be in the next group.
 Woman: That shouldn't be difficult. The people in the design department haven't answered yet. Is the pool included?
-Man: Yes, and the sauna, too. Only the courses cost extra.
+Man: Yes, and the sauna, too. You only pay extra for the courses.
 Woman: Great. Could I pick up some brochures this afternoon?
 Man: Of course. We're open until ten.`, [
     ["What is the woman asking about?", "A swimming course | A discount for employees | A job at a gym | An advertising campaign", 1, "main_idea", "m-mm", "Giá đặc biệt cho công ty khi nhiều người đăng ký."],
@@ -290,13 +290,13 @@ Man: Are your business meetings always in the same gray room? Then take your tea
     ["What can be found on the Web site?", "Photographs of the tram | A lunch menu | A history of the city | Information about costs", 3, "detail", "mmm-", "Giá và những ngày còn trống."],
   ]),
   talk("p4-214", `
-Woman: The next point is an unpleasant one. At the moment, our customers owe us two hundred and ten thousand dollars. Some of these invoices are more than three months old. We've sent friendly reminders, and we've sent less friendly ones. Neither has helped much. So I'd like to try something different. From the first of March, customers who pay within ten days will get a discount of two percent. I know that it sounds strange to give people money for doing what they should do anyway. But a printing company in Leeds did the same thing, and now seven out of ten bills are paid in the first week. Please add a line about the discount to every invoice. I'll send you the text after this meeting.`, [
+Woman: The next point is an unpleasant one. At the moment, our customers owe us two hundred and ten thousand dollars. Some of these bills are more than three months old. We've sent friendly reminders, and we've sent less friendly ones. Neither has helped much. So I'd like to try something different. From the first of March, customers who pay within ten days will get a discount of two percent. I know that it sounds strange to give people money for doing what they should do anyway. But a printing company in Leeds did the same thing, and now seven out of ten bills are paid in the first week. Please add a line about the discount to every invoice. I'll send you the text after this meeting.`, [
     ["What problem is the speaker discussing?", "Rising costs | Unfriendly employees | Unpaid bills | Printing mistakes", 2, "main_idea", "nm-m", "Khách còn nợ hai trăm mười nghìn đô la."],
     ["What will customers who pay quickly receive?", "A small gift | A price reduction | A letter of thanks | A faster delivery", 1, "detail", "n-mn", "Trả trong mười ngày thì bớt hai phần trăm."],
     ["What will the speaker do after the meeting?", "Call some customers | Travel to Leeds | Write a reminder | Send out some text", 3, "next_action", "mmm-", "Gửi dòng chữ cần thêm vào hóa đơn."],
   ]),
   talk("p4-215", `
-Man: Welcome to Radio Nine. You've probably heard my voice before, but now you know what I look like, and I'm sorry about that. On your left, you can see the news studio. When the red light's on, somebody's on the air, so please don't knock on the window. Last year, a visitor waved at the news reader, and she started laughing in the middle of the program. Upstairs, we'll visit the archive, where there are sixty thousand records. Nobody needs them anymore, because everything's on the computer, but we can't throw them away. At the end, you can record your own weather forecast, and we'll send it to you by e-mail. Are there any questions before we go up?`, [
+Man: Welcome to Radio Nine. You've probably heard my voice before, but now you know what I look like, and I'm sorry about that. On your left, you can see the news studio. When the red light's on, somebody's on the air, so please don't knock on the window. Last year, a visitor waved at the news reader, and she started laughing in the middle of the program. After that, we're going to visit the archive upstairs, where there are sixty thousand records. Nobody needs them anymore, because everything's on the computer, but we can't throw them away. At the end, you can record your own weather forecast, and we'll send it to you by e-mail. Are there any questions before we go up?`, [
     ["Who most likely is the speaker?", "A singer | A computer technician | A radio presenter | A weather expert", 2, "place_role", "mm-m", "\"You've probably heard my voice before.\""],
     ["What does the speaker ask the listeners not to do?", "Disturb a broadcast | Take photographs | Touch the old records | Use the stairs", 0, "detail", "-nmm", "Đèn đỏ sáng thì đừng gõ vào kính."],
     ["What can the listeners do at the end of the tour?", "Buy some old records | Make a recording | Meet the news reader | Listen to a concert", 1, "next_action", "m-mn", "Tự thu bản tin thời tiết của mình."],
@@ -308,16 +308,16 @@ Woman: Good evening. After eleven days, the bus strike in Easton is over. The tr
     ["What will happen on Sunday?", "All of the buses will be checked. | Passengers will not have to pay. | The company will hold a meeting. | A sports event will take place.", 1, "next_action", "m-nm", "\"Everybody can travel for free on Sunday.\""],
   ]),
   talk("p4-217", `
-Man: Good morning. My name's Howard, and in one hour, you won't have forgotten it. I've worked at the front desk of a hotel for thirty years, and people often ask me how I manage to remember so many guests. It's not a talent. It's a habit. First, listen. Most of us don't forget a name. We never heard it in the first place, because we were thinking about what to say next. Second, say it aloud right away. "Good evening, Mrs. Appleton." And third, make a picture in your head. An apple on a piano would do. Now please stand up and introduce yourself to five people whom you don't know. After that, I'll collect your name tags, and we'll see what's left.`, [
+Man: Good morning. My name's Howard, and in one hour, you won't have forgotten it. I've worked at the front desk of a hotel for thirty years, and people often ask me how I manage to remember so many guests. It's not a talent. It's a habit. First, listen. Most of us don't forget a name. We never heard it in the first place, because we were thinking about what to say next. Second, repeat the name immediately. "Good evening, Mrs. Appleton." And third, make a picture in your head. An apple on a piano would do. Now please stand up and introduce yourself to five people whom you don't know. After that, I'll collect your name tags, and we'll see what's left.`, [
     ["What is the topic of the talk?", "Learning a language | Remembering names | Decorating a hotel | Playing the piano", 1, "main_idea", "n-mm", "Bí quyết nhớ tên khách của một lễ tân."],
     ["According to the speaker, why do most people fail?", "They do not pay attention. | They speak too quietly. | They write too much down. | They ask personal questions.", 0, "detail", "-nnn", "Mải nghĩ sẽ nói gì tiếp nên không nghe tên."],
     ["What will the listeners do next?", "Put on their name tags | Draw a picture | Talk to some strangers | Eat some fruit", 2, "next_action", "mm-m", "Tự giới thiệu với năm người chưa quen."],
   ]),
   talk("p4-218", `
-Woman: Good afternoon, everyone. As you know, Mr. Albrecht will be retiring in April, and I'm sure that many of you have wondered who'll take over the plant. We looked at candidates from three countries. And in the end, we found the best one right here, on the second floor. Twenty-six years ago, Milena Horvat came to us as a sixteen-year-old trainee. She's repaired machines, she's planned the night shifts, and for the past four years, she's been in charge of quality. There isn't a door in this building that she can't open, and I mean that literally. She's got all of the keys. From the first of April, she'll be your new plant manager. Milena, would you like to say a few words?`, [
+Woman: Good afternoon, everyone. As you know, Mr. Albrecht will be retiring in April, and I'm sure that many of you have wondered who'll take over the plant. We looked at candidates from three countries. And in the end, we found the best one right here, on the second floor. Twenty-six years ago, Marina Horvat came to us as a sixteen-year-old trainee. She's repaired machines, she's planned the night shifts, and for the past four years, she's been in charge of quality. There isn't a door in this building that she can't open, and I mean that literally. She's got all of the keys. From the first of April, she'll be your new plant manager. Marina, would you like to say a few words?`, [
     ["What is the purpose of the speech?", "To introduce a new manager | To open a new plant | To welcome some trainees | To explain a quality problem", 0, "main_idea", "-mmm", "Bà Horvat sẽ thay ông Albrecht từ tháng Tư."],
     ["What is indicated about Ms. Horvat?", "She comes from another country. | She is going to retire soon. | She prefers to work at night. | She has worked there for many years.", 3, "detail", "mmm-", "Vào học việc từ hai mươi sáu năm trước."],
-    ["What will most likely happen next?", "The listeners will ask questions. | A door will be opened. | Ms. Horvat will speak. | Mr. Albrecht will receive a present.", 2, "next_action", "nm-n", "\"Milena, would you like to say a few words?\""],
+    ["What will most likely happen next?", "The listeners will ask questions. | A door will be opened. | Ms. Horvat will speak. | Mr. Albrecht will receive a present.", 2, "next_action", "nm-n", "\"Marina, would you like to say a few words?\""],
   ]),
   talk("p4-219", `
 Man: Good morning. I've got the results of our guest survey for you. Let me start with a big thank-you to the kitchen. Nobody else in the city gets nearly five points for breakfast. The service is excellent as well. What surprised me is that our guests are a little less happy with the rooms than last year. I think that's because of the construction site across the street, and there's nothing that we can do about that. But there's one number that we have to change, and we have to change it soon. Business travelers tell us that they can't even send an e-mail in the evening. So next week, technicians will install new equipment on every floor. Please tell our guests that they may hear some drilling between ten and four.`, [
