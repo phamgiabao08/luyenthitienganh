@@ -147,7 +147,7 @@ const ADVICE: Partial<Record<PartId, Record<string, Advice>>> = {
       lessons: ["phan-tu", "rut-gon-cau"],
     },
     preposition: {
-      why: "Dịch giới từ từ tiếng Việt sang.",
+      why: "Đoán giới từ theo cách nói tiếng Việt.",
       fix: "Học cả cụm chứ không học từng từ, như responsible for, in charge of. Nhớ by là hạn chót, until là kéo dài đến.",
       lessons: ["gioi-tu", "gioi-tu-ket-hop"], links: [{ href: "/tu-vung#cum-tu", label: "Học cụm từ hay gặp" }],
     },
