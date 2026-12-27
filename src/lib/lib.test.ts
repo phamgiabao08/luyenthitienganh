@@ -21,6 +21,7 @@ import { connectionProblem, settingsProblem } from "../../scripts/deploy-problem
 import { configuredUrl, connectionConfig } from "../db/url";
 import { addRanges, answerSeconds, BLUEPRINT, buildUnits, pickExact, scoreRange } from "./exam";
 import { EXAM_NUMBERS, examKeys, textCount } from "./exam-sets";
+import { STAGES, topicStage } from "./stages";
 import { daysUntil, goalInput, todayInVietnam } from "./goal";
 import { toPublicQuestion } from "./public-question";
 import { gradingRequest } from "./writing-prompt";
@@ -315,6 +316,11 @@ describe("ôn từ vựng", { timeout: 60_000 }, () => {
     }
     expect(WORDS).toHaveLength(5400);
     expect(buildPractice("part5", TOPICS[0].words, WORDS, random)).toEqual([]);
+  });
+  it("lộ trình theo chặng gồm đủ chủ đề, bài ngữ pháp và phần thi", () => {
+    for (const stage of [0, 1, 2]) expect(TOPICS.filter((t) => topicStage(t) === stage).length).toBeGreaterThan(0);
+    expect(STAGES.flatMap((s) => LESSONS.slice(s.lessons[0] - 1, s.lessons[1]))).toEqual(LESSONS);
+    expect(STAGES.flatMap((s) => s.parts).sort()).toEqual(Object.keys(PARTS).sort());
   });
   it("từ gần giống không trùng và không có mặt trong câu", () => {
     for (const word of WORDS) {
