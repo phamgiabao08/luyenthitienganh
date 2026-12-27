@@ -11,7 +11,7 @@ export const exam23Part5 = [
   p5(663, "The ------- of the electric light changed the way people live.", "invent|invention|inventive|inventor", 1, "word_form", 2, "Sau \"The\" cần danh từ; phát minh làm thay đổi cuộc sống, không phải người phát minh ra ánh sáng."),
   p5(664, "Ms. Ogawa was offered a ------- position after six months as a trainee.", "permanent|permanently|permanence|permanency", 0, "word_form", 1, "Đứng trước danh từ \"position\" nên cần tính từ."),
   p5(665, "The shop sells a wide ------- of cheeses from the region.", "vary|various|variety|variously", 2, "word_form", 2, "Sau \"a wide\" cần danh từ: \"a wide variety of\"."),
-  p5(666, "The cafeteria ------- fish every Friday.", "serving|is serving|has served|serves", 3, "tense", 1, "Việc lặp lại đều đặn, \"every Friday\", dùng hiện tại đơn."),
+  p5(666, "The cafeteria usually ------- fish on Fridays.", "serving|is serving|has been serving|serves", 3, "tense", 1, "Việc lặp lại đều đặn, \"usually\", dùng hiện tại đơn."),
   p5(667, "Be careful! That shelf ------- to fall down.", "is going|goes|has gone|will go", 0, "tense", 2, "Thấy dấu hiệu sắp xảy ra: \"is going to\" + động từ."),
   p5(668, "The architect ------- the plans two days ago.", "has finished|finishes|finished|will finish", 2, "tense", 1, "\"Two days ago\" đi với quá khứ đơn."),
   p5(669, "The old bridge ------- by heavy rain last month.", "damaged|has damaged|is damaging|was damaged", 3, "voice", 1, "Cây cầu bị mưa lớn làm hỏng: bị động ở quá khứ."),

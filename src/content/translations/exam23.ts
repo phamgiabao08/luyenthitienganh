@@ -591,7 +591,7 @@ p5-662|Chiếc cân mới cân rất chính xác, kể cả những lá thư nh�
 p5-663|Việc phát minh ra đèn điện đã thay đổi cách con người sống.
 p5-664|Cô Ogawa được mời làm nhân viên chính thức sau sáu tháng học việc.
 p5-665|Cửa hàng bán rất nhiều loại phô mai của vùng này.
-p5-666|Thứ Sáu nào nhà ăn cũng có món cá.
+p5-666|Thứ Sáu nhà ăn thường có món cá.
 p5-667|Cẩn thận! Cái kệ kia sắp đổ.
 p5-668|Kiến trúc sư đã hoàn thành bản vẽ hai ngày trước.
 p5-669|Cây cầu cũ bị mưa lớn làm hỏng hồi tháng trước.
