@@ -31,7 +31,7 @@ export const exam18Part2 = [
     "Hỏi mức độ thường xuyên. (B) dùng \"site\" với nghĩa công trường."),
   p2("p2-431", "Would you like to see a sample of the fabric?", ["The factory is outside the city.", "It's a simple question.", "Yes, in dark blue, please."], 2, ["request_offer"],
     "Nhận lời xem mẫu vải. (A) dùng \"factory\" gần âm với \"fabric\", (B) dùng \"simple\" gần âm với \"sample\"."),
-  p2("p2-432", "Isn't Ms. Achebe on vacation this week?", ["No, she leaves next Monday.", "The apartment is still vacant.", "The signal is very weak in here."], 0, ["negative_question"],
+  p2("p2-432", "Isn't Ms. Palmer on vacation this week?", ["No, she leaves next Monday.", "The apartment is still vacant.", "The signal is very weak in here."], 0, ["negative_question"],
     "Thứ Hai tới cô ấy mới nghỉ. (B) dùng \"vacant\" gần âm với \"vacation\", (C) dùng \"weak\" đồng âm với \"week\"."),
   p2("p2-433", "What did the auditors find?", ["In the large auditorium, I suppose.", "Only a few minor errors.", "I'm fine, thank you."], 1, ["wh_what"],
     "Nêu điều tìm thấy. (A) dùng \"auditorium\" gần âm với \"auditors\"."),
@@ -110,7 +110,7 @@ const talk = (key: string, passage: string, questions: CompactQuestion[], graphi
 export const exam18Listening = [
   // ---------- Part 3 ----------
   talk("p3-222", `
-Woman: Vikram, do you have a moment? Dennis Colby has applied for a job in Toronto, and the company would like a reference from us.
+Woman: Victor, do you have a moment? Dennis Colby has applied for a job in Toronto, and the company would like a reference from us.
 Man: Dennis? He left almost three years ago. And didn't you work with him much longer than I did?
 Woman: Only on one project. You were his supervisor, and you wrote his performance reviews. Could you do it?
 Man: All right. I'll have a look at his personnel file first. When do they need it?
@@ -135,7 +135,7 @@ Woman: That's fine. Safety comes first. Could you ask the four of them whether t
 Woman: Hello, is this Corbin Insurance? My name's Helga Strand, and I own a jewelry store on Baker Street. Somebody broke our front window last night.
 Man: I'm sorry to hear that. Was anything stolen?
 Woman: Luckily not. The alarm went off, and they ran away. But there's glass everywhere, and I can't open the store like this.
-Man: I understand. Please take photographs before you clean up, and ask the police for a copy of their report. We'll need both.
+Man: I understand. Please take photographs before you clean up, and ask the police for a copy of their report. You'll have to send us both.
 Woman: All right. And who's going to repair the window?
 Man: We work with a company that can cover it with wooden boards today. I'll send them right over. The new glass will take about a week.`, [
     ["What happened at the store?", "A window was broken. | Some jewelry was stolen. | The alarm did not work. | A customer had an accident.", 0, "main_idea", "-mmn", "Kính cửa trước bị đập vỡ nhưng không mất gì."],
@@ -154,7 +154,7 @@ Woman: Let's do it. An empty store would cost us a lot more than that.`, [
     ["What do the speakers decide to do?", "Have the goods sent by train | Postpone the sale | Print new advertisements | Look for another carrier", 0, "next_action", "-mmm", "Dỡ hàng ở Lisbon rồi đi tiếp bằng tàu hỏa."],
   ]),
   talk("p3-226", `
-Woman: Mr. Dupont, thank you for coming by. As you know, your lease for the second floor ends in June, and we'd like to renew it.
+Woman: Mr. Dupont, thank you for coming by. As you know, your contract for the second floor ends in June, and we'd like to extend it.
 Man: So would we. But I was surprised by your letter. Twelve percent more is a lot.
 Woman: I understand. Rents in this area have gone up, and we've just installed new heating.
 Man: We've been here for nine years, and we've always paid on time. What if you asked for six percent? In return, we'd sign for five years instead of three.

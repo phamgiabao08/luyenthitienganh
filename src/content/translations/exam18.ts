@@ -1,7 +1,7 @@
 /** Bản dịch đề thứ mười tám. Tự dịch, chưa qua giáo viên duyệt. Cách ghi giống các file còn lại trong thư mục này. */
 export const EXAM_18 = `
 #p3-222
-Nữ: Vikram, anh rảnh một chút không? Dennis Colby vừa nộp đơn xin việc ở Toronto, và công ty đó muốn mình viết thư giới thiệu.
+Nữ: Victor, anh rảnh một chút không? Dennis Colby vừa nộp đơn xin việc ở Toronto, và công ty đó muốn mình viết thư giới thiệu.
 Nam: Dennis à? Anh ấy nghỉ gần ba năm rồi. Mà chẳng phải chị làm việc với anh ấy lâu hơn tôi nhiều sao?
 Nữ: Chỉ một dự án thôi. Anh là cấp trên của anh ấy, và anh viết các bản đánh giá. Anh viết giúp được không?
 Nam: Được. Trước hết tôi sẽ xem lại hồ sơ nhân sự của anh ấy. Khi nào họ cần?
@@ -18,7 +18,7 @@ Nữ: Không sao. An toàn là trên hết. Anh hỏi bốn người đó xem bu
 Nữ: Xin chào, có phải Corbin Insurance không ạ? Tôi là Helga Strand, chủ một tiệm trang sức trên phố Baker. Đêm qua có người đập vỡ kính cửa trước của tôi.
 Nam: Tôi rất tiếc. Có mất gì không ạ?
 Nữ: May là không. Chuông báo động kêu và họ bỏ chạy. Nhưng kính vỡ khắp nơi, tôi không mở cửa tiệm thế này được.
-Nam: Tôi hiểu. Xin chị chụp ảnh trước khi dọn, và xin cảnh sát một bản sao biên bản. Chúng tôi cần cả hai.
+Nam: Tôi hiểu. Xin chị chụp ảnh trước khi dọn, và xin cảnh sát một bản sao biên bản. Chị phải gửi cho chúng tôi cả hai.
 Nữ: Vâng. Còn ai sẽ sửa cửa kính?
 Nam: Chúng tôi hợp tác với một công ty có thể che bằng ván gỗ ngay hôm nay. Tôi sẽ cử họ đến liền. Kính mới mất khoảng một tuần.
 #p3-225
@@ -539,7 +539,7 @@ p2-428|Khi nào hợp đồng thuê văn phòng hết hạn?|Khu đó đắt đ�
 p2-429|Sao nhà cung cấp tăng giá?|Cô ấy giơ tay lên ngay.|Vì nhiên liệu đã đắt hơn.|Giải nhất là chuyến đi Rome.
 p2-430|Bao lâu bạn cập nhật trang web một lần?|Khoảng hai lần một tuần.|Công trường ở gần con sông.|Công việc của tôi vẫn theo kịp tiến độ.
 p2-431|Bạn có muốn xem mẫu vải không?|Nhà máy ở ngoài thành phố.|Đó là một câu hỏi đơn giản.|Có, cho tôi màu xanh đậm.
-p2-432|Tuần này cô Achebe không nghỉ phép sao?|Không, thứ Hai tới cô ấy mới đi.|Căn hộ vẫn còn trống.|Trong này sóng yếu lắm.
+p2-432|Tuần này cô Palmer không nghỉ phép sao?|Không, thứ Hai tới cô ấy mới đi.|Căn hộ vẫn còn trống.|Trong này sóng yếu lắm.
 p2-433|Các kiểm toán viên phát hiện điều gì?|Chắc là ở khán phòng lớn.|Chỉ vài lỗi nhỏ.|Tôi khỏe, cảm ơn.
 p2-434|Cửa phòng kho không đóng được.|Ngày mai cửa hàng mở lúc sáu giờ rưỡi.|Mấy bộ quần áo này đang giảm giá.|Tôi sẽ nhờ người xem ổ khóa.
 p2-435|Mình nên đi taxi hay đi bộ đến nhà hàng?|Đi bộ chỉ năm phút thôi.|Tháng Tư đến hạn nộp thuế.|Vâng, vậy thì tuyệt vời quá.
