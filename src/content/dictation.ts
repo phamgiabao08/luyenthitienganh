@@ -62,6 +62,9 @@ const TITLES: Record<string, string> = {
   "p3-235": "Mua hay thuê xe nâng", "p3-236": "Xe giao hàng làm ồn", "p3-237": "Người làm hộp quà nghỉ hưu", "p3-238": "Khách sạn hết phòng", "p3-239": "Biểu tượng giống tiệm bánh",
   "p3-240": "Nhãn giá sai loại tiền", "p3-241": "Mưa đúng ngày đi thuyền", "p3-242": "Quán cà phê vắng vì sửa đường", "p3-243": "Cúp khắc sai tên", "p3-244": "Phần mềm khai chi phí",
   "p3-245": "Vay tiền mua xe bán đồ ăn", "p3-246": "Ngày đầu làm ở kho", "p3-247": "Thuê xe cho dàn hợp xướng",
+  "p3-248": "Tài trợ giải marathon", "p3-249": "Báo cáo in nhầm bản cũ", "p3-250": "Hóa đơn điện thoại từ Thụy Sĩ", "p3-251": "Tặng máy tính cũ cho trường", "p3-252": "Đến nhầm ngày hẹn",
+  "p3-253": "Tiền phạt đỗ xe giao hàng", "p3-254": "Còn lại hai ứng viên", "p3-255": "Thực đơn dịch sai", "p3-256": "Mất điện ở tiệm kem", "p3-257": "Chờ chương cuối cuốn sách",
+  "p3-258": "Gói tập huấn ở khách sạn", "p3-259": "Hẹn phỏng vấn cho tạp chí", "p3-260": "Sinh viên thăm xưởng thuyền",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -100,6 +103,8 @@ const TITLES: Record<string, string> = {
   "p4-176": "Đào cảng sâu thêm", "p4-177": "Dùng phòng họp video", "p4-178": "Sai lầm năm nghìn chiếc ô", "p4-179": "Đổi lịch công trường vì mưa", "p4-180": "Một tuần của nhóm bán hàng",
   "p4-181": "Chưa có trang chiếu", "p4-182": "Cửa hàng sắp đóng cửa", "p4-183": "Bàn ghế văn phòng cũ", "p4-184": "Không ai có bàn riêng", "p4-185": "Xưởng đúc chuông",
   "p4-186": "Bay thẳng đến Copenhagen", "p4-187": "Nhận ra tiền giả", "p4-188": "Cảm ơn ca đêm", "p4-189": "Chia lại giờ nghỉ trưa", "p4-190": "Bỏ cốc cà phê vào thùng nào",
+  "p4-191": "Hai câu khó trong hợp đồng", "p4-192": "Báo cháy vì bánh mì nướng", "p4-193": "Dịch vụ nghe điện thoại thay", "p4-194": "Bớt bay, họp qua video", "p4-195": "Xưởng ép dầu ô liu",
+  "p4-196": "Cấm xe tải ban ngày", "p4-197": "Tập gặp khách hàng mới", "p4-198": "Lễ tốt nghiệp thợ trẻ", "p4-199": "Màu ba lô bán chậm nhất", "p4-200": "Diễn tập chữa cháy",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");

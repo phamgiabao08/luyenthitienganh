@@ -84,4 +84,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "114": ["Luis Pérez", "Chocó, mañana les caigo!", "https://www.flickr.com/photos/pe5pe/8332893057"],
   "115": ["ephidryn", "IMG_5994.JPG", "https://www.flickr.com/photos/ephidryn/341924780"],
   "116": ["Simon", "DSC07769", "https://www.flickr.com/photos/zeerood/8633406471"],
+  "117": ["Daniel", "Munich 2011 - Day Three (8)", "https://www.flickr.com/photos/57511216@N04/20402228121"],
+  "118": ["mfortini", "_DSC5748", "https://www.flickr.com/photos/mfortini/13507712405"],
+  "119": ["Giselleai", "Wedding Buffet", "https://www.flickr.com/photos/giselleai/681274083"],
+  "120": ["John Hoey", "Bay Root", "https://www.flickr.com/photos/drjohn01702/14100688025"],
+  "121": ["Almudena I. Bernardos", "Yashica Minister-D", "https://www.flickr.com/photos/gellar/6135747129"],
+  "122": ["Abhinaba Basu", "IMG_8568.jpg", "https://www.flickr.com/photos/abhinaba/8643859971"],
 };

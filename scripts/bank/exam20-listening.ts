@@ -29,12 +29,12 @@ export const exam20Part2 = [
     "Nêu lý do chọn. (C) dùng \"choice\" cùng gốc với \"choose\"."),
   p2("p2-480", "How did the negotiations go?", ["Better than we'd feared.", "They went by bus, I think.", "At the end of the corridor."], 0, ["wh_how"],
     "Nêu kết quả cuộc thương lượng. (B) trả lời phương tiện đi lại."),
-  p2("p2-481", "Would you mind closing the window?", ["I've changed my mind.", "It was quite a windy day.", "Not at all. It's getting cold."], 2, ["request_offer"],
-    "Vui lòng đóng giúp. (A) dùng \"mind\" với nghĩa ý định."),
+  p2("p2-481", "Would you mind moving your car?", ["I've changed my mind.", "It was a very moving story, I thought.", "Not at all. I'll get my keys."], 2, ["request_offer"],
+    "Vui lòng dời xe. (A) dùng \"mind\" với nghĩa ý định, (B) dùng \"moving\" với nghĩa cảm động."),
   p2("p2-482", "Do these prices include tax?", ["No, that comes on top.", "The fax machine is broken.", "The price tag fell off."], 0, ["yes_no"],
     "Giá chưa gồm thuế. (B) dùng \"fax\" gần âm với \"tax\"."),
-  p2("p2-483", "What did the customer complain about?", ["He's one of our best customers.", "The slow service.", "It's rather complicated."], 1, ["wh_what"],
-    "Nêu điều bị phàn nàn. (C) dùng \"complicated\" gần âm với \"complain\"."),
+  p2("p2-483", "What was the customer so upset about?", ["He's one of our best customers.", "The slow service.", "There's a café upstairs."], 1, ["wh_what"],
+    "Nêu điều làm khách bực mình. (C) dùng \"upstairs\" lặp âm với \"upset\"."),
   p2("p2-484", "I've misplaced my security badge.", ["Security is our top priority.", "What a nice place this is!", "The front desk can give you a temporary one."], 2, ["statement"],
     "Chỉ cách xin thẻ tạm. (B) dùng \"place\" lặp âm với \"misplaced\"."),
   p2("p2-485", "Should I send the package by courier or by regular mail?", ["It has to be there tomorrow.", "He's one of our regular guests.", "Yes, please send it soon."], 0, ["choice_question", "indirect_answer"],
@@ -53,7 +53,7 @@ export const exam20Part2 = [
     "Đã đọc lời nhắn. (C) liên tưởng \"note\" với nốt nhạc."),
   p2("p2-492", "Where's the nearest cash machine?", ["The washing machine is broken.", "Across from the pharmacy.", "I'd rather pay by card."], 1, ["wh_where"],
     "Chỉ vị trí máy rút tiền. (C) liên tưởng \"cash\" với cách trả tiền."),
-  p2("p2-493", "When will the new brochure be ready?", ["I've already read that book.", "It's a picture of my brother.", "The printer promised it for Friday."], 2, ["wh_when"],
+  p2("p2-493", "When will the new brochure be ready?", ["I've already read that book.", "It's an old picture of my younger brother.", "The printer promised it for Friday."], 2, ["wh_when"],
     "Nhà in hẹn thứ Sáu. (B) dùng \"brother\" gần âm với \"brochure\"."),
   p2("p2-494", "This elevator doesn't go to the tenth floor, does it?", ["No, you'll have to change on eight.", "The flowers need some water.", "It opens at ten on Saturdays."], 0, ["tag_question"],
     "Phải đổi thang ở tầng tám. (B) dùng \"flowers\" gần âm với \"floor\"."),
@@ -65,7 +65,7 @@ export const exam20Part2 = [
     "Nhận là mình để. (C) dùng \"left\" với nghĩa bên trái."),
   p2("p2-498", "Shouldn't we wait for Ms. Arias?", ["It weighs almost two kilos.", "She told us to start without her.", "The whole area is closed today."], 1, ["negative_question"],
     "Cô ấy dặn cứ bắt đầu. (A) dùng \"weighs\" gần âm với \"wait\", (C) dùng \"area\" gần âm với \"Arias\"."),
-  p2("p2-499", "We need a bigger room for the meeting.", ["He needs a new suit.", "I'm meeting her at noon.", "Why don't we use the cafeteria?"], 2, ["statement"],
+  p2("p2-499", "We need a bigger room for the meeting.", ["He needs a new suit.", "I'm meeting her at noon in the lobby.", "Why don't we use the cafeteria?"], 2, ["statement"],
     "Gợi ý dùng căng tin. (B) dùng \"meeting\" với nghĩa gặp."),
   p2("p2-500", "How often does the shuttle bus run?", ["Every twenty minutes.", "I run about twice a week.", "It's a very busy street."], 0, ["wh_how"],
     "Hỏi bao lâu một chuyến. (B) dùng \"run\" với nghĩa chạy bộ."),
@@ -83,7 +83,7 @@ p2-477 -sr
 p2-478 sl-
 p2-479 t-s
 p2-480 -tt
-p2-481 rs-
+p2-481 rr-
 p2-482 -sr
 p2-483 r-s
 p2-484 rs-
@@ -130,7 +130,7 @@ Man: You're right, the table on page twelve isn't correct, either. Give me a few
 Woman: It's a good thing that we noticed. We've ordered three thousand copies!
 Man: From now on, I'll put the date in the file name.`, [
     ["What is wrong with the document?", "It is an older version. | It has too many pages. | It has already been printed. | It is missing a signature.", 0, "main_idea", "-mmn", "Anh gửi nhầm bản cũ còn ảnh ông Lang và thiếu số liệu tháng Mười hai."],
-    ["What is suggested about Mr. Lang?", "He is a photographer. | He works for a printing company. | He no longer works for the company. | He wrote part of the report.", 2, "inference", "mm-m", "\"He left us in October.\"", 2],
+    ["What is suggested about Mr. Lang?", "He is a photographer. | He is now working for a printing company. | He no longer works for the company. | He wrote part of the report.", 2, "inference", "mm-m", "\"He left us in October.\"", 2],
     ["What will the man do in the future?", "Order fewer copies | Add dates to file names | Take better photographs | Check the figures twice", 1, "next_action", "m-mm", "\"I'll put the date in the file name.\""],
   ]),
   talk("p3-250", `
@@ -221,7 +221,7 @@ Man: I know, but this time he sounded serious.
 Woman: We can't wait any longer. The printer's reserved the machines for the week of the tenth. If we miss that, the book won't be out before the summer.
 Man: What if we started with the first nine chapters? Our editor could work on those right away.
 Woman: Good idea. That would save us at least a week. I'll send them to her this afternoon.`, [
-    ["Where do the speakers most likely work?", "At a bookstore | At a publishing company | At a library | At a computer store", 1, "place_role", "m-nn", "Có tác giả, biên tập viên và nhà in."],
+    ["Where do the speakers most likely work?", "At a bookstore | At a publishing company | At a library | At a computer repair store", 1, "place_role", "m-nn", "Có tác giả, biên tập viên và nhà in."],
     ["What does the woman mean when she says, \"I'll believe it when I see it\"?", "She doubts that a promise will be kept. | She would like to look at a picture. | She thinks that the book is excellent. | She does not want to read the last chapter.", 0, "speaker_intent", "-nnm", "Từ Giáng sinh ông đã hứa ba lần rồi.", 2],
     ["What does the man suggest?", "Shortening the last chapter | Calling the printer | Finding another author | Beginning with part of the text", 3, "next_action", "mmn-", "Biên tập trước chín chương đầu."],
   ]),
@@ -267,7 +267,7 @@ Woman: An hour and a half. Their bus leaves at a quarter to four.`, [
 Woman: Hi, Mr. Nakata. This is Elise Girard, the translator. I've nearly finished your contract, and you'll have it by tomorrow evening, as agreed. There are just two sentences that I can't translate without your help. In paragraph six, it isn't clear whether the two companies share the costs of the repairs or the costs of the machines. And in paragraph nine, there's a date that can't be right. It says February thirtieth. Could you please ask your lawyer about these two points? I've marked them in yellow in the document that I've just sent you. You can reach me on my cell phone until ten tonight. In the morning, I'll be on a train, and the connection's usually bad.`, [
     ["What is the speaker working on?", "A translation | A repair | A lawsuit | A train schedule", 0, "main_idea", "-mnm", "Dịch hợp đồng cho ông Nakata."],
     ["What does the speaker need?", "More time | A yellow pen | Some explanations | A new cell phone", 2, "detail", "nm-m", "Hai câu chưa rõ ở đoạn sáu và đoạn chín."],
-    ["What does the speaker say about tomorrow morning?", "She will meet a lawyer. | She will be difficult to reach. | She will finish the work. | She will visit Mr. Nakata.", 1, "next_action", "m-mn", "Trên tàu sóng thường rất yếu."],
+    ["What does the speaker say about tomorrow morning?", "She will meet a lawyer. | She will be difficult to reach. | She will finish the work. | She will visit Mr. Nakata at his office.", 1, "next_action", "m-mn", "Trên tàu sóng thường rất yếu."],
   ]),
   talk("p4-192", `
 Man: Ladies and gentlemen, may I have your attention? I'm the hotel manager, and I can tell you that there's no fire. The alarm was set off by a piece of toast in the breakfast room. The fire department has checked the building, and you can go back to your rooms in about five minutes. Please use the stairs, as the elevators won't be switched on again until a technician has been here. If you need help, please speak to one of my colleagues in the red jackets. Thank you for leaving the building so quickly and calmly. To make up for the cold feet, you won't have to pay for your breakfast this morning. We'll keep the buffet open until eleven.`, [
@@ -278,7 +278,7 @@ Man: Ladies and gentlemen, may I have your attention? I'm the hotel manager, and
   talk("p4-193", `
 Woman: You're on a ladder, you're painting a ceiling, and your phone rings. Is it a new customer? By the time you've climbed down, it's too late. With Hello Desk, that won't happen again. Our friendly team answers your calls in the name of your company, takes messages, and even makes appointments for you. You'll find everything on your phone, whenever you have a quiet minute. We're here from seven in the morning until nine at night, six days a week. You don't need any new equipment, and you pay only for the calls that we answer. Would you like to hear how we sound? Call us now, and then decide. The first twenty calls are free.`, [
     ["Who is the advertisement mainly for?", "People who are looking for a job | Owners of small businesses | Telephone technicians | Customers of a paint store", 1, "main_idea", "n-nm", "Thợ làm một mình, đang bận tay không nghe máy được."],
-    ["What service is being advertised?", "Painting | Phone repair | Cleaning | Answering calls", 3, "detail", "mmn-", "Nghe máy thay, ghi lời nhắn, đặt lịch hẹn."],
+    ["What service is being advertised?", "Painting | Telephone repair | Cleaning | Answering calls", 3, "detail", "mmn-", "Nghe máy thay, ghi lời nhắn, đặt lịch hẹn."],
     ["What does the speaker say about the cost?", "It depends on the number of calls. | It must be paid six months in advance. | It is higher in the evening. | It includes a new telephone.", 0, "detail", "-nmm", "\"You pay only for the calls that we answer.\""],
   ]),
   talk("p4-194", `
@@ -290,13 +290,13 @@ Man: Good morning. I've got some figures for you. Last year, this company spent 
   talk("p4-195", `
 Woman: Welcome to the Santoro family's olive mill. You've come at the best time of the year, because the harvest started last week, and the machines are running day and night. The olives have to be pressed within twelve hours after they've been picked. Otherwise, the oil turns bitter. The big stone wheels over there are two hundred years old. We don't use them anymore, but my grandfather wouldn't let us sell them. Please watch your step, because the floor can be slippery. At the end, you'll taste three different oils. One of them is from a supermarket. I won't tell you which one, but most people can guess it right away. After that, the shop will be open, and we ship to any country.`, [
     ["Why is it a good time to visit the mill?", "The harvest is in progress. | The machines have been repaired. | There are few visitors. | The oil is on sale.", 0, "detail", "-mnn", "Vụ thu hoạch bắt đầu tuần trước, máy chạy ngày đêm."],
-    ["What does the speaker say about the stone wheels?", "They are extremely loud. | They were sold last year. | They are no longer in use. | They turn day and night.", 2, "detail", "nm-m", "\"We don't use them anymore.\""],
+    ["What does the speaker say about the stone wheels?", "They are extremely expensive. | They were sold last year. | They are no longer in use. | They turn day and night.", 2, "detail", "nm-m", "\"We don't use them anymore.\""],
     ["What will the visitors do at the end of the tour?", "Pick some olives | Taste some products | Meet the grandfather | Clean the floor", 1, "next_action", "m-mm", "Nếm ba loại dầu, trong đó một loại của siêu thị."],
   ]),
   talk("p4-196", `
 Man: It's five past eight, and here's the news from the region. From the first of October, trucks will no longer be allowed to drive into the city center between eleven in the morning and seven in the evening. The mayor says that the new rule will make the streets safer and the air cleaner. Store owners are divided. Some are pleased, because their customers will have more room to walk. Others say that they'll have to hire staff to accept deliveries early in the morning. Small electric vans aren't affected by the rule. The city will invite business owners to an information evening on the fifteenth of this month. It takes place at the town hall, and no registration is required.`, [
     ["What is the report mainly about?", "A new traffic rule | The election of a mayor | The opening of a store | A shortage of drivers", 0, "main_idea", "-mmn", "Xe tải không được vào trung tâm ban ngày."],
-    ["What are some store owners worried about?", "Losing customers | Buying electric vans | Paying higher rents | Needing more employees", 3, "detail", "mmn-", "Phải thuê người nhận hàng lúc sáng sớm."],
+    ["What are some store owners worried about?", "Losing customers | Having to buy electric vans | Paying higher rents | Needing more employees", 3, "detail", "mmn-", "Phải thuê người nhận hàng lúc sáng sớm."],
     ["What will take place on the fifteenth?", "A walk through the city | A meeting for business owners | A sale of electric vans | A training course for drivers", 1, "next_action", "m-mn", "Buổi tối thông tin ở tòa thị chính."],
   ]),
   talk("p4-197", `
