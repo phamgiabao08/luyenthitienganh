@@ -9,7 +9,7 @@ Nam: Thì mình dùng loại nhẹ hơn. Chúng đắt hơn một chút, nhưng 
 Nữ: Được. Khi nào kỹ sư đến được?
 Nam: Thứ Năm tới. Cô tìm giúp bản vẽ gốc của tòa nhà trước lúc đó được không? Như vậy tiết kiệm nhiều thời gian.
 #p3-262
-Nữ: Bruno, đến nhanh lên! Ống nước dưới tầng hầm vỡ rồi. Mấy kệ hồ sơ cũ đang ngập nước.
+Nữ: Bruno, đến nhanh lên! Dưới tầng hầm có ống nước bị vỡ. Mấy kệ hồ sơ cũ đang ngập nước.
 Nam: Ôi không, hồ sơ nhân sự ở dưới đó! Cô khóa nước chưa?
 Nữ: Rồi, bác bảo vệ khóa rồi. Nhưng hai hàng dưới cùng ướt sũng.
 Nam: Đừng cố mở ra. Giấy ướt dễ rách. Tôi từng đọc là nên đông lạnh giấy tờ, rồi có công ty chuyên môn sấy khô được.
@@ -32,7 +32,7 @@ Nữ: Chỉ lệch có hai tuần thôi. Mà tôi là khách sáu năm rồi!
 Nam: Tôi hiểu. Tôi sẽ hoàn tiền. Đổi lại, cô trả lời vài câu hỏi vì sao cô ngừng dùng nhé?
 Nữ: Vậy thì công bằng. Anh hỏi đi.
 #p3-265
-Nam: Sabine, tác giả của mình vừa gọi. Tàu của anh ấy đứng yên ngoài Utrecht nửa tiếng rồi. Trước tám giờ anh ấy chưa tới được.
+Nam: Sabine, tác giả của mình vừa gọi. Tàu của anh ấy đứng yên ngoài Hamburg nửa tiếng rồi. Trước tám giờ anh ấy chưa tới được.
 Nữ: Nhưng bảy giờ là buổi đọc sách bắt đầu rồi! Trong tiệm đã có sáu mươi người.
 Nam: Hay là mình mở quầy trước, và mời mỗi người một ly?
 Nữ: Khởi đầu vậy cũng được. Nhưng một tiếng thì dài lắm. Có phải anh nói em trai anh dịch cuốn này sang tiếng Hà Lan không?
@@ -43,14 +43,14 @@ Nam: Cậu ấy hơi nhút nhát, nhưng tôi sẽ thử.
 Nữ: Chào buổi sáng, ông Jensen. Ông tìm ra ai cứ mở thùng rác sau khách sạn chưa? Khách đang phàn nàn vì bừa bộn.
 Nam: Rồi ạ. Tôi xem hình từ máy quay an ninh. Là một con gấu mèo. Đêm nào khoảng hai giờ rưỡi nó cũng đến, và biết đúng cách nhấc nắp.
 Nữ: Vậy mà tôi cứ tưởng là một người hàng xóm!
-Nam: Mình có thể đặt hòn đá nặng lên mỗi nắp, nhưng khi đó nhân viên bếp lần nào cũng phải nhấc.
+Nam: Mình có thể đặt hòn đá nặng lên trên, nhưng khi đó nhân viên bếp lần nào cũng phải nhấc.
 Nữ: Thế thì bất tiện. Không có loại thùng có khóa sao?
 Nam: Có. Mỗi cái khoảng chín mươi đô la. Mình cần bốn cái.
 Nữ: Ông đặt mua đi. Và cho tôi xem mấy tấm hình đó được không? Các con tôi sẽ thích lắm.
 #p3-267
 Nam: Mình phải quyết định phần nhạc cho tiệc mùa hè. Ban nhạc sống tốn một nghìn tám trăm đô la, còn người chỉnh nhạc khoảng sáu trăm.
 Nữ: Tôi muốn có ban nhạc. Ban nhạc ở đám cưới Marta tuyệt lắm.
-Nam 2: Tôi đồng ý là hay hơn, nhưng ngân sách cả buổi tiệc là bốn nghìn. Nếu dành gần một nửa cho nhạc thì chẳng còn bao nhiêu cho đồ ăn.
+Nam 2: Tôi đồng ý là hay hơn, nhưng cả buổi tiệc mình chỉ có bốn nghìn đô la. Nếu dành gần một nửa cho nhạc thì chẳng còn bao nhiêu cho đồ ăn.
 Nữ: Đúng vậy. Người ta nhớ đồ ăn lâu hơn nhớ nhạc.
 Nam: Còn người của mình thì sao? Kevin ở kho chơi saxophone, và hai kỹ sư có ban nhạc.
 Nữ: Ý tuyệt quá! Họ chơi tiếng đầu tiên, sau đó mình mời người chỉnh nhạc.
@@ -83,10 +83,10 @@ Nữ: Tôi gửi cho anh.
 Nam: Chào chị, tôi đến kiểm tra bình chữa cháy.
 Nữ: Chào anh. Theo quy định thì hai năm phải kiểm tra một lần, và tôi nghĩ có một bình đã quá hạn.
 Nam: Để tôi xem danh sách. Đúng rồi, bình đó đáng lẽ phải kiểm tra từ mùa xuân. Tôi sẽ bắt đầu ở đó.
-Nữ: Anh cần chìa khóa để vào tầng đó. Tôi đưa anh chìa của tôi.
+Nữ: Anh cần chìa khóa để vào tầng đó. Đây, anh cầm chiếc này.
 Nam: Cảm ơn chị. Còn gì tôi nên biết không?
 Nữ: Bình ở bếp tầng một đã dùng tháng trước. Một đầu bếp của chúng tôi bị cháy nhỏ trong chảo.
-Nam: Vậy bình đó phải nạp lại. Trên xe tôi có đủ đồ.
+Nam: Vậy thì tôi phải nạp lại bình đó. Trên xe tôi có đủ đồ.
 #p3-272
 Nữ: Anh xem số mới của tạp chí xe đạp chưa? Họ thử bốn ổ khóa, và khóa của mình đứng thứ ba.
 Nam: Chỉ thứ ba thôi à? Hai năm trước mình đứng nhất mà.
@@ -105,17 +105,17 @@ Nữ: Được. Nó nặng tám mươi ký. Có quá nặng không?
 Nam: Không đâu. Thùng của chúng tôi chịu được tới hai trăm ký. Chị tự đóng gói à?
 Nữ: Tôi muốn nhờ các anh hơn. Tượng làm bằng thủy tinh.
 #p4-201
-Chào ông Fairbanks. Tôi là Naomi Keller ở văn phòng kiến trúc. Tôi có tin rất vui. Sáng nay thành phố đã duyệt bản vẽ xưởng mới của ông. Họ chỉ có một điều kiện. Mái phải màu xanh lá, để hợp với những ngôi nhà bên cạnh. Tôi mong ông thấy ổn. Chúng ta có thể khởi công ngay khi mặt đất hết đóng băng, chắc là vào giữa tháng Ba. Trước đó, chúng ta cần chọn nhà thầu. Tôi đã nhận ba báo giá, và muốn xem cùng ông. Chiều thứ Ba ông có rảnh không? Tôi có thể đến chỗ ông, và sẽ mang theo mẫu ngói lợp mái.
+Chào ông Fairbanks. Tôi là Naomi Keller ở văn phòng kiến trúc. Tôi có tin rất vui. Sáng nay thành phố đã duyệt bản vẽ xưởng mới của ông. Họ chỉ có một điều kiện. Mái phải màu xanh lá, để hợp với những ngôi nhà bên cạnh. Tôi mong ông thấy ổn. Chúng ta có thể khởi công ngay khi mặt đất hết đóng băng, chắc là vào giữa tháng Ba. Trước đó, chúng ta phải chọn nhà thầu. Tôi đã nhận ba báo giá, và muốn xem cùng ông. Chiều thứ Ba ông có rảnh không? Tôi có thể đến chỗ ông, và sẽ mang theo mẫu ngói lợp mái.
 #p4-202
 Chào buổi chiều quý khách của chuyến bay bốn bảy hai đi Helsinki. Chúng tôi phải đổi máy bay cho chuyến này, vì máy bay ban đầu bị lỗi một cửa sổ. Tin tốt là chúng ta vẫn khởi hành đúng giờ. Tin xấu là máy bay này có ít hàng ghế hơn. Nếu quý khách ngồi từ hàng hai mươi sáu trở lên, chỗ đó không còn giá trị. Xin đến quầy, chúng tôi sẽ đổi chỗ mới. Những quý khách khác giữ nguyên chỗ của mình. Gia đình nào muốn ngồi cùng nhau cũng xin nói với chúng tôi ngay bây giờ, trước khi lên máy bay. Khoảng hai mươi phút nữa chúng tôi bắt đầu. Cảm ơn quý khách đã thông cảm, và chúng tôi xin lỗi vì sự phiền phức này.
 #p4-203
-Ngày càng nhiều người đạp xe đi làm. Nhưng ai sửa xe cho họ? Với Spoke and Wheel, nhân viên của bạn không phải lo việc đó nữa. Mỗi tháng một lần, xe van của chúng tôi đến công ty bạn. Buổi sáng mọi người để xe lại cho chúng tôi, và khi về nhà, mọi thứ đã chạy tốt trở lại, từ phanh đến chuông. Công ty trả tiền cho chuyến ghé, còn nhân viên chỉ trả tiền linh kiện. Đó là món quà nhỏ mà ai cũng nhận thấy. Hai trăm công ty trong vùng đã làm việc với chúng tôi. Bạn muốn biết nhân viên của họ nghĩ gì? Hãy đọc nhận xét trên trang web của chúng tôi. Và nếu đặt trước ngày mùng một tháng Năm, chuyến ghé đầu tiên miễn phí.
+Ngày càng nhiều người đạp xe đi làm. Nhưng ai sửa xe cho họ? Với Bicycle Doctors, nhân viên của bạn không phải lo việc đó nữa. Mỗi tháng một lần, xe van của chúng tôi đến công ty bạn. Buổi sáng mọi người để xe lại cho chúng tôi, và khi về nhà, mọi thứ đã chạy tốt trở lại, từ phanh đến chuông. Công ty trả tiền cho chuyến ghé, còn nhân viên chỉ trả tiền linh kiện. Đó là món quà nhỏ mà ai cũng nhận thấy. Hai trăm công ty trong vùng đã làm việc với chúng tôi. Bạn muốn biết nhân viên của họ nghĩ gì? Bạn có thể đọc lời họ nói trên trang web của chúng tôi. Và nếu đặt trước ngày mùng một tháng Năm, chuyến ghé đầu tiên miễn phí.
 #p4-204
 Chúng ta nói về dịch vụ điện thoại nhé. Hiện nay khách chờ trung bình chín phút, và khoảng một phần ba cúp máy trước khi có người trả lời. Chúng ta không đủ tiền tuyển thêm người, nhưng có một giải pháp khác. Từ tháng Sáu, người gọi sẽ được nghe thời gian chờ là bao lâu. Nếu không muốn chờ, họ bấm phím một, và chúng ta sẽ gọi lại. Họ không mất lượt của mình. Một chuỗi khách sạn dùng hệ thống này từ năm ngoái nay chỉ còn một nửa số lời phàn nàn. Vài bạn hỏi như vậy có thêm việc không. Không đâu. Số cuộc gọi vẫn thế, nhưng được trải đều hơn trong ngày. Sau bữa trưa, Grace sẽ cho các bạn xem màn hình mới.
 #p4-205
 Chào mừng quý vị đến nhà máy tái chế thủy tinh Halden. Sau tấm kính này, quý vị có thể thấy chuyện gì đã xảy ra với chiếc chai mình vứt đi tuần trước. Trước tiên, nam châm lấy nắp kim loại ra. Rồi chai được đập thành mảnh nhỏ, và một chiếc máy có camera phân loại chúng theo màu. Mỗi phút nó nhìn bốn mươi nghìn mảnh. Điều làm phần lớn khách ngạc nhiên là kẻ thù lớn nhất của chúng tôi. Không phải nhựa, cũng không phải giấy. Đó là cốc cà phê! Chỉ một chiếc cốc vỡ có thể làm hỏng cả mẻ, vì nó không tan chảy. Vì vậy xin đừng bao giờ bỏ cốc vào thùng thủy tinh. Bây giờ chúng ta xuống dưới xem lò nung. Dưới đó rất nóng, nên xin để áo khoác lại trên móc.
 #p4-206
-Và đây là tin vui cho người dân Lauterbach. Hãng đồ chơi Grimm and Sons vừa nhận đơn hàng lớn nhất trong lịch sử. Một chuỗi cửa hàng bách hóa ở Nhật muốn mua chín mươi nghìn đoàn tàu gỗ. Những chiếc đầu tiên phải giao trước tháng Mười một, kịp mùa lễ. Công ty hiện tìm sáu mươi nhân viên mới, và nói không cần kinh nghiệm, chỉ cần kiên nhẫn và đôi tay vững. Thị trưởng cũng rất vui. Từ khi nhà máy nội thất đóng cửa bốn năm trước, nhiều người phải lái xe hơn một tiếng để đi làm. Ai quan tâm có thể đến thăm công ty thứ Bảy này từ mười giờ đến hai giờ. Và bây giờ là tin thể thao.
+Và đây là tin vui cho người dân Lauterbach. Công ty Miller and Sons, chuyên làm đồ chơi, vừa nhận đơn hàng lớn nhất trong lịch sử. Một chuỗi cửa hàng bách hóa ở Nhật muốn mua chín mươi nghìn đoàn tàu gỗ. Những chiếc đầu tiên phải giao trước tháng Mười một, kịp mùa lễ. Công ty hiện tìm sáu mươi nhân viên mới, và nói không cần kinh nghiệm, chỉ cần kiên nhẫn và đôi tay vững. Thị trưởng cũng rất vui. Từ khi nhà máy nội thất đóng cửa bốn năm trước, nhiều người phải lái xe hơn một tiếng để đi làm. Ai quan tâm có thể đến thăm công ty thứ Bảy này từ mười giờ đến hai giờ. Và bây giờ là tin thể thao.
 #p4-207
 Chào buổi sáng, chào mừng các bạn đến ngày làm việc đầu tiên ở Bellini Pasta. Trước khi vào xưởng sản xuất, tôi phải chỉ các bạn cách chúng ta giữ mọi thứ sạch sẽ. Xin tháo nhẫn và đồng hồ, cất vào tủ khóa. Năm ngoái chúng ta phải vứt đi hai tấn mì vì có người đánh rơi một chiếc bông tai. Rồi mặc áo khoác trắng, đội lưới tóc và mang bọc giày màu xanh. Sao lại màu xanh? Vì không món ăn nào có màu xanh, nên nếu mảnh nhựa rơi vào là thấy ngay. Rửa tay ba mươi giây, dù các bạn sẽ đeo găng. Khi tất cả đã sẵn sàng, tôi quay lại và chúng ta cùng vào. Nếu bạn nào bị cảm, xin nói cho tôi biết ngay.
 #p4-208
@@ -528,7 +528,7 @@ Theodora
 export const EXAM_21_SENTENCES = `
 p1-121|Một trong hai người đàn ông đang kéo vĩ cầm.|Một trong hai người đàn ông đang lên dây đàn ghi-ta.|Hai người đàn ông đang rời sân khấu.|Hai người đàn ông đang cất nhạc cụ.
 p1-122|Một chiếc taxi đang được rửa.|Hành khách đang trả tiền cho tài xế.|Một chiếc taxi đang chạy trên phố.|Một cánh cửa xe bị để mở.
-p1-123|Một quả cà chua đang được cắt lát.|Một phần ăn đã được bày trên đĩa.|Một món ăn đang được đưa vào lò.|Vài chiếc đĩa chất đống trong bồn rửa.
+p1-123|Vài quả cà chua đang được cắt lát.|Đồ ăn đã được bày trên đĩa.|Bánh mì đang được đưa vào lò.|Vài chiếc đĩa chất đống trong bồn rửa.
 p1-124|Trên bàn có hai màn hình.|Bàn phím đang được sửa.|Có người đang gõ máy tính xách tay.|Vài sợi cáp đang được cuộn lại.
 p1-125|Họ đang câu cá trên cầu.|Họ đang khiêng thuyền xuống nước.|Họ đang bơi qua sông.|Họ đang chèo qua chỗ nước xiết.
 p1-126|Trực thăng đậu trên mái nhà.|Trực thăng đang bay phía trên mặt đất.|Phi công đang trèo ra khỏi trực thăng.|Trực thăng đang được đổ nhiên liệu.

@@ -8,7 +8,7 @@ export const exam21Part1 = [
     "Một người kéo vĩ cầm, người kia chơi đàn hạc. Không ai cất nhạc cụ hay rời sân khấu."),
   creditedPhoto("122", "124", ["A taxi is being washed.", "A passenger is paying a driver.", "A taxi is moving along a street.", "A car door has been left open."], 2, "things", 1,
     "Chiếc taxi vàng đang chạy, phía sau nhòe đi. Cửa xe đóng kín."),
-  creditedPhoto("123", "125", ["A tomato is being sliced.", "A meal has been served on a plate.", "A dish is being put into an oven.", "Some plates are piled up in a sink."], 1, "things", 1,
+  creditedPhoto("123", "125", ["Some tomatoes are being sliced.", "Some food has been served on a plate.", "Some bread is being put into an oven.", "Some plates are piled up in a sink."], 1, "things", 1,
     "Phần mì lasagna với rau và cà chua đã bày trên đĩa."),
   creditedPhoto("124", "126", ["There are two screens on a desk.", "A keyboard is being repaired.", "Someone is typing on a laptop.", "Some cables are being rolled up."], 0, "things", 1,
     "Trên bàn có máy tính xách tay và một màn hình rời. Trong ảnh không có người."),
@@ -122,7 +122,7 @@ Man: Next Thursday. Could you find the original plans of the building by then? T
     ["What does the man ask the woman to find?", "An engineer | Some plans | A ladder | An electricity bill", 1, "next_action", "m-nm", "Bản vẽ gốc của tòa nhà."],
   ]),
   talk("p3-262", `
-Woman: Bruno, come quickly! A pipe has burst in the basement. The shelves with the old files are standing in water.
+Woman: Bruno, come quickly! There's a broken pipe in the basement. The shelves with the old files are standing in water.
 Man: Oh no, the personnel files are down there! Did you turn off the water?
 Woman: Yes, the janitor did. But the two bottom rows are completely wet.
 Man: Don't try to open them. Wet paper tears. I once read that you should freeze documents, and then a special company can dry them.
@@ -157,14 +157,14 @@ Woman: That's fair. Go ahead.`, [
     ["What will the woman most likely do next?", "Take part in a short survey | Renew her contract | Write another e-mail | Speak to a manager", 0, "next_action", "-mmn", "Trả lời vài câu hỏi vì sao ngừng dùng."],
   ]),
   talk("p3-265", `
-Man: Sabine, our author just called. His train's been standing outside Utrecht for half an hour. He won't be here before eight.
+Man: Sabine, our author just called. His train's been standing outside Hamburg for half an hour. He won't be here before eight.
 Woman: But the reading's supposed to start at seven! There are sixty people in the store already.
 Man: What if we opened the bar first, and gave everybody a free drink?
 Woman: That's a start. But an hour is a long time. Didn't you tell me that your brother translated the book into Dutch?
 Man: Yes, he's sitting in the third row.
 Woman: Then ask him whether he'd talk about his work. I'm sure that people would find it interesting.
 Man: He's a bit shy, but I'll try.`, [
-    ["What is the problem?", "A guest has been delayed. | A store is too small. | A book has not been delivered. | A bar has been closed.", 0, "main_idea", "-nmm", "Tàu của tác giả dừng nửa tiếng ngoài Utrecht."],
+    ["What is the problem?", "A guest has been delayed. | A store is too small. | A book has not been delivered. | A bar has been closed.", 0, "main_idea", "-nmm", "Tàu của tác giả dừng nửa tiếng ngoài Hamburg."],
     ["What does the man suggest offering to the audience?", "A discount on a book | A seat in the front row | A refund | A drink", 3, "detail", "mmn-", "Mở quầy và mời mỗi người một ly."],
     ["Who is the man's brother?", "A bartender | A train driver | A translator | A bookseller", 2, "place_role", "mm-m", "Anh dịch cuốn sách sang tiếng Hà Lan."],
   ]),
@@ -172,9 +172,9 @@ Man: He's a bit shy, but I'll try.`, [
 Woman: Good morning, Mr. Jensen. Did you find out who's been opening the garbage containers behind the hotel? The guests are complaining about the mess.
 Man: I did. I looked at the pictures from the security camera. It's a raccoon. It comes every night at about half past two, and it knows exactly how to lift the lid.
 Woman: And I thought that it was one of the neighbors!
-Man: We could put a heavy stone on each lid, but then the kitchen staff would have to lift it every time.
+Man: We could put a heavy stone on top, but then the kitchen staff would have to lift it every time.
 Woman: That's not practical. Aren't there containers with locks?
-Man: There are. They cost about ninety dollars each. We'd need four.
+Man: There are. They cost about ninety dollars each. We would need four of them.
 Woman: Order them, please. And could I see those pictures? My children will love them.`, [
     ["What problem are the speakers discussing?", "Some guests have not paid. | Some garbage has been scattered. | A camera is not working. | A neighbor has complained about the noise.", 1, "main_idea", "m-mm", "Thùng rác sau khách sạn bị mở ra bừa bãi."],
     ["How did the man find the cause of the problem?", "He spoke to the neighbors. | He stayed awake all night. | He looked at some pictures. | He followed an animal.", 2, "detail", "mn-m", "Xem hình từ máy quay an ninh."],
@@ -183,7 +183,7 @@ Woman: Order them, please. And could I see those pictures? My children will love
   talk("p3-267", `
 Man: We have to decide about the music for the summer party. A live band would cost eighteen hundred dollars, and a DJ about six hundred.
 Woman: I'd love to have a band. The one at Marta's wedding was wonderful.
-Man 2: I agree that it's nicer, but our budget for the whole party is four thousand. If we spend almost half of it on music, there won't be much left for food.
+Man 2: I agree that it's nicer, but we have only four thousand dollars for the whole party. If we spend almost half of it on music, there won't be much left for food.
 Woman: That's true. People remember the food longer than the music.
 Man: And what about our own people? Kevin in the warehouse plays the saxophone, and two of the engineers have a band.
 Woman: That's a great idea! They could play for the first hour, and after that, we'd have the DJ.
@@ -232,10 +232,10 @@ Woman: I'll send it to you.`, [
 Man: Hello, I'm here to check your fire extinguishers.
 Woman: Good morning. According to the rules, they have to be checked every two years, and I think that one of them is overdue.
 Man: Let me look at the list. Yes, you're right, that one should have been checked in the spring. I'll start there.
-Woman: You'll need a key for that floor. I'll give you mine.
+Woman: You'll need a key for that floor. Here, take this one.
 Man: Thank you. Is there anything else that I should know?
 Woman: The one in the kitchen on the first floor was used last month. One of our cooks had a small fire in a pan.
-Man: Then that one has to be refilled. I've got everything in my van.`, [
+Man: In that case, I have to refill it. I've got everything in my van.`, [
     ["What is the purpose of the man's visit?", "To inspect some equipment | To repair a lock | To teach an evening cooking class | To deliver a package", 0, "main_idea", "-mmn", "Kiểm tra các bình chữa cháy."],
     ["Look at the graphic. Where will the man start?", "On the first floor | On the second floor | On the third floor | On the fourth floor", 2, "graphic", "mm-m", "Kiểm tra lần cuối hai năm trước vào mùa xuân: tầng ba.", 3],
     ["What does the woman say happened last month?", "A key was lost. | A cook was injured. | A van was stolen. | A fire broke out.", 3, "detail", "mmm-", "Chảo bốc cháy nhỏ trong bếp tầng một."],
@@ -268,7 +268,7 @@ Woman: I'd rather leave that to you. It's made of glass.`, [
 
   // ---------- Part 4 ----------
   talk("p4-201", `
-Woman: Hello, Mr. Fairbanks. This is Naomi Keller from the architects' office. I've got wonderful news. The city approved the plans for your new workshop this morning. They have only one condition. The roof has to be green, so that it fits in with the houses next door. I hope that's all right with you. We can begin as soon as the ground is no longer frozen, which will probably be in the middle of March. Before that, we'd need to choose a builder. I've received three offers, and I'd like to go through them with you. Are you free on Tuesday afternoon? I could come to your place, and I'll bring a sample of the roof tiles as well.`, [
+Woman: Hello, Mr. Fairbanks. This is Naomi Keller from the architects' office. I've got wonderful news. The city approved the plans for your new workshop this morning. They have only one condition. The roof has to be green, so that it fits in with the houses next door. I hope that's all right with you. We can begin as soon as the ground is no longer frozen, which will probably be in the middle of March. Before that, we have to choose a builder. I've received three offers, and I'd like to go through them with you. Are you free on Tuesday afternoon? I could come to your place, and I'll bring a sample of the roof tiles as well.`, [
     ["What news does the speaker have?", "A workshop has been sold. | A plan has been approved. | A builder has raised his prices. | A house has been painted.", 1, "main_idea", "m-mm", "Thành phố duyệt bản vẽ xưởng mới sáng nay."],
     ["What does the speaker say about the roof?", "It must be a certain color. | It has to be repaired. | It will be finished in March. | It is covered with snow.", 0, "detail", "-nmn", "Mái phải màu xanh lá cho hợp với nhà bên cạnh."],
     ["What does the speaker want to do on Tuesday?", "Begin construction | Visit the city offices | Order some tiles | Discuss some offers", 3, "next_action", "mmm-", "Xem ba báo giá của các nhà thầu."],
@@ -280,7 +280,7 @@ Man: Good afternoon, passengers on flight four seven two to Helsinki. We've had 
     ["What does the speaker say about the departure?", "It will take place at a different gate. | It will not be delayed. | It has been moved to the evening. | It depends on the weather.", 1, "detail", "n-nn", "\"We'll still leave on time.\""],
   ]),
   talk("p4-203", `
-Woman: More and more people ride their bikes to work. But who repairs them? With Spoke and Wheel, your employees don't have to worry about that anymore. Our van comes to your company once a month. People leave their bikes with us in the morning, and when they go home, everything's working again, from the brakes to the bell. The company pays for the visit, and the employees pay only for the parts. It's a small present that people really notice. Two hundred companies in the region already work with us. Do you want to know what their employees think? Read their comments on our Web site. And if you book before the first of May, the first visit is free.`, [
+Woman: More and more people ride their bikes to work. But who repairs them? With the Bicycle Doctors, your employees don't have to worry about that anymore. Our van comes to your company once a month. People leave their bikes with us in the morning, and when they go home, everything's working again, from the brakes to the bell. The company pays for the visit, and the employees pay only for the parts. It's a small present that people really notice. Two hundred companies in the region already work with us. Do you want to know what their employees think? You can read what they say on our Web site. And if you book before the first of May, the first visit is free.`, [
     ["What service is being advertised?", "Bicycle rental | Package delivery | Employee training | Bicycle repair", 3, "main_idea", "mnm-", "Xe van đến công ty sửa xe đạp mỗi tháng một lần."],
     ["What do employees have to pay for?", "The spare parts | The monthly visit | The ride home | The parking space", 0, "detail", "-mmn", "\"The employees pay only for the parts.\""],
     ["What can listeners find on the Web site?", "A price list | A map of the region | Opinions of users | A video of the van", 2, "detail", "nm-m", "Nhận xét của nhân viên các công ty đã dùng."],
@@ -298,7 +298,7 @@ Woman: Welcome to the Halden glass recycling plant. Behind this window, you can 
     ["What are the listeners told to do?", "Put on gloves | Take off their jackets | Stay behind the window | Throw away their bottles", 1, "next_action", "n-mm", "Dưới lò rất nóng nên treo áo khoác lại."],
   ]),
   talk("p4-206", `
-Man: And here's some good news for the people of Lauterbach. The toy maker Grimm and Sons has received the largest order in its history. A department store chain in Japan wants to buy ninety thousand wooden trains. The first ones have to be delivered by November, in time for the holidays. The company is now looking for sixty new employees, and it says that no experience is necessary, just patience and steady hands. The mayor's pleased as well. Since the furniture factory closed four years ago, many people have had to drive more than an hour to work. Anyone who's interested can visit the company this Saturday between ten and two. And now for the sports.`, [
+Man: And here's some good news for the people of Lauterbach. The company Miller and Sons, which makes toys, has received the largest order in its history. A department store chain in Japan wants to buy ninety thousand wooden trains. The first ones have to be delivered by November, in time for the holidays. The company is now looking for sixty new employees, and it says that no experience is necessary, just patience and steady hands. The mayor's pleased as well. Since the furniture factory closed four years ago, many people have had to drive more than an hour to work. Anyone who's interested can visit the company this Saturday between ten and two. And now for the sports.`, [
     ["What is the report mainly about?", "The closing of a factory | The opening of a department store | A delay in train service | A large order for a local company", 3, "main_idea", "mmm-", "Khách ở Nhật đặt chín mươi nghìn đoàn tàu gỗ."],
     ["What does the company need?", "More workers | A larger building | Experienced managers | Wood from Japan", 0, "detail", "-nmm", "Tìm sáu mươi nhân viên mới."],
     ["What can listeners do on Saturday?", "Buy wooden toys | Go to the company | Watch a sports event | Speak to the mayor", 1, "next_action", "m-mm", "Đến thăm công ty từ mười giờ đến hai giờ."],

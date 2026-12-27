@@ -19,13 +19,13 @@ export const exam23Part1 = [
 ];
 
 export const exam23Part2 = [
-  p2("p2-551", "Who wrote this press release?", ["Just press the green button.", "Someone in marketing, I think.", "It was released in May."], 1, ["wh_who"],
+  p2("p2-551", "Who wrote this press release?", ["Just press the green button twice.", "Someone in marketing, I think.", "It was released in May."], 1, ["wh_who"],
     "Hỏi người viết. (A) dùng \"press\" với nghĩa bấm."),
-  p2("p2-552", "Where can I leave my umbrella?", ["There's a stand by the door.", "He left a message for you.", "Under no circumstances."], 0, ["wh_where"],
-    "Chỉ chỗ để ô. (B) dùng \"left\" với nghĩa để lại lời nhắn, (C) dùng \"under\" gần âm với \"umbrella\"."),
+  p2("p2-552", "Where can I hang up my coat?", ["There's a closet by the door.", "She hung up without a word.", "The boat is near the coast."], 0, ["wh_where"],
+    "Chỉ chỗ treo áo. (B) dùng \"hung up\" với nghĩa cúp máy, (C) dùng \"coast\" gần âm với \"coat\"."),
   p2("p2-553", "When does the pharmacy open on Sundays?", ["It's a very large farm.", "The door opens automatically.", "It doesn't, I'm afraid."], 2, ["wh_when", "indirect_answer"],
     "Chủ nhật không mở cửa. (A) dùng \"farm\" gần âm với \"pharmacy\"."),
-  p2("p2-554", "Why did the shuttle bus stop running?", ["I run in the mornings.", "Not enough people used it.", "At the next stop, please."], 1, ["wh_why"],
+  p2("p2-554", "Why did the shuttle bus stop running?", ["I usually run in the mornings.", "Not enough people used it.", "At the next stop, please."], 1, ["wh_why"],
     "Nêu lý do bỏ xe đưa đón. (A) dùng \"run\" với nghĩa chạy bộ, (C) dùng \"stop\" với nghĩa trạm."),
   p2("p2-555", "How would you describe the new manager?", ["Strict, but fair.", "She managed to catch the train.", "The prescription is ready."], 0, ["wh_how"],
     "Tả tính cách quản lý mới. (C) dùng \"prescription\" gần âm với \"describe\"."),
@@ -41,19 +41,19 @@ export const exam23Part2 = [
     "Chưa chọn được. (B) dùng \"celery\" gần âm với \"salary\", (C) trả lời \"Yes\" cho câu hỏi lựa chọn nên sai."),
   p2("p2-561", "Who should I contact about the broken window?", ["The contract has been signed.", "The janitor's office.", "It was very windy last night."], 1, ["wh_who"],
     "Nêu nơi cần liên hệ. (C) dùng \"windy\" gần âm với \"window\"."),
-  p2("p2-562", "Do you need a ride to the airport?", ["I read it on the plane.", "The port is very busy.", "My sister's taking me, thanks."], 2, ["request_offer", "indirect_answer"],
+  p2("p2-562", "Do you need a ride to the airport?", ["I read it on the plane yesterday.", "The port is very busy.", "My sister's taking me, thanks."], 2, ["request_offer", "indirect_answer"],
     "Chị sẽ chở nên từ chối. (B) dùng \"port\" lặp âm với \"airport\"."),
   p2("p2-563", "Isn't the library closed by now?", ["It's open until nine tonight.", "It's quite close to the park.", "The book is on the shelf."], 0, ["negative_question"],
     "Tối nay mở đến chín giờ. (B) dùng \"close\" với nghĩa gần."),
-  p2("p2-564", "How much time do we have left?", ["It's on the left-hand side.", "Just under ten minutes.", "He left about an hour ago."], 1, ["wh_how"],
-    "Hỏi thời gian còn lại. (A) và (C) dùng \"left\" với nghĩa khác."),
+  p2("p2-564", "How far is it to the harbor?", ["It's harder than I expected.", "Ten minutes on foot.", "The bar is open until late."], 1, ["wh_how"],
+    "Hỏi quãng đường. (A) dùng \"harder\" gần âm với \"harbor\", (C) dùng \"bar\" gần âm với \"far\"."),
   p2("p2-565", "I can't find the file that you sent me.", ["It cost only fifty cents.", "Please line up in single file.", "I'll send it to you again."], 2, ["statement"],
     "Hứa gửi lại. (A) dùng \"cents\" gần âm với \"sent\"."),
-  p2("p2-566", "Have you tried the new Thai restaurant?", ["Twice, and it was excellent.", "That tie doesn't match your shirt.", "I'm trying to rest for a bit."], 0, ["yes_no"],
-    "Đã ăn hai lần. (B) dùng \"tie\" đồng âm với \"Thai\"."),
-  p2("p2-567", "Where did the delivery driver park?", ["It's a lovely park.", "In front of the loading dock.", "He drives very carefully."], 1, ["wh_where"],
+  p2("p2-566", "Have you met the new neighbors yet?", ["Twice, and they're very nice.", "The meat needs a bit more salt.", "It's a quiet neighborhood."], 0, ["yes_no"],
+    "Đã gặp hai lần. (B) dùng \"meat\" gần âm với \"met\", (C) dùng \"neighborhood\" lặp âm với \"neighbors\"."),
+  p2("p2-567", "Where did the delivery driver park?", ["It's a lovely park for children.", "In front of the loading dock.", "He drives very carefully."], 1, ["wh_where"],
     "Hỏi chỗ đỗ xe. (A) dùng \"park\" với nghĩa công viên."),
-  p2("p2-568", "When will you announce the winner?", ["In the winter, usually.", "He's pronounced it wrong again.", "As soon as the votes are counted."], 2, ["wh_when"],
+  p2("p2-568", "When will you announce the winner?", ["In the winter, usually.", "He's pronounced the name wrong again.", "As soon as the votes are counted."], 2, ["wh_when"],
     "Đếm phiếu xong sẽ công bố. (A) dùng \"winter\" gần âm với \"winner\"."),
   p2("p2-569", "You don't have change for a twenty, do you?", ["I only have a ten.", "Nothing has really changed.", "About twenty people came."], 0, ["tag_question", "indirect_answer"],
     "Chỉ có tờ mười đô la nên không đổi được. (B) dùng \"changed\" với nghĩa thay đổi."),
@@ -91,7 +91,7 @@ p2-560 -sy
 p2-561 s-s
 p2-562 ss-
 p2-563 -sl
-p2-564 r-r
+p2-564 s-s
 p2-565 sr-
 p2-566 -ss
 p2-567 r-r
@@ -130,9 +130,9 @@ Man: I've called the company that takes care of the system. They can change the 
 Woman: He's on a plane to Madrid right now.
 Man: I know. But his assistant might have it. She's parking her car over there.
 Woman: I'll run and ask her. Could you get some hot coffee for everybody in the meantime?`, [
-    ["Why are people waiting outside?", "They cannot enter the building. | They have heard a fire alarm. | They are expecting a customer. | They are waiting for a bus.", 0, "main_idea", "-nmn", "Cửa không mở vì hệ thống tưởng mới bảy giờ."],
-    ["What caused the problem?", "A key was lost. | A flight was delayed. | A code word was changed. | A system shows the wrong time.", 3, "detail", "nmm-", "Chủ nhật đổi giờ mà hệ thống an ninh chưa đổi theo."],
-    ["What will the woman do next?", "Call Mr. Lambert | Speak to an assistant | Buy some coffee | Park her car", 1, "next_action", "m-mm", "Hỏi trợ lý của ông Lambert xem có mật khẩu không."],
+    ["Why are people waiting outside?", "They cannot enter the building. | They have just heard a fire alarm. | They are expecting a customer. | They are waiting for a bus.", 0, "main_idea", "-nmn", "Cửa không mở vì hệ thống tưởng mới bảy giờ."],
+    ["What caused the problem?", "A key was lost. | A flight was delayed. | A code word was changed on Sunday. | A system shows the wrong time.", 3, "detail", "nmm-", "Chủ nhật đổi giờ mà hệ thống an ninh chưa đổi theo."],
+    ["What will the woman do next?", "Call Mr. Lambert | Speak to an assistant | Buy some coffee for everybody | Park her car", 1, "next_action", "m-mm", "Hỏi trợ lý của ông Lambert xem có mật khẩu không."],
   ]),
   talk("p3-289", `
 Man: That was the fifth customer this morning who tried on shoes for half an hour, took a photograph of the box, and left.
@@ -143,7 +143,7 @@ Man: I like that. My father always did that for his regular customers.
 Woman: And we should tell people about it while they're trying the shoes on, not when they're already at the door.
 Man: Let's put up a sign, too. I'll ask my daughter. She's good at drawing.`, [
     ["Where most likely are the speakers?", "At a photo studio | At a shoe store | At a post office | At an art school", 1, "place_role", "m-nm", "Khách thử giày nửa tiếng rồi bỏ đi."],
-    ["What problem are the speakers discussing?", "People leave without buying anything. | Some of the shoes are too expensive. | A customer has broken a heel. | A sign has fallen off a door.", 0, "main_idea", "-mmm", "Khách chụp hình hộp rồi đặt mua trên mạng."],
+    ["What problem are the speakers discussing?", "People leave without buying anything. | Some of the shoes are much too expensive. | A customer has broken a heel. | A sign has fallen off a door.", 0, "main_idea", "-mmm", "Khách chụp hình hộp rồi đặt mua trên mạng."],
     ["What does the woman suggest?", "Lowering the prices | Forbidding photographs | Selling shoes online | Providing a free service", 3, "next_action", "mmm-", "Sửa gót miễn phí trong năm đầu."],
   ]),
   talk("p3-290", `
@@ -155,7 +155,7 @@ Woman: That's dangerous. Anybody could walk in.
 Man: You're right. But I don't want to forbid them to go outside. What if we put a card reader next to the door? Then they could get back in without the chair.
 Woman: That makes sense. I'll get a price from the security company.`, [
     ["What did the night guard notice?", "A broken window | A missing computer | An open door | A stranger in the building", 2, "main_idea", "nm-m", "Cửa bên phòng thí nghiệm mở lúc hai giờ sáng."],
-    ["What does the man think is the reason?", "Some employees take breaks outside. | A lock has to be replaced. | The guard forgot his key. | A visitor was careless.", 0, "detail", "-mmn", "Ca đêm ra hít thở rồi chặn cửa bằng ghế."],
+    ["What does the man think is the reason?", "Some employees take breaks outside. | A lock has to be replaced. | The guard forgot to lock it last night. | A visitor was careless.", 0, "detail", "-mmn", "Ca đêm ra hít thở rồi chặn cửa bằng ghế."],
     ["What does the man suggest doing?", "Hiring another guard | Installing a new device | Removing some chairs | Closing the laboratory at night", 1, "next_action", "m-mm", "Gắn máy đọc thẻ cạnh cửa."],
   ]),
   talk("p3-291", `
@@ -168,7 +168,7 @@ Woman: You've convinced me. But we'd need permission from the city first.
 Man: I've already asked. It takes about four weeks, and they only want to see a drawing.
 Woman: Then invite the artist, and let's hear some ideas.`, [
     ["What are the speakers discussing?", "Repairing a swimming pool | Moving closer to the station | Decorating a wall | Placing an advertisement", 2, "main_idea", "mm-m", "Vẽ tranh lên bức tường đối diện nhà ga."],
-    ["What is stated about the artist?", "The artist works for the city. | The artist has done similar work before. | The artist writes for a newspaper. | The artist would like to paint whales.", 1, "detail", "m-mm", "Đã vẽ bức tường ở hồ bơi."],
+    ["What is stated about the artist?", "The artist works for the city. | The artist has done similar work before. | The artist writes articles for a newspaper. | The artist would like to paint whales.", 1, "detail", "m-mm", "Đã vẽ bức tường ở hồ bơi."],
     ["What does the city want to see?", "A drawing | A list of materials | A newspaper article | A photograph of the artist", 0, "next_action", "-nmm", "\"They only want to see a drawing.\""],
   ]),
   talk("p3-292", `
@@ -193,7 +193,7 @@ Man: A guitar, quite cheerful, not too loud. That's my favorite.
 Man 2: Mine, too. But do we really need music all the time? I'd like to hear how many people are in front of me.
 Woman: Good point. We could do both. A bit of guitar, and then a voice that gives you your place in line.
 Man: I'll ask the supplier whether that's possible.`, [
-    ["What are the speakers choosing?", "A musical instrument | A present for a colleague | Music for people on the phone | A concert for customers", 2, "main_idea", "mn-m", "Nhạc cho khách nghe trong lúc chờ máy."],
+    ["What are the speakers choosing?", "A musical instrument | A present for a retiring colleague | Music for people on the phone | A concert for customers", 2, "main_idea", "mn-m", "Nhạc cho khách nghe trong lúc chờ máy."],
     ["What do the men like about the third sample?", "It is cheerful. | It has loud drums. | It is played on a piano. | It is very short.", 0, "detail", "-mmn", "Tiếng ghi-ta vui tai, không quá ồn."],
     ["What information do the speakers want to give callers?", "The opening hours | The name of the company | The title of a song | Their position in line", 3, "next_action", "nnm-", "Giọng nói báo còn bao nhiêu người phía trước."],
   ]),
@@ -220,7 +220,7 @@ Man: Partly. But somebody has to decide which entry is correct.
 Woman: We have two interns starting on Monday. That would be a good way for them to get to know our customers.
 Man: Good idea. I'll show them how it works.`, [
     ["What did Dr. Harper receive?", "Several copies of a card | A bill with a mistake | An invitation to a party | A letter for someone else", 0, "detail", "-mmm", "Ba tấm thiệp giống nhau."],
-    ["What is the problem with the database?", "It has been deleted by mistake. | It is difficult to open. | It lists some customers more than once. | It can be used by only one person.", 2, "main_idea", "nn-m", "Khoảng chín trăm trong sáu nghìn khách bị ghi trùng."],
+    ["What is the problem with the database?", "It has been deleted by mistake. | It is difficult to open. | It lists some customers more than once. | It can be used by only one person at a time.", 2, "main_idea", "nn-m", "Khoảng chín trăm trong sáu nghìn khách bị ghi trùng."],
     ["Who will most likely work on the database?", "A dentist | Two new interns | The woman | A software company", 1, "next_action", "m-mn", "Hai thực tập sinh bắt đầu thứ Hai."],
   ]),
   talk("p3-296", `
@@ -233,7 +233,7 @@ Woman: I'll ask the speaker to come back and explain it in a small group, with r
 Man: Definitely. I'll tell Petra, too. She left before the end.
 Woman: Good. I'll write to him this afternoon and suggest next Tuesday.`, [
     ["What did the speakers attend?", "A presentation | A job interview | A sales meeting | A retirement party", 0, "main_idea", "-nnm", "Buổi trình bày về quy định lương hưu mới."],
-    ["What does the woman mean when she says, \"That makes two of us\"?", "She wants to work with the man. | She did not understand the topic, either. | She has counted the people in the room. | She thinks that two plans are enough.", 1, "speaker_intent", "m-mm", "Cô cũng không hiểu dù làm ở phòng tài chính.", 2],
+    ["What does the woman mean when she says, \"That makes two of us\"?", "She wants to work with the man. | She did not understand the topic, either. | She has counted the people in the room. | She thinks that two plans are more than enough.", 1, "speaker_intent", "m-mm", "Cô cũng không hiểu dù làm ở phòng tài chính.", 2],
     ["What will the woman do this afternoon?", "Choose a plan | Speak to Petra | Explain some examples | Contact the speaker", 3, "next_action", "mmm-", "\"I'll write to him this afternoon.\""],
   ]),
   talk("p3-297", `
@@ -272,7 +272,7 @@ Woman: Then I'd take the next larger one. Otherwise, it'll run all day, and the 
 Man: I see. Is it noisy? People like to read there.
 Woman: You'll hardly hear it. And it switches itself off if somebody knocks it over.
 Man: Good, there are always children around. I'll take it. Do you have one in white?`, [
-    ["Where will the heater be used?", "In a library | In a bedroom | In a classroom | In a medical office", 3, "place_role", "mnm-", "Phòng chờ của bệnh nhân."],
+    ["Where will the heater be used?", "In a library | In a bedroom | In a language classroom | In a medical office", 3, "place_role", "mnm-", "Phòng chờ của bệnh nhân."],
     ["Look at the graphic. Which heater will the man buy?", "Mini | Home | Max | Hall", 2, "graphic", "mm-m", "22 mét vuông thì vừa loại Home, nhưng trần cao nên lấy lớn hơn một bậc: Max.", 3],
     ["What does the woman say about the heater?", "It has a safety feature. | It uses little electricity. | It can be hung on a wall. | It is sold only in white.", 0, "detail", "-nnm", "Tự tắt nếu bị ai làm đổ."],
   ], "Electric Heaters\nMini, up to 15 square meters: $49\nHome, up to 25 square meters: $79\nMax, up to 40 square meters: $119\nHall, up to 70 square meters: $189"),
@@ -282,7 +282,7 @@ Man: Good, there are always children around. I'll take it. Do you have one in wh
 Woman: Hello, Mr. Barnes. This is Fiona Drake, the photographer. The pictures of your anniversary party are ready. There are three hundred and twelve of them, and I've put them on a private Web page for you. You'll get the link by e-mail today. In the price that we agreed on, twenty printed pictures are included. So please go through them with your team, and mark your favorites with a star. If you can do that by Sunday, I'll be able to send you the prints before the end of next week. By the way, the one with the director on the dance floor turned out wonderfully. I'd ask him before you put it in the newsletter, though.`, [
     ["What is the message mainly about?", "An invitation to a party | Some photographs | A new Web site | A company newsletter", 1, "main_idea", "m-mm", "Hơn ba trăm tấm ảnh tiệc kỷ niệm đã xong."],
     ["What is Mr. Barnes asked to do by Sunday?", "Pay a bill | Return some prints | Make a selection | Write an article", 2, "next_action", "mm-n", "Đánh dấu sao hai mươi tấm thích nhất."],
-    ["What does the speaker say about one of the pictures?", "The director should be asked for permission. | It is not sharp enough to be printed. | It should be printed twice as large. | It was taken by one of the guests.", 0, "detail", "-nmn", "Tấm giám đốc nhảy nên hỏi ông trước khi đăng."],
+    ["What does the speaker say about one of the pictures?", "The director should be asked for permission. | It is not sharp enough to be printed in a large size. | It should be printed twice as large. | It was taken by one of the guests.", 0, "detail", "-nmn", "Tấm giám đốc nhảy nên hỏi ông trước khi đăng."],
   ]),
   talk("p4-222", `
 Man: May I have your attention, please? I've got bad news and good news. The bad news is that there's no electricity in the kitchen, so our cooks can't prepare the lunch that was planned. The good news is that we've found three food trucks. They'll be standing in the parking lot from half past twelve. There's one with pizza, one with noodles, and one with vegetarian dishes. You don't have to pay. Just show your name tag. As it's rather windy outside, you're welcome to bring your food back into the hall. To give everybody enough time, the afternoon program will begin fifteen minutes later than planned. The workshop on social media is full, by the way. All of the others still have free places.`, [
@@ -298,14 +298,14 @@ Woman: Your business partner is turning sixty. Your best friend is getting marri
   ]),
   talk("p4-224", `
 Man: I'd like to begin with a question. How many different products do we sell? Somebody told me two hundred. The right answer is three hundred and forty, and I had to count them myself. Eighty of them bring in almost all of our money. The rest fill up our shelves, our catalog and our heads. So over the next twelve months, we're going to cut our range to a hundred and twenty. I know that this will hurt. Some of you have worked on these products for years. That's why I don't want to decide alone. Each team will get a list, and by the end of March, I'd like to know which ones you'd keep. Please ask your customers as well. You might be surprised at what they'd miss.`, [
-    ["What is the speaker planning to do?", "Raise the prices | Print a new catalog | Build a larger warehouse | Reduce the number of products", 3, "main_idea", "nmn-", "Từ 340 xuống còn 120 sản phẩm."],
+    ["What is the speaker planning to do?", "Raise the prices | Print a new catalog | Build a much larger warehouse nearby | Reduce the number of products", 3, "main_idea", "nmn-", "Từ 340 xuống còn 120 sản phẩm."],
     ["What did the speaker find out?", "Most of the income comes from a few items. | Many customers have stopped buying online. | Several products have been out of stock for months. | The teams do not work well together.", 0, "detail", "-nmm", "Tám mươi sản phẩm mang về gần hết doanh thu."],
     ["What should the listeners do by the end of March?", "Visit all of their customers | Make some suggestions | Count the products | Develop a new product", 1, "next_action", "m-mm", "Cho biết nên giữ lại những sản phẩm nào."],
   ]),
   talk("p4-225", `
 Woman: Welcome to the Adler pencil factory. Please take one of the yellow pencils from the box. You'll need it later. Most people think that pencils contain lead, but they don't. It's a mixture of a soft stone and clay. More clay makes the pencil harder. Over there, you can see how the wood arrives. It comes from trees that we plant ourselves in the south of Brazil. For every tree that we cut down, we plant two. In the next room, it smells wonderful, but it's dusty, so please put on one of these masks. At the end of the tour, we'll hold a little competition. Whoever draws the best picture of me wins a box of seventy-two colors. And be kind, please.`, [
-    ["What does the speaker correct?", "A mistake in a brochure | A common belief about pencils | The price of a product | The time of a tour", 1, "detail", "n-mm", "Nhiều người tưởng bút chì có chì."],
-    ["What does the speaker say about the wood?", "It is very expensive. | It is cut by hand. | It comes from the company's own trees. | It is stored outdoors.", 2, "detail", "nm-n", "Cây do công ty tự trồng ở miền nam Brazil."],
+    ["What does the speaker correct?", "A mistake in the factory's brochure | A common belief about pencils | The price of a product | The time of a tour", 1, "detail", "n-mm", "Nhiều người tưởng bút chì có chì."],
+    ["What does the speaker say about the wood?", "It is more expensive than the other materials. | It is cut by hand. | It comes from the company's own trees. | It is stored outdoors.", 2, "detail", "nm-n", "Cây do công ty tự trồng ở miền nam Brazil."],
     ["What can the listeners win?", "A trip to Brazil | A portrait of the speaker | A yellow pencil | A set of colored pencils", 3, "next_action", "mmm-", "Hộp bảy mươi hai màu cho người vẽ đẹp nhất."],
   ]),
   talk("p4-226", `
@@ -316,14 +316,14 @@ Man: And now for something unusual. In Maplewood, a house is being built by a pr
   ]),
   talk("p4-227", `
 Woman: Good morning, everyone. Last year, eleven people in this company fell off a ladder, and nobody was higher than two meters. So let's spend ten minutes on something that we all think we know. First, look at the ladder before you use it. If a step is loose, don't try to fix it with tape. Put a red label on it, and take it to the workshop. Second, always keep at least three points on the ladder, two feet and one hand, or two hands and one foot. And third, get down and move it. Most accidents happen because somebody tries to reach just a little bit further. Now I need a volunteer. Who'd like to show us how to do it wrong?`, [
-    ["What is the talk about?", "Painting a wall | Using a ladder safely | Repairing some tools | Treating injuries", 1, "main_idea", "n-mm", "Năm ngoái mười một người ngã thang."],
+    ["What is the talk about?", "Painting a wall | Using a ladder safely | Repairing some broken tools | Treating injuries", 1, "main_idea", "n-mm", "Năm ngoái mười một người ngã thang."],
     ["What should the listeners do with a damaged ladder?", "Fix it with tape | Throw it away | Mark it with a label | Leave it where it is", 2, "detail", "mn-n", "Dán nhãn đỏ rồi mang xuống xưởng."],
     ["According to the speaker, what is the most common cause of accidents?", "People try to reach too far. | People work too quickly. | People wear the wrong shoes. | People carry too many tools.", 0, "detail", "-nnm", "Cố với thêm một chút thay vì xuống dời thang."],
   ]),
   talk("p4-228", `
 Man: Ladies and gentlemen, could I ask you all to stop shopping for just two minutes? When my mother opened this store thirty-one years ago, she had eleven customers on the first day, and four of them were my aunts. Since then, we've counted every person at the checkout. And I can tell you that the lady with the blue hat, who's just bought a bag of onions, is number one million! What's your name, please? Ms. Pruitt, congratulations! For the next twelve months, you won't have to pay for your groceries here. And so that nobody else goes home empty-handed, there's a piece of cake for everyone next to the flower stand. My mother baked it herself. She's eighty-four, and she'd love to meet you all.`, [
-    ["Where is the speech being given?", "At a bakery | At a hat shop | At a family party | At a grocery store", 3, "place_role", "mmm-", "Khách vừa mua túi hành tây ở quầy tính tiền."],
-    ["What has Ms. Pruitt won?", "A bunch of flowers | Free groceries for a year | A blue hat | A cooking course", 1, "detail", "m-mn", "Khách thứ một triệu, mười hai tháng không phải trả tiền."],
+    ["Where is the speech being given?", "At a bakery | At a hat shop | At a birthday party | At a grocery store", 3, "place_role", "mmm-", "Khách vừa mua túi hành tây ở quầy tính tiền."],
+    ["What has Ms. Pruitt won?", "A bunch of flowers | Free groceries for a year | A blue hat | A place in a cooking course", 1, "detail", "m-mn", "Khách thứ một triệu, mười hai tháng không phải trả tiền."],
     ["What are the other listeners invited to do?", "Have some cake | Count the customers | Buy some onions | Take a photograph", 0, "next_action", "-mmn", "Mỗi người một miếng bánh cạnh quầy hoa."],
   ]),
   talk("p4-229", `

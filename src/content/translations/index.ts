@@ -17,6 +17,7 @@ import { EXAM_19, EXAM_19_SENTENCES } from "./exam19";
 import { EXAM_20, EXAM_20_SENTENCES } from "./exam20";
 import { EXAM_21, EXAM_21_SENTENCES } from "./exam21";
 import { EXAM_22, EXAM_22_SENTENCES } from "./exam22";
+import { EXAM_23, EXAM_23_SENTENCES } from "./exam23";
 import { PART_3 } from "./part3";
 import { PART_4 } from "./part4";
 import { PART_6 } from "./part6";
@@ -26,14 +27,14 @@ import { SENTENCES } from "./sentences";
 
 /** Bản dịch tra theo mã cố định của bài và câu trong ngân hàng, nên không cần thêm cột trong cơ sở dữ liệu. */
 export const PASSAGES = new Map(
-  [PART_3, PART_4, PART_6, PART_7A, PART_7B, EXAM_4, EXAM_5, EXAM_6, EXAM_7, EXAM_8, EXAM_9, EXAM_10, EXAM_11, EXAM_12, EXAM_13, EXAM_14, EXAM_15, EXAM_16, EXAM_17, EXAM_18, EXAM_19, EXAM_20, EXAM_21, EXAM_22].flatMap((text) => text.trim().split(/^#/m).slice(1)).map((entry): [string, string] => {
+  [PART_3, PART_4, PART_6, PART_7A, PART_7B, EXAM_4, EXAM_5, EXAM_6, EXAM_7, EXAM_8, EXAM_9, EXAM_10, EXAM_11, EXAM_12, EXAM_13, EXAM_14, EXAM_15, EXAM_16, EXAM_17, EXAM_18, EXAM_19, EXAM_20, EXAM_21, EXAM_22, EXAM_23].flatMap((text) => text.trim().split(/^#/m).slice(1)).map((entry): [string, string] => {
     const end = entry.indexOf("\n");
     return [entry.slice(0, end), entry.slice(end + 1).trim()];
   }),
 );
 
 export const LINES = new Map(
-  (SENTENCES.trim() + EXAM_4_SENTENCES.trimEnd() + EXAM_5_SENTENCES.trimEnd() + EXAM_6_SENTENCES.trimEnd() + EXAM_7_SENTENCES.trimEnd() + EXAM_8_SENTENCES.trimEnd() + EXAM_9_SENTENCES.trimEnd() + EXAM_10_SENTENCES.trimEnd() + EXAM_11_SENTENCES.trimEnd() + EXAM_12_SENTENCES.trimEnd() + EXAM_13_SENTENCES.trimEnd() + EXAM_14_SENTENCES.trimEnd() + EXAM_15_SENTENCES.trimEnd() + EXAM_16_SENTENCES.trimEnd() + EXAM_17_SENTENCES.trimEnd() + EXAM_18_SENTENCES.trimEnd() + EXAM_19_SENTENCES.trimEnd() + EXAM_20_SENTENCES.trimEnd() + EXAM_21_SENTENCES.trimEnd() + EXAM_22_SENTENCES.trimEnd()).split("\n").map((line): [string, string[]] => {
+  (SENTENCES.trim() + EXAM_4_SENTENCES.trimEnd() + EXAM_5_SENTENCES.trimEnd() + EXAM_6_SENTENCES.trimEnd() + EXAM_7_SENTENCES.trimEnd() + EXAM_8_SENTENCES.trimEnd() + EXAM_9_SENTENCES.trimEnd() + EXAM_10_SENTENCES.trimEnd() + EXAM_11_SENTENCES.trimEnd() + EXAM_12_SENTENCES.trimEnd() + EXAM_13_SENTENCES.trimEnd() + EXAM_14_SENTENCES.trimEnd() + EXAM_15_SENTENCES.trimEnd() + EXAM_16_SENTENCES.trimEnd() + EXAM_17_SENTENCES.trimEnd() + EXAM_18_SENTENCES.trimEnd() + EXAM_19_SENTENCES.trimEnd() + EXAM_20_SENTENCES.trimEnd() + EXAM_21_SENTENCES.trimEnd() + EXAM_22_SENTENCES.trimEnd() + EXAM_23_SENTENCES.trimEnd()).split("\n").map((line): [string, string[]] => {
     const [key, ...rest] = line.split("|");
     return [key, rest];
   }),

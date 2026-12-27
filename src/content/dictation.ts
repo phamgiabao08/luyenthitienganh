@@ -71,6 +71,9 @@ const TITLES: Record<string, string> = {
   "p3-274": "Tên sản phẩm gây cười", "p3-275": "Phòng tiệc đặt trùng ngày", "p3-276": "Ảnh bìa đã có người dùng", "p3-277": "Bán xe tải cũ trên mạng", "p3-278": "Gối cho bệnh viện",
   "p3-279": "Họp cổ đông trùng chung kết", "p3-280": "Trò chơi cho trẻ em", "p3-281": "Thực tập sinh sợ điện thoại", "p3-282": "Dầu ô liu không có nhãn", "p3-283": "Robot lau nhà dùng thử",
   "p3-284": "Giá phòng tập cho công ty", "p3-285": "Bàn đứng cho người cao", "p3-286": "Chọn ngày chụp ngoài trời",
+  "p3-287": "Gọi nhầm để đặt pizza", "p3-288": "Đổi giờ, cửa không mở", "p3-289": "Khách thử giày rồi mua trên mạng", "p3-290": "Cửa mở lúc hai giờ sáng", "p3-291": "Vẽ tranh lên tường nhà máy",
+  "p3-292": "Lời chê nhầm khách sạn", "p3-293": "Nhạc chờ điện thoại", "p3-294": "Mượn máy xay cà phê", "p3-295": "Khách bị ghi trùng tên", "p3-296": "Quy định lương hưu khó hiểu",
+  "p3-297": "Rửa xe cho công ty", "p3-298": "Thùng ghế giao nhầm nhà", "p3-299": "Máy sưởi cho phòng chờ",
   "p4-01": "Tàu đổi sân ga", "p4-02": "Tin nhắn về căn hộ", "p4-03": "Quầy tự thanh toán", "p4-04": "Trung tâm cộng đồng nghỉ lễ", "p4-05": "Lễ trao giải doanh nghiệp xanh",
   "p4-06": "Đổi phòng lớp học", "p4-07": "Tin giao thông buổi sáng", "p4-08": "Nhà hàng mở bữa sáng", "p4-09": "Quảng cáo giao đồ tận nhà", "p4-10": "Bảo tàng đồng hồ",
   "p4-11": "Khuyến mãi ở siêu thị", "p4-12": "Thực đơn in sai giá", "p4-13": "Tham quan nhà máy sô-cô-la", "p4-14": "Khánh thành cây cầu", "p4-15": "Cần người giúp kho hàng",
@@ -115,6 +118,8 @@ const TITLES: Record<string, string> = {
   "p4-206": "Đơn hàng tàu gỗ từ Nhật", "p4-207": "Vệ sinh ở xưởng mì", "p4-208": "Bữa tối đấu giá từ thiện", "p4-209": "Mọi người đi làm bằng gì", "p4-210": "Thang máy lên buổi tiếp tân",
   "p4-211": "Chuyển bể cá thế nào", "p4-212": "Dã ngoại của công ty", "p4-213": "Phòng họp trên tàu điện", "p4-214": "Khách chậm trả tiền", "p4-215": "Tham quan đài phát thanh",
   "p4-216": "Xe buýt chạy lại", "p4-217": "Cách nhớ tên khách", "p4-218": "Giám đốc nhà máy mới", "p4-219": "Khách chê Internet", "p4-220": "Toa tàu hỏng máy sưởi",
+  "p4-221": "Ảnh tiệc kỷ niệm", "p4-222": "Bếp mất điện, ăn ở xe bán đồ ăn", "p4-223": "Viết hộ bài phát biểu", "p4-224": "Bớt số sản phẩm", "p4-225": "Nhà máy bút chì",
+  "p4-226": "Ngôi nhà in ra từ máy", "p4-227": "Dùng thang cho an toàn", "p4-228": "Người khách thứ một triệu", "p4-229": "Vì sao ít gia đình đến bảo tàng", "p4-230": "Tour thành phố đi ngược",
 };
 
 const bare = (w: string) => w.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "").replace(/'s$/, "");

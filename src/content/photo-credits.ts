@@ -102,4 +102,10 @@ export const PHOTO_CREDITS: Record<string, [author: string, title: string, url: 
   "132": ["Jenud", ":-)", "https://www.flickr.com/photos/jenud/14965070521/"],
   "133": ["Gabriele Cantini", "Tuscany Vin Santo (holy wine) home made, the sweet wine to drink with Cantuccini biscuits.", "https://www.flickr.com/photos/letorri/5248805572"],
   "134": ["Kevin Wong", "Fire Escape", "https://www.flickr.com/photos/-marlith-/2260767359"],
+  "135": ["Gerardo Gonzalez", "100B4243", "https://www.flickr.com/photos/11585291@N00/232905677"],
+  "136": ["steve lodefink", "hot plane", "https://www.flickr.com/photos/lodefink/825165275"],
+  "137": ["raneko", "Ashiya Burger (egg)", "https://www.flickr.com/photos/raneko/5678751605"],
+  "138": ["Eduardo Otubo", "Pullovers", "https://www.flickr.com/photos/otubo/3802881852"],
+  "139": ["Anders Henrikson", "a_9_4434", "https://www.flickr.com/photos/anders-h-foto/8514755030"],
+  "140": ["Ricky Wright", "Stanley Steam Car", "https://www.flickr.com/photos/opt1mus76/8927664190"],
 };
