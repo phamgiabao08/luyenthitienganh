@@ -6,7 +6,7 @@ Nam: Chào chị, tôi là Dennis Cole ở công ty Cole and Partners. Tuần tr
 Nữ: Để tôi kiểm tra. Danh thiếp của anh chiều nay mới in, nên anh gọi vừa kịp.
 Nam: Nhẹ cả người. Tôi gửi số mới qua email được không?
 Nữ: Vâng, và xin gửi trước trưa. Tôi sẽ cho anh xem mẫu trước khi in.
-Nam: Hoàn hảo. Thứ Sáu vẫn xong chứ?
+Nam: Hoàn hảo. Thứ Sáu tôi vẫn đến lấy được chứ?
 Nữ: Vâng, cái đó không thay đổi.
 #p3-119
 Nam: Olga, tôi đang đọc biên bản phỏng vấn nghỉ việc năm ngoái. Mười một người rời công ty, và bảy người nêu cùng một lý do.
@@ -85,7 +85,7 @@ Nữ: Tôi muốn đặt bữa trưa cho cuộc họp ngày mai. Chúng tôi có
 Nam: Vâng ạ. Chúng tôi có bốn loại hộp cơm. Danh sách kèm giá đây.
 Nữ: Hai người ăn chay, nên tôi cần hai hộp có phô mai. Những người còn lại dùng cùng một loại. Đừng lấy cá nhé. Nó làm cả phòng có mùi.
 Nam: Vậy gà nhé? Đó là loại được ưa chuộng nhất.
-Nữ: Hoàn hảo. Tám hộp loại đó. Anh giao lúc mười hai giờ kém mười lăm được không?
+Nữ: Hoàn hảo. Chúng tôi lấy tám hộp loại đó. Anh giao lúc mười hai giờ kém mười lăm được không?
 Nam: Không vấn đề gì. Đơn trên tám mươi đô la được giao miễn phí, nên cô không phải trả khoản đó.
 Nữ: Tuyệt vời. Xin gửi hóa đơn đến văn phòng.
 #p3-129
@@ -100,7 +100,7 @@ Nam: Chắc là có. Tôi sẽ đăng ký cho cả hai. Chỉ còn vài chỗ th
 Nữ: Khách sạn gửi hóa đơn hội nghị rồi, mà cao hơn giá họ đã báo.
 Nam: Thật à? Khác ở chỗ nào?
 Nữ: Tiền phòng và hội trường thì đúng. Nhưng nhìn dòng giải lao cà phê đi. Mình yêu cầu hai lần một ngày, mà họ tính ba.
-Nam: Không thể đúng được. Tôi có mặt cả hai ngày, và chắc chắn chỉ có hai lần.
+Nam: Chắc chắn là nhầm rồi. Tôi có mặt cả hai ngày, và chắc chắn chỉ có hai lần.
 Nữ: Tôi vẫn giữ bản báo giá gốc. Tôi sẽ gửi cho họ và xin hóa đơn mới.
 Nam: Và kiểm tra cả tiền đỗ xe nữa. Họ bảo tôi là đã gồm rồi.
 Nữ: Anh nói đúng. Dòng đó đáng lẽ không được có.

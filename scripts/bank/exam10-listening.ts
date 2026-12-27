@@ -115,7 +115,7 @@ Man: Hi, this is Dennis Cole from Cole and Partners. We ordered five hundred bus
 Woman: Let me check. Your cards are going to be printed this afternoon, so you've called just in time.
 Man: That's a relief. Could I e-mail you the new number?
 Woman: Yes, please, and send it before noon. I'll show you a sample before we print anything.
-Man: Perfect. Will they still be ready on Friday?
+Man: Perfect. Can I still collect them on Friday?
 Woman: Yes, that won't change.`, [
     ["Why is the man calling?", "To complain about a late delivery | To correct some information | To ask for more cards | To pay an invoice", 1, "main_idea", "n-mn", "Số điện thoại trên danh thiếp đã đổi."],
     ["What does the woman say about the order?", "It has not been printed yet. | It was sent this morning. | It will cost more than expected. | It has to be picked up on Friday.", 0, "detail", "-nnm", "\"Your cards are going to be printed this afternoon.\""],
@@ -234,7 +234,7 @@ Woman: I'd like to order lunch for a meeting tomorrow. There'll be ten of us.
 Man: Great. We have four lunch boxes. Here's the list with the prices.
 Woman: Two people are vegetarians, so I'll need two of the ones with cheese. The others can have the same thing. Not fish, please. It smells up the room.
 Man: How about chicken, then? It's our most popular one.
-Woman: Perfect. Eight of those. Could you bring them at a quarter to twelve?
+Woman: Perfect. We'll take eight of those. Could you bring them at a quarter to twelve?
 Man: No problem. Delivery's free for orders over eighty dollars, so you won't have to pay for that.
 Woman: Wonderful. Please send the bill to the office.`, [
     ["What is the woman planning?", "A birthday party | A cooking class | A trip to a restaurant | A business meeting", 3, "main_idea", "nnm-", "\"I'd like to order lunch for a meeting tomorrow.\""],
@@ -257,7 +257,7 @@ Man: I believe so. I'll sign us both up. There are only a few places left.`, [
 Woman: The hotel has sent us the bill for the conference, and it's higher than the price that they quoted.
 Man: Really? What's different?
 Woman: The rooms and the hall are right. But look at the line for coffee breaks. We asked for two a day, and they've charged us for three.
-Man: That can't be correct. I was there on both days, and there were definitely only two.
+Man: That must be a mistake. I was there on both days, and there were definitely only two.
 Woman: I still have the original offer. I'll send it to them and ask for a new bill.
 Man: And check the parking, too. They told me that it was included.
 Woman: You're right. That line shouldn't be there at all.`, [
