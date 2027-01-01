@@ -26,7 +26,7 @@ export type Topic = TopicInfo & { words: Word[] };
 export type Accent = "us" | "uk";
 
 /** Đường dẫn file phát âm trong public/audio. */
-export function audioPath(word: Word, accent: Accent = "us") {
+export function audioPath(word: Pick<Word, "id">, accent: Accent = "us") {
   const name = word.id.replace("/", "-").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return `/audio/${accent === "uk" ? "words-uk" : "words"}/${name}.mp3`;
 }

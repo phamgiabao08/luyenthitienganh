@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Practice } from "@/components/vocab/practice";
 import { SpeakButton } from "@/components/vocab/speak-button";
+import { SpokenWord } from "@/components/vocab/spoken-word";
 import { WORDS } from "@/content/vocabulary";
 import { requireUser } from "@/lib/session";
 import { buildPractice, SKILL_LABEL, SKILLS } from "@/lib/vocab";
@@ -50,7 +51,7 @@ export default async function WrongWordsPage({ searchParams }: PageProps<"/tu-vu
               {rows.map(({ word, typed, times }) => (
                 <li key={word.id} className="flex items-center justify-between gap-4 py-3">
                   <div className="min-w-0">
-                    <p><span lang="en" className="text-lg font-bold">{word.word}</span> <span className="text-muted">{word.ipa}</span></p>
+                    <p><SpokenWord word={word} className="text-lg" /> <span className="text-muted">{word.ipa}</span></p>
                     <p>{word.meaning}</p>
                     <p className="text-sm text-muted">Đã sai {times} lần{typed && <>, lần gần nhất gõ <span lang="en" className="font-medium">{typed}</span></>}</p>
                   </div>

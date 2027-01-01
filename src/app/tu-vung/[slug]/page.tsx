@@ -7,6 +7,7 @@ import { AccentSwitch } from "@/components/vocab/accent-switch";
 import { ReadAloud } from "@/components/vocab/read-aloud";
 import { SkipButton } from "@/components/vocab/skip-button";
 import { SpeakButton } from "@/components/vocab/speak-button";
+import { SpokenWord } from "@/components/vocab/spoken-word";
 import { WordDetails } from "@/components/vocab/word-details";
 import { topicPhoto } from "@/content/topic-photos";
 import { lessonsOf, TOPICS } from "@/content/vocabulary";
@@ -86,7 +87,7 @@ export default async function TopicPage({ params, searchParams }: Props) {
                 <li key={w.id}>
                   <details className="group">
                     <summary className="flex min-h-14 cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-0.5 px-5 py-3 hover:bg-wash">
-                      <span lang="en" className="text-lg font-bold">{w.word}</span>
+                      <SpokenWord word={w} className="text-lg" />
                       <span className="text-sm text-muted">{w.ipa} {w.pos}</span>
                       <span className="w-full sm:w-auto sm:flex-1">{w.meaning}</span>
                       {user && status !== "new" && <span className={`text-sm font-medium ${STATUS_COLOR[status]}`}>{STATUS_LABEL[status]}</span>}

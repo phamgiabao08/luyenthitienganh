@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { PromptText } from "@/components/prompt-text";
+import { play } from "@/components/vocab/sound";
 import type { ConfusedPair } from "@/content/confused-words";
 
-export function PairQuiz({ pair }: { pair: ConfusedPair }) {
+export function PairQuiz({ pair, ids }: { pair: ConfusedPair; ids: string[] }) {
   const [chosen, setChosen] = useState<Record<number, number>>({});
   return (
     <ol className="mt-4 space-y-5">
@@ -17,7 +18,7 @@ export function PairQuiz({ pair }: { pair: ConfusedPair }) {
               const mark = !done ? "border-field hover:bg-wash" : k === q.answer ? "border-success bg-success-wash text-success"
                 : chosen[i] === k ? "border-danger bg-danger-wash text-danger" : "border-line opacity-60";
               return (
-                <button key={w.word} type="button" lang="en" disabled={done} aria-pressed={chosen[i] === k} onClick={() => setChosen({ ...chosen, [i]: k })}
+                <button key={w.word} type="button" lang="en" disabled={done} aria-pressed={chosen[i] === k} onClick={() => { void play({ id: ids[k] }); setChosen({ ...chosen, [i]: k }); }}
                   className={`min-h-11 rounded-lg border px-4 font-medium ${mark}`}>{w.word}</button>
               );
             })}

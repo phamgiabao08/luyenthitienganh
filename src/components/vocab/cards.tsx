@@ -9,6 +9,7 @@ import { play, playFile, SLOW } from "./sound";
 import { Photo } from "@/components/photo";
 import { topicPhoto } from "@/content/topic-photos";
 import { SpeakButton } from "./speak-button";
+import { SpokenWord } from "./spoken-word";
 import { WordDetails } from "./word-details";
 
 type Shared = {
@@ -39,7 +40,7 @@ function WordHead({ word }: { word: Word }) {
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <p lang="en" className="text-3xl font-bold wrap-anywhere">{word.word}</p>
+        <p><SpokenWord word={word} className="text-3xl" /></p>
         <p className="mt-1 text-muted">{word.ipa} <span className="ml-1">{word.pos}</span></p>
       </div>
       <SpeakButton word={word} />
@@ -305,6 +306,7 @@ export function MatchCard({ exercise, onAnswer, onNext }: Shared & { exercise: E
 
   function pick(side: "word" | "meaning", id: string) {
     setClash([]);
+    if (side === "word") void play(byId.get(id)!);
     if (!picked || picked.side === side) return setPicked(picked?.id === id && picked.side === side ? null : { side, id });
     setPicked(null);
     if (picked.id === id) {

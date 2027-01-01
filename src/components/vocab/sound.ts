@@ -29,7 +29,7 @@ export function useAccent(): Accent {
   }, readAccent, () => "us");
 }
 
-export const play = (word: Word, rate = 1) => playFile(audioPath(word, readAccent()), rate);
+export const play = (word: Pick<Word, "id">, rate = 1) => playFile(audioPath(word, readAccent()), rate);
 
 /** Phát một file; dừng âm đang phát trước đó. Trả về false nếu trình duyệt không phát được. */
 export async function playFile(src: string, rate = 1) {

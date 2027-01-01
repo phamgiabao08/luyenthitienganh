@@ -1,5 +1,6 @@
 /** In ra danh sách audio cần tạo, dạng JSON, cho scripts/make-audio.py. */
 import { audioPath, sentencePath, WORDS } from "../src/content/vocabulary";
+import { confusedId, ONLY_IN_PAIRS } from "../src/content/confused-words";
 import { dictationAudio } from "../src/content/dictation";
 import { splitSentences } from "../src/lib/dictation";
 import { questionAudio } from "../src/lib/speaking-rubric";
@@ -145,5 +146,10 @@ WORDS.forEach((word, i) => {
   const pair = PAIRS[i % PAIRS.length];
   jobs.push({ file: sentencePath(word), segments: [{ text: word.examples[0].en, voice: i % 8 < 4 ? pair.woman : pair.man, pause: 0.2, misread }] });
 });
+
+for (const word of ONLY_IN_PAIRS) {
+  jobs.push({ file: audioPath({ id: confusedId(word) }, "us"), segments: [{ text: word, voice: "af_heart", pause: 0.1 }] });
+  jobs.push({ file: audioPath({ id: confusedId(word) }, "uk"), segments: [{ text: word, voice: "bf_emma", pause: 0.1 }] });
+}
 
 console.log(JSON.stringify(jobs));

@@ -13,6 +13,10 @@ const pair = (a: string, aMeaning: string, b: string, bMeaning: string, tip: str
   practice: practice.map(([sentence, answer]) => ({ sentence, answer })),
 });
 
+/** Từ trong cặp không có ở bộ từ vựng nên có file phát âm riêng. */
+export const confusedId = (word: string) => `de-nham/${word}`;
+export const ONLY_IN_PAIRS = ["stationary", "legible", "complementary"];
+
 export const CONFUSED_PAIRS: ConfusedPair[] = [
   pair("resign", "từ chức, xin nghỉ việc", "retire", "nghỉ hưu", "Resign là tự xin nghỉ ở bất kỳ tuổi nào. Retire là nghỉ hẳn vì đã lớn tuổi.",
     [["He is only thirty, but he decided to ___ and start his own company.", 0], ["After forty years at the bank, Ms. Lee will ___ and move to the coast.", 1]]),

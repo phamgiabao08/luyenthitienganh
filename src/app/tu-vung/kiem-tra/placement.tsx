@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { SpokenWord } from "@/components/vocab/spoken-word";
 import type { TopicInfo, Word } from "@/content/word";
 import { savePlacement } from "../actions";
 
@@ -61,7 +62,11 @@ export function PlacementTest({ items, topics, signedIn }: { items: Item[]; topi
             : "Bạn nên học nhóm từ cơ bản trước, các chủ đề TOEIC sẽ dễ hơn nhiều."}
           {signedIn ? " Từ đã biết được tính là đã nhớ và chỉ ôn lại thỉnh thoảng." : " Đăng nhập trước khi kiểm tra để lưu kết quả."}
         </p>
-        {missed.length > 0 && <p className="mt-2">Từ chưa biết: <span lang="en" className="font-semibold">{missed.map((w) => w.word).join(", ")}</span></p>}
+        {missed.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-3">
+            <span>Từ chưa biết:</span>{missed.map((w) => <SpokenWord key={w.id} word={w} />)}
+          </div>
+        )}
         <p role="status" className="mt-2 text-muted">{saving === "saving" && "Đang lưu…"}{saving === "saved" && "Đã lưu kết quả."}</p>
         {saving === "failed" && (
           <p role="alert" className="text-danger">Chưa lưu được. <button type="button" className="min-h-11 font-medium underline" onClick={() => save(answers)}>Lưu lại</button></p>
@@ -77,7 +82,7 @@ export function PlacementTest({ items, topics, signedIn }: { items: Item[]; topi
     <>
       <p ref={heading} tabIndex={-1} className="mt-2 text-muted outline-none">Câu {answers.length + 1} / {items.length}. Không chắc thì chọn &ldquo;Không biết&rdquo;, đừng đoán.</p>
       <article className="mt-5 rounded-xl bg-wash p-5 sm:p-6">
-        <p lang="en" className="text-3xl font-bold wrap-anywhere">{item.word.word}</p>
+        <p><SpokenWord key={item.word.id} word={item.word} className="text-3xl" /></p>
         <p className="mt-1 text-muted">{item.word.pos}</p>
         <div role="group" aria-label={`Nghĩa của từ ${item.word.word}`} className="mt-5 space-y-2">
           {item.choices.map((choice, i) => (
